@@ -202,7 +202,7 @@ theorem slabThetaTerminalResolutionEquiv_symm_apply_fst {v : ℝ}
   simp only [slabThetaTerminalResolutionEquiv, Equiv.symm_trans_apply,
     ← Equiv.cast_symm, Equiv.cast_apply]
   rw [FiniteSemilinearFamily.fiber_cast_chart (slabThetaFamily_def t c n b h).symm]
-  simp only [FiniteSemilinearFamily.fiberOfDomainsEquiv_symm_apply_fst,
+  simp only [FiniteSemilinearFamily.fiberOfDomainsEquiv_symm_apply_chart,
     Equiv.subtypeEquivRight_symm_apply]
 
 /-- The exact local-resolution expansion sums whole weights of geometrically

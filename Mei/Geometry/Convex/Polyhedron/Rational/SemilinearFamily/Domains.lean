@@ -81,7 +81,7 @@ theorem fiberOfDomainsEquiv_apply_val (Q : V) (z : (ofDomains D hD).Fiber Q) :
     (fiberOfDomainsEquiv D hD Q z).val = z.chart := (rfl)
 
 @[simp]
-theorem fiberOfDomainsEquiv_symm_apply_fst (Q : V) (z : {t // Q ∈ D t}) :
+theorem fiberOfDomainsEquiv_symm_apply_chart (Q : V) (z : {t // Q ∈ D t}) :
     ((fiberOfDomainsEquiv D hD Q).symm z).chart = z.val := (rfl)
 
 instance (Q : V) : Finite ((ofDomains D hD).Fiber Q) :=

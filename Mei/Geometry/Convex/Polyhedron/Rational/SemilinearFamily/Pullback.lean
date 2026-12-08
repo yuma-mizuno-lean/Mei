@@ -160,11 +160,11 @@ def fiberPullbackEquiv (x : X) : (F.pullback φ hφ).Fiber x ≃ F.Fiber (φ x) 
   right_inv _ := rfl
 
 @[simp]
-theorem fiberPullbackEquiv_apply_fst (x : X) (p : (F.pullback φ hφ).Fiber x) :
+theorem fiberPullbackEquiv_apply_chart (x : X) (p : (F.pullback φ hφ).Fiber x) :
     (F.fiberPullbackEquiv φ hφ x p).chart = p.chart := (rfl)
 
 @[simp]
-theorem fiberPullbackEquiv_apply_snd_val_val (x : X) (p : (F.pullback φ hφ).Fiber x) :
+theorem fiberPullbackEquiv_apply_point_val (x : X) (p : (F.pullback φ hφ).Fiber x) :
     (F.fiberPullbackEquiv φ hφ x p).point.val = p.point.val.1 := (rfl)
 
 @[simp]

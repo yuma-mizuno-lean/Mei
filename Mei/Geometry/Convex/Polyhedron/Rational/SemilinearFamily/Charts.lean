@@ -56,9 +56,9 @@ theorem ofDomainsChartEquiv_apply_fst (z : Σ t, Σ j, B t j) :
 
 /-- The chart parameterization preserves the chart label. -/
 @[simp]
-theorem ofDomainsChartEquiv_apply_snd_fst (z : Σ t, Σ j, B t j) :
+theorem ofDomainsChartEquiv_apply_snd_chart (z : Σ t, Σ j, B t j) :
     (ofDomainsChartEquiv hD hdisj hcover z).2.chart = z.1 :=
-  (fiberOfDomainsEquiv_symm_apply_fst D hD _ _).trans
+  (fiberOfDomainsEquiv_symm_apply_chart D hD _ _).trans
     (Mei.sigmaDisjointCoverEquiv_apply_val hdisj hcover z)
 
 variable (D)
@@ -80,6 +80,6 @@ theorem exists_ofDomains_polyhedralCharts :
   choose κ hκ B hB hdisj hcover using fun t => (hD t).exists_disjoint_intrinsicInteriors
   exact ⟨κ, hκ, B, hB, hdisj, hcover, ofDomainsChartEquiv hD hdisj hcover,
     ofDomainsChartEquiv_apply_fst hD hdisj hcover,
-    ofDomainsChartEquiv_apply_snd_fst hD hdisj hcover⟩
+    ofDomainsChartEquiv_apply_snd_chart hD hdisj hcover⟩
 
 end TauCeti.FiniteSemilinearFamily

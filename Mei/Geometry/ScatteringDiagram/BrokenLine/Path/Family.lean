@@ -316,7 +316,7 @@ theorem pathDecoratedChartEquiv_apply_type {κ : Labels → Type*} {B : ∀ t, �
       (pathDecoratedChartEquiv T ℳ i₀ x s v ν ε c P W S C h hD hdisj hcover z).2.2.1⟩
         : Labels) = z.1 :=
   (pathDecoratedFamilyFiberEquiv_type T ℳ i₀ x s v ν ε c P W S C h hD _ _).trans
-    (FiniteSemilinearFamily.ofDomainsChartEquiv_apply_snd_fst _ hdisj hcover z)
+    (FiniteSemilinearFamily.ofDomainsChartEquiv_apply_snd_chart _ hdisj hcover z)
 
 /-- The ray parameterization preserves the entire actual path. -/
 @[simp↓]
@@ -328,7 +328,7 @@ theorem pathDecoratedChartEquiv_apply_path {κ : Labels → Type*} {B : ∀ t, �
   let z' := FiniteSemilinearFamily.ofDomainsChartEquiv
     (hD := hD) hdisj hcover z
   have hz' : z'.2.chart = z.1 :=
-    FiniteSemilinearFamily.ofDomainsChartEquiv_apply_snd_fst _ hdisj hcover z
+    FiniteSemilinearFamily.ofDomainsChartEquiv_apply_snd_chart _ hdisj hcover z
   have hz'X : z'.1 = z.2.2.val :=
     FiniteSemilinearFamily.ofDomainsChartEquiv_apply_fst _ hdisj hcover z
   have hp := pathDecoratedFamilyFiberEquiv_path T ℳ i₀ x s v ν ε c P W S C h hD

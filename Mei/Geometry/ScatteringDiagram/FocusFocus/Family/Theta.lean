@@ -389,7 +389,7 @@ theorem slabThetaFamilyFiberEquiv_symm_incoming_fst (Q : ℝ × ℝ)
         (incomingSlabChartRayEquiv c n b Q β)).val := by
   unfold slabThetaFamilyFiberEquiv slabThetaFamily
   simp only [Equiv.symm_trans_apply,
-    FiniteSemilinearFamily.fiberOfDomainsEquiv_symm_apply_fst,
+    FiniteSemilinearFamily.fiberOfDomainsEquiv_symm_apply_chart,
     slabThetaChartEquiv_symm_incoming_val]
 
 /-- Recover the binomial branch and side from its point in the endpoint fiber. -/
@@ -400,7 +400,7 @@ theorem slabThetaFamilyFiberEquiv_symm_crossing_fst (Q : ℝ × ℝ)
       .inr (.inl ((slabChartEquiv t c n b Q).symm (slabChartRayEquiv t c n b Q β)).val) := by
   unfold slabThetaFamilyFiberEquiv slabThetaFamily
   simp only [Equiv.symm_trans_apply,
-    FiniteSemilinearFamily.fiberOfDomainsEquiv_symm_apply_fst,
+    FiniteSemilinearFamily.fiberOfDomainsEquiv_symm_apply_chart,
     slabThetaChartEquiv_symm_crossing_val]
 
 /-- Recover the constant chart label from its point in the endpoint fiber. -/
@@ -411,7 +411,7 @@ theorem slabThetaFamilyFiberEquiv_symm_constant_fst (Q : ℝ × ℝ)
       .inr (.inr u.val) := by
   unfold slabThetaFamilyFiberEquiv slabThetaFamily
   simp only [Equiv.symm_trans_apply,
-    FiniteSemilinearFamily.fiberOfDomainsEquiv_symm_apply_fst,
+    FiniteSemilinearFamily.fiberOfDomainsEquiv_symm_apply_chart,
     slabThetaChartEquiv_symm_constant_val]
 
 /-- The comparison preserves the full compact-open path, including the original

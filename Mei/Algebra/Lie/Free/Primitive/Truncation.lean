@@ -51,7 +51,7 @@ theorem exists_sub_ι_mem_augmentation_pow_of_reducedComul_mem {N : ℕ} {a : U}
     (Mei.UniversalEnvelopingAlgebra.dynkinOperator_sub_mem_augmentation_pow R F E hred)
 
 /-- Approximate primitivity places the finite quotient class in the free nilpotent Lie image. -/
-theorem quotient_mem_range_quotientEnvelopingMap_of_reducedComul_mem (c : ℕ) {a : U}
+theorem quotient_mem_range_lowerCentralQuotientι_of_reducedComul_mem (c : ℕ) {a : U}
     (ha : a ∈ J)
     (hred : Coalgebra.comul (R := R) a - 1 ⊗ₜ[R] a - a ⊗ₜ[R] 1 ∈ T (c + 1)) :
     Ideal.Quotient.mk (J ^ (c + 1)) a ∈ (lowerCentralQuotientι R F c).range := by

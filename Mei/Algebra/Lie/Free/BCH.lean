@@ -123,7 +123,7 @@ theorem exists_primitive_representative_log_exp_product (c : ℕ) (x y : F) :
       simpa only [e, q, Ideal.quotientEquivAlgOfEq_mk] using hm
 
 /-- Exponential products have unique preimages in the free nilpotent Lie quotient. -/
-theorem existsUnique_exp_quotientEnvelopingMap_eq_exp_mul_exp [Module.Free R F] (c : ℕ) (x y : F) :
+theorem existsUnique_exp_lowerCentralQuotientι_eq_exp_mul_exp [Module.Free R F] (c : ℕ) (x y : F) :
     ∃! z : F ⧸ LieModule.lowerCentralSeries R F F c,
       IsNilpotent.exp (lowerCentralQuotientι R F c z) =
         IsNilpotent.exp (Ideal.Quotient.mk (J ^ (c + 1))
@@ -131,7 +131,7 @@ theorem existsUnique_exp_quotientEnvelopingMap_eq_exp_mul_exp [Module.Free R F] 
         IsNilpotent.exp (Ideal.Quotient.mk (J ^ (c + 1))
           (_root_.UniversalEnvelopingAlgebra.ι R y)) := by
   obtain ⟨a, ha, hred, himage, hnil⟩ := exists_primitive_representative_log_exp_product R S c x y
-  obtain ⟨z, hz⟩ := quotient_mem_range_quotientEnvelopingMap_of_reducedComul_mem R S c ha hred
+  obtain ⟨z, hz⟩ := quotient_mem_range_lowerCentralQuotientι_of_reducedComul_mem R S c ha hred
   have hzlog := hz.trans himage
   rw [LieHom.coe_toLinearMap] at hzlog
   refine ⟨z, ?_, ?_⟩
@@ -143,13 +143,13 @@ theorem existsUnique_exp_quotientEnvelopingMap_eq_exp_mul_exp [Module.Free R F] 
     rw [hzlog, ← hw, IsNilpotent.log_exp (isNilpotent_lowerCentralQuotientι R F c w)]
 
 /-- The finite logarithm of an exponential product belongs to the canonical Lie image. -/
-theorem log_exp_product_mem_range_quotientEnvelopingMap (c : ℕ) (x y : F) :
+theorem log_exp_product_mem_range_lowerCentralQuotientι (c : ℕ) (x y : F) :
     IsNilpotent.log (IsNilpotent.exp (Ideal.Quotient.mk (J ^ (c + 1))
         (_root_.UniversalEnvelopingAlgebra.ι R x)) *
       IsNilpotent.exp (Ideal.Quotient.mk (J ^ (c + 1))
         (_root_.UniversalEnvelopingAlgebra.ι R y))) ∈ (lowerCentralQuotientι R F c).range := by
   obtain ⟨a, ha, hred, himage, _⟩ := exists_primitive_representative_log_exp_product R S c x y
   rw [← himage]
-  exact quotient_mem_range_quotientEnvelopingMap_of_reducedComul_mem R S c ha hred
+  exact quotient_mem_range_lowerCentralQuotientι_of_reducedComul_mem R S c ha hred
 
 end Mei.FreeLieAlgebra
