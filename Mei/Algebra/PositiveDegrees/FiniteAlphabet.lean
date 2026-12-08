@@ -9,7 +9,6 @@ public import Mathlib.GroupTheory.Subgroup.Saturated
 public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 public import Mathlib.LinearAlgebra.StdBasis
 public import TauCeti.Algebra.PositiveDegrees.Ray.Graph
-public import Mei.Algebra.PositiveDegrees.Ray.Basic
 public import TauCeti.Algebra.PositiveDegrees.FinitelyGenerated
 
 /-!

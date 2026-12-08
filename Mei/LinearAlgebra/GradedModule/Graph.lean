@@ -7,7 +7,6 @@ module
 
 public import TauCeti.Algebra.DirectSum.Internal
 public import TauCeti.Algebra.PositiveDegrees.Ray.Graph
-public import Mei.Algebra.PositiveDegrees.Ray.Basic
 public import TauCeti.Algebra.PositiveDegrees.FinitelyGenerated
 public import Mei.Algebra.PositiveDegrees.Grading
 

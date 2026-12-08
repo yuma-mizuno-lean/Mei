@@ -6,7 +6,6 @@ Authors: Codex
 module
 
 public import TauCeti.Algebra.PositiveDegrees.Ray.Graph
-public import Mei.Algebra.PositiveDegrees.Ray.Basic
 public import TauCeti.Algebra.PositiveDegrees.FinitelyGenerated
 public import TauCeti.Algebra.PositiveDegrees.Basis
 public import Mathlib.LinearAlgebra.Basis.Defs
