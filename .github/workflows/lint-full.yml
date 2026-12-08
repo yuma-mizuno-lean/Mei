@@ -76,10 +76,10 @@ jobs:
           fetch-depth: 100
 
       - name: Prepare pinned shared tools
-        uses: yuma-mizuno-lean/TauCetiTools/.github/actions/setup@b7fd61a4d069d6e5c83e82fec1dfad625e5edd23
+        uses: yuma-mizuno-lean/TauCetiTools/.github/actions/setup@55c5688c7da05d823ce92fd1e0782ba50c0da0a3
         with:
           tools-repository: yuma-mizuno-lean/TauCetiTools
-          tools-ref: b7fd61a4d069d6e5c83e82fec1dfad625e5edd23
+          tools-ref: 55c5688c7da05d823ce92fd1e0782ba50c0da0a3
           project-directory: .
       - name: Import-boundary guard (Mei/ and Mei.lean ⊬ roadmap/review)
         run: |
