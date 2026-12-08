@@ -29,11 +29,11 @@ permissions:
   id-token: write  # reusable build job uses a telemetry-only OIDC audience
 jobs:
   validate:
-    uses: yuma-mizuno-lean/TauCetiTools/.github/workflows/pr-build.yml@55c5688c7da05d823ce92fd1e0782ba50c0da0a3
+    uses: yuma-mizuno-lean/TauCetiTools/.github/workflows/pr-build.yml@336c1ea7a8e5bfb9d233ac5ad19d48b70215f080
     with:
       pr: ${{ inputs.pr || '' }}
       tools_repository: yuma-mizuno-lean/TauCetiTools
-      tools_ref: 55c5688c7da05d823ce92fd1e0782ba50c0da0a3
+      tools_ref: 336c1ea7a8e5bfb9d233ac5ad19d48b70215f080
       project_ref: ${{ github.workflow_sha }}
       lean_root: Mei
       lake_cache_bundle: true

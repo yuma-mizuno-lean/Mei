@@ -76,10 +76,10 @@ jobs:
           fetch-depth: 100
 
       - name: Prepare pinned shared tools
-        uses: yuma-mizuno-lean/TauCetiTools/.github/actions/setup@55c5688c7da05d823ce92fd1e0782ba50c0da0a3
+        uses: yuma-mizuno-lean/TauCetiTools/.github/actions/setup@336c1ea7a8e5bfb9d233ac5ad19d48b70215f080
         with:
           tools-repository: yuma-mizuno-lean/TauCetiTools
-          tools-ref: 55c5688c7da05d823ce92fd1e0782ba50c0da0a3
+          tools-ref: 336c1ea7a8e5bfb9d233ac5ad19d48b70215f080
           project-directory: .
       - name: Import-boundary guard (Mei/ and Mei.lean ⊬ roadmap/review)
         run: |
@@ -174,7 +174,10 @@ jobs:
           # never let the build itself reach a remote cache service. Same rule as the
           # sandboxed build in pr-build.yml and as the publish step below.
           LAKE_NO_CACHE: "true"
-        run: lake build
+        run: |
+          # leantar needs a larger stack for deeply nested Lean artifacts.
+          ulimit -S -s 65536
+          lake build
 
       - name: Full environment lint
         id: lint
