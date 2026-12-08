@@ -54,12 +54,12 @@ section Product
 variable [SetLike.GradedBracket ℒ ℒ] [LieRing.IsNilpotent L]
 
 /-- Recombine one element of each sign subgroup, in positive-zero-negative order. -/
-def signProduct (a : ∀ s, (signSubalgebra ℒ θ s).bchSubgroup) : BCHGroup L :=
+def signProduct (a : ∀ s, (signSubalgebra ℒ θ s).bchSubgroupOver) : BCHGroup L :=
   a .pos * a .zero * a .neg
 
 /-- The ordered multiplication formula for sign recombination. -/
 @[simp]
-theorem signProduct_apply (a : ∀ s, (signSubalgebra ℒ θ s).bchSubgroup) :
+theorem signProduct_apply (a : ∀ s, (signSubalgebra ℒ θ s).bchSubgroupOver) :
     signProduct ℒ θ a = (a .pos : BCHGroup L) * a .zero * a .neg := (rfl)
 
 end Product
@@ -70,13 +70,13 @@ section Nilpotent
 
 variable [LieRing.IsNilpotent L]
 
-private def signCoordinates : L ≃ (∀ s, (signSubalgebra ℒ θ s).bchSubgroup) where
+private def signCoordinates : L ≃ (∀ s, (signSubalgebra ℒ θ s).bchSubgroupOver) where
   toFun x s := ⟨exp (signDecomposition ℒ θ x s : L), by simp⟩
   invFun a := ∑ s, log (a s : BCHGroup L)
   left_inv x := by simpa only [log_exp] using sum_signDecomposition ℒ θ x
   right_inv a := by
     let b : ∀ s, signSubalgebra ℒ θ s := fun s =>
-      ⟨log (a s : BCHGroup L), (LieSubalgebra.mem_bchSubgroup _ _).mp (a s).property⟩
+      ⟨log (a s : BCHGroup L), (LieSubalgebra.mem_bchSubgroupOver _ _).mp (a s).property⟩
     have hb := (signDecomposition_eq_iff ℒ θ (∑ s, (b s : L)) b).mpr rfl
     funext s
     apply Subtype.ext
@@ -155,15 +155,15 @@ variable (d : PositiveDegrees N) [IsPositiveGrading d ℒ]
 /-- Lowering the cutoff maps each sign subgroup onto the lower one. -/
 theorem _root_.TauCeti.PositiveDegrees.bchSubgroup_map_signSubalgebra_truncationMap
     {k l : ℕ} (h : k ≤ l) (s : SignType) :
-    (signSubalgebra (d.truncatedGrading ℒ l) θ s).bchSubgroup.map
+    (signSubalgebra (d.truncatedGrading ℒ l) θ s).bchSubgroupOver.map
         (d.truncationMap ℒ h).bchGroupMap =
-      (signSubalgebra (d.truncatedGrading ℒ k) θ s).bchSubgroup := by
+      (signSubalgebra (d.truncatedGrading ℒ k) θ s).bchSubgroupOver := by
   rw [← LieSubalgebra.bchSubgroup_map, d.map_signSubalgebra_truncationMap ℒ θ h s]
 
 /-- Lower each sign factor along a decrease of the degree cutoff. -/
 def _root_.TauCeti.PositiveDegrees.lowerSignFactors {k l : ℕ} (h : k ≤ l)
-    (a : ∀ s, (signSubalgebra (d.truncatedGrading ℒ l) θ s).bchSubgroup) :
-    ∀ s, (signSubalgebra (d.truncatedGrading ℒ k) θ s).bchSubgroup :=
+    (a : ∀ s, (signSubalgebra (d.truncatedGrading ℒ l) θ s).bchSubgroupOver) :
+    ∀ s, (signSubalgebra (d.truncatedGrading ℒ k) θ s).bchSubgroupOver :=
   fun s => ⟨(d.truncationMap ℒ h).bchGroupMap (a s), by
     rw [← bchSubgroup_map_signSubalgebra_truncationMap ℒ θ d h s]
     exact Subgroup.mem_map_of_mem _ (a s).property⟩
@@ -171,13 +171,13 @@ def _root_.TauCeti.PositiveDegrees.lowerSignFactors {k l : ℕ} (h : k ≤ l)
 /-- Each lowered sign factor is the image of the original factor. -/
 @[simp]
 theorem _root_.TauCeti.PositiveDegrees.coe_lowerSignFactors {k l : ℕ} (h : k ≤ l)
-    (a : ∀ s, (signSubalgebra (d.truncatedGrading ℒ l) θ s).bchSubgroup) (s : SignType) :
+    (a : ∀ s, (signSubalgebra (d.truncatedGrading ℒ l) θ s).bchSubgroupOver) (s : SignType) :
     (lowerSignFactors ℒ θ d h a s : BCHGroup (d.truncatedLie ℒ k)) =
       (d.truncationMap ℒ h).bchGroupMap (a s) := (rfl)
 
 /-- Lowering sign factors commutes with multiplying them. -/
 theorem _root_.TauCeti.PositiveDegrees.signProduct_lowerSignFactors {k l : ℕ} (h : k ≤ l)
-    (a : ∀ s, (signSubalgebra (d.truncatedGrading ℒ l) θ s).bchSubgroup) :
+    (a : ∀ s, (signSubalgebra (d.truncatedGrading ℒ l) θ s).bchSubgroupOver) :
     signProduct _ θ (lowerSignFactors ℒ θ d h a) =
       (d.truncationMap ℒ h).bchGroupMap (signProduct _ θ a) := by
   simp
@@ -188,7 +188,7 @@ theorem _root_.TauCeti.PositiveDegrees.lowerSignFactors_surjective {k l : ℕ} (
   have hs := Function.Surjective.piMap fun s => (MulEquiv.subgroupCongr
     (bchSubgroup_map_signSubalgebra_truncationMap ℒ θ d h s)).surjective.comp
       ((d.truncationMap ℒ h).bchGroupMap.subgroupMap_surjective
-        (signSubalgebra (d.truncatedGrading ℒ l) θ s).bchSubgroup)
+        (signSubalgebra (d.truncatedGrading ℒ l) θ s).bchSubgroupOver)
   convert hs using 1
   ext a s
   rfl
@@ -226,14 +226,14 @@ theorem _root_.TauCeti.PositiveDegrees.signProduct_bijective (k : ℕ) :
 /-- Ordered sign factorization at a finite cutoff. Its inverse extracts the
 unique positive, zero and negative factors of a BCH element. -/
 def _root_.TauCeti.PositiveDegrees.signFactorizationEquiv (k : ℕ) :
-    (∀ s, (signSubalgebra (d.truncatedGrading ℒ k) θ s).bchSubgroup) ≃
+    (∀ s, (signSubalgebra (d.truncatedGrading ℒ k) θ s).bchSubgroupOver) ≃
       d.truncatedGroup ℒ k :=
   Equiv.ofBijective _ (signProduct_bijective ℒ θ d k)
 
 /-- The forward equivalence multiplies in positive-zero-negative order. -/
 @[simp]
 theorem _root_.TauCeti.PositiveDegrees.signFactorizationEquiv_apply (k : ℕ)
-    (a : ∀ s, (signSubalgebra (d.truncatedGrading ℒ k) θ s).bchSubgroup) :
+    (a : ∀ s, (signSubalgebra (d.truncatedGrading ℒ k) θ s).bchSubgroupOver) :
     signFactorizationEquiv ℒ θ d k a = (a .pos : d.truncatedGroup ℒ k) * a .zero * a .neg :=
   (rfl)
 
@@ -254,7 +254,7 @@ theorem _root_.TauCeti.PositiveDegrees.signFactorizationEquiv_symm_eq_of_signSub
     ((signFactorizationEquiv ℒ θ d k).symm g s : d.truncatedGroup ℒ k) =
       ((signFactorizationEquiv ℒ φ d k).symm g s : d.truncatedGroup ℒ k) := by
   let a := (signFactorizationEquiv ℒ θ d k).symm g
-  let b : ∀ t, (signSubalgebra (d.truncatedGrading ℒ k) φ t).bchSubgroup :=
+  let b : ∀ t, (signSubalgebra (d.truncatedGrading ℒ k) φ t).bchSubgroupOver :=
     fun t => ⟨a t, by rw [← h t]; exact (a t).property⟩
   have hb : signFactorizationEquiv ℒ φ d k b = g := by
     simpa only [signFactorizationEquiv_apply, b] using

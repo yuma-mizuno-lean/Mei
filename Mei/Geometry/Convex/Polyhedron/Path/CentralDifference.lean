@@ -208,7 +208,7 @@ theorem log_wallPathProduct_mul_inv_eq_wallCrossingSum_sub [FiniteDimensional �
     have hker : A S * (B S)⁻¹ ∈ f.bchGroupMap.ker := by
       simpa only [div_eq_mul_inv] using
         (MonoidHom.div_mem_ker_iff f.bchGroupMap).mpr (hAB S (List.mem_reverse.mpr hS))
-    simpa only [LieHom.ker_bchGroupMap, LieSubalgebra.mem_bchSubgroup,
+    simpa only [LieHom.ker_bchGroupMap, LieSubalgebra.mem_bchSubgroupOver,
       LieIdeal.mem_toLieSubalgebra] using hker
   have hlie : ⁅log (A S * (B S)⁻¹), log (B S)⁆ = 0 := by
     rw [← lie_skew, (LieModule.mem_maxTrivSubmodule R L L _).mp (hc hz), neg_zero]

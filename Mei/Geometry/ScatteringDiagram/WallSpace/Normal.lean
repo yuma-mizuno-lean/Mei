@@ -147,7 +147,7 @@ variable [Algebra ℚ R] [LieAlgebra ℚ L] [IsScalarTower ℚ R L]
 with normal contracted against its total geometric degree. -/
 theorem decompose_log_list_prod_sub_mem_wall_inf_ker
     (f g : Λ →+ ℤ) {l : List (BCHGroup L)}
-    (hl : ∀ a ∈ l, a ∈ (H.jointSubalgebra (f.ker ⊓ g.ker).toAddSubmonoid).bchSubgroup)
+    (hl : ∀ a ∈ l, a ∈ (H.jointSubalgebra (f.ker ⊓ g.ker).toAddSubmonoid).bchSubgroupOver)
     {n : Γ} :
     (DirectSum.decompose ℒ (BCHGroup.log l.prod - (l.map BCHGroup.log).sum) n : L) ∈
       H.wall n (f (ρ n) • g - g (ρ n) • f) :=

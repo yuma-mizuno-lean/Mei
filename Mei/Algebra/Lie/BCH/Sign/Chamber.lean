@@ -43,10 +43,10 @@ theorem signFactorizationEquiv_symm_of_uniformSign (s : SignType)
     (g : d.truncatedGroup ℒ k) (t : SignType) :
     ((signFactorizationEquiv ℒ θ d k).symm g t : d.truncatedGroup ℒ k) =
       if t = s then g else 1 := by
-  have hg : g ∈ (signSubalgebra (d.truncatedGrading ℒ k) θ s).bchSubgroup := by
-    rw [signSubalgebra_eq_top_of_sign_eq _ _ s hs, LieSubalgebra.mem_bchSubgroup]
+  have hg : g ∈ (signSubalgebra (d.truncatedGrading ℒ k) θ s).bchSubgroupOver := by
+    rw [signSubalgebra_eq_top_of_sign_eq _ _ s hs, LieSubalgebra.mem_bchSubgroupOver]
     exact LieSubalgebra.mem_top _
-  let a : ∀ t, (signSubalgebra (d.truncatedGrading ℒ k) θ t).bchSubgroup :=
+  let a : ∀ t, (signSubalgebra (d.truncatedGrading ℒ k) θ t).bchSubgroupOver :=
     fun t => if ht : t = s then ⟨g, by simpa only [ht] using hg⟩ else 1
   have ha : (signFactorizationEquiv ℒ θ d k).symm g = a := by
     apply (signFactorizationEquiv ℒ θ d k).symm_apply_eq.mpr

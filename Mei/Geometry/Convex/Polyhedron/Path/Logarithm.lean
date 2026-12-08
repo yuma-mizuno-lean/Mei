@@ -48,16 +48,16 @@ theorem log_wallPathProduct_sub_wallCrossingSum_mem (p : AdmissiblePLPath x y)
       Commute (label a) (label b))
     (K : LieSubalgebra R L) (J : Submodule R L)
     (hJ : ∀ u ∈ K, ∀ v ∈ K, ⁅u, v⁆ ∈ J)
-    (hlabel : ∀ S ∈ p.signedCrossingEvents ν, ∀ a ∈ S, label a.1 ∈ K.bchSubgroup) :
+    (hlabel : ∀ S ∈ p.signedCrossingEvents ν, ∀ a ∈ S, label a.1 ∈ K.bchSubgroupOver) :
     log (p.wallPathProduct ν label hcomm) -
       p.wallCrossingSum ν (fun j => log (label j)) ∈ J := by
   let l := ((p.signedCrossingEvents ν).reverse.flatMap Finset.toList).map
     (fun a => label a.1 ^ a.2)
-  have hl : ∀ g ∈ l, g ∈ K.bchSubgroup := by
+  have hl : ∀ g ∈ l, g ∈ K.bchSubgroupOver := by
     intro g hg
     obtain ⟨a, ha, rfl⟩ := List.mem_map.mp hg
     obtain ⟨S, hS, ha⟩ := List.mem_flatMap.mp ha
-    exact K.bchSubgroup.zpow_mem
+    exact K.bchSubgroupOver.zpow_mem
       (hlabel S (List.mem_reverse.mp hS) a (Finset.mem_toList.mp ha)) _
   rw [wallPathProduct_eq_prod_flatMap, wallCrossingSum_eq_sum_flatMap]
   simpa only [l, List.map_map, Function.comp_def, log_zpow] using

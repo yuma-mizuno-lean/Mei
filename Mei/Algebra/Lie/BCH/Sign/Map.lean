@@ -57,12 +57,12 @@ theorem truncatedMap_signFactorizationEquiv_symm
   have hf (n) (x) (hx : x ∈ d.truncatedGrading ℒ k n) :
       f.truncatedMap k (by simp) x ∈ d.truncatedGrading ℳ k n := by
     simpa only [PositiveDegreeMap.id_apply] using f.truncatedMap_mem k (by simp) hx
-  let b : ∀ t, (signSubalgebra (d.truncatedGrading ℳ k) θ t).bchSubgroup :=
+  let b : ∀ t, (signSubalgebra (d.truncatedGrading ℳ k) θ t).bchSubgroupOver :=
     fun t => ⟨F (a t), by
-      rw [LieSubalgebra.mem_bchSubgroup, LieHom.log_bchGroupMap]
+      rw [LieSubalgebra.mem_bchSubgroupOver, LieHom.log_bchGroupMap]
       exact map_mem_signSubalgebra (d.truncatedGrading ℒ k) θ
         (d.truncatedGrading ℳ k) (f.truncatedMap k (by simp)).toLinearMap.toAddMonoidHom
-        hf ((LieSubalgebra.mem_bchSubgroup _ _).mp (a t).property)⟩
+        hf ((LieSubalgebra.mem_bchSubgroupOver _ _).mp (a t).property)⟩
   have hb : PositiveDegrees.signFactorizationEquiv ℳ θ d k b = F g := by
     rw [PositiveDegrees.signFactorizationEquiv_apply]
     simpa only [b, ← map_mul, PositiveDegrees.signFactorizationEquiv_apply] using

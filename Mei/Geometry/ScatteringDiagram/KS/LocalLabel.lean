@@ -237,7 +237,7 @@ theorem germLabel_mem_completedRaySubgroup [Module.Free ℤ N]
   rw [D.projection_germLabel_of_mem θ hθ k P hP] at hwk
   have heq : w = (D.diagram k).wallRay P :=
     d.eq_of_mem_bchSubgroup_rayLieSubalgebra (d.truncatedGrading ℒ k) hlabel
-      ((LieSubalgebra.mem_bchSubgroup _ _).mpr hwk)
+      ((LieSubalgebra.mem_bchSubgroupOver _ _).mpr hwk)
       ((D.diagram k).label_mem_bchSubgroup_rayLieSubalgebra P
         ((D.diagram k).degree_mem_wallRay P))
   exact heq ▸ hw

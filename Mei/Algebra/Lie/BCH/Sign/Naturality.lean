@@ -59,11 +59,11 @@ using any source cutoff at least as large as its prescribed modulus. -/
 theorem truncatedMap_mem_signSubgroup {a k : ℕ} (h : T.modulus k ≤ a)
     {s : SignType} {g : d.truncatedGroup ℒ a}
     (hg : g ∈ (signSubalgebra (d.truncatedGrading ℒ a)
-      (φ.comp T.toAddMonoidHom) s).bchSubgroup) :
+      (φ.comp T.toAddMonoidHom) s).bchSubgroupOver) :
     (f.truncatedMap k h).bchGroupMap g ∈
-      (signSubalgebra (e.truncatedGrading ℳ k) φ s).bchSubgroup := by
+      (signSubalgebra (e.truncatedGrading ℳ k) φ s).bchSubgroupOver := by
   classical
-  rw [LieSubalgebra.mem_bchSubgroup] at hg ⊢
+  rw [LieSubalgebra.mem_bchSubgroupOver] at hg ⊢
   rw [LieHom.log_bchGroupMap]
   have hc := (mem_signSubalgebra_iff (d.truncatedGrading ℒ a)
     (φ.comp T.toAddMonoidHom)).mp hg

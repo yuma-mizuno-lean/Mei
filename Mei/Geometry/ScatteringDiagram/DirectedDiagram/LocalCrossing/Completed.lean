@@ -309,9 +309,9 @@ theorem germLabel_mem_wallGroup (θ v : V) (hθ : D.IsRegular θ) {w : Supported
     D.germLabel θ v hθ ∈ H.wallGroup w m := by
   refine (H.mem_wallGroup w m _).mpr fun k => ?_
   rw [projection_germLabel, combinedLabel_eq_noncommProd_incidentActive]
-  refine (LieSubalgebra.mem_bchSubgroup _ _).mp
+  refine (LieSubalgebra.mem_bchSubgroupOver _ _).mp
     (Subgroup.noncommProd_mem _ _ fun j hj => Subgroup.zpow_mem _ ?_ _)
-  exact (LieSubalgebra.mem_bchSubgroup _ _).mpr
+  exact (LieSubalgebra.mem_bchSubgroupOver _ _).mpr
     ((H.mem_wallGroup w m _).mp (hw k j (D.mem_incidentActive.mp hj)) k)
 
 variable {D} in

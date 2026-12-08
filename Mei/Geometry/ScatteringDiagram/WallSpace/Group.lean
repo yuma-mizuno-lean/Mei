@@ -25,7 +25,7 @@ Finite images commute with all truncation transitions. Membership retains the
 actual allowed ray degrees through `TauCeti.DirectedWallSpaces.raySubmodule`. A label whose
 logarithmic coefficients on a ray lie in the wall spaces of one normal has its ray factor
 (`TauCeti.PositiveDegrees.rayFactor`) in the corresponding wall group.
-The construction uses `LieSubalgebra.map`, `LieSubalgebra.bchSubgroup`, and
+The construction uses `LieSubalgebra.map`, `LieSubalgebra.bchSubgroupOver`, and
 inverse images and intersections of subgroups from Mathlib.
 -/
 
@@ -113,7 +113,7 @@ variable [Algebra ℚ R] [LieAlgebra ℚ L] [IsScalarTower ℚ R L]
 wall spaces. The primitive generator need not itself be an allowed degree. -/
 noncomputable def wallGroup (w : SupportedRay d) (m : Λ →+ ℤ) :
     Subgroup (d.completedBCHGroup ℒ) :=
-  ⨅ k, (H.truncatedRayLieSubalgebra w m k).bchSubgroup.comap
+  ⨅ k, (H.truncatedRayLieSubalgebra w m k).bchSubgroupOver.comap
     (TauCeti.CompletedGroup.projection k)
 
 /-- A completed wall label is tested by its logarithms at all finite orders. -/
@@ -123,7 +123,7 @@ theorem mem_wallGroup (w : SupportedRay d) (m : Λ →+ ℤ) (g : d.completedBCH
       BCHGroup.log (L := d.truncatedLie ℒ k) (TauCeti.CompletedGroup.projection k g) ∈
         H.truncatedRayLieSubalgebra w m k := by
   simp only [wallGroup, Subgroup.mem_iInf]
-  exact forall_congr' fun k => LieSubalgebra.mem_bchSubgroup _ _
+  exact forall_congr' fun k => LieSubalgebra.mem_bchSubgroupOver _ _
 
 /-- Wall labels are supported on their underlying ray, independently of the normal. -/
 theorem wallGroup_le_completedRaySubgroup (w : SupportedRay d) (m : Λ →+ ℤ) :

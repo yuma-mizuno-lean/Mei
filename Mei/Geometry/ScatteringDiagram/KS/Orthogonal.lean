@@ -25,7 +25,7 @@ and its BCH subgroup maps onto the corresponding subgroup at every lower order.
 These are the finite-order label groups for conical scattering walls.
 
 This uses Mathlib's kernels, intersections and `LieSubalgebra.map`, together with
-`TauCeti.supportedLieSubalgebra` and the existing `LieSubalgebra.bchSubgroup`.
+`TauCeti.supportedLieSubalgebra` and the existing `LieSubalgebra.bchSubgroupOver`.
 -/
 
 public section
@@ -151,9 +151,9 @@ variable [Algebra ℚ R] [LieAlgebra ℚ L] [IsScalarTower ℚ R L]
 /-- The finite orthogonal BCH subgroups map onto one another under truncation. -/
 theorem map_bchSubgroup_orthogonalLieSubalgebra (σ : Set (N →+ ℝ))
     {k l : ℕ} (h : k ≤ l) :
-    ((orthogonalLieSubalgebra (d.truncatedGrading ℒ l) σ).bchSubgroup).map
+    ((orthogonalLieSubalgebra (d.truncatedGrading ℒ l) σ).bchSubgroupOver).map
         (d.truncationMap ℒ h).bchGroupMap =
-      (orthogonalLieSubalgebra (d.truncatedGrading ℒ k) σ).bchSubgroup := by
+      (orthogonalLieSubalgebra (d.truncatedGrading ℒ k) σ).bchSubgroupOver := by
   rw [← LieSubalgebra.bchSubgroup_map, map_orthogonalLieSubalgebra_truncationMap]
 
 end Mei

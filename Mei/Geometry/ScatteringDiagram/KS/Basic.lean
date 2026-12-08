@@ -71,7 +71,7 @@ structure KSComplex (C : FinitePolyhedralComplex h) (k : ℕ) where
   /-- The logarithm is supported on degrees annihilating the whole wall. -/
   label_mem : ∀ P : C.walls, label P ∈
     (orthogonalLieSubalgebra (d.truncatedGrading ℒ k)
-      (s.evaluation '' (P : Set V))).bchSubgroup
+      (s.evaluation '' (P : Set V))).bchSubgroupOver
 
 namespace KSComplex
 

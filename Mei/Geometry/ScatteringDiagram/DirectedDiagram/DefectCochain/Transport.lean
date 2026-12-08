@@ -150,7 +150,7 @@ theorem pathProduct_crossingDefectDiagram
     (fun a _ b hb => by
       simpa only [Submodule.mem_bot] using (d.ker_truncationMap_succ_le_center ℒ k hb) a)
     A.normal A.label hcomm p
-    (fun _ _ a _ => (K.mem_bchSubgroup _).mpr (hlabel a.1))
+    (fun _ _ a _ => (K.mem_bchSubgroupOver _).mpr (hlabel a.1))
   rw [Submodule.mem_bot, sub_eq_zero, ← A.pathProduct_eq_wallPathProduct hcomm] at he
   apply log_injective
   rw [he, log_inv_mul_levelPathProduct_mul_eq_neg_wallCrossingSum_defect

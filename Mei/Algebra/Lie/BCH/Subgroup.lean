@@ -80,7 +80,7 @@ theorem bch_sub_add_mem (K : LieSubalgebra R L) (J : Submodule R L)
   rwa [AddSubgroupClass.coe_sub, AddMemClass.coe_add, hbch] at hJ'
 
 /-- The subgroup consisting of exponentials of elements of a Lie subalgebra. -/
-def bchSubgroup (K : LieSubalgebra R L) : Subgroup (BCHGroup L) where
+def bchSubgroupOver (K : LieSubalgebra R L) : Subgroup (BCHGroup L) where
   carrier := {g | log g ∈ K}
   one_mem' := by simp
   mul_mem' hx hy := by simpa only [Set.mem_ofPred_eq, log_mul] using K.bch_mem hx hy
@@ -90,20 +90,20 @@ def bchSubgroup (K : LieSubalgebra R L) : Subgroup (BCHGroup L) where
 
 /-- Membership in the exponential subgroup is tested by logarithm. -/
 @[simp]
-theorem mem_bchSubgroup (K : LieSubalgebra R L) (g : BCHGroup L) :
-    g ∈ K.bchSubgroup ↔ log g ∈ K := by simp [bchSubgroup]
+theorem mem_bchSubgroupOver (K : LieSubalgebra R L) (g : BCHGroup L) :
+    g ∈ K.bchSubgroupOver ↔ log g ∈ K := by simp [bchSubgroupOver]
 
 /-- Modulo any submodule containing all brackets of a Lie subalgebra, the logarithm of a
 product in its exponential subgroup is the sum of the logarithms of the factors. -/
 theorem log_list_prod_sub_sum_mem (K : LieSubalgebra R L) (J : Submodule R L)
     (hJ : ∀ x ∈ K, ∀ y ∈ K, ⁅x, y⁆ ∈ J) {l : List (BCHGroup L)}
-    (hl : ∀ g ∈ l, g ∈ K.bchSubgroup) : log l.prod - (l.map log).sum ∈ J := by
+    (hl : ∀ g ∈ l, g ∈ K.bchSubgroupOver) : log l.prod - (l.map log).sum ∈ J := by
   induction l with
   | nil => simp
   | cons g l ih =>
     have hg : log g ∈ K := hl g List.mem_cons_self
-    have hl' : ∀ g ∈ l, g ∈ K.bchSubgroup := fun g hg => hl g (List.mem_cons_of_mem _ hg)
-    have hprod : log l.prod ∈ K := K.bchSubgroup.list_prod_mem hl'
+    have hl' : ∀ g ∈ l, g ∈ K.bchSubgroupOver := fun g hg => hl g (List.mem_cons_of_mem _ hg)
+    have hprod : log l.prod ∈ K := K.bchSubgroupOver.list_prod_mem hl'
     have h := J.add_mem (K.bch_sub_add_mem J hJ hg hprod) (ih hl')
     rw [List.prod_cons, List.map_cons, List.sum_cons, log_mul]
     convert h using 1
@@ -112,17 +112,17 @@ theorem log_list_prod_sub_sum_mem (K : LieSubalgebra R L) (J : Submodule R L)
 /-- Inclusion of exponential subgroups is exactly inclusion of Lie subalgebras. -/
 @[simp]
 theorem bchSubgroup_le_bchSubgroup {K H : LieSubalgebra R L} :
-    K.bchSubgroup ≤ H.bchSubgroup ↔ K ≤ H := by
+    K.bchSubgroupOver ≤ H.bchSubgroupOver ↔ K ≤ H := by
   constructor
   · intro h x hx
-    have hx' : exp x ∈ K.bchSubgroup := by simpa using hx
+    have hx' : exp x ∈ K.bchSubgroupOver := by simpa using hx
     have := h hx'
     simpa using this
   · intro h g hg
     exact h hg
 
 /-- Exponential coordinates identify the intrinsic BCH group with its ambient subgroup. -/
-def bchSubgroupEquiv (K : LieSubalgebra R L) : BCHGroup K ≃* K.bchSubgroup where
+def bchSubgroupEquiv (K : LieSubalgebra R L) : BCHGroup K ≃* K.bchSubgroupOver where
   toFun g := ⟨K.incl.bchGroupMap g, by simp⟩
   invFun g := exp ⟨log g.val, g.property⟩
   left_inv g := by apply log_injective; apply Subtype.ext; simp
@@ -138,21 +138,21 @@ theorem coe_bchSubgroupEquiv (K : LieSubalgebra R L) (g : BCHGroup K) :
 
 /-- The inverse equivalence has the same logarithm, regarded as an element of the subalgebra. -/
 @[simp]
-theorem coe_log_bchSubgroupEquiv_symm (K : LieSubalgebra R L) (g : K.bchSubgroup) :
+theorem coe_log_bchSubgroupEquiv_symm (K : LieSubalgebra R L) (g : K.bchSubgroupOver) :
     ((log (K.bchSubgroupEquiv.symm g) : K) : L) = log (g : BCHGroup L) := by
   simp [bchSubgroupEquiv]
 
 /-- Exponentiation commutes with inverse images of Lie subalgebras. -/
 @[simp]
 theorem bchSubgroup_comap (K : LieSubalgebra R L') (f : L →ₗ⁅R⁆ L') :
-    (K.comap f).bchSubgroup = K.bchSubgroup.comap f.bchGroupMap := by
+    (K.comap f).bchSubgroupOver = K.bchSubgroupOver.comap f.bchGroupMap := by
   ext g
   simp
 
 /-- Exponentiation commutes with images of Lie subalgebras. -/
 @[simp]
 theorem bchSubgroup_map (K : LieSubalgebra R L) (f : L →ₗ⁅R⁆ L') :
-    (K.map f).bchSubgroup = K.bchSubgroup.map f.bchGroupMap := by
+    (K.map f).bchSubgroupOver = K.bchSubgroupOver.map f.bchGroupMap := by
   ext g
   constructor
   · intro hg
@@ -169,7 +169,7 @@ namespace LieHom
 /-- The BCH group map has the exponential of the Lie kernel as its kernel. -/
 @[simp]
 theorem ker_bchGroupMap (f : L →ₗ⁅R⁆ L') :
-    f.bchGroupMap.ker = f.ker.toLieSubalgebra.bchSubgroup := by
+    f.bchGroupMap.ker = f.ker.toLieSubalgebra.bchSubgroupOver := by
   ext g
   rw [MonoidHom.mem_ker, ← log_injective.eq_iff]
   simp
@@ -179,29 +179,29 @@ end LieHom
 namespace LieIdeal
 
 /-- Lie ideals exponentiate to normal subgroups. -/
-instance bchSubgroup_normal (I : LieIdeal R L) : I.toLieSubalgebra.bchSubgroup.Normal := by
-  have h : I.toLieSubalgebra.bchSubgroup = I.mkQ.bchGroupMap.ker := by simp
+instance bchSubgroupOver_normal (I : LieIdeal R L) : I.toLieSubalgebra.bchSubgroupOver.Normal := by
+  have h : I.toLieSubalgebra.bchSubgroupOver = I.mkQ.bchGroupMap.ker := by simp
   rw [h]
   infer_instance
 
 /-- Taking the quotient commutes with forming the BCH group. -/
-def bchQuotientEquiv (I : LieIdeal R L) :
-    BCHGroup L ⧸ I.toLieSubalgebra.bchSubgroup ≃* BCHGroup (L ⧸ I) :=
+def bchQuotientEquivOver (I : LieIdeal R L) :
+    BCHGroup L ⧸ I.toLieSubalgebra.bchSubgroupOver ≃* BCHGroup (L ⧸ I) :=
   QuotientGroup.liftEquiv _ (fun g => by
     obtain ⟨x, hx⟩ := I.surjective_mkQ (log g)
     exact ⟨exp x, by rw [I.mkQ.bchGroupMap_exp, hx, exp_log]⟩) (by simp)
 
 /-- The quotient comparison is induced by the BCH map of the Lie quotient. -/
 @[simp]
-theorem bchQuotientEquiv_mk (I : LieIdeal R L) (g : BCHGroup L) :
-    I.bchQuotientEquiv (QuotientGroup.mk g) = I.mkQ.bchGroupMap g := (rfl)
+theorem bchQuotientEquivOver_mk (I : LieIdeal R L) (g : BCHGroup L) :
+    I.bchQuotientEquivOver (QuotientGroup.mk g) = I.mkQ.bchGroupMap g := (rfl)
 
 /-- The inverse quotient comparison sends an exponential class to the group class. -/
 @[simp]
 theorem bchQuotientEquiv_symm_exp_mk (I : LieIdeal R L) (x : L) :
-    I.bchQuotientEquiv.symm (exp (Submodule.Quotient.mk x : L ⧸ I)) =
+    I.bchQuotientEquivOver.symm (exp (Submodule.Quotient.mk x : L ⧸ I)) =
       QuotientGroup.mk (exp x) := by
-  apply I.bchQuotientEquiv.symm_apply_eq.mpr
+  apply I.bchQuotientEquivOver.symm_apply_eq.mpr
   simp
 
 end LieIdeal

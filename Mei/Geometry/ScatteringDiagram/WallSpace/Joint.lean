@@ -103,7 +103,7 @@ variable [AddCommMonoid Γ] {ρ : Γ →+ Λ} {ℒ : Γ → Submodule R L} (H : 
 /-- The logarithm of a product of labels at a joint differs from the sum of the logarithms of
 the factors by a transverse element. -/
 theorem log_list_prod_sub_sum_mem_transverseJointSubmodule
-    (hl : ∀ g ∈ l, g ∈ (H.jointSubalgebra W).bchSubgroup) :
+    (hl : ∀ g ∈ l, g ∈ (H.jointSubalgebra W).bchSubgroupOver) :
     log l.prod - (l.map log).sum ∈ H.transverseJointSubmodule W :=
   (H.jointSubalgebra W).log_list_prod_sub_sum_mem _
     (fun _ hx _ hy => H.lie_mem_transverseJointSubmodule hx hy) hl
@@ -114,7 +114,7 @@ variable [DecidableEq Γ] [DirectSum.Decomposition ℒ]
 labels at the joint has the same component as the sum of the logarithms of its factors. In
 particular this holds in every degree of zero geometric direction. -/
 theorem decompose_log_list_prod_of_mem
-    (hl : ∀ g ∈ l, g ∈ (H.jointSubalgebra W).bchSubgroup) {n : Γ} (hn : ρ n ∈ W) :
+    (hl : ∀ g ∈ l, g ∈ (H.jointSubalgebra W).bchSubgroupOver) {n : Γ} (hn : ρ n ∈ W) :
     (DirectSum.decompose ℒ (log l.prod) n : L) = DirectSum.decompose ℒ (l.map log).sum n := by
   have h := H.decompose_eq_zero_of_mem_transverseJointSubmodule
     (H.log_list_prod_sub_sum_mem_transverseJointSubmodule hl) hn
@@ -125,7 +125,7 @@ product of labels at the joint differs from the sum of the logarithms of its fac
 element of the wall space with normal `μ`, provided the normals annihilating `W` and `ρ n` are
 the integer multiples of `μ`. -/
 theorem decompose_log_list_prod_sub_mem_wall
-    (hl : ∀ g ∈ l, g ∈ (H.jointSubalgebra W).bchSubgroup) {n : Γ} {μ : Λ →+ ℤ}
+    (hl : ∀ g ∈ l, g ∈ (H.jointSubalgebra W).bchSubgroupOver) {n : Γ} {μ : Λ →+ ℤ}
     (hμ : ∀ m : Λ →+ ℤ, (∀ v ∈ W, m v = 0) → m (ρ n) = 0 → m ∈ AddSubgroup.zmultiples μ) :
     (DirectSum.decompose ℒ (log l.prod - (l.map log).sum) n : L) ∈ H.wall n μ :=
   H.iSup_wall_le_wall_of_forall_mem_zmultiples hμ
@@ -160,10 +160,10 @@ variable [Algebra ℚ R] [LieAlgebra ℚ L] [IsScalarTower ℚ R L]
 exponential subgroup of the truncated joint subalgebra. -/
 theorem projection_mem_bchSubgroup_jointSubalgebra {w : SupportedRay d} {m : Λ →+ ℤ}
     {g : d.completedBCHGroup ℒ} (hg : g ∈ H.wallGroup w m) (hm : ∀ v ∈ W, m v = 0) (k : ℕ) :
-    TauCeti.CompletedGroup.projection k g ∈ ((H.truncated d k).jointSubalgebra W).bchSubgroup :=
+    TauCeti.CompletedGroup.projection k g ∈ ((H.truncated d k).jointSubalgebra W).bchSubgroupOver :=
   (LieSubalgebra.bchSubgroup_le_bchSubgroup.mpr
     (H.truncatedRayLieSubalgebra_le_jointSubalgebra hm w k))
-    ((LieSubalgebra.mem_bchSubgroup _ _).mpr ((H.mem_wallGroup w m g).mp hg k))
+    ((LieSubalgebra.mem_bchSubgroupOver _ _).mpr ((H.mem_wallGroup w m g).mp hg k))
 
 end Completed
 

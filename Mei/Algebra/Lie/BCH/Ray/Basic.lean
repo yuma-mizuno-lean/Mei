@@ -28,7 +28,7 @@ unordered product of its homogeneous factors, which are trivial off the actual r
 degrees and are themselves completed ray labels.
 
 The construction uses `TauCeti.rayLieSubalgebra`, Mathlib's subgroup intersections
-and inverse images, and `LieSubalgebra.bchSubgroup`. Commutation follows from
+and inverse images, and `LieSubalgebra.bchSubgroupOver`. Commutation follows from
 `Mei.BCHGroup.commute_exp_of_lie_eq_zero` at every finite order. The levelwise
 subgroup, support-bound and commutation arguments follow
 `Mei.Geometry.ScatteringDiagram.WallSpace.Group`, replacing wall spaces with
@@ -57,12 +57,12 @@ variable {N R L : Type*} [AddCommGroup N] [CommRing R]
 /-- A nonidentity BCH label belongs to at most one supported-ray subgroup. -/
 theorem eq_of_mem_bchSubgroup_rayLieSubalgebra [HasUniqueDiv N]
     {v w : SupportedRay d} {g : BCHGroup L} (hg : g ≠ 1)
-    (hv : g ∈ (rayLieSubalgebra ℒ v).bchSubgroup)
-    (hw : g ∈ (rayLieSubalgebra ℒ w).bchSubgroup) : v = w := by
+    (hv : g ∈ (rayLieSubalgebra ℒ v).bchSubgroupOver)
+    (hw : g ∈ (rayLieSubalgebra ℒ w).bchSubgroupOver) : v = w := by
   by_contra hne
   have hz := (disjoint_rayLieSubalgebra ℒ hne).le_bot
-    ⟨(LieSubalgebra.mem_bchSubgroup _ _).mp hv,
-      (LieSubalgebra.mem_bchSubgroup _ _).mp hw⟩
+    ⟨(LieSubalgebra.mem_bchSubgroupOver _ _).mp hv,
+      (LieSubalgebra.mem_bchSubgroupOver _ _).mp hw⟩
   exact hg (BCHGroup.log_injective (hz.trans BCHGroup.log_one.symm))
 
 end Nilpotent
@@ -77,14 +77,14 @@ variable [Algebra ℚ R] [LieAlgebra ℚ L] [IsScalarTower ℚ R L]
 /-- Finite ray BCH subgroups map onto the corresponding lower-order subgroup. -/
 theorem map_bchSubgroup_rayLieSubalgebra (w : SupportedRay d)
     {k l : ℕ} (h : k ≤ l) :
-    (rayLieSubalgebra (d.truncatedGrading ℒ l) w).bchSubgroup.map
+    (rayLieSubalgebra (d.truncatedGrading ℒ l) w).bchSubgroupOver.map
         (d.truncationMap ℒ h).bchGroupMap =
-      (rayLieSubalgebra (d.truncatedGrading ℒ k) w).bchSubgroup := by
+      (rayLieSubalgebra (d.truncatedGrading ℒ k) w).bchSubgroupOver := by
   rw [← LieSubalgebra.bchSubgroup_map, map_rayLieSubalgebra_truncationMap]
 
 /-- Completed labels whose logarithms at every cutoff are supported on one ray. -/
 def completedRaySubgroup (w : SupportedRay d) : Subgroup (d.completedBCHGroup ℒ) :=
-  ⨅ k, (rayLieSubalgebra (d.truncatedGrading ℒ k) w).bchSubgroup.comap
+  ⨅ k, (rayLieSubalgebra (d.truncatedGrading ℒ k) w).bchSubgroupOver.comap
     (TauCeti.CompletedGroup.projection k)
 
 /-- Ray subgroup membership is detected by the support of every finite logarithm. -/
@@ -94,7 +94,7 @@ theorem mem_completedRaySubgroup (w : SupportedRay d) (g : d.completedBCHGroup �
       BCHGroup.log (L := d.truncatedLie ℒ k) (TauCeti.CompletedGroup.projection k g) ∈
         rayLieSubalgebra (d.truncatedGrading ℒ k) w := by
   simp only [completedRaySubgroup, Subgroup.mem_iInf]
-  exact forall_congr' fun k => LieSubalgebra.mem_bchSubgroup _ _
+  exact forall_congr' fun k => LieSubalgebra.mem_bchSubgroupOver _ _
 
 /-- A ray with zero Lie algebra has no nonidentity completed labels. -/
 theorem completedRaySubgroup_eq_bot_of_rayLieSubalgebra_eq_bot (w : SupportedRay d)
@@ -126,9 +126,9 @@ theorem expToCompletion_mem_completedRaySubgroup {w : SupportedRay d} {x : L}
 /-- Every finite ray label lifts to a completed label on the same ray. -/
 theorem exists_completedRaySubgroup_projection_eq (w : SupportedRay d) (k : ℕ)
     {g : d.truncatedGroup ℒ k}
-    (hg : g ∈ (rayLieSubalgebra (d.truncatedGrading ℒ k) w).bchSubgroup) :
+    (hg : g ∈ (rayLieSubalgebra (d.truncatedGrading ℒ k) w).bchSubgroupOver) :
     ∃ G ∈ d.completedRaySubgroup ℒ w, TauCeti.CompletedGroup.projection k G = g := by
-  rw [LieSubalgebra.mem_bchSubgroup, ← d.map_rayLieSubalgebra_mkQ ℒ w k] at hg
+  rw [LieSubalgebra.mem_bchSubgroupOver, ← d.map_rayLieSubalgebra_mkQ ℒ w k] at hg
   obtain ⟨x, hx, he⟩ := (LieSubalgebra.mem_map _ _ _).mp hg
   refine ⟨d.expToCompletion ℒ x, d.expToCompletion_mem_completedRaySubgroup ℒ hx, ?_⟩
   rw [projection_expToCompletion, he, BCHGroup.exp_log]
@@ -157,7 +157,7 @@ theorem existsUnique_mem_completedRaySubgroup [HasUniqueDiv N]
     (h : ∀ k, TauCeti.CompletedGroup.projection k g ≠ 1 →
       ∃ w : SupportedRay d,
         TauCeti.CompletedGroup.projection k g ∈
-          (rayLieSubalgebra (d.truncatedGrading ℒ k) w).bchSubgroup) :
+          (rayLieSubalgebra (d.truncatedGrading ℒ k) w).bchSubgroupOver) :
     ∃! w : SupportedRay d, g ∈ d.completedRaySubgroup ℒ w := by
   classical
   obtain ⟨k, hk⟩ : ∃ k, TauCeti.CompletedGroup.projection k g ≠ 1 := by
@@ -170,7 +170,7 @@ theorem existsUnique_mem_completedRaySubgroup [HasUniqueDiv N]
   -- At every higher order the ray is forced by its nonidentity image at order `k`.
   have hhigh (l : ℕ) (hkl : k ≤ l) :
       TauCeti.CompletedGroup.projection l g ∈
-        (rayLieSubalgebra (d.truncatedGrading ℒ l) w).bchSubgroup := by
+        (rayLieSubalgebra (d.truncatedGrading ℒ l) w).bchSubgroupOver := by
     have hl : TauCeti.CompletedGroup.projection l g ≠ 1 := by
       intro he
       apply hk
@@ -178,7 +178,7 @@ theorem existsUnique_mem_completedRaySubgroup [HasUniqueDiv N]
       exact map_one (d.truncationMap ℒ hkl).bchGroupMap
     obtain ⟨v, hv⟩ := h l hl
     have hvk : TauCeti.CompletedGroup.projection k g ∈
-        (rayLieSubalgebra (d.truncatedGrading ℒ k) v).bchSubgroup := by
+        (rayLieSubalgebra (d.truncatedGrading ℒ k) v).bchSubgroupOver := by
       rw [← d.map_bchSubgroup_rayLieSubalgebra ℒ v hkl]
       exact ⟨_, hv, hproj hkl⟩
     have hvw : v = w :=
@@ -188,13 +188,13 @@ theorem existsUnique_mem_completedRaySubgroup [HasUniqueDiv N]
     rw [mem_completedRaySubgroup]
     intro l
     by_cases hkl : k ≤ l
-    · exact (LieSubalgebra.mem_bchSubgroup _ _).mp (hhigh l hkl)
+    · exact (LieSubalgebra.mem_bchSubgroupOver _ _).mp (hhigh l hkl)
     · have hlk : l ≤ k := by omega
       have hl : TauCeti.CompletedGroup.projection l g ∈
-          (rayLieSubalgebra (d.truncatedGrading ℒ l) w).bchSubgroup := by
+          (rayLieSubalgebra (d.truncatedGrading ℒ l) w).bchSubgroupOver := by
         rw [← d.map_bchSubgroup_rayLieSubalgebra ℒ w hlk]
         exact ⟨_, hw, hproj hlk⟩
-      exact (LieSubalgebra.mem_bchSubgroup _ _).mp hl
+      exact (LieSubalgebra.mem_bchSubgroupOver _ _).mp hl
   refine ⟨w, hmem, fun v hv => ?_⟩
   by_contra hne
   exact hg ((d.disjoint_completedRaySubgroup ℒ hne).le_bot ⟨hv, hmem⟩)

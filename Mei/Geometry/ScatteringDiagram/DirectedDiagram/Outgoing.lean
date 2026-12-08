@@ -76,7 +76,7 @@ theorem levelPathProduct_eq_one_of_outgoing {k : ℕ} (hD : D.LevelConsistent k)
         exact (Submodule.mem_bot R).mpr hz)
       ν (fun j => TauCeti.CompletedGroup.projection k (D.wall j).label)
       (D.activeLabels_commute k) q
-      (fun _ _ j _ => (K.mem_bchSubgroup _).mpr (hlabel j.1))
+      (fun _ _ j _ => (K.mem_bchSubgroupOver _).mpr (hlabel j.1))
     rw [D.levelPathProduct_eq_wallPathProduct k q (D.activeLabels_commute k)]
     exact sub_eq_zero.mp ((Submodule.mem_bot R).mp he)
   have hsum : p.wallCrossingSum ν a = 0 := by

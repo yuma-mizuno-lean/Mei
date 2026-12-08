@@ -49,7 +49,7 @@ theorem ker_bchGroupMap_le_center (hc : f.ker ≤ LieAlgebra.center R L) :
     f.bchGroupMap.ker ≤ Subgroup.center (BCHGroup L) := by
   intro g hg
   have hg' : log g ∈ f.ker := by
-    simpa only [ker_bchGroupMap, LieSubalgebra.mem_bchSubgroup,
+    simpa only [ker_bchGroupMap, LieSubalgebra.mem_bchSubgroupOver,
       LieIdeal.mem_toLieSubalgebra] using hg
   apply Subgroup.mem_center_iff.mpr
   intro a
@@ -61,10 +61,10 @@ theorem log_mul_of_mem_ker_bchGroupMap [IsLieAbelian f.ker]
     (g a : BCHGroup L) (hg : g ∈ f.bchGroupMap.ker) (ha : a ∈ f.bchGroupMap.ker) :
     log (g * a) = log g + log a := by
   let x : f.ker := ⟨log g, by
-    simpa only [ker_bchGroupMap, LieSubalgebra.mem_bchSubgroup,
+    simpa only [ker_bchGroupMap, LieSubalgebra.mem_bchSubgroupOver,
       LieIdeal.mem_toLieSubalgebra] using hg⟩
   let y : f.ker := ⟨log a, by
-    simpa only [ker_bchGroupMap, LieSubalgebra.mem_bchSubgroup,
+    simpa only [ker_bchGroupMap, LieSubalgebra.mem_bchSubgroupOver,
       LieIdeal.mem_toLieSubalgebra] using ha⟩
   have hxy : ⁅(x : L), (y : L)⁆ = 0 := by
     exact congrArg (fun z : f.ker => (z : L)) (trivial_lie_zero f.ker f.ker x y)

@@ -66,7 +66,7 @@ theorem log_levelPathProduct_eq_sum_side_sub (k : ℕ)
     (fun j : D.active k => h.realCharacter (D.wall j).normal)
     (fun j => TauCeti.CompletedGroup.projection k (D.wall j).label)
     (D.activeLabels_commute k) p (fun _ _ _ _ =>
-      (K.mem_bchSubgroup _).mpr (by simp [K]))
+      (K.mem_bchSubgroupOver _).mpr (by simp [K]))
   rw [Submodule.mem_bot, sub_eq_zero] at hlog
   calc
     _ = p.wallCrossingSum (fun j : D.active k => h.realCharacter (D.wall j).normal)
