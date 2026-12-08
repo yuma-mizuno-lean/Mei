@@ -5,7 +5,7 @@ Authors: Codex
 -/
 module
 
-public import Mei.Geometry.Convex.PolyhedralCochain.Pairing
+public import TauCeti.Geometry.Convex.PolyhedralCochain.Pairing.Basic
 public import Mei.Geometry.Convex.PolyhedralCochain.Basic
 public import Mei.Geometry.Convex.Polyhedron.Path.Sum
 public import Mathlib.Combinatorics.Quiver.Path.Weight
@@ -103,7 +103,7 @@ variable {N V ι : Type*} [AddCommGroup N] [NormedAddCommGroup V] [NormedSpace �
 /-- An admissible segment is a transverse affine one-simplex for every wall cell,
 including cells that it misses. -/
 theorem AdmissibleSegment.isTransverse_orientedCell (e : AdmissibleSegment x y) (j : ι) :
-    (σ j).IsTransverseToCarrier ![x.val, y.val] := by
+    (σ j).IsWeaklyTransverse ![x.val, y.val] := by
   have hhull : convexHull ℝ (range ![x.val, y.val]) = segment ℝ x.val y.val := by
     rw [Matrix.range_cons_cons_empty, convexHull_pair]
   have hmeet : (convexHull ℝ (range ![x.val, y.val]) ∩ (σ j).carrier).Nonempty ↔
@@ -234,17 +234,17 @@ theorem wallCrossingSum_toPath_eq_of_cochain_eq
     simpa only [map_sum, PolyhedralCochain.ofFinsupp_single] using hc
   have ht {a b : WallComplement (fun j => (σ j).carrier)} (f : a ⟶ b)
       (υ : OrientedCell h 1) (hυ : υ ∈ (∑ j, Finsupp.single (σ j) (c j)).support) :
-      υ.IsTransverseToCarrier ![a.val, b.val] := by
+      υ.IsWeaklyTransverse ![a.val, b.val] := by
     obtain ⟨j, _, hj⟩ := Finsupp.mem_support_finsetSum υ hυ
     obtain ⟨rfl, _⟩ := (Finsupp.mem_support_single _ _ _).mp hj
     exact f.down.isTransverse_orientedCell j
   have ht' (υ : OrientedCell h 1)
       (hυ : υ ∈ (∑ j, Finsupp.single (τ j) (c' j)).support) :
-      υ.IsTransverseToCarrier ![x.val, y.val] := by
+      υ.IsWeaklyTransverse ![x.val, y.val] := by
     obtain ⟨j, _, hj⟩ := Finsupp.mem_support_finsetSum υ hυ
     obtain ⟨rfl, _⟩ := (Finsupp.mem_support_single _ _ _).mp hj
     simpa only [hx, hy] using e'.down.isTransverse_orientedCell j
-  have he := PolyhedralCochain.intersectionPairing_eq_of_ofFinsupp_eq_of_isTransverseToCarrier
+  have he := PolyhedralCochain.intersectionPairing_eq_of_ofFinsupp_eq
     (v := ![x.val, y.val]) hf (ht e) ht'
   conv_rhs at he => rw [hx, hy]
   rw [intersectionPairing_eq_neg_wallCrossingSum e ν c hν,

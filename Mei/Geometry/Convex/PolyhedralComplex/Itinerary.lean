@@ -196,7 +196,6 @@ theorem isCrossingChain_segmentCrossingLetters_of_subsingleton (e : x ⟶ y)
       simp [he]
     simpa [segmentCrossingLetters_def, hl] using chamber_eq_of_crossings_eq_empty he
   · have hl : C.orderedCrossings e = [(P, t)] := by
-      symm
       apply (C.orderedCrossings_eq_iff e _).mpr
       simp [he]
     have hne := C.normal_velocity_ne_zero (ν P) e (a := (P, t))

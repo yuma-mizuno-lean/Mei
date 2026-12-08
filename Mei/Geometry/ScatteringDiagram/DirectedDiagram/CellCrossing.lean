@@ -9,6 +9,7 @@ public import Mei.Geometry.ScatteringDiagram.DirectedDiagram.Adapted
 public import Mei.Geometry.ScatteringDiagram.DirectedDiagram.LocalCrossing.Constancy
 public import Mei.Geometry.Convex.PolyhedralComplex.Chamber
 public import Mei.Geometry.Convex.PolyhedralComplex.Incidence
+import Mathlib.Algebra.Module.LinearMap.DivisionRing
 
 /-!
 # Oriented crossing labels on adapted wall cells
@@ -71,7 +72,7 @@ theorem notMem_singularSupport_of_mem_intrinsicInterior_adaptedWall {k : ℕ}
   · have hjmem := intrinsicFrontier_subset (D.wall j).isConvexPolyhedron.isClosed hj
     have hsub := (D.mem_support_iff_of_mem_intrinsicInterior_adaptedComplex
       k hcell hθ j).mp hjmem
-    have hint := intrinsicInterior_mono_of_affineSpan_eq hsub (hspan j hjmem) hθ
+    have hint := TauCeti.intrinsicInterior_mono_of_affineSpan_eq hsub (hspan j hjmem) hθ
     rw [← intrinsicClosure_sdiff_intrinsicInterior] at hj
     exact hj.2 hint
   · exact hne (congrArg AffineSubspace.direction ((hspan j hj).symm.trans (hspan l hl)))

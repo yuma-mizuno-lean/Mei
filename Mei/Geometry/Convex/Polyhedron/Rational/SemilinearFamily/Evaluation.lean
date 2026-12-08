@@ -28,12 +28,12 @@ open TauCeti (IsRationalSemilinear)
 
 open scoped BigOperators
 
-namespace Mei.FiniteSemilinearFamily
+namespace TauCeti.FiniteSemilinearFamily
 
 variable {N V N' W ι M : Type*} [AddCommGroup N] [NormedAddCommGroup V] [NormedSpace ℝ V]
   [AddCommGroup N'] [AddCommGroup W] [Module ℝ W] {i : N →+ V} {i' : N' →+ W}
   {h : TauCeti.Toric.IsIntegralLattice i} {h' : TauCeti.Toric.IsIntegralLattice i'}
-  [Finite ι] [AddCommMonoid M] (F : Mei.FiniteSemilinearFamily h h' ι)
+  [Finite ι] [AddCommMonoid M] (F : TauCeti.FiniteSemilinearFamily h h' ι)
 
 /-- The sum of the chart weights over the finite endpoint fiber, retaining
 multiplicities of distinct chart points. -/
@@ -63,7 +63,7 @@ theorem weightedEvaluation_add (weight₁ weight₂ : ι → M) (Q : W) [Finite 
 /-- Weighted evaluation adds over a disjoint union of families. -/
 @[simp]
 theorem weightedEvaluation_sum {κ : Type*} [Finite κ]
-    (G : Mei.FiniteSemilinearFamily h h' κ) (weightF : ι → M) (weightG : κ → M)
+    (G : TauCeti.FiniteSemilinearFamily h h' κ) (weightF : ι → M) (weightG : κ → M)
     (Q : W) [Finite (F.fiber Q)] [Finite (G.fiber Q)] :
     (F.sum G).weightedEvaluation (Sum.elim weightF weightG) Q =
       F.weightedEvaluation weightF Q + G.weightedEvaluation weightG Q := by
@@ -73,9 +73,9 @@ theorem weightedEvaluation_sum {κ : Type*} [Finite κ]
   rw [weightedEvaluation_def, weightedEvaluation_def, weightedEvaluation_def]
   trans ∑ z : F.fiber Q ⊕ G.fiber Q,
     Sum.elim (fun z => weightF z.1) (fun z => weightG z.1) z
-  · apply (Fintype.sum_equiv (F.fiberSumEquiv G Q).symm _ _ ?_).symm
+  · apply (Fintype.sum_equiv (F.sigmaFiberSumEquiv G Q).symm _ _ ?_).symm
     intro z
-    simp only [fiberSumEquiv_symm_apply_fst]
+    simp only [sigmaFiberSumEquiv_symm_apply_fst]
     cases z <;> rfl
   · exact Fintype.sum_sum_type _
 
@@ -84,14 +84,14 @@ open Classical in
 restricting set. Evaluation need not identify those points with the endpoint. -/
 theorem weightedEvaluation_restrict {U : Set V} (hU : IsRationalSemilinear h U)
     (weight : ι → M) (Q : W) [Finite (F.fiber Q)] :
-    (F.restrict hU).weightedEvaluation weight Q =
+    (F.restrictTo hU).weightedEvaluation weight Q =
       let := Fintype.ofFinite (F.fiber Q)
       ∑ z : F.fiber Q, if (z.2.val : V) ∈ U then weight z.1 else 0 := by
   let := Fintype.ofFinite (F.fiber Q)
-  let := Fintype.ofFinite ((F.restrict hU).fiber Q)
+  let := Fintype.ofFinite ((F.restrictTo hU).fiber Q)
   rw [weightedEvaluation_def]
   trans ∑ z : {z : F.fiber Q // (z.2.val : V) ∈ U}, weight z.val.1
-  · exact Fintype.sum_equiv (F.fiberRestrictEquiv hU Q) _ _ (fun _ => by simp)
+  · exact Fintype.sum_equiv (F.sigmaFiberRestrictEquiv hU Q) _ _ (fun _ => by simp)
   · rw [← Finset.sum_filter]
     exact (Finset.sum_subtype (Finset.univ.filter fun z : F.fiber Q => (z.2.val : V) ∈ U)
       (by simp) (fun z => weight z.1)).symm
@@ -119,7 +119,7 @@ open Classical in
 indicator. The labels and their weights remain global. -/
 theorem weightedEvaluation_ofDomains_restrict {U : Set V}
     (hU : IsRationalSemilinear h U) (weight : ι → M) (Q : V) :
-    ((ofDomains D hD).restrict hU).weightedEvaluation weight Q =
+    ((ofDomains D hD).restrictTo hU).weightedEvaluation weight Q =
       if Q ∈ U then (ofDomains D hD).weightedEvaluation weight Q else 0 := by
   let := Fintype.ofFinite ((ofDomains D hD).fiber Q)
   rw [weightedEvaluation_restrict]
@@ -128,4 +128,4 @@ theorem weightedEvaluation_ofDomains_restrict {U : Set V}
   simp only [hxQ]
   by_cases hQ : Q ∈ U <;> simp [hQ, weightedEvaluation_def]
 
-end Mei.FiniteSemilinearFamily
+end TauCeti.FiniteSemilinearFamily

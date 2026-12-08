@@ -215,7 +215,7 @@ theorem levelPathProduct_reverse (k : ℕ)
     {x y : WallComplement (fun j : D.active k => (D.wall j).support)}
     (p : AdmissiblePLPath x y) :
     D.levelPathProduct k p.reverse = (D.levelPathProduct k p)⁻¹ :=
-  p.wallPathProduct_reverse _ _ _ (fun j : D.active k => (D.wall j).direction_support.symm)
+  p.wallPathProduct_reverse _ _ _ (fun j : D.active k => (D.wall j).direction_support.symm.le)
 
 /-- Lowering the cutoff projects transport and forgets exactly the walls that become inactive. -/
 theorem truncation_levelPathProduct {k l : ℕ} (hkl : k ≤ l)

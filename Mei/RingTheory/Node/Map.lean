@@ -25,7 +25,7 @@ truncations even when a smoothing parameter or an incoming coefficient vanishes.
 More generally, `Mei.NodeAlgebra.mapOfEq` is the coefficient map
 `R[x,y]/(xy-a) → S[x,y]/(xy-a')` whenever `a` maps to `a'`.
 
-We use `TauCeti.NodeAlgebra.map`, `AddMonoidAlgebra.mapAlgHom`, and the chosen
+We use `TauCeti.NodeAlgebra.mapRingHom`, `AddMonoidAlgebra.mapAlgHom`, and the chosen
 lifts of `Mei.NodeAlgebra.normalWeightCorrespondence`. The slab interpretation
 follows Gross–Hacking–Siebert, *Theta functions on varieties with effective
 anti-canonical class*, Definitions 3.1–3.3, arXiv:1601.07081v4.
@@ -66,16 +66,20 @@ variable [Algebra R (NodeAlgebra S (algebraMap R S a))]
 
 /-- The existing nodal coefficient map, retaining linearity over the source ring. -/
 def mapAlgHom : NodeAlgebra R a →ₐ[R] NodeAlgebra S (algebraMap R S a) where
-  __ := TauCeti.NodeAlgebra.map (S := S) a
-  commutes' r := (TauCeti.NodeAlgebra.map_algebraMap (S := S) a r).trans
-    (IsScalarTower.algebraMap_apply R S _ r).symm
+  __ := TauCeti.NodeAlgebra.mapRingHom (algebraMap R S) (rfl : algebraMap R S a = _)
+  commutes' r :=
+    (TauCeti.NodeAlgebra.mapRingHom_algebraMap (algebraMap R S) (q := a) rfl r).trans
+      (IsScalarTower.algebraMap_apply R S _ r).symm
 
+omit [IsScalarTower R S (NodeAlgebra S (algebraMap R S a))] in
 /-- The algebra map has the values of the canonical coefficient ring map. -/
 @[simp]
-theorem mapAlgHom_apply (x : NodeAlgebra R a) :
-    mapAlgHom (S := S) a x = TauCeti.NodeAlgebra.map (S := S) a x := (rfl)
+theorem mapAlgHom_apply [IsScalarTower R S (NodeAlgebra S (algebraMap R S a))]
+    (x : NodeAlgebra R a) :
+    mapAlgHom (S := S) a x =
+      TauCeti.NodeAlgebra.mapRingHom (algebraMap R S) (rfl : algebraMap R S a = _) x := (rfl)
 
-/-- For `a' = algebraMap R S a`, `mapOfEq` is the coefficient map `TauCeti.NodeAlgebra.map`. -/
+/-- For `a' = algebraMap R S a`, `mapOfEq` is the canonical coefficient map. -/
 theorem mapOfEq_rfl : mapOfEq a (rfl : algebraMap R S a = _) = mapAlgHom a := by
   ext <;> simp
 
@@ -84,7 +88,8 @@ omit [Algebra R (NodeAlgebra S (algebraMap R S a))]
 /-- Coefficient change commutes with the left chamber map. -/
 @[simp]
 theorem leftLaurentMap_map (x : NodeAlgebra R a) :
-    leftLaurentMap (algebraMap R S a) (TauCeti.NodeAlgebra.map (S := S) a x) =
+    leftLaurentMap (algebraMap R S a)
+        (TauCeti.NodeAlgebra.mapRingHom (algebraMap R S) (rfl : algebraMap R S a = _) x) =
       AddMonoidAlgebra.mapAlgHom ℤ (Algebra.ofId R S) (leftLaurentMap a x) := by
   let : Algebra R (NodeAlgebra S (algebraMap R S a)) := Algebra.compHom _ (algebraMap R S)
   let : IsScalarTower R S (NodeAlgebra S (algebraMap R S a)) :=
@@ -99,7 +104,8 @@ omit [Algebra R (NodeAlgebra S (algebraMap R S a))]
 /-- Coefficient change commutes with the right chamber map. -/
 @[simp]
 theorem rightLaurentMap_map (x : NodeAlgebra R a) :
-    rightLaurentMap (algebraMap R S a) (TauCeti.NodeAlgebra.map (S := S) a x) =
+    rightLaurentMap (algebraMap R S a)
+        (TauCeti.NodeAlgebra.mapRingHom (algebraMap R S) (rfl : algebraMap R S a = _) x) =
       AddMonoidAlgebra.mapAlgHom ℤ (Algebra.ofId R S) (rightLaurentMap a x) := by
   let : Algebra R (NodeAlgebra S (algebraMap R S a)) := Algebra.compHom _ (algebraMap R S)
   let : IsScalarTower R S (NodeAlgebra S (algebraMap R S a)) :=
@@ -114,7 +120,8 @@ omit [Algebra R (NodeAlgebra S (algebraMap R S a))]
 /-- Both incoming lifts commute with coefficient change, including weight zero. -/
 @[simp]
 theorem map_incomingLift (i : Fin 2) (n : {n : ℤ | 0 ≤ n}) (u : grade R n.val) :
-    TauCeti.NodeAlgebra.map (S := S) a (incomingLift a i n u) =
+    TauCeti.NodeAlgebra.mapRingHom (algebraMap R S) (rfl : algebraMap R S a = _)
+      (incomingLift a i n u) =
       incomingLift (algebraMap R S a) i n
         ⟨AddMonoidAlgebra.mapAlgHom ℤ (Algebra.ofId R S) u,
           AddMonoidAlgebra.mapAlgHom_mem_gradeBy (Algebra.ofId R S) u.property⟩ := by
@@ -148,8 +155,18 @@ def normalWeightCorrespondenceMap :
   right_mem _ _ hx := AddMonoidAlgebra.mapAlgHom_mem_gradeBy (Algebra.ofId R S) hx
   admissible_left _ hx := hx
   admissible_right _ hx := hx
-  middle_liftLeft n u := by simp; rfl
-  middle_liftRight n u := by simp; rfl
+  middle_liftLeft n u := by
+    simp only [normalWeightCorrespondence_liftLeft,
+      GradedCorrespondence.restrictScalars_liftLeft_apply, AlgHom.toLinearMap_apply,
+      mapAlgHom_apply, id_eq]
+    convert map_incomingLift a 0 n u using 1
+    congr 2
+  middle_liftRight n u := by
+    simp only [normalWeightCorrespondence_liftRight,
+      GradedCorrespondence.restrictScalars_liftRight_apply, AlgHom.toLinearMap_apply,
+      mapAlgHom_apply, id_eq]
+    convert map_incomingLift a 1 n u using 1
+    congr 2
 
 @[simp]
 theorem normalWeightCorrespondenceMap_middle :

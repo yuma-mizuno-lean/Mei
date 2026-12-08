@@ -7,6 +7,7 @@ module
 
 public import Mei.Geometry.ScatteringDiagram.WallSpace.Group
 public import Mei.Geometry.ScatteringDiagram.WallSpace.Truncation
+public import TauCeti.Geometry.ScatteringDiagram.WallSpace.Joint
 
 /-!
 # Wall spaces at a joint
@@ -41,9 +42,7 @@ curve counts*, Theorem 2.6.
 
 public section
 
-open TauCeti (SupportedRay)
-
-open TauCeti (DirectedWallSpaces)
+open TauCeti (DirectedWallSpaces SupportedRay)
 
 namespace TauCeti.DirectedWallSpaces
 
@@ -57,89 +56,6 @@ section Joint
 
 variable [AddCommMonoid Γ] {ρ : Γ →+ Λ} {ℒ : Γ → Submodule R L} (H : DirectedWallSpaces ρ ℒ)
   (W : AddSubmonoid Λ)
-
-/-- The sum of the wall spaces whose degree has geometric direction outside `W` and whose
-normal annihilates `W`. -/
-def transverseJointSubmodule : Submodule R L :=
-  ⨆ (n : Γ) (_ : ρ n ∉ W) (m : Λ →+ ℤ) (_ : ∀ v ∈ W, m v = 0), H.wall n m
-
-/-- The transverse joint submodule is the sum of its wall spaces. -/
-theorem transverseJointSubmodule_def :
-    H.transverseJointSubmodule W =
-      ⨆ (n : Γ) (_ : ρ n ∉ W) (m : Λ →+ ℤ) (_ : ∀ v ∈ W, m v = 0), H.wall n m := (rfl)
-
-variable {W} in
-/-- A wall space of a direction outside `W`, with normal annihilating `W`, is transverse. -/
-theorem wall_le_transverseJointSubmodule {n : Γ} {m : Λ →+ ℤ} (hn : ρ n ∉ W)
-    (hm : ∀ v ∈ W, m v = 0) : H.wall n m ≤ H.transverseJointSubmodule W :=
-  le_iSup_of_le n (le_iSup_of_le hn (le_iSup_of_le m (le_iSup_of_le hm le_rfl)))
-
-/-- Brackets of sums of wall elements with normals annihilating `W` are transverse. -/
-private theorem lie_mem_transverseJointSubmodule_aux {x y : L}
-    (hx : x ∈ ⨆ (n : Γ) (m : Λ →+ ℤ) (_ : ∀ v ∈ W, m v = 0), H.wall n m)
-    (hy : y ∈ ⨆ (n : Γ) (m : Λ →+ ℤ) (_ : ∀ v ∈ W, m v = 0), H.wall n m) :
-    ⁅x, y⁆ ∈ H.transverseJointSubmodule W := by
-  let T := H.transverseJointSubmodule W
-  refine Submodule.iSup_induction _ (motive := fun x => ⁅x, y⁆ ∈ T) hx
-    (fun n x hx => ?_) (by simp [T])
-    (fun x z hx hz => by simpa only [add_lie] using T.add_mem hx hz)
-  refine Submodule.iSup_induction _ (motive := fun x => ⁅x, y⁆ ∈ T) hx
-    (fun m x hx => ?_) (by simp [T])
-    (fun x z hx hz => by simpa only [add_lie] using T.add_mem hx hz)
-  refine Submodule.iSup_induction _ (motive := fun x => ⁅x, y⁆ ∈ T) hx
-    (fun hm x hx => ?_) (by simp [T])
-    (fun x z hx hz => by simpa only [add_lie] using T.add_mem hx hz)
-  refine Submodule.iSup_induction _ (motive := fun y => ⁅x, y⁆ ∈ T) hy
-    (fun n' y hy => ?_) (by simp [T])
-    (fun y z hy hz => by simpa only [lie_add] using T.add_mem hy hz)
-  refine Submodule.iSup_induction _ (motive := fun y => ⁅x, y⁆ ∈ T) hy
-    (fun m' y hy => ?_) (by simp [T])
-    (fun y z hy hz => by simpa only [lie_add] using T.add_mem hy hz)
-  refine Submodule.iSup_induction _ (motive := fun y => ⁅x, y⁆ ∈ T) hy
-    (fun hm' y hy => ?_) (by simp [T])
-    (fun y z hy hz => by simpa only [lie_add] using T.add_mem hy hz)
-  by_cases hn : ρ (n + n') ∈ W
-  · rw [H.lie_eq_zero_of_normal_total_eq_zero hx hy (hm _ hn) (hm' _ hn)]
-    exact T.zero_mem
-  · refine H.wall_le_transverseJointSubmodule hn (fun v hv => ?_) (H.bracket_mem hx hy)
-    simp [hm v hv, hm' v hv]
-
-/-- The joint subalgebra: the sum of all wall spaces whose normal annihilates `W`. It contains
-the wall spaces of all walls through a joint along `W`, and is closed under brackets by the
-contracted-bracket law. -/
-def jointSubalgebra : LieSubalgebra R L where
-  toSubmodule := ⨆ (n : Γ) (m : Λ →+ ℤ) (_ : ∀ v ∈ W, m v = 0), H.wall n m
-  lie_mem' {x y} hx hy := by
-    have hle : H.transverseJointSubmodule W ≤
-        ⨆ (n : Γ) (m : Λ →+ ℤ) (_ : ∀ v ∈ W, m v = 0), H.wall n m :=
-      iSup_le fun n => iSup_le fun _ => iSup_le fun m => iSup_le fun hm =>
-        le_iSup_of_le n (le_iSup_of_le m (le_iSup_of_le hm le_rfl))
-    exact hle (H.lie_mem_transverseJointSubmodule_aux W hx hy)
-
-/-- The joint subalgebra is the sum of the wall spaces whose normal annihilates `W`. -/
-theorem jointSubalgebra_toSubmodule :
-    (H.jointSubalgebra W).toSubmodule =
-      ⨆ (n : Γ) (m : Λ →+ ℤ) (_ : ∀ v ∈ W, m v = 0), H.wall n m := (rfl)
-
-variable {W} in
-/-- A wall space whose normal annihilates `W` lies in the joint subalgebra. -/
-theorem wall_le_jointSubalgebra {n : Γ} {m : Λ →+ ℤ} (hm : ∀ v ∈ W, m v = 0) :
-    H.wall n m ≤ (H.jointSubalgebra W).toSubmodule := by
-  rw [jointSubalgebra_toSubmodule]
-  exact le_iSup_of_le n (le_iSup_of_le m (le_iSup_of_le hm le_rfl))
-
-/-- The transverse wall spaces lie in the joint subalgebra. -/
-theorem transverseJointSubmodule_le_jointSubalgebra :
-    H.transverseJointSubmodule W ≤ (H.jointSubalgebra W).toSubmodule :=
-  iSup_le fun _ => iSup_le fun _ => iSup_le fun _ => iSup_le fun hm =>
-    H.wall_le_jointSubalgebra hm
-
-variable {W} in
-/-- Brackets in the joint subalgebra are transverse: they have no component in degrees whose
-geometric direction lies in `W`. -/
-theorem lie_mem_transverseJointSubmodule {x y : L} (hx : x ∈ H.jointSubalgebra W)
-    (hy : y ∈ H.jointSubalgebra W) : ⁅x, y⁆ ∈ H.transverseJointSubmodule W :=
-  H.lie_mem_transverseJointSubmodule_aux W hx hy
 
 variable {W} in
 /-- If the normals annihilating `W` and the geometric direction of `n` are the integer
@@ -158,22 +74,6 @@ theorem iSup_wall_le_wall_of_forall_mem_zmultiples {n : Γ} {μ : Λ →+ ℤ}
 
 variable [DecidableEq Γ] [DirectSum.Decomposition ℒ]
 
-variable {W} in
-/-- A transverse element has no component in a degree whose geometric direction lies
-in `W`. -/
-theorem decompose_eq_zero_of_mem_transverseJointSubmodule {x : L}
-    (hx : x ∈ H.transverseJointSubmodule W) {n : Γ} (hn : ρ n ∈ W) :
-    (DirectSum.decompose ℒ x n : L) = 0 := by
-  refine Submodule.iSup_induction _ (motive := fun x => (DirectSum.decompose ℒ x n : L) = 0) hx
-    (fun n' x hx => ?_) (by simp) (fun x y hx hy => by simp [hx, hy])
-  refine Submodule.iSup_induction _ (motive := fun x => (DirectSum.decompose ℒ x n : L) = 0) hx
-    (fun hn' x hx => ?_) (by simp) (fun x y hx hy => by simp [hx, hy])
-  refine Submodule.iSup_induction _ (motive := fun x => (DirectSum.decompose ℒ x n : L) = 0) hx
-    (fun m x hx => ?_) (by simp) (fun x y hx hy => by simp [hx, hy])
-  refine Submodule.iSup_induction _ (motive := fun x => (DirectSum.decompose ℒ x n : L) = 0) hx
-    (fun _ x hx => ?_) (by simp) (fun x y hx hy => by simp [hx, hy])
-  exact DirectSum.decompose_of_mem_ne ℒ (H.wall_le_piece n' m hx) (by rintro rfl; exact hn' hn)
-
 /-- Every component of a transverse element lies in the wall spaces of its degree with
 normals annihilating `W`. -/
 theorem decompose_mem_of_mem_transverseJointSubmodule {x : L}
@@ -181,14 +81,10 @@ theorem decompose_mem_of_mem_transverseJointSubmodule {x : L}
     (DirectSum.decompose ℒ x n : L) ∈
       ⨆ (m : Λ →+ ℤ) (_ : ∀ v ∈ W, m v = 0), H.wall n m := by
   let S := ⨆ (m : Λ →+ ℤ) (_ : ∀ v ∈ W, m v = 0), H.wall n m
+  rw [H.transverseJointSubmodule_eq_iSup] at hx
   refine Submodule.iSup_induction _ (motive := fun x => (DirectSum.decompose ℒ x n : L) ∈ S) hx
-    (fun n' x hx => ?_) (by simp [S]) (fun x y hx hy => by simpa using S.add_mem hx hy)
-  refine Submodule.iSup_induction _ (motive := fun x => (DirectSum.decompose ℒ x n : L) ∈ S) hx
-    (fun _ x hx => ?_) (by simp [S]) (fun x y hx hy => by simpa using S.add_mem hx hy)
-  refine Submodule.iSup_induction _ (motive := fun x => (DirectSum.decompose ℒ x n : L) ∈ S) hx
-    (fun m x hx => ?_) (by simp [S]) (fun x y hx hy => by simpa using S.add_mem hx hy)
-  refine Submodule.iSup_induction _ (motive := fun x => (DirectSum.decompose ℒ x n : L) ∈ S) hx
-    (fun hm x hx => ?_) (by simp [S]) (fun x y hx hy => by simpa using S.add_mem hx hy)
+    (fun ⟨⟨n', ⟨m, hm⟩⟩, _⟩ x hx => ?_) (by simp [S])
+    (fun x y hx hy => by simpa using S.add_mem hx hy)
   by_cases hn : n' = n
   · subst n'
     rw [DirectSum.decompose_of_mem_same ℒ (H.wall_le_piece n m hx)]

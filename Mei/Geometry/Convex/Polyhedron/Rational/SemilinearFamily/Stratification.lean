@@ -46,11 +46,13 @@ not treated here.
 
 public section
 
+open Mei
+
 open TauCeti (IsLocallyClosedPolyhedron IsRationalSemilinear)
 
 open Set
 
-namespace Mei
+namespace TauCeti
 
 variable {N V N' W : Type*} [AddCommGroup N] [NormedAddCommGroup V] [NormedSpace ℝ V]
   [AddCommGroup N'] [NormedAddCommGroup W] [NormedSpace ℝ W] {i : N →+ V} {i' : N' →+ W}
@@ -273,4 +275,4 @@ end IsFiniteBranch
 
 end FiniteSemilinearFamily
 
-end Mei
+end TauCeti

@@ -67,7 +67,7 @@ theorem quotientEquiv_symm_component (k : ℕ)
     (E.apply_symm_apply ((PositiveDegrees.operatorCoefficientsEquiv d ℳ p k).symm f))
   rw [DirectSum.coe_congrLinearEquiv, DirectSum.lmap_apply] at he
   have ha := congrArg (fun g : H →ₗ[R] ℳ (p + n.val) => (g a : M)) he
-  simpa only [E, LinearEquiv.coe_coe, pieceEquiv_apply,
+  simpa only [E, LinearEquiv.coe_toLinearMap, pieceEquiv_apply,
     PositiveDegrees.operatorCoefficientsEquiv_symm_apply] using ha
 
 /-- Reading an operator quotient component and evaluating it commutes with

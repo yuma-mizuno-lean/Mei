@@ -24,7 +24,7 @@ public noncomputable section
 
 open TauCeti (IsRationalSemilinear)
 
-namespace Mei
+namespace TauCeti
 
 variable {N V ι : Type*} [AddCommGroup N] [NormedAddCommGroup V] [NormedSpace ℝ V]
   {i : N →+ V} {h : TauCeti.Toric.IsIntegralLattice i}
@@ -89,4 +89,4 @@ instance (Q : V) : Finite ((ofDomains D hD).fiber Q) :=
 
 end FiniteSemilinearFamily
 
-end Mei
+end TauCeti

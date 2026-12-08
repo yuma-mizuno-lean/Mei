@@ -70,7 +70,8 @@ theorem inv_crossingWord_mul_crossingWord_mem_normalClosure_jointMeridianWords
     (fun θ w l hl => Subgroup.normalClosure_mono (C.jointMeridianWords_mono ν (hrU θ))
       (l.crossingWord_mem_normalClosure_jointMeridianWords hC ν hν Metric.isOpen_ball
         (convex_ball _ _) hl))
-  simpa only [crossingWord_comp, crossingWord_reverse _ ν hν, crossingWord_nil, inv_one,
+  simpa only [crossingWord_comp, crossingWord_reverse _ ν (fun P => (hν P).le),
+    crossingWord_nil, inv_one,
     mul_one, one_mul] using hloop
 
 end Quiver.Path

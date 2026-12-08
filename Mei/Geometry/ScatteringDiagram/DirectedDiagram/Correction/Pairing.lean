@@ -8,7 +8,7 @@ module
 public import Mei.Geometry.ScatteringDiagram.DirectedDiagram.Correction.Transport
 public import Mei.Geometry.ScatteringDiagram.DirectedDiagram.DefectCochain.Transport
 import Mei.Geometry.Convex.PolyhedralCochain.Crossing
-import TauCeti.Combinatorics.Quiver.PathWeight
+import TauCeti.Combinatorics.Quiver.Path.Weight
 
 /-!
 # Corrected loop transport as a residual cochain pairing

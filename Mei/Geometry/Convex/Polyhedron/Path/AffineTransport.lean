@@ -71,8 +71,8 @@ theorem signedCrossingEvent_wallComplementMap (x y : WallComplement W) (t : ℝ)
   obtain ⟨j, rfl⟩ := r.surjective j
   have hv : ν' (r j) (e y.val - e x.val) = ν j (y.val - x.val) := by
     have hsub : e.toAffineEquiv.linear (y.val - x.val) = e y.val - e x.val := by
-      simpa only [AffineEquiv.linear_toAffineMap, AffineEquiv.coe_coe,
-        ContinuousAffineEquiv.coe_coe, LinearEquiv.coe_coe, vsub_eq_sub] using
+      simpa only [AffineEquiv.linear_toAffineMap, AffineEquiv.coe_toAffineMap,
+        ContinuousAffineEquiv.coe_coe, LinearEquiv.coe_toLinearMap, vsub_eq_sub] using
         e.toAffineEquiv.toAffineMap.linear_apply_vsub y.val x.val
     rw [← hsub]
     exact LinearMap.congr_fun (hν j) _

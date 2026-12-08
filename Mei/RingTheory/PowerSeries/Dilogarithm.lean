@@ -96,6 +96,6 @@ theorem eulerDerivInv_logOf_one_add_C_mul_X (a : A) :
     eulerDerivInv (logOf (1 + C a * X)) = rescale a (negDilogNeg A) := by
   have h : (1 + C a * X : A⟦X⟧) = rescale a (1 + X) := by
     rw [map_add, map_one, rescale_X]
-  rw [h, logOf_rescale a _ (by simp), logOf_one_add_X, eulerDerivInv_rescale, eulerDerivInv_log]
+  rw [h, logOf_rescale a (by simp), logOf_one_add_X, eulerDerivInv_rescale, eulerDerivInv_log]
 
 end PowerSeries

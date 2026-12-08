@@ -106,11 +106,12 @@ theorem shiftedDirectLimitComponents_toShiftedDirectLimitAlgHom (a : A) (u : Γ)
     funext v
     simp only [LinearMap.comp_apply, Submodule.subtype_apply, AlgHom.toLinearMap_apply,
       toShiftedDirectLimitAlgHom_homogeneous, homogeneousGlobalMap_component, E,
-      LinearMap.pi_apply, LinearEquiv.coe_coe, DFinsupp.lapply_apply,
+      LinearMap.pi_apply, LinearEquiv.coe_toLinearMap, DFinsupp.lapply_apply,
       DirectSum.decomposeLinearEquiv_apply]
   have h := congrFun (congrArg (fun f : A →ₗ[R] ∀ u, 𝒜 u => f a) he) u
   simpa only [LinearMap.comp_apply, AlgHom.toLinearMap_apply, E, LinearMap.pi_apply,
-    LinearEquiv.coe_coe, DFinsupp.lapply_apply, DirectSum.decomposeLinearEquiv_apply] using h
+    LinearEquiv.coe_toLinearMap, DFinsupp.lapply_apply,
+    DirectSum.decomposeLinearEquiv_apply] using h
 
 /-- No original graded coefficient is lost in the global completion. -/
 theorem toShiftedDirectLimitAlgHom_injective :

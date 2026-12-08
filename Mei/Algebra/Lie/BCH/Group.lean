@@ -179,7 +179,7 @@ noncomputable def bchGroupMap (f : L →ₗ⁅R⁆ L') : BCHGroup L →* BCHGrou
   map_one' := by simp
   map_mul' g h := by
     simpa only [log_mul, exp_bch, restrictScalars_apply] using
-      congrArg exp ((f.restrictScalars ℚ).map_bch (log g) (log h))
+      congrArg exp ((f.restrictScalars ℚ).map_meiBch (log g) (log h))
 
 /-- The induced group homomorphism agrees with the Lie homomorphism in exponential
 coordinates. -/

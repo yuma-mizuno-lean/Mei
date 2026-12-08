@@ -371,7 +371,8 @@ theorem degree_principalLift_letter (α : I.Letter) :
     (I.principalDatum.principalPositiveDegrees
         I.principalBasis.unfrozenBasis.positiveDegrees).degree
       (I.principalLift (PositiveDegrees.letter I.letterExponent α)) = (α.2 : ℕ) + 1 := by
-  rw [principalLift_letter, map_nsmul, principalEmbedding_apply, PositiveDegrees.graph_degree,
+  rw [principalLift_letter, map_nsmul, principalEmbedding_apply,
+    PositiveDegrees.swappedGraph_degree,
     ← unfrozenBasis_principalBasis, Module.Basis.positiveDegrees_degree, Basis.repr_self]
   simp [Finsupp.single_apply]
 
@@ -384,7 +385,7 @@ theorem principalLift_letter_mem (α : I.Letter) :
         I.principalBasis.unfrozenBasis.positiveDegrees).monoid := by
   rw [principalLift_letter]
   refine nsmul_mem ?_ _
-  simp only [principalEmbedding_apply, PositiveDegrees.mem_graph_monoid]
+  simp only [principalEmbedding_apply, PositiveDegrees.mem_swappedGraph_monoid]
   refine ⟨?_, rfl⟩
   rw [← unfrozenBasis_principalBasis, Module.Basis.mem_positiveDegrees_monoid, Basis.repr_self]
   exact fun j => by simp [Finsupp.single_apply, apply_ite]

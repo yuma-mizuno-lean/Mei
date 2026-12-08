@@ -49,9 +49,8 @@ theorem antipode_mem_homogeneousSubmodule {n : Γ} {a : U}
       simpa only [add_comm] using SetLike.mul_mem_graded ih
         ((homogeneousSubmodule ℒ x.1).neg_mem (ι_mem_homogeneousSubmodule ℒ x.2.property))
   rw [homogeneousSubmodule_def] at ha
-  induction ha using Submodule.span_induction with
-  | mem a ha =>
-    obtain ⟨l, hl, rfl⟩ := ha
+  induction ha using TauCeti.GradedAlgebra.wordSpan_induction with
+  | word l hl =>
     simpa only [hl] using hw l
   | zero => simp
   | add a b _ _ ha hb => simpa only [map_add] using (homogeneousSubmodule ℒ n).add_mem ha hb

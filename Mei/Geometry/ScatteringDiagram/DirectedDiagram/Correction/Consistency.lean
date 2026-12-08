@@ -163,7 +163,7 @@ theorem levelConsistent_succ_of_closed_residual
   have htrans {u v : WallComplement W} (e : u ⟶ v)
       (g : OrientedCell h 1 →₀ d.truncatedLie ℒ (k + 1))
       (hg : ∀ τ ∈ g.support, ∃ j, τ = υ j) :
-      ∀ τ ∈ g.support, τ.IsTransverseToCarrier ![u.val, v.val] := by
+      ∀ τ ∈ g.support, τ.IsWeaklyTransverse ![u.val, v.val] := by
     intro τ hτ
     obtain ⟨j, rfl⟩ := hg τ hτ
     exact e.down.isTransverse_orientedCell j
@@ -176,7 +176,7 @@ theorem levelConsistent_succ_of_closed_residual
     | nil => simp only [Quiver.Path.addWeightOfEPs_nil]
     | cons q e ih =>
       rw [Quiver.Path.addWeightOfEPs_cons, Quiver.Path.addWeightOfEPs_cons, ih,
-        PolyhedralCochain.intersectionPairing_eq_of_ofFinsupp_eq_of_isTransverseToCarrier hFK
+        PolyhedralCochain.intersectionPairing_eq_of_ofFinsupp_eq hFK
           (htrans e (A - B) hABcov) (htrans e K hKcov)]
   apply (D.levelConsistent_iff_loops (k + 1)).mpr
   intro x p

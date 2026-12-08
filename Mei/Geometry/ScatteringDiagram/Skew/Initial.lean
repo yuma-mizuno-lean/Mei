@@ -108,7 +108,7 @@ local notation "𝓗" => D.principalGraphWallSpaces (R := R) 𝒅
 /-- The normalized polynomial label, on the principal graph grading.
 Its logarithm is `κ(eᵢ) ∑ⱼ [Tʲ](Euler⁻¹(log fᵢ)) X_(jeᵢ)`. -/
 def polynomialWallLabel (i : B.unfrozenIndex) :
-    (𝓗).wallGroup ((B.unfrozenBasis.positiveDegreesRay i).graph
+    (𝓗).wallGroup ((B.unfrozenBasis.positiveDegreesRay i).swappedGraph
       D.principalCharacter.toAddMonoidHom)
       (D.principalNormal (B.unfrozenBasis i)).toAddMonoidHom := by
   let w := B.unfrozenBasis.positiveDegreesRay i
@@ -206,10 +206,10 @@ def adaptedPolynomialInput : DirectedDiagram (V := V) (d := e) h (𝓗) B.unfroz
         intro hz
         exact (B.unfrozenBasis.ne_zero i) ((D.principalNormal_eq_zero_iff _).mp
           (LinearMap.toAddMonoidHom_injective hz))) 0
-      ((B.unfrozenBasis.positiveDegreesRay i).graph D.principalCharacter.toAddMonoidHom)
+      ((B.unfrozenBasis.positiveDegreesRay i).swappedGraph D.principalCharacter.toAddMonoidHom)
       (by
         apply Int.cast_injective (α := ℚ)
-        simp only [SupportedRay.graph_generator, Module.Basis.positiveDegreesRay_generator,
+        simp only [SupportedRay.swappedGraph_generator, Module.Basis.positiveDegreesRay_generator,
           AddMonoidHom.id_apply, LinearMap.toAddMonoidHom_coe]
         rw [← D.principalEmbedding_apply, D.cast_principalNormal_principalEmbedding]
         simp)
@@ -234,7 +234,7 @@ theorem isPrimitive_adaptedPolynomialInput_normal (i : B.unfrozenIndex) :
 @[simp]
 theorem adaptedPolynomialInput_ray (i : B.unfrozenIndex) :
     ((B.adaptedPolynomialInput (V := V) ℓ a h).wall i).ray =
-      (B.unfrozenBasis.positiveDegreesRay i).graph D.principalCharacter.toAddMonoidHom := by
+      (B.unfrozenBasis.positiveDegreesRay i).swappedGraph D.principalCharacter.toAddMonoidHom := by
   simp [adaptedPolynomialInput]
 
 /-- The support is the full principal cylinder hyperplane. -/

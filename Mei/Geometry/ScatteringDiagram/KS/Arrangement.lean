@@ -74,7 +74,7 @@ theorem mem_arrangementComplex_cells (k : ℕ) (P : Set (V →L[ℝ] ℝ)) :
           (fun n : ↥(d.cutoff k \ {0}) =>
             (ContinuousLinearMap.apply ℝ ℝ (i n)).toContinuousAffineMap) σ) := by
   rw [arrangementComplex_eq_ofArrangement]
-  exact mem_ofArrangement_cells
+  exact mem_cells_ofArrangement
 
 /-- Every dual point belongs to the bounded-degree arrangement. -/
 @[simp]

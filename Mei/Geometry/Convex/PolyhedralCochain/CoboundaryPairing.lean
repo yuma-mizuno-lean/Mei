@@ -6,7 +6,7 @@ Authors: Claude Code
 module
 
 public import Mei.Geometry.Convex.PolyhedralCochain.Coboundary
-public import Mei.Geometry.Convex.PolyhedralCochain.Pairing
+public import TauCeti.Geometry.Convex.PolyhedralCochain.Pairing.Basic
 public import Mei.Geometry.Convex.PolyhedralCochain.Basic
 
 /-!
@@ -38,11 +38,11 @@ presentation does. -/
 theorem intersectionPairing_eq_coboundaryPresentation_of_ofFinsupp_eq {σ : OrientedCell h k}
     (c : E) {v : Fin (k + 1 + 1) → V} {y : OrientedCell h (k + 1) →₀ E}
     (hy : ofFinsupp (R := R) y = coboundaryOfFinsupp (Finsupp.single σ c))
-    (hσ : ∀ τ ∈ σ.boundaryFacets, τ.IsTransverseToCarrier v)
-    (hT : ∀ τ ∈ y.support, τ.IsTransverseToCarrier v) :
+    (hσ : ∀ τ ∈ σ.boundaryFacets, τ.IsWeaklyTransverse v)
+    (hT : ∀ τ ∈ y.support, τ.IsWeaklyTransverse v) :
     intersectionPairing (R := R) v y =
       intersectionPairing (R := R) v (coboundaryPresentation (R := R) (Finsupp.single σ c)) := by
-  refine intersectionPairing_eq_of_ofFinsupp_eq_of_isTransverseToCarrier
+  refine intersectionPairing_eq_of_ofFinsupp_eq
     (by rw [hy, ofFinsupp_coboundaryPresentation]) hT fun τ hτ => ?_
   obtain ⟨σ', hσ', hτσ⟩ := Finset.mem_biUnion.mp
     (support_coboundaryPresentation_subset (R := R) (Finsupp.single σ c) hτ)

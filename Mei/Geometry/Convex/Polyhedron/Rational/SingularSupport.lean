@@ -58,7 +58,8 @@ theorem exists_finite_singularSupport_polyhedra [Finite ι]
       ⋃ r : A j, ((P j).activeFace {r.val}).carrier := by
     have hpres : (P j).carrier = {x | ∀ r, (P j).inequality r x ≤ 0} :=
       Set.ext fun _ => RationalAffinePolyhedron.mem_carrier
-    rw [← hP j, intrinsicFrontier_eq_iUnion_active (P j).inequality hpres]
+    rw [← hP j, TauCeti.intrinsicFrontier_eq_iUnion_active (P j).inequality
+      (TauCeti.eq_setOf_mem_affineSpan_and (k := ℝ) hpres)]
     ext x
     constructor
     · intro hx

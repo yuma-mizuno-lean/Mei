@@ -8,6 +8,7 @@ module
 public import Mei.LinearAlgebra.Projection.Basic
 public import Mathlib.LinearAlgebra.Dual.Lemmas
 public import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Basic
+import Mathlib.Algebra.Module.LinearMap.DivisionRing
 
 /-!
 # Half-space slices transverse to a boundary hyperplane

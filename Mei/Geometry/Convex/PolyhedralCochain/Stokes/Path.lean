@@ -30,7 +30,7 @@ Coefficients may have torsion and lie in a module over any associative ring.
 
 The transport formula `Quiver.Path.wallCrossingSum_eq_sub_of_eq_coboundary`
 applies to any wall cochain equal to this boundary in the cochain quotient. It
-uses `PolyhedralCochain.intersectionPairing_eq_of_ofFinsupp_eq_of_isTransverseToCarrier` and
+uses `PolyhedralCochain.intersectionPairing_eq_of_ofFinsupp_eq` and
 `Quiver.Path.addWeightOfEPs_intersectionPairing_eq_neg_wallCrossingSum`, so
 subdivision and orientation relations are retained.
 -/
@@ -128,7 +128,8 @@ theorem intersectionPairing_coboundaryPresentation_eq_sub_of_admissible
       ring
     have hvertex : φ v = AffineMap.lineMap (φ u) (φ w) ((v - u) / (w - u)) := by
       rw [← AffineMap.apply_lineMap, hparam]
-    rw [OrientedCell.intersectionPairing_subdivide g ht hvertex
+    rw [OrientedCell.intersectionPairing_subdivide g
+      (hvertex ▸ lineMap_mem_segment ℝ _ _ (mem_Icc_of_Ioo ht))
       (fun τ hτ => by
         obtain ⟨j, hj⟩ := hsupport τ hτ
         rw [hj]
@@ -210,7 +211,7 @@ theorem wallCrossingSum_eq_sub_of_eq_coboundary
       OrientedCell.intersectionPairing (R := R) ![a.val, b.val] g =
         OrientedCell.intersectionPairing (R := R) ![b.val] f -
           OrientedCell.intersectionPairing (R := R) ![a.val] f := by
-    rw [PolyhedralCochain.intersectionPairing_eq_of_ofFinsupp_eq_of_isTransverseToCarrier
+    rw [PolyhedralCochain.intersectionPairing_eq_of_ofFinsupp_eq
       hboundary']
     · exact PolyhedralCochain.intersectionPairing_coboundaryPresentation_eq_sub_of_admissible
         f hf e

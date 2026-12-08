@@ -58,7 +58,7 @@ def coefficientFiltration : Mei.ModuleFiltration R V where
 theorem mem_coefficientFiltration_submodule (k : ℕ) (x : V) :
     x ∈ (b.coefficientFiltration F).submodule k ↔ ∀ i, b.repr x i ∈ F.submodule k := by
   rw [coefficientFiltration, Submodule.mem_comap, Mei.ModuleFiltration.mem_finsupp_submodule]
-  simp only [LinearEquiv.coe_coe]
+  simp only [LinearEquiv.coe_toLinearMap]
 
 end Semiring
 
@@ -115,7 +115,7 @@ theorem coefficientQuotientEquiv_mk (k : ℕ) (x : V) (i : ι) :
     b.coefficientQuotientEquiv F k (Submodule.Quotient.mk x) i =
       Submodule.Quotient.mk (b.repr x i) := by
   rw [coefficientQuotientEquiv, LinearEquiv.trans_apply, Submodule.Quotient.equiv_apply,
-    Submodule.mapQ_apply, Mei.ModuleFiltration.finsuppQuotientEquiv_mk, LinearEquiv.coe_coe]
+    Submodule.mapQ_apply, Mei.ModuleFiltration.finsuppQuotientEquiv_mk, LinearEquiv.coe_toLinearMap]
 
 /-- At each cutoff, the inverse expansion has the finite coefficients of the given
 completed family. -/

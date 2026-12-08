@@ -44,7 +44,7 @@ theorem shiftedCompletedMonomialEquiv_positiveCompletionShiftEquiv_zero (p : Γ)
   have hp := projection_positiveCompletionShiftEquiv_of_projection q β d (p + 0) k a b hb.symm
   have ht := projection_shiftedCompletedMonomialEquiv q β p 0 d k
     (positiveCompletionShiftEquiv q β d 0 a)
-  simp only [h0, Submodule.mapQ_apply, LinearEquiv.coe_coe] at ht
+  simp only [h0, Submodule.mapQ_apply, LinearEquiv.coe_toLinearMap] at ht
   have hf : shiftedMonomialEquiv q β d.monoid p 0 (positiveShiftEquiv q β d 0 b) =
       positiveShiftEquiv q β d (p + 0) b := by
     apply Subtype.ext

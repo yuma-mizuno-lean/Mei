@@ -47,7 +47,7 @@ theorem bch_mem (K : LieSubalgebra R L) {x y : L} (hx : x ∈ K) (hy : y ∈ K) 
     bch x y ∈ K := by
   have h : ((bch (⟨x, hx⟩ : K) ⟨y, hy⟩ : K) : L) = bch x y := by
     simpa only [LieHom.restrictScalars_apply, LieSubalgebra.coe_incl] using
-      (K.incl.restrictScalars ℚ).map_bch (⟨x, hx⟩ : K) ⟨y, hy⟩
+      (K.incl.restrictScalars ℚ).map_meiBch (⟨x, hx⟩ : K) ⟨y, hy⟩
   rw [← h]
   exact (bch (⟨x, hx⟩ : K) ⟨y, hy⟩).property
 
@@ -72,9 +72,9 @@ theorem bch_sub_add_mem (K : LieSubalgebra R L) (J : Submodule R L)
   let y' : K := ⟨y, hy⟩
   have hbch : ((bch x' y' : K) : L) = bch x y := by
     simpa only [LieHom.restrictScalars_apply, LieSubalgebra.coe_incl] using
-      (K.incl.restrictScalars ℚ).map_bch x' y'
+      (K.incl.restrictScalars ℚ).map_meiBch x' y'
   have hI : bch x' y' - (x' + y') ∈ I := by
-    rw [← LieIdeal.mkQ_eq_zero, map_sub, LieHom.map_bch, bch_eq_add, map_add, sub_self]
+    rw [← LieIdeal.mkQ_eq_zero, map_sub, LieHom.map_meiBch, bch_eq_add, map_add, sub_self]
   -- Membership in `I` is membership of the underlying element of `L` in `J`.
   have hJ' : ((bch x' y' - (x' + y') : K) : L) ∈ J := hI
   rwa [AddSubgroupClass.coe_sub, AddMemClass.coe_add, hbch] at hJ'

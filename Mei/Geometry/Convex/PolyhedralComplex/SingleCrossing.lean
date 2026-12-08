@@ -5,7 +5,7 @@ Authors: Codex
 -/
 module
 
-public import Mei.Geometry.Convex.PolyhedralComplex.PathSubdivision
+public import Mei.Geometry.Convex.PolyhedralComplex.CrossingWord
 public import Mei.Geometry.Convex.Polyhedron.Path.Subdivision
 import Mei.Combinatorics.Quiver.Path
 

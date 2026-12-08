@@ -115,7 +115,7 @@ private noncomputable def completedExpEnd (x : d.filtrationCompletedLie ℒ) :
       intro k l h
       apply LinearMap.ext
       intro a
-      simp only [LinearMap.comp_apply, LinearEquiv.coe_coe,
+      simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
         transition_truncatedExpLieAction, transition_projection]
       rw [PositiveDegrees.truncationMap_eq_factor, Mei.LieIdeal.factor_completionProjection])
 
@@ -130,7 +130,7 @@ noncomputable def completedExpLieAction (x : d.filtrationCompletedLie ℒ) :
       apply F.completion_ext
       intro k
       simp only [LinearMap.comp_apply, LinearMap.id_apply, completedExpEnd,
-        projection_lift, LinearEquiv.coe_coe, map_neg, truncatedExpLieAction_neg,
+        projection_lift, LinearEquiv.coe_toLinearMap, map_neg, truncatedExpLieAction_neg,
         LinearEquiv.apply_symm_apply])
     (by
       apply LinearMap.ext
@@ -138,7 +138,7 @@ noncomputable def completedExpLieAction (x : d.filtrationCompletedLie ℒ) :
       apply F.completion_ext
       intro k
       simp only [LinearMap.comp_apply, LinearMap.id_apply, completedExpEnd,
-        projection_lift, LinearEquiv.coe_coe, map_neg, truncatedExpLieAction_neg,
+        projection_lift, LinearEquiv.coe_toLinearMap, map_neg, truncatedExpLieAction_neg,
         LinearEquiv.symm_apply_apply])
 
 /-- The completed exponential is characterized by its finite-order actions. -/

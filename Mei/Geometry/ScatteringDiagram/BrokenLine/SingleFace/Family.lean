@@ -34,6 +34,8 @@ class*, §3 (arXiv:1601.07081v4).
 
 public noncomputable section
 
+open TauCeti (FiniteSemilinearFamily)
+
 open TauCeti (IsLocallyClosedPolyhedron IsRationalNormalPolyhedron IsRationalSemilinear)
 
 open Set Filter Mei.Convex
@@ -146,7 +148,7 @@ theorem singleFaceTransferFamilyFiberEquiv_path (Q : V) (z : (F).fiber Q) :
 
 open Classical in
 instance (Q : V) : Finite ((F).fiber Q) :=
-  (C.singleFaceTransferFamily_isFiniteBranch p a h w₀ w ν b Z hν hZ hsemi).finite_fiber Q
+  (C.singleFaceTransferFamily_isFiniteBranch p a h w₀ w ν b Z hν hZ hsemi).finite_sigmaFiber Q
 
 open Classical in
 /-- Summing the branch weights in the shared family computes exactly the

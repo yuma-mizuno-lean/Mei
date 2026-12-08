@@ -230,7 +230,7 @@ private theorem tangentFieldQuotient_mk (k : ℕ) (v : R[T]) :
     tangentFieldQuotient d ρ m k (Ideal.Quotient.mk _ v) =
       Submodule.Quotient.mk (tropicalTangentField d ρ m v) := by
   rw [tangentFieldQuotient, LinearMap.comp_apply, ← Ideal.Quotient.mk_eq_mk,
-    LinearEquiv.coe_coe, Submodule.Quotient.restrictScalarsEquiv_symm_mk,
+    LinearEquiv.coe_toLinearMap, Submodule.Quotient.restrictScalarsEquiv_symm_mk,
     Submodule.liftQ_apply, LinearMap.comp_apply, Submodule.mkQ_apply]
 
 /-- The completed tangent field `u ∂_m` of a completed tangent coefficient `u`, as an

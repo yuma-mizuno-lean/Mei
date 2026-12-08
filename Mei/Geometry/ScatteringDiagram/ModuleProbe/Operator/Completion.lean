@@ -109,12 +109,12 @@ theorem completedOperatorExtendedCoefficientField_eq_transport (x y : B.Point) :
   intro a
   apply (F).completion_ext
   intro k
-  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe,
+  simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
     ModuleFiltration.projection_completedBCHAction,
     projection_completedOperatorExtendedCoefficientField,
     B.projection_transport_eq_levelTransport]
   rw [projection_completedOperatorExtendedCoefficientField]
-  simpa only [LinearMap.comp_apply, LinearEquiv.coe_coe] using LinearMap.congr_fun
+  simpa only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap] using LinearMap.congr_fun
     (operatorExtendedCoefficientField_eq_transport d ℳ p ℒ W h h' P B k
       ((B.consistent_iff.mp hB) k) _ _) a
 

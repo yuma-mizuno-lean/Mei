@@ -6,7 +6,9 @@ Authors: Codex
 module
 
 public import TauCeti.Algebra.DirectSum.Internal
-public import Mei.Algebra.PositiveDegrees.Graph
+public import TauCeti.Algebra.PositiveDegrees.Ray.Graph
+public import Mei.Algebra.PositiveDegrees.Ray.Basic
+public import TauCeti.Algebra.PositiveDegrees.FinitelyGenerated
 public import Mei.Algebra.PositiveDegrees.Grading
 
 /-!
@@ -114,7 +116,7 @@ variable {N K : Type*} [AddCommMonoid N] [AddCommMonoid K]
 
 /-- A positive grading remains positive on graph degree data. -/
 instance instIsPositiveGradingGraphGrading [IsPositiveGrading d ℒ] :
-    IsPositiveGrading (d.graph g) (graphGrading ℒ g) where
+    IsPositiveGrading (d.swappedGraph g) (graphGrading ℒ g) where
   eq_bot := by
     rintro ⟨m, n⟩ hn
     by_cases hm : m = g n
@@ -122,7 +124,7 @@ instance instIsPositiveGradingGraphGrading [IsPositiveGrading d ℒ] :
       rw [graphGrading_apply]
       apply IsPositiveGrading.eq_bot (d := d)
       rcases hn with hn | hn
-      · exact Or.inl (fun h => hn ((PositiveDegrees.mem_graph_monoid d g _ _).mpr ⟨h, rfl⟩))
+      · exact Or.inl (fun h => hn ((PositiveDegrees.mem_swappedGraph_monoid d g _).mpr ⟨h, rfl⟩))
       · exact Or.inr (congrArg Prod.snd hn)
     · exact graphGrading_eq_bot ℒ g hm
 
@@ -130,7 +132,7 @@ instance instIsPositiveGradingGraphGrading [IsPositiveGrading d ℒ] :
 requiring an internal decomposition or a Lie-compatible grading. -/
 @[simp]
 theorem degreeSubmodule_graphGrading (k : ℕ) :
-    (d.graph g).degreeSubmodule (graphGrading ℒ g) k = d.degreeSubmodule ℒ k := by
+    (d.swappedGraph g).degreeSubmodule (graphGrading ℒ g) k = d.degreeSubmodule ℒ k := by
   apply le_antisymm
   · rw [PositiveDegrees.degreeSubmodule_def]
     refine iSup_le fun ⟨⟨m, n⟩, hn⟩ => ?_
@@ -139,7 +141,7 @@ theorem degreeSubmodule_graphGrading (k : ℕ) :
   · rw [PositiveDegrees.degreeSubmodule_def]
     refine iSup_le fun n => ?_
     rw [← graphGrading_apply ℒ g n]
-    exact (d.graph g).le_degreeSubmodule (graphGrading ℒ g) (by simpa using n.property)
+    exact (d.swappedGraph g).le_degreeSubmodule (graphGrading ℒ g) (by simpa using n.property)
 
 end Positive
 

@@ -19,7 +19,7 @@ without reconstructing their polyhedral charts.
 
 public section
 
-namespace Mei.FiniteSemilinearFamily
+namespace TauCeti.FiniteSemilinearFamily
 
 variable {N V N' W ι κ μ : Type*}
   [AddCommGroup N] [NormedAddCommGroup V] [NormedSpace ℝ V]
@@ -84,4 +84,4 @@ theorem weightedEvaluation_reindex {M : Type*} [AddCommMonoid M]
   exact Fintype.sum_equiv (F.fiberReindexEquiv e Q) _ _
     (fun _ => by simp only [Function.comp_apply, fiberReindexEquiv_label])
 
-end Mei.FiniteSemilinearFamily
+end TauCeti.FiniteSemilinearFamily

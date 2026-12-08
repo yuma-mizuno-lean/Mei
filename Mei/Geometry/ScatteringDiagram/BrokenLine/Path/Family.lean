@@ -37,6 +37,8 @@ class*, §3 (arXiv:1601.07081v4), and Carl–Pumperla–Siebert,
 
 public noncomputable section
 
+open TauCeti (FiniteSemilinearFamily)
+
 open TauCeti (IsLocallyClosedPolyhedron IsRationalNormalPolyhedron IsRationalSemilinear)
 
 open Set Filter Quiver Mei.Convex

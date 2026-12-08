@@ -131,6 +131,6 @@ def homogeneousFamily (q : κ) (f : H →ₗ[R] ℳ q) : lieGrading (H := H) ℳ
 theorem evalLieModuleHom_homogeneousFamily (q : κ) (f : H →ₗ[R] ℳ q) (a : H) :
     evalLieModuleHom ℳ ℒ a (homogeneousFamily ℳ ℒ q f) = (f a : M) := by
   simp only [evalLieModuleHom_apply, homogeneousFamily, coe_single, LinearMap.comp_apply,
-    Submodule.subtype_apply, LinearEquiv.coe_coe, LinearEquiv.apply_symm_apply]
+    Submodule.subtype_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.apply_symm_apply]
 
 end Mei.GradedOperators

@@ -181,7 +181,8 @@ theorem crossingWord_boundary_mem_of_cover_of_realization
     (fun b => g (Fin.last n) b)
   dsimp only at hmem
   rw [← hrow0, ← hrow1, ← hcol0, ← hcol1] at hmem
-  simpa only [Quiver.Path.crossingWord_comp, Quiver.Path.crossingWord_reverse _ ν hν,
+  simpa only [Quiver.Path.crossingWord_comp,
+    Quiver.Path.crossingWord_reverse _ ν (fun P => (hν P).le),
     mul_assoc] using hmem
 
 
@@ -235,9 +236,10 @@ theorem crossingWord_boundary_mem_of_cover
   have hb := C.crossingWord_boundary_mem_of_cover_of_realization ν hν K
     (e₁ 0).toPath (e₁ 1).toPath (e₂ 0).toPath (e₂ 1).toPath F
     hF₀ hF₁ hG₀ hG₁ U hU (fun z => hcover (ρ.prodMap ρ z)) hlocal
-  simpa only [Quiver.Path.crossingWord_comp, Quiver.Path.crossingWord_reverse _ ν hν,
+  simpa only [Quiver.Path.crossingWord_comp,
+    Quiver.Path.crossingWord_reverse _ ν (fun P => (hν P).le),
     Quiver.Path.crossingWord_cons, Quiver.Hom.toPath, Quiver.Path.crossingWord_nil,
-    C.segmentCrossingWord_reverse ν hν, mul_one, mul_assoc] using hb
+    C.segmentCrossingWord_reverse ν (fun P => (hν P).le), mul_one, mul_assoc] using hb
 
 /-- Let the filled triangle of an admissible triangular loop be covered by open sets in which
 every admissible loop has crossing word in a normal subgroup `K`. Then the word of the
@@ -295,7 +297,7 @@ theorem crossingWord_triangle_mem_of_cover
   have he₁1 : C.segmentCrossingWord ν (e₁ 1) =
       C.segmentCrossingWord ν (Quiver.reverse r) := (rfl)
   have he₂1 : C.segmentCrossingWord ν (e₂ 1) = C.segmentCrossingWord ν f := (rfl)
-  simp only [Quiver.Path.crossingWord_cons, C.segmentCrossingWord_reverse ν hν,
+  simp only [Quiver.Path.crossingWord_cons, C.segmentCrossingWord_reverse ν (fun P => (hν P).le),
     Quiver.Hom.toPath, Quiver.Path.crossingWord_nil, mul_one, hself, inv_one, one_mul,
     he₁0, he₁1, he₂1, inv_inv] at hb ⊢
   simpa only [mul_assoc] using hb

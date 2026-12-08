@@ -39,7 +39,7 @@ private theorem positiveGlobalLinearMap_component (a : (F).completion) (u : Γ) 
     d.shiftedDirectLimitComponents (grade q β) (positiveGlobalLinearMap q β d a) u =
       d.shiftedHomogeneousComponent (grade q β) 0 u
         (positiveCompletionShiftEquiv q β d 0 a) := by
-  simp only [positiveGlobalLinearMap, LinearMap.comp_apply, LinearEquiv.coe_coe,
+  simp only [positiveGlobalLinearMap, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
     PositiveDegrees.shiftedDirectLimitComponents_toShiftedDirectLimitOfChart]
 
 private theorem component_positiveCompletionShiftEquiv_of_projection
@@ -141,7 +141,7 @@ theorem positiveCompletionToDirectLimit_apply (a : (F).completion) :
         (positiveCompletionShiftEquiv q β d 0 a) := by
   -- AlgHom.ofLinearMap retains this linear map; comp_apply exposes its two maps.
   change positiveGlobalLinearMap q β d a = _
-  simp only [positiveGlobalLinearMap, LinearMap.comp_apply, LinearEquiv.coe_coe]
+  simp only [positiveGlobalLinearMap, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap]
 
 /-- Equal support degrees give the same global value of positive completed coordinates. -/
 theorem toShiftedDirectLimitOfChart_positiveCompletionShiftEquiv_congr

@@ -29,7 +29,7 @@ theorem repr_apply_of_apply_eq_smul {ι R M M' : Type*} [CommSemiring R]
   have h : (Finsupp.lapply i).comp (b'.repr.toLinearMap.comp g) =
       s i • (Finsupp.lapply i).comp b.repr.toLinearMap :=
     b.ext fun j => by
-      simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, hg, map_smul, repr_self,
+      simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, hg, map_smul, repr_self,
         LinearMap.smul_apply, Finsupp.lapply_apply, Finsupp.single_apply, smul_eq_mul]
       split_ifs with hij <;> simp [hij]
   exact LinearMap.congr_fun h x

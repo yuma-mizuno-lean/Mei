@@ -131,7 +131,7 @@ theorem crossingWord_grid_boundary_mem_normalClosure (C : FinitePolyhedralComple
         ((cell ⟨j, hj⟩ ⟨i, hi⟩).crossingWord ν)⁻¹ := by
       simp [a, b, Nat.le_of_lt hi, Nat.le_of_lt hj, Nat.succ_le_iff.mpr hi,
         Nat.succ_le_iff.mpr hj, hi, hj, cell, Quiver.Path.crossingWord_cons,
-        C.segmentCrossingWord_reverse ν hν, Quiver.Hom.toPath,
+        C.segmentCrossingWord_reverse ν (fun P => (hν P).le), Quiver.Hom.toPath,
         Quiver.Path.crossingWord_nil, mul_assoc]
     rw [he]
     exact K.inv_mem (hcell _ _)

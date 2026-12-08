@@ -17,7 +17,7 @@ without freeness or finite-dimensionality assumptions. The proof tests the ident
 in a three-generator free nilpotent quotient, where the canonical enveloping map is
 injective, and then evaluates its generators in the desired algebra.
 
-The exponential identity uses `Mei.FreeLieAlgebra.exp_quotientEnvelopingMap_bchElement`,
+The exponential identity uses `TauCeti.FreeLieAlgebra.exp_lowerCentralQuotientι_bchElement`,
 Mathlib's enveloping universal property, and the finite exponential/logarithm inverse
 laws. More generally, a Lie representation into a nilpotent associative ideal sends
 BCH to multiplication of finite exponentials.
@@ -29,6 +29,7 @@ namespace Mei
 
 open LieModule
 open Mei.FreeLieAlgebra
+open TauCeti.FreeLieAlgebra (bchElement exp_lowerCentralQuotientι_bchElement)
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
@@ -63,7 +64,7 @@ theorem exp_map_bchOfClass (c : ℕ) (hc : lowerCentralSeries ℚ L L c = ⊥)
     rw [quotientEnvelopingMap_mk ℚ (Fin 2) c z, hq]
     simp only [l, u, UniversalEnvelopingAlgebra.lift_ι_apply, LieHom.comp_apply]
     rw [liftLowerCentralQuotient_mk]
-  have h := congrArg q (exp_quotientEnvelopingMap_bchElement c)
+  have h := congrArg q (exp_lowerCentralQuotientι_bchElement c)
   have hnil (z : F) : IsNilpotent (Ideal.Quotient.mk (J ^ (c + 1))
       (UniversalEnvelopingAlgebra.ι ℚ z)) := by
     simpa only [quotientEnvelopingMap_mk] using
@@ -146,12 +147,5 @@ theorem bchOfClass_assoc (c : ℕ) (hc : lowerCentralSeries ℚ L L c = ⊥) (x 
   rw [liftLowerCentralQuotient_mk, liftLowerCentralQuotient_mk,
     liftLowerCentralQuotient_mk] at h
   simpa using h
-
-/-- BCH is associative in every nilpotent rational Lie algebra. -/
-theorem bch_assoc [LieRing.IsNilpotent L] (x y z : L) :
-    bch (bch x y) z = bch x (bch y z) := by
-  obtain ⟨c, hc⟩ := IsNilpotent.nilpotent ℚ L L
-  simp only [bch_eq_bchOfClass c hc]
-  exact bchOfClass_assoc c hc x y z
 
 end Mei

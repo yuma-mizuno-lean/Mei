@@ -7,7 +7,7 @@ module
 
 public import Mei.Algebra.Lie.Free.Primitive.Truncation
 public import Mei.Algebra.Lie.UniversalEnveloping.PrimitiveBCH
-public import TauCeti.RingTheory.Nilpotent.BCH
+public import TauCeti.Algebra.Lie.Free.BCH
 
 /-!
 # Universal finite BCH elements
@@ -151,113 +151,5 @@ theorem log_exp_product_mem_range_quotientEnvelopingMap (c : ℕ) (x y : F) :
   obtain ⟨a, ha, hred, himage, _⟩ := exists_primitive_representative_log_exp_product R S c x y
   rw [← himage]
   exact quotient_mem_range_quotientEnvelopingMap_of_reducedComul_mem R S c ha hred
-
-local notation "F₂" => _root_.FreeLieAlgebra ℚ (Fin 2)
-local notation "U₂" => _root_.UniversalEnvelopingAlgebra ℚ F₂
-local notation "J₂" => TauCeti.HopfIdeal.toIdeal (TauCeti.HopfIdeal.augmentation ℚ U₂)
-local notation "X" => _root_.FreeLieAlgebra.of ℚ (0 : Fin 2)
-local notation "Y" => _root_.FreeLieAlgebra.of ℚ (1 : Fin 2)
-
-/-- The universal finite BCH element in the two-generator free nilpotent Lie algebra. -/
-noncomputable def bchElement (c : ℕ) :
-    F₂ ⧸ LieModule.lowerCentralSeries ℚ F₂ F₂ c :=
-  Classical.choose (existsUnique_exp_quotientEnvelopingMap_eq_exp_mul_exp ℚ (Fin 2) c X Y)
-
-/-- The universal BCH element exponentiates to the ordered product of generator exponentials. -/
-theorem exp_quotientEnvelopingMap_bchElement (c : ℕ) :
-    IsNilpotent.exp (quotientEnvelopingMap ℚ (Fin 2) c (bchElement c)) =
-      IsNilpotent.exp (Ideal.Quotient.mk (J₂ ^ (c + 1))
-        (_root_.UniversalEnvelopingAlgebra.ι ℚ X)) *
-      IsNilpotent.exp (Ideal.Quotient.mk (J₂ ^ (c + 1))
-        (_root_.UniversalEnvelopingAlgebra.ι ℚ Y)) :=
-  (Classical.choose_spec
-    (existsUnique_exp_quotientEnvelopingMap_eq_exp_mul_exp ℚ (Fin 2) c X Y)).1
-
-/-- The canonical image of the universal BCH element is the finite logarithm of the product. -/
-theorem quotientEnvelopingMap_bchElement (c : ℕ) :
-    quotientEnvelopingMap ℚ (Fin 2) c (bchElement c) =
-      IsNilpotent.log (IsNilpotent.exp (Ideal.Quotient.mk (J₂ ^ (c + 1))
-        (_root_.UniversalEnvelopingAlgebra.ι ℚ X)) *
-      IsNilpotent.exp (Ideal.Quotient.mk (J₂ ^ (c + 1))
-        (_root_.UniversalEnvelopingAlgebra.ι ℚ Y))) := by
-  rw [← exp_quotientEnvelopingMap_bchElement,
-    IsNilpotent.log_exp (isNilpotent_quotientEnvelopingMap ℚ (Fin 2) c (bchElement c))]
-
-/-- The exponential identity uniquely characterizes the universal finite BCH element. -/
-theorem bchElement_unique (c : ℕ)
-    (z : F₂ ⧸ LieModule.lowerCentralSeries ℚ F₂ F₂ c)
-    (hz : IsNilpotent.exp (quotientEnvelopingMap ℚ (Fin 2) c z) =
-      IsNilpotent.exp (Ideal.Quotient.mk (J₂ ^ (c + 1))
-        (_root_.UniversalEnvelopingAlgebra.ι ℚ X)) *
-      IsNilpotent.exp (Ideal.Quotient.mk (J₂ ^ (c + 1))
-        (_root_.UniversalEnvelopingAlgebra.ι ℚ Y))) : z = bchElement c :=
-  (Classical.choose_spec
-    (existsUnique_exp_quotientEnvelopingMap_eq_exp_mul_exp ℚ (Fin 2) c X Y)).2 z hz
-
-/-- Projecting the universal BCH element to any smaller nilpotency bound gives that bound's
-universal BCH element. -/
-@[simp]
-theorem factor_bchElement {c d : ℕ} (h : c ≤ d) :
-    LieIdeal.factor (LieModule.antitone_lowerCentralSeries ℚ F₂ F₂ h)
-      (bchElement d) = bchElement c := by
-  apply bchElement_unique
-  rw [quotientEnvelopingMap_factor ℚ (Fin 2) h]
-  let π : U₂ ⧸ J₂ ^ (d + 1) →+* U₂ ⧸ J₂ ^ (c + 1) :=
-    Ideal.Quotient.factor (Ideal.pow_le_pow_right (Nat.add_le_add_right h 1))
-  have hnil (z : F₂) :
-      IsNilpotent (Ideal.Quotient.mk (J₂ ^ (d + 1))
-        (_root_.UniversalEnvelopingAlgebra.ι ℚ z)) := by
-    simpa only [quotientEnvelopingMap_mk] using
-      isNilpotent_quotientEnvelopingMap ℚ (Fin 2) d (LieSubmodule.Quotient.mk z)
-  simpa only [IsNilpotent.map_exp
-      (isNilpotent_quotientEnvelopingMap ℚ (Fin 2) d (bchElement d)),
-    map_mul, IsNilpotent.map_exp (hnil X), IsNilpotent.map_exp (hnil Y),
-    π, Ideal.Quotient.factor_mk] using
-    congrArg π (exp_quotientEnvelopingMap_bchElement d)
-
-/-- At nilpotency bound one, the universal BCH element is the sum of the generators. -/
-@[simp]
-theorem bchElement_one :
-    bchElement 1 = LieSubmodule.Quotient.mk (X + Y) := by
-  symm
-  apply bchElement_unique
-  rw [quotientEnvelopingMap_mk, map_add, map_add]
-  let q := Ideal.Quotient.mk (J₂ ^ 2)
-  have hmem (z : F₂) : _root_.UniversalEnvelopingAlgebra.ι ℚ z ∈ J₂ := by
-    simpa only [pow_one] using
-      TauCeti.UniversalEnvelopingAlgebra.pow_ι_mem_augmentation_toIdeal ℚ F₂ z
-        (by decide : 1 ≠ 0)
-  have hmul (u v : F₂) :
-      q (_root_.UniversalEnvelopingAlgebra.ι ℚ u) *
-        q (_root_.UniversalEnvelopingAlgebra.ι ℚ v) = 0 := by
-    rw [← map_mul, Ideal.Quotient.eq_zero_iff_mem]
-    simpa only [Submodule.pow_succ,
-      Submodule.pow_zero, Ideal.one_eq_top, Ideal.top_mul] using Ideal.mul_mem_mul (hmem u) (hmem v)
-  have hsquare (z : F₂) : (q (_root_.UniversalEnvelopingAlgebra.ι ℚ z)) ^ 2 = 0 := by
-    simpa only [pow_two] using hmul z z
-  have hcomm : Commute (q (_root_.UniversalEnvelopingAlgebra.ι ℚ X))
-      (q (_root_.UniversalEnvelopingAlgebra.ι ℚ Y)) :=
-    (hmul X Y).trans (hmul Y X).symm
-  exact IsNilpotent.exp_add_of_commute hcomm ⟨2, hsquare X⟩ ⟨2, hsquare Y⟩
-
-/-- Through degree three, the universal BCH element has the usual rational
-coefficients, with the first generator placed leftmost in the exponential product. -/
-@[simp]
-theorem bchElement_three :
-    bchElement 3 = LieSubmodule.Quotient.mk
-      (X + Y + (1 / 2 : ℚ) • ⁅X, Y⁆ +
-        (1 / 12 : ℚ) • (⁅X, ⁅X, Y⁆⁆ + ⁅Y, ⁅Y, X⁆⁆)) := by
-  apply quotientEnvelopingMap_injective ℚ (Fin 2) 3
-  rw [quotientEnvelopingMap_bchElement, quotientEnvelopingMap_mk]
-  let q := Ideal.Quotient.mk (J₂ ^ 4)
-  let I := Ideal.map q J₂
-  have hI : I ^ 4 = ⊥ := by
-    rw [← Ideal.map_pow_of_surjective J₂ q Ideal.Quotient.mk_surjective 4]
-    exact Ideal.map_quotient_self (J₂ ^ 4)
-  have hmem (z : F₂) : q (_root_.UniversalEnvelopingAlgebra.ι ℚ z) ∈ I :=
-    Ideal.mem_map_of_mem q (TauCeti.UniversalEnvelopingAlgebra.ι_mem_augmentation ℚ F₂ z)
-  have h := I.log_exp_mul_exp_of_pow_four_eq_bot hI (hmem X) (hmem Y)
-  simpa only [map_add, map_smul, map_rat_smul, LieHom.map_lie, Ring.lie_def,
-    map_sub, map_mul, q] using h
 
 end Mei.FreeLieAlgebra

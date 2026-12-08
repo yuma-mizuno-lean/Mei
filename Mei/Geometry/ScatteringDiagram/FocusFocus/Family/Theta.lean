@@ -32,6 +32,8 @@ Degenerations*, §§2.2–2.3 (arXiv:0808.2749v2), and Gross–Hacking–Siebert
 
 public noncomputable section
 
+open TauCeti (FiniteSemilinearFamily)
+
 open TauCeti (IsLocallyClosedPolyhedron IsRationalNormalPolyhedron IsRationalSemilinear)
 
 open Set AddMonoidAlgebra
@@ -573,7 +575,7 @@ open Classical in
 /-- Restricting endpoints does not replace or truncate incoming histories. -/
 theorem slabThetaFamily_restrict_weightedEvaluation {U : Set (ℝ × ℝ)}
     (hU : IsRationalSemilinear h U) (Q : ℝ × ℝ) :
-    ((slabThetaFamily t c n b h).restrict hU).weightedEvaluation
+    ((slabThetaFamily t c n b h).restrictTo hU).weightedEvaluation
       (slabThetaChartWeight t c n b) Q =
         if Q ∈ U then slabThetaEvaluation t c n b Q else 0 := by
   calc

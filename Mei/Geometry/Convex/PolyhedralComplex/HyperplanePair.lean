@@ -101,7 +101,7 @@ theorem isSubdivision_hyperplanePairComplex :
 theorem eq_ker_of_mem_hyperplaneComplex_walls {P : Set V}
     (hP : P ∈ (hyperplaneComplex f hf).walls) : P = {θ | f θ = 0} := by
   obtain ⟨-, hPZ⟩ := exists_subset_zeroLocus_of_mem_ofArrangement_walls _ _ hP
-  obtain ⟨σ, ⟨p, hp⟩, rfl⟩ := mem_ofArrangement_cells.mp
+  obtain ⟨σ, ⟨p, hp⟩, rfl⟩ := mem_cells_ofArrangement.mp
     ((hyperplaneComplex f hf).mem_cells_of_mem_walls hP)
   have hfp : f p = 0 := by simpa using hPZ (subset_closure hp)
   have hσ : σ () = 0 := by
@@ -226,7 +226,7 @@ nonzero values on it, since it contains points on both sides of `ker g`. -/
 theorem ker_notMem_hyperplanePairComplex_cells {θ₀ : V} (hf₀ : f θ₀ = 0) (hg₀ : g θ₀ ≠ 0) :
     {θ | f θ = 0} ∉ (hyperplanePairComplex f g hf hg).cells := by
   intro hcell
-  obtain ⟨σ, hσ, hZ⟩ := mem_ofArrangement_cells.mp hcell
+  obtain ⟨σ, hσ, hZ⟩ := mem_cells_ofArrangement.mp hcell
   have hmem (θ : V) (hθ : f θ = 0) : θ ∈ weakSignCell
       (fun j => (hyperplanePairRows f g j).toContinuousAffineMap) σ := by
     rw [← closure_signCell hσ, ← hZ]

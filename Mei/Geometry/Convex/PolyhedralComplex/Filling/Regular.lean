@@ -87,6 +87,6 @@ theorem segmentCrossingWord_mul_eq_of_regular_triangle
     fun u a p hp => Subgroup.mem_bot.mpr (hlocal u a p hp)
   rw [Subgroup.mem_bot] at hmem
   simp only [Quiver.Path.crossingWord_cons, Quiver.Hom.toPath, Quiver.Path.crossingWord_nil,
-    mul_one, C.segmentCrossingWord_reverse ν hν] at hmem
+    mul_one, C.segmentCrossingWord_reverse ν (fun P => (hν P).le)] at hmem
   exact (inv_mul_eq_one.mp (by simpa only [mul_assoc] using hmem)).symm
 end TauCeti.FinitePolyhedralComplex

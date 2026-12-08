@@ -27,9 +27,11 @@ equivalences preserving evaluation.
 
 public section
 
+open Mei
+
 open TauCeti (IsRationalSemilinear)
 
-namespace Mei
+namespace TauCeti
 
 variable {N N' N'' V W X : Type*} [AddCommGroup N] [AddCommGroup N'] [AddCommGroup N'']
   [NormedAddCommGroup V] [AddCommGroup W] [NormedAddCommGroup X]
@@ -289,9 +291,12 @@ example (a : ℝ) (ha : a ∈ Set.Ioo (0 : ℝ) 1) :
     intro w hw
     let e : F.fiber w ≃ Unit :=
       { toFun := fun _ => ()
-        invFun := fun _ => ⟨(), ⟨w, hw⟩, rfl⟩
+        invFun := fun _ =>
+          ⟨(), ⟨w, by simpa only [F, FiniteSemilinearFamily.single_domain] using hw⟩, by
+            simp only [F, FiniteSemilinearFamily.single_eval]⟩
         left_inv := by
           rintro ⟨⟨⟩, ⟨v, hv⟩, he⟩
+          simp only [F, FiniteSemilinearFamily.single_eval] at he
           cases he
           rfl
         right_inv := fun _ => rfl }
@@ -299,15 +304,16 @@ example (a : ℝ) (ha : a ∈ Set.Ioo (0 : ℝ) 1) :
   refine ⟨(F.sum F).pullback φ hφ,
     (FiniteSemilinearFamily.isFiniteBranch_sum_iff F F).mpr ⟨hF, hF⟩ |>.pullback φ hφ,
     fun x => ?_, ?_⟩
-  · have := hF.finite_fiber (φ x)
+  · have := hF.finite_sigmaFiber (φ x)
     rw [FiniteSemilinearFamily.nat_card_fiber_pullback,
       FiniteSemilinearFamily.nat_card_fiber_sum, hcard (φ x) ha]
   · ext p
     simp only [FiniteSemilinearFamily.mem_pullback_domain,
       FiniteSemilinearFamily.sum_domain_inl, FiniteSemilinearFamily.sum_eval_inl,
+      F, FiniteSemilinearFamily.single_domain, FiniteSemilinearFamily.single_eval,
       Set.mem_ofPred_eq]
     exact ⟨fun ⟨_, he⟩ => he, fun he => ⟨he ▸ ha, he⟩⟩
 
 end Checks
 
-end Mei
+end TauCeti

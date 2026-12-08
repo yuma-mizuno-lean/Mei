@@ -6,7 +6,7 @@ Authors: Codex
 module
 
 public import Mei.Geometry.Convex.PolyhedralCochain.Incidence
-public import Mei.Geometry.Convex.PolyhedralCochain.Pairing
+public import TauCeti.Geometry.Convex.PolyhedralCochain.Pairing.Basic
 public import Mei.Geometry.Convex.PolyhedralCochain.Basic
 
 /-!
@@ -24,7 +24,7 @@ requiring a Stokes identity or a coboundary on cochain classes.
 
 The geometric inputs are
 `FinitePolyhedralComplex.exists_positive_isolating_joint_triangle` and
-`OrientedCell.isTransverseToCarrier_of_isCompl`; the finite sum uses
+`OrientedCell.isWeaklyTransverse_of_isCompl`; the finite sum uses
 `PolyhedralCochain.coboundaryPresentation` and
 `OrientedCell.intersectionPairing`. No choice of a common orientation on all
 joint cells is required.
@@ -58,10 +58,10 @@ theorem isTransverse_of_isolating_simplex (σ : OrientedCell h k)
     (hf : Disjoint (convexHull ℝ (range s.points)) (intrinsicFrontier ℝ J))
     (ho : ∀ Q ∈ C.cellsOfCodimension k, Q ≠ J →
       Disjoint (convexHull ℝ (range s.points)) Q) :
-    σ.IsTransverseToCarrier s.points := by
+    σ.IsWeaklyTransverse s.points := by
   by_cases he : σ.carrier = J
-  · exact σ.isTransverseToCarrier_of_isCompl s (he ▸ hc) (he ▸ hf)
-  · exact σ.isTransverseToCarrier_of_disjoint (ho σ.carrier hσ he)
+  · exact σ.isWeaklyTransverse_of_isCompl (he ▸ hc) (he ▸ hf)
+  · exact σ.isWeaklyTransverse_of_disjoint (ho σ.carrier hσ he)
 
 end OrientedCell
 
@@ -79,7 +79,7 @@ theorem isTransverse_coboundaryPresentation (C : FinitePolyhedralComplex h)
     (hf : Disjoint (convexHull ℝ (range s.points)) (intrinsicFrontier ℝ J))
     (ho : ∀ Q ∈ C.cellsOfCodimension (k + 1), Q ≠ J →
       Disjoint (convexHull ℝ (range s.points)) Q) :
-    ∀ τ ∈ (coboundaryPresentation (R := R) f).support, τ.IsTransverseToCarrier s.points := by
+    ∀ τ ∈ (coboundaryPresentation (R := R) f).support, τ.IsWeaklyTransverse s.points := by
   intro τ hτ
   exact τ.isTransverse_of_isolating_simplex C
     (mem_cellsOfCodimension_of_mem_support_coboundaryPresentation (R := R) C f hfold hτ)

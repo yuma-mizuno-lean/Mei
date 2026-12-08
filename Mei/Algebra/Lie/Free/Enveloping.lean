@@ -41,43 +41,24 @@ local notation "J" => TauCeti.HopfIdeal.toIdeal (TauCeti.HopfIdeal.augmentation 
 local notation "𝓕" => TauCeti.UniversalEnvelopingAlgebra.degreeFiltration ℒ δ
   (fun n hn => False.elim (not_lt_of_ge (Int.natCast_nonneg n) hn))
 
-private noncomputable def quotientEnvelopingHom (c : ℕ) : F →ₗ⁅R⁆ U ⧸ J ^ (c + 1) :=
-  (Ideal.Quotient.mkₐ R (J ^ (c + 1))).toLieHom.comp (_root_.UniversalEnvelopingAlgebra.ι R)
-
-private theorem lowerCentralSeries_le_ker_quotientEnvelopingHom (c : ℕ) :
-    LieModule.lowerCentralSeries R F F c ≤ (quotientEnvelopingHom R S c).ker := by
-  intro x hx
-  rw [LieHom.mem_ker, quotientEnvelopingHom, LieHom.comp_apply, AlgHom.toLieHom_apply,
-    Ideal.Quotient.mkₐ_eq_mk, Ideal.Quotient.eq_zero_iff_mem]
-  exact TauCeti.UniversalEnvelopingAlgebra.ι_mem_augmentation_toIdeal_pow_of_mem_lowerCentralSeries
-    R F hx
-
 /-- The canonical map from a free nilpotent Lie quotient to the corresponding
 augmentation quotient of its enveloping algebra. Its construction needs no PBW hypothesis. -/
-noncomputable def quotientEnvelopingMap (c : ℕ) :
+noncomputable abbrev quotientEnvelopingMap (c : ℕ) :
     (F ⧸ LieModule.lowerCentralSeries R F F c) →ₗ⁅R⁆ U ⧸ J ^ (c + 1) :=
-  LieIdeal.liftQ (LieModule.lowerCentralSeries R F F c) (quotientEnvelopingHom R S c)
-    (lowerCentralSeries_le_ker_quotientEnvelopingHom R S c)
+  TauCeti.UniversalEnvelopingAlgebra.lowerCentralQuotientι R F c
 
 /-- The quotient map sends the class of `x` to the class of its canonical enveloping image. -/
 @[simp]
 theorem quotientEnvelopingMap_mk (c : ℕ) (x : F) :
     quotientEnvelopingMap R S c (LieSubmodule.Quotient.mk x) =
-      Ideal.Quotient.mk (J ^ (c + 1)) (_root_.UniversalEnvelopingAlgebra.ι R x) := by
-  rw [quotientEnvelopingMap, LieIdeal.liftQ_apply, quotientEnvelopingHom,
-    LieHom.comp_apply, AlgHom.toLieHom_apply, Ideal.Quotient.mkₐ_eq_mk]
+      Ideal.Quotient.mk (J ^ (c + 1)) (_root_.UniversalEnvelopingAlgebra.ι R x) :=
+  TauCeti.UniversalEnvelopingAlgebra.lowerCentralQuotientι_mk R F c x
 
 /-- Every element of the canonical Lie image in the finite augmentation quotient is nilpotent. -/
 theorem isNilpotent_quotientEnvelopingMap (c : ℕ)
     (z : F ⧸ LieModule.lowerCentralSeries R F F c) :
-    IsNilpotent (quotientEnvelopingMap R S c z) := by
-  obtain ⟨z, rfl⟩ := LieIdeal.surjective_mkQ (LieModule.lowerCentralSeries R F F c) z
-  rw [LieIdeal.mkQ_apply, quotientEnvelopingMap_mk]
-  refine ⟨c + 1, ?_⟩
-  rw [← map_pow, Ideal.Quotient.eq_zero_iff_mem]
-  apply Ideal.pow_mem_pow
-  simpa only [pow_one] using
-    TauCeti.UniversalEnvelopingAlgebra.pow_ι_mem_augmentation_toIdeal R F z (by decide : 1 ≠ 0)
+    IsNilpotent (quotientEnvelopingMap R S c z) :=
+  TauCeti.UniversalEnvelopingAlgebra.isNilpotent_lowerCentralQuotientι R F c z
 
 /-- The canonical enveloping maps commute with transitions to smaller nilpotency bounds. -/
 theorem quotientEnvelopingMap_factor {c d : ℕ} (h : c ≤ d)
@@ -85,24 +66,14 @@ theorem quotientEnvelopingMap_factor {c d : ℕ} (h : c ≤ d)
     quotientEnvelopingMap R S c
         (LieIdeal.factor (LieModule.antitone_lowerCentralSeries R F F h) z) =
       Ideal.Quotient.factor (Ideal.pow_le_pow_right (Nat.add_le_add_right h 1))
-        (quotientEnvelopingMap R S d z) := by
-  obtain ⟨z, rfl⟩ := LieIdeal.surjective_mkQ (LieModule.lowerCentralSeries R F F d) z
-  simp only [LieIdeal.mkQ_apply, LieIdeal.factor_apply, quotientEnvelopingMap_mk,
-    Ideal.Quotient.factor_mk]
-
-private theorem ker_quotientEnvelopingHom
-    (hι : Function.Injective (_root_.UniversalEnvelopingAlgebra.ι R : F → U)) (c : ℕ) :
-    (quotientEnvelopingHom R S c).ker = LieModule.lowerCentralSeries R F F c := by
-  ext x
-  rw [LieHom.mem_ker, quotientEnvelopingHom, LieHom.comp_apply, AlgHom.toLieHom_apply,
-    Ideal.Quotient.mkₐ_eq_mk, Ideal.Quotient.eq_zero_iff_mem]
-  exact (SetLike.ext_iff.mp (TauCeti.FreeLieAlgebra.comap_augmentation_pow_ι R S hι c)) x
+        (quotientEnvelopingMap R S d z) :=
+  TauCeti.UniversalEnvelopingAlgebra.lowerCentralQuotientι_factor R F h z
 
 /-- The free nilpotent Lie quotient embeds in the augmentation quotient whenever the
 underlying free Lie module is free. In particular this applies over every field. -/
 theorem quotientEnvelopingMap_injective [Module.Free R F] (c : ℕ) :
-    Function.Injective (quotientEnvelopingMap R S c) := by
-  rw [quotientEnvelopingMap, LieIdeal.liftQ_injective_iff]
-  exact (ker_quotientEnvelopingHom R S (TauCeti.UniversalEnvelopingAlgebra.ι_injective R F) c).le
+    Function.Injective (quotientEnvelopingMap R S c) :=
+  TauCeti.FreeLieAlgebra.lowerCentralQuotientι_injective R S
+    (TauCeti.UniversalEnvelopingAlgebra.ι_injective R F) c
 
 end Mei.FreeLieAlgebra

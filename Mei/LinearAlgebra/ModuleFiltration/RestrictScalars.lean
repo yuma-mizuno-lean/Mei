@@ -123,7 +123,7 @@ lemma comap_completedFiltration_completionRestrictScalarsEquiv (k : ℕ) :
     ext x
     simp only [completedFiltration_succ, Submodule.mem_comap,
       Submodule.restrictScalars_mem, LinearMap.mem_ker,
-      LinearEquiv.coe_coe, projection_completionRestrictScalarsEquiv,
+      LinearEquiv.coe_toLinearMap, projection_completionRestrictScalarsEquiv,
       LinearEquiv.map_eq_zero_iff]
 
 variable {X : Type*} [AddCommGroup X] [Module S X] [Module R X]
@@ -140,7 +140,7 @@ lemma completionRestrictScalarsEquiv_lift (f : ∀ k, X →ₗ[S] F.quotient k)
             intro k l h
             ext x
             simpa only [LinearMap.comp_apply, LinearMap.restrictScalars_apply,
-              LinearEquiv.coe_coe, restrictScalarsEquiv_symm_transition] using
+              LinearEquiv.coe_toLinearMap, restrictScalarsEquiv_symm_transition] using
               congrArg (Submodule.Quotient.restrictScalarsEquiv R
                 (F.submodule (k + 1))).symm (LinearMap.congr_fun (hf k l h) x))) =
       (F.lift f hf).restrictScalars R := by

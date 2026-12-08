@@ -43,7 +43,7 @@ theorem realCharacter_toIntLinearMap (h : IsIntegralLattice i) :
       h.isBaseChange.toDual.comp (addMonoidHomLequivInt ℤ).toLinearMap := by
   apply LinearMap.ext
   intro m
-  simp only [AddMonoidHom.coe_toIntLinearMap, LinearMap.comp_apply, LinearEquiv.coe_coe]
+  simp only [AddMonoidHom.coe_toIntLinearMap, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap]
   symm
   apply h.eq_realCharacter
   intro n

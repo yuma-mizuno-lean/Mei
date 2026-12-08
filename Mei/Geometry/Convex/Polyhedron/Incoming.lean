@@ -8,6 +8,7 @@ module
 public import Mei.Geometry.Convex.Polyhedron.Boundary
 public import Mei.Geometry.Convex.Polyhedron.Tangent
 public import Mei.LinearAlgebra.AffineSpace.Ray
+import Mathlib.Algebra.Module.LinearMap.DivisionRing
 
 /-!
 # Boundaries of eventual polyhedral source admission

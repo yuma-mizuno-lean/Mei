@@ -5,7 +5,7 @@ Authors: Codex
 -/
 module
 
-public import TauCeti.Geometry.ScatteringDiagram.Path.CrossingEvents
+public import TauCeti.Geometry.ScatteringDiagram.Path.Crossing.Events
 public import Mei.Geometry.Convex.Polyhedron.AdmissiblePath
 
 /-!

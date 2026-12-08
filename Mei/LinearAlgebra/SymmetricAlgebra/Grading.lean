@@ -27,9 +27,9 @@ variable {Γ : Type*} {R : Type} {M : Type*} [AddCommMonoid Γ]
 homogeneous factors in the symmetric algebra. -/
 theorem toSymmetricAlgebra_tprod_mem_homogeneousSubmodule
     {n : ℕ} (degree : Fin n → Γ) (x : Fin n → M) (hx : ∀ i, x i ∈ ℳ (degree i)) :
-    TauCeti.SymmetricPower.toSymmetricAlgebra R M n (⨂ₛ[R] i, x i) ∈
+    SymmetricPower.toSymmetricAlgebra R M n (⨂ₛ[R] i, x i) ∈
       TauCeti.SymmetricAlgebra.totalDegreeSubmodule ℳ (∑ i, degree i) := by
-  rw [TauCeti.SymmetricPower.toSymmetricAlgebra_tprod]
+  rw [SymmetricPower.toSymmetricAlgebra_tprod]
   exact SetLike.prod_mem_graded _ _ _ fun i _ =>
     TauCeti.SymmetricAlgebra.ι_mem_totalDegreeSubmodule ℳ (hx i)
 

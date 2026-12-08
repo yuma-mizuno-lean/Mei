@@ -62,7 +62,7 @@ def principalGraphGradedLieHom :
     · subst m
       have hx' : x ∈ ℒ n := by
         simpa only [principalGrading, LinearMap.toAddMonoidHom_coe, graphGrading_apply] using hx
-      simpa only [PositiveDegreeMap.id_apply, PositiveDegrees.graphMap_apply,
+      simpa only [PositiveDegreeMap.id_apply, PositiveDegrees.swappedGraphMap_apply,
         LinearMap.toAddMonoidHom_coe] using
         (D.principalGradedLieHom d).map_mem hx'
     · have hbot := graphGrading_eq_bot ℒ D.principalCharacter.toAddMonoidHom

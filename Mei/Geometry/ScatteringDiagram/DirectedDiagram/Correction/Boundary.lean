@@ -168,7 +168,7 @@ theorem exists_joint_sweep_correction_family {k : ℕ}
           f (D.loopObstruction hk (p J)) =
             (DirectSum.decompose (d.truncatedGrading ℒ (k + 1))
               (log (D.levelPathProduct (k + 1) (p J))) n : d.truncatedLie ℒ (k + 1)) := by
-        simp only [f, LinearMap.comp_apply, LinearEquiv.coe_coe,
+        simp only [f, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
           DirectSum.decomposeLinearEquiv_apply, ← DirectSum.apply_eq_component,
           Submodule.subtype_apply, D.coe_loopObstruction]
       have hm := congrArg (PolyhedralCochain.map f) hclosed

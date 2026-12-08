@@ -61,7 +61,7 @@ theorem comap_shiftedFiltration_positiveZeroShiftEquiv (k : ℕ) :
       ((F).toModuleFiltration R).submodule k := by
   classical
   ext x
-  simp only [Submodule.mem_comap, LinearEquiv.coe_coe, AlgFiltration.toSubmodule_apply,
+  simp only [Submodule.mem_comap, LinearEquiv.coe_toLinearMap, AlgFiltration.toSubmodule_apply,
     Submodule.restrictScalars_mem, mem_positiveFiltration_iff]
   rw [PositiveDegrees.mem_shiftedFiltration_iff]
   simp only [coe_positiveZeroShiftEquiv, sub_zero, ZeroMemClass.coe_eq_zero,
@@ -94,7 +94,7 @@ theorem comap_shiftedFiltration_positiveShiftEquiv (p : Γ) (k : ℕ) :
   have hx := Iff.of_eq (congrArg
     (fun S => positiveZeroShiftEquiv q β d.monoid x ∈ S) h)
   rw [← comap_shiftedFiltration_positiveZeroShiftEquiv q β d k]
-  simp only [Submodule.mem_comap, LinearEquiv.coe_coe] at hx ⊢
+  simp only [Submodule.mem_comap, LinearEquiv.coe_toLinearMap] at hx ⊢
   simp only [PositiveDegrees.mem_shiftedFiltration_iff,
     coe_shiftedMonomialEquiv, coe_positiveZeroShiftEquiv, add_zero] at hx
   simpa only [PositiveDegrees.mem_shiftedFiltration_iff,

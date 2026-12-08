@@ -26,7 +26,7 @@ open TauCeti (IsLocallyClosedPolyhedron)
 
 open Set
 
-namespace Mei.FiniteSemilinearFamily.Examples
+namespace TauCeti.FiniteSemilinearFamily.Examples
 
 variable (h : TauCeti.Toric.IsIntegralLattice (Int.castAddHom ℝ))
 
@@ -90,8 +90,8 @@ theorem foldFamily_domain (c : Unit) : (foldFamily h).domain c = univ := by
 
 @[simp]
 theorem foldFamily_eval (c : Unit) (x : (foldFamily h).domain c) :
-    (foldFamily h).eval c x = |x.val| := by
-  simp [foldFamily]
+    (foldFamily h).eval c x = |x.val| :=
+  single_eval (isRationalPiecewiseAffine_abs h) c x
 
 /-- Multiplication by `σ` maps the level set of the sign function at `σ` bijectively onto the
 level set at `σ * σ`. -/
@@ -169,4 +169,4 @@ theorem nat_card_fiber_foldFamily_of_neg {w : ℝ} (hw : w < 0) :
   simp only [foldStratification_stratum]
   decide
 
-end Mei.FiniteSemilinearFamily.Examples
+end TauCeti.FiniteSemilinearFamily.Examples

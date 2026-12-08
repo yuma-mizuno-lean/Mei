@@ -24,7 +24,7 @@ the actual fibers. Consequently fiber cardinalities and sums of chart-constant w
 are locally constant on the generic locus.
 
 This combines `BranchStratification.exists_fiberEquiv_of_mem_target` with
-`IsRationalSemilinear.exists_membershipArrangement`; no topology on the fibers or
+`Mei.IsRationalSemilinear.exists_membershipArrangement`; no topology on the fibers or
 continuity of the chosen bijections is asserted.
 -/
 
@@ -36,7 +36,7 @@ open TauCeti (IsRationalSemilinear)
 
 open Set Filter Topology
 
-namespace Mei.FiniteSemilinearFamily
+namespace TauCeti.FiniteSemilinearFamily
 
 variable {N V N' W : Type*} [AddCommGroup N] [NormedAddCommGroup V] [NormedSpace ℝ V]
   [AddCommGroup N'] [NormedAddCommGroup W] [NormedSpace ℝ W]
@@ -55,7 +55,7 @@ theorem exists_fiberEquivArrangement {κ μ : Type*} [Finite κ]
       (∀ b, frontier (S.target b) ⊆ {w | ¬ E.IsGeneric w}) ∧
         ∀ w, E.IsGeneric w → ∀ᶠ w' in 𝓝 w,
           ∃ e : F.fiber w ≃ F.fiber w', ∀ x, (e x).1 = x.1 := by
-  obtain ⟨E, hfrontier, hstable⟩ := IsRationalSemilinear.exists_membershipArrangement
+  obtain ⟨E, hfrontier, hstable⟩ := Mei.IsRationalSemilinear.exists_membershipArrangement
     (fun b => (S.isLocallyClosedPolyhedron_target b).isRationalSemilinear)
   refine ⟨E, hfrontier, fun w hw => ?_⟩
   obtain ⟨b, hb⟩ := mem_iUnion.mp (S.iUnion_target ▸ mem_univ w)
@@ -106,4 +106,4 @@ theorem exists_isLocallyConstant_finsum_fiber (hF : F.IsFiniteBranch) :
 
 end IsFiniteBranch
 
-end Mei.FiniteSemilinearFamily
+end TauCeti.FiniteSemilinearFamily

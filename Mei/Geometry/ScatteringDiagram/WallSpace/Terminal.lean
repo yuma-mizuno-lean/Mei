@@ -108,7 +108,8 @@ theorem existsUnique_shiftedBCH_terminalGraphLift_mem_addSubmonoid
       simpa only [GradedCorrespondence.graph_left, LinearMap.comp_apply, LinearMap.id_apply]
         using LinearMap.congr_fun hl.1 x
     have hright : θ (l x) = GradedCorrespondence.terminalGraphRight 𝓝 θ weight (α x) := by
-      simpa only [GradedCorrespondence.graph_right, LinearMap.comp_apply, LinearEquiv.coe_coe]
+      simpa only [GradedCorrespondence.graph_right, LinearMap.comp_apply,
+        LinearEquiv.coe_toLinearMap]
         using LinearMap.congr_fun hl.2 x
     constructor
     · rw [hleft]

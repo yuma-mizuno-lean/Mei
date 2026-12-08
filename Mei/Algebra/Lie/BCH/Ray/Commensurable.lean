@@ -62,7 +62,7 @@ positive multiples of `n` commute with completed labels supported on the positiv
 of `n'`. -/
 theorem commute_of_logComponent_eq_zero_of_nsmul_eq_nsmul [Module.Free ℤ N]
     [IsAbelianRays d ℒ] {n n' : N} (hn : n ∈ d.monoid) (hn0 : n ≠ 0) (hn' : n' ∈ d.monoid)
-    {p q : ℕ} (hp : p ≠ 0) (hq : q ≠ 0) (h : p • n' = q • n) {g g' : d.completedBCHGroup ℒ}
+    {p q : ℕ} (_hp : p ≠ 0) (hq : q ≠ 0) (h : p • n' = q • n) {g g' : d.completedBCHGroup ℒ}
     (hg : ∀ m, (∀ j : ℕ, (j + 1) • n ≠ m) → d.logComponent ℒ g m = 0)
     (hg' : ∀ m, (∀ j : ℕ, (j + 1) • n' ≠ m) → d.logComponent ℒ g' m = 0) :
     Commute g g' := by
@@ -70,7 +70,9 @@ theorem commute_of_logComponent_eq_zero_of_nsmul_eq_nsmul [Module.Free ℤ N]
   exact d.commute_of_mem_completedRaySubgroup ℒ
     (d.mem_completedRaySubgroup_of_logComponent_eq_zero ℒ hw hg)
     (d.mem_completedRaySubgroup_of_logComponent_eq_zero ℒ
-      (SupportedRay.mem_rayDegrees_of_nsmul_eq_nsmul hw hn' hp hq h) hg')
+      (by
+        let : HasUniqueDiv N := .of_isTorsionFree ℤ N
+        exact SupportedRay.mem_rayDegrees_of_nsmul_eq_nsmul hw hn' (Nat.pos_of_ne_zero hq) h) hg')
 
 /-- With abelian rays over a free degree lattice, for `m ≠ 0` and nonzero `p`, `q` with `p • m`
 and `q • m` allowed, completed labels supported on the positive multiples of `p • m` commute with

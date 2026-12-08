@@ -89,7 +89,7 @@ theorem exists_radii_coboundary_eq_sum_mk_iff_edge_pairings
     refine ⟨q J, ?_, intrinsicInterior_subset (hq J)⟩
     rw [(s J).convexHull_eq_closedInterior]
     exact (s J).interior_subset_closedInterior (hqs J)
-  have ht (J) : (τ J).IsTransverseToCarrier (s J).points :=
+  have ht (J) : (τ J).IsWeaklyTransverse (s J).points :=
     (τ J).isTransverse_of_isolating_simplex C (hτ J ▸ J.property) (s J) (hc J)
       ((hfront J).mono_left (hsmall J))
       (fun P hP hne =>

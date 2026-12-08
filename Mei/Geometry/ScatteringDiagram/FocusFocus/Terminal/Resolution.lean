@@ -34,6 +34,8 @@ class*, §3 (arXiv:1601.07081v4).
 
 public noncomputable section
 
+open TauCeti (FiniteSemilinearFamily)
+
 open Set AddMonoidAlgebra Mei.NodeAlgebra _root_.LaurentPolynomial
 open scoped Mei.NodeAlgebra
 

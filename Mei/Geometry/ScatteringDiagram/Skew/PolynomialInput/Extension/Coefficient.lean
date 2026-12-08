@@ -81,7 +81,7 @@ private theorem principalBLMExtensionLift_letter_mem (α : E) :
     B.principalBLMExtensionLift ℓ (PositiveDegrees.letter m α) ∈
       (e).monoid := by
   rw [principalBLMExtensionLift_letter, ← map_nsmul, principalEmbedding_apply,
-    PositiveDegrees.mem_graph_monoid]
+    PositiveDegrees.mem_swappedGraph_monoid]
   refine ⟨nsmul_mem ?_ _, rfl⟩
   simp [Basis.mem_positiveDegrees_monoid, Finsupp.single_apply, ite_nonneg]
 
@@ -91,7 +91,7 @@ theorem degree_principalBLMExtensionLift_letter (α : E) :
     (e).degree (B.principalBLMExtensionLift ℓ
       (PositiveDegrees.letter m α)) = (α.2 : ℕ) + 1 := by
   rw [principalBLMExtensionLift_letter, map_nsmul]
-  rw [principalEmbedding_apply, PositiveDegrees.graph_degree,
+  rw [principalEmbedding_apply, PositiveDegrees.swappedGraph_degree,
     Basis.positiveDegrees_degree, Basis.repr_self]
   simp only [Finsupp.single_apply, Fintype.sum_ite_eq, nsmul_eq_mul, mul_one,
     Nat.cast_add, Nat.cast_one]

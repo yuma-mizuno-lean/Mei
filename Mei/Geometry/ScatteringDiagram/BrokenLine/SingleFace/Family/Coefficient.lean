@@ -75,12 +75,12 @@ open Classical in
 /-- The complete semilinear families agree after the proved change of output
 labels. Their domains retain source admission and singular avoidance. -/
 theorem singleFaceTransferFamily_reindex : (G).reindex E = F := by
-  apply Mei.FiniteSemilinearFamily.ext
+  apply TauCeti.FiniteSemilinearFamily.ext
   · intro q
-    simp only [Mei.FiniteSemilinearFamily.reindex_domain, singleFaceTransferFamily_domain,
+    simp only [TauCeti.FiniteSemilinearFamily.reindex_domain, singleFaceTransferFamily_domain,
       singleFaceTransferLabelEquivOfInjective_degree, hv]
   · intro q Q hG hF
-    simp only [Mei.FiniteSemilinearFamily.reindex_eval, singleFaceTransferFamily_eval]
+    simp only [TauCeti.FiniteSemilinearFamily.reindex_eval, singleFaceTransferFamily_eval]
 
 open Classical in
 /-- One closed polyhedral subdivision simultaneously presents both embedded
@@ -102,7 +102,7 @@ theorem exists_singleFaceTransferFamily_commonClosedCharts :
   obtain ⟨η, hη, A, hA, hdisj, hcover, _⟩ :=
     C.exists_singleFaceTransferFamily_closedCharts p a h w₀ v ν b Z hν hZ hsemi
   have hD (q : labels) : (G).domain (E q) = (F).domain q := by
-    simpa only [Mei.FiniteSemilinearFamily.reindex_domain] using
+    simpa only [TauCeti.FiniteSemilinearFamily.reindex_domain] using
       congrArg (fun H => H.domain q)
         (f.singleFaceTransferFamily_reindex p a hτ hinj h w₀ v w hv ν b Z hν hZ hsemi)
   refine ⟨η, hη, A, ?_, hdisj, ?_, ?_⟩

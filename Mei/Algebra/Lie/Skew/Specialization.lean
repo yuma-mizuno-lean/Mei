@@ -343,6 +343,6 @@ theorem coefficientCompletedMap_rayExp_eulerDerivInv_logOf (f : PowerSeries R)
         (algebraMap ℚ S c) • PowerSeries.map φ.toRingHom a := by
     ext j
     simp
-  rw [hs, PowerSeries.map_eulerDerivInv, PowerSeries.map_logOf φ.toRingHom f hf]
+  rw [hs, PowerSeries.map_eulerDerivInv, PowerSeries.map_logOf φ.toRingHom hf]
 
 end Mei.SkewLieAlgebra

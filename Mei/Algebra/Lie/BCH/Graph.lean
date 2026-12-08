@@ -38,7 +38,7 @@ variable {N M R L : Type*} [AddCommMonoid N] [AddCommMonoid M]
 /-- Graph reindexing gives a canonical isomorphism of completed BCH groups.
 Both directions are induced by identity on the original Lie algebra. -/
 def graphBCHGroupEquiv :
-    d.completedBCHGroup ℒ ≃* (d.graph f).completedBCHGroup (graphGrading ℒ f) :=
+    d.completedBCHGroup ℒ ≃* (d.swappedGraph f).completedBCHGroup (graphGrading ℒ f) :=
   MonoidHom.toMulEquiv (graphGradedLieHom ℒ f d).completedMap
     (graphProjectionGradedLieHom ℒ f d).completedMap
     (by
@@ -56,7 +56,7 @@ theorem graphBCHGroupEquiv_apply (x : d.completedBCHGroup ℒ) :
 
 /-- The inverse comparison is the completed map of graph projection. -/
 theorem graphBCHGroupEquiv_symm_apply
-    (x : (d.graph f).completedBCHGroup (graphGrading ℒ f)) :
+    (x : (d.swappedGraph f).completedBCHGroup (graphGrading ℒ f)) :
     (d.graphBCHGroupEquiv ℒ f).symm x =
       (graphProjectionGradedLieHom ℒ f d).completedMap x := (rfl)
 
@@ -64,7 +64,7 @@ theorem graphBCHGroupEquiv_symm_apply
 @[simp]
 theorem graphBCHGroupEquiv_expToCompletion (x : L) :
     d.graphBCHGroupEquiv ℒ f (d.expToCompletion ℒ x) =
-      (d.graph f).expToCompletion (graphGrading ℒ f) x := by
+      (d.swappedGraph f).expToCompletion (graphGrading ℒ f) x := by
   rw [graphBCHGroupEquiv_apply, GradedLieHom.completedMap_expToCompletion,
     graphGradedLieHom_apply]
 
@@ -91,26 +91,26 @@ private theorem bchGroupMap_truncatedMap_comp_eq_id {M' : Type*} [AddCommMonoid 
 /-- At each cutoff, graph reindexing is an isomorphism of finite BCH groups. Both
 directions are induced by identity on the original Lie algebra. -/
 def graphTruncatedGroupEquiv (k : ℕ) :
-    d.truncatedGroup ℒ k ≃* (d.graph f).truncatedGroup (graphGrading ℒ f) k :=
+    d.truncatedGroup ℒ k ≃* (d.swappedGraph f).truncatedGroup (graphGrading ℒ f) k :=
   MonoidHom.toMulEquiv
-    ((graphGradedLieHom ℒ f d).truncatedMap k (d.graphMap_modulus f k).le).bchGroupMap
+    ((graphGradedLieHom ℒ f d).truncatedMap k (d.swappedGraphMap_modulus f k).le).bchGroupMap
     ((graphProjectionGradedLieHom ℒ f d).truncatedMap k
-      (d.graphProjection_modulus f k).le).bchGroupMap
+      (d.swappedGraphProjection_modulus f k).le).bchGroupMap
     (bchGroupMap_truncatedMap_comp_eq_id _ _ k _ _ (d.graphBCHGroupEquiv ℒ f).symm_apply_apply)
     (bchGroupMap_truncatedMap_comp_eq_id _ _ k _ _ (d.graphBCHGroupEquiv ℒ f).apply_symm_apply)
 
 /-- The forward finite comparison is the BCH map of truncated graph inclusion. -/
 theorem graphTruncatedGroupEquiv_apply (k : ℕ) (y : d.truncatedGroup ℒ k) :
     d.graphTruncatedGroupEquiv ℒ f k y =
-      ((graphGradedLieHom ℒ f d).truncatedMap k (d.graphMap_modulus f k).le).bchGroupMap y :=
+      ((graphGradedLieHom ℒ f d).truncatedMap k (d.swappedGraphMap_modulus f k).le).bchGroupMap y :=
   (rfl)
 
 /-- The inverse finite comparison is the BCH map of truncated graph projection. -/
 theorem graphTruncatedGroupEquiv_symm_apply (k : ℕ)
-    (y : (d.graph f).truncatedGroup (graphGrading ℒ f) k) :
+    (y : (d.swappedGraph f).truncatedGroup (graphGrading ℒ f) k) :
     (d.graphTruncatedGroupEquiv ℒ f k).symm y =
       ((graphProjectionGradedLieHom ℒ f d).truncatedMap k
-        (d.graphProjection_modulus f k).le).bchGroupMap y :=
+        (d.swappedGraphProjection_modulus f k).le).bchGroupMap y :=
   (rfl)
 
 /-- The completed graph comparison projects to the finite graph comparison at every cutoff. -/
@@ -118,16 +118,16 @@ theorem graphTruncatedGroupEquiv_symm_apply (k : ℕ)
 theorem projection_graphBCHGroupEquiv (k : ℕ) (x : d.completedBCHGroup ℒ) :
     TauCeti.CompletedGroup.projection k (d.graphBCHGroupEquiv ℒ f x) =
       d.graphTruncatedGroupEquiv ℒ f k (TauCeti.CompletedGroup.projection k x) :=
-  (graphGradedLieHom ℒ f d).projection_completedMap_of_le k (d.graphMap_modulus f k).le x
+  (graphGradedLieHom ℒ f d).projection_completedMap_of_le k (d.swappedGraphMap_modulus f k).le x
 
 /-- The inverse completed graph comparison projects to the inverse finite graph comparison
 at every cutoff. -/
 @[simp]
 theorem projection_graphBCHGroupEquiv_symm (k : ℕ)
-    (x : (d.graph f).completedBCHGroup (graphGrading ℒ f)) :
+    (x : (d.swappedGraph f).completedBCHGroup (graphGrading ℒ f)) :
     TauCeti.CompletedGroup.projection k ((d.graphBCHGroupEquiv ℒ f).symm x) =
       (d.graphTruncatedGroupEquiv ℒ f k).symm (TauCeti.CompletedGroup.projection k x) :=
   (graphProjectionGradedLieHom ℒ f d).projection_completedMap_of_le k
-    (d.graphProjection_modulus f k).le x
+    (d.swappedGraphProjection_modulus f k).le x
 
 end TauCeti.PositiveDegrees

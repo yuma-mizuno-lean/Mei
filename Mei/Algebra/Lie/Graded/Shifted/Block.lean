@@ -59,7 +59,7 @@ private theorem component_sub_one_inclusion_eq_zero (k : ℕ) (g : d.truncatedGr
   · obtain rfl : m = n := Subtype.ext (not_not.mp hmn)
     rw [LinearMap.sub_apply, one_apply_eq_self, map_sub, sub_eq_zero]
     trans (⟨x, x.property⟩ : ℳ (p + m.val))
-    · rw [LinearEquiv.coe_coe,
+    · rw [LinearEquiv.coe_toLinearMap,
         d.shiftedQuotientComponent_truncatedBCHAction_of_mem_same ℒ ℳ p
         (r := p + m.val) (add_val_sub_self_mem d p k m) k g
         (shiftedInclusion ℳ d.monoid p ⟨m.val, (d.mem_cutoff.mp m.property).1⟩ x)
@@ -172,7 +172,7 @@ theorem shiftedQuotientComponent_truncatedBCHCorrection_eq_sum_labelBlock
   intro m
   simp only [Submodule.mkQ_apply, ModuleFiltration.truncatedBCHCorrection_mk,
     labelBlock_apply, LinearMap.sub_apply, one_apply_eq_self, map_sub,
-    LinearEquiv.coe_coe]
+    LinearEquiv.coe_toLinearMap]
   -- The reindexing preserves ambient degrees; cutoff membership is proof-irrelevant.
   rfl
 
@@ -187,7 +187,7 @@ theorem labelBlock_truncation {k l : ℕ} (hkl : k ≤ l)
   apply LinearMap.ext
   intro x
   simp only [labelBlock_apply, LinearMap.sub_apply, one_apply_eq_self, map_sub,
-    LinearEquiv.coe_coe]
+    LinearEquiv.coe_toLinearMap]
   rw [← (A).transition_mk hkl, ← (A).transition_truncatedBCHAction d ℒ hkl,
     d.shiftedQuotientComponent_transition]
   rw [d.shiftedQuotientComponent_transition]

@@ -17,7 +17,7 @@ multiplicative. If both degree-zero terms are full, every term is a two-sided
 ideal, even for noncommutative coefficient algebras. These ideals can be used to
 form quotient towers and completed tensor products.
 
-The multiplication estimate uses `Submodule.map₂_tmul_mul_le` from Tau Ceti.
+The multiplication estimate uses `Submodule.map₂_mk_mul_map₂_mk` from Tau Ceti.
 The input is expressed as submodule families so it applies to ideal filtrations
 after restriction of scalars, without imposing flatness or choosing tensor
 representatives.
@@ -41,7 +41,7 @@ theorem tensorFiltration_mul_le
   rw [tensorFiltration_def F G n, tensorFiltration_def F G m]
   simp only [Submodule.iSup_mul, Submodule.mul_iSup, iSup_le_iff]
   intro c d hcd a b hab
-  exact (Submodule.map₂_tmul_mul_le (F a) (F c) (G b) (G d)).trans
+  exact (Submodule.map₂_mk_mul_map₂_mk (F a) (F c) (G b) (G d)).le.trans
     ((Submodule.map₂_le_map₂ (hF a c) (hG b d)).trans
       (map₂_le_tensorFiltration F G (n := n + m) (by omega)))
 

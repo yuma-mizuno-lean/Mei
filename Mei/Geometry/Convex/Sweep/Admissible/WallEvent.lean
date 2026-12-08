@@ -6,7 +6,7 @@ Authors: Codex
 module
 
 public import Mei.Geometry.Convex.Sweep.Admissible
-public import TauCeti.Geometry.ScatteringDiagram.Path.CrossingEvents
+public import TauCeti.Geometry.ScatteringDiagram.Path.Crossing.Events
 public import Mei.Geometry.Convex.Polyhedron.AdmissiblePath
 public import Mei.Geometry.Convex.Polyhedron.WallEvent.Basic
 public import Mei.Geometry.Convex.Polyhedron.SingularSupport

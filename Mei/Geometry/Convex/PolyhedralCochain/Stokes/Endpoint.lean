@@ -241,7 +241,7 @@ theorem exists_ball_sum_intersectionIndex_boundaryFacets_eq_sub_endpoints_of_reg
     exact Submodule.eq_top_of_finrank_eq (by simpa using σ.finrank_direction_add)
   have hmem : ∀ᶠ z in 𝓝 p, z ∈ σ.carrier ↔ p ∈ σ.carrier := by
     exact (continuous_id.subtype_mk (fun _ => by trivial)).continuousAt.eventually
-      (Mei.eventually_mem_iff_of_notMem_intrinsicFrontier htop
+      (TauCeti.eventually_mem_iff_of_notMem_intrinsicFrontier htop
         (x := ⟨p, by trivial⟩) hfront)
   have hclosed : IsClosed (intrinsicFrontier ℝ σ.carrier) :=
     isClosed_intrinsicFrontier (affineSpan ℝ σ.carrier).isClosed_of_finiteDimensional

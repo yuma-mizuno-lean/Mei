@@ -39,7 +39,7 @@ private def compatibleDirectLimitEquiv (g : G) :
     intro s t h
     apply LinearMap.ext
     intro x
-    simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, coefficientInclusion_eq]
+    simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, coefficientInclusion_eq]
     exact (hact _ _ (d.coefficientOrigin_sub_mem h) g x).symm)
 
 private theorem compatibleDirectLimitEquiv_apply (g : G) (s : Multiset d.monoid)

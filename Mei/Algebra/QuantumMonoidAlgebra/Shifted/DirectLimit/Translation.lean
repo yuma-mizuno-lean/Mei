@@ -47,7 +47,7 @@ theorem shiftedCompletionMul_originMonomial (p s : Γ)
     ((d.shiftedFiltration (grade q β) p).of (shiftedMonomial q β d.monoid p 0)) x
     (shiftedMonomial q β d.monoid p 0) y h0 hy
   have hright := projection_shiftedCompletedMonomialEquiv q β p s d k x
-  simp only [← hy, Submodule.mapQ_apply, LinearEquiv.coe_coe] at hright
+  simp only [← hy, Submodule.mapQ_apply, LinearEquiv.coe_toLinearMap] at hright
   have hfinite : shiftedMul (grade q β) d.monoid p s
       (shiftedMonomial q β d.monoid p 0) y = shiftedMonomialEquiv q β d.monoid p s y := by
     apply Subtype.ext

@@ -6,7 +6,7 @@ Authors: Claude Code, Codex
 module
 
 public import Mei.Geometry.Convex.PolyhedralCochain.Boundary
-public import Mei.Geometry.Convex.PolyhedralCochain.Pairing
+public import TauCeti.Geometry.Convex.PolyhedralCochain.Pairing.Basic
 public import Mei.Geometry.Convex.PolyhedralCochain.Basic
 public import Mei.LinearAlgebra.Alternating.EdgeFrame
 

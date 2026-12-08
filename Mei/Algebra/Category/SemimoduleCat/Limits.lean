@@ -67,7 +67,7 @@ noncomputable def sectionsCone : Cone F where
         apply SemimoduleCat.hom_ext
         ext x
         simpa only [SemimoduleCat.hom_comp, SemimoduleCat.hom_ofHom,
-          LinearMap.comp_apply, LinearEquiv.coe_coe, sectionsEval_apply] using
+          LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, sectionsEval_apply] using
           (mem_sectionsSubmodule.mp
             ((Shrink.linearEquiv R (sectionsSubmodule F) x).property) f).symm }
 
@@ -84,7 +84,7 @@ theorem sectionsCone_π_apply (j : J) (x : (sectionsCone F).pt) :
   -- Rewriting uses the public equations at default transparency to identify the
   -- bundled Shrink carrier with the domain of its linear equivalence.
   erw [sectionsCone_π_app, SemimoduleCat.ofHom_apply, LinearMap.comp_apply,
-    LinearEquiv.coe_coe, sectionsEval_apply]
+    LinearEquiv.coe_toLinearMap, sectionsEval_apply]
 
 /-- The cone-to-section lift transported into the small matching-family carrier. -/
 noncomputable def sectionsConeLift (c : Cone F) : c.pt ⟶ (sectionsCone F).pt :=
@@ -97,7 +97,7 @@ theorem sectionsConeLift_apply (c : Cone F) (x : c.pt) :
     Shrink.linearEquiv R (sectionsSubmodule F) (sectionsConeLift F c x) =
       sectionsLift F c x := by
   erw [sectionsConeLift, SemimoduleCat.ofHom_apply, LinearMap.comp_apply,
-    LinearEquiv.coe_coe, LinearEquiv.apply_symm_apply]
+    LinearEquiv.coe_toLinearMap, LinearEquiv.apply_symm_apply]
 
 /-- The matching-family cone satisfies the limit universal property. -/
 noncomputable def sectionsConeIsLimit : IsLimit (sectionsCone F) where

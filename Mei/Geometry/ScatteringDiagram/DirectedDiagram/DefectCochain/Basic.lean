@@ -11,6 +11,7 @@ public import Mei.Geometry.Convex.PolyhedralComplex.Incidence
 public import TauCeti.Geometry.Convex.PolyhedralCochain.Coorientation
 public import Mei.Geometry.Convex.PolyhedralCochain.Basic
 public import Mei.Algebra.Lie.BCH.CentralExtension
+import Mathlib.Algebra.Module.LinearMap.DivisionRing
 
 /-!
 # Central crossing-defect cochains

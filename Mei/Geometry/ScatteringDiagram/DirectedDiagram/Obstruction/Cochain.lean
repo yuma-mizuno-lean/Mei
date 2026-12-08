@@ -244,7 +244,7 @@ theorem exists_jointObstructionCochain (hk : D.LevelConsistent k)
       have hz' : DirectSum.decompose (d.truncatedGrading ℒ (k + 1))
           (log (D.levelPathProduct (k + 1) (γ J))) n = 0 := Subtype.ext hz
       simp only [LinearMap.comp_apply, Submodule.subtype_apply, coe_loopObstruction,
-        LinearEquiv.coe_coe]
+        LinearEquiv.coe_toLinearMap]
       rw [← DirectSum.apply_eq_component (R := R),
         DirectSum.decomposeLinearEquiv_apply, hz', map_zero]
       exact Submodule.zero_mem _

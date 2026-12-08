@@ -53,7 +53,16 @@ theorem coe_truncatedUpperSlabMap (z : upperSlabAlgebra τ k) :
     (truncatedUpperSlabMap φ hl z).val =
       (truncatedExponentChamberMap φ hl 1 z.val.1,
         truncatedExponentChamberMap φ hl 0 z.val.2) := by
-  simp [truncatedUpperSlabMap, ← truncatedExponentChamberMap_upper]
+  let w := (upperSlabEquiv K k).symm z
+  change ((upperSlabEquiv K' l) (truncatedSlabMap φ hl w)).val = _
+  rw [coe_upperSlabEquiv, truncatedSlabMap_fst, truncatedSlabMap_snd]
+  have hw : w.val = _ := coe_upperSlabEquiv_symm K k z
+  rw [hw]
+  refine Prod.ext ?_ rfl
+  change upperTruncatedExponentChamber K' l 1
+    (truncatedExponentChamberMap φ hl 1
+      ((upperTruncatedExponentChamber K k 1).symm z.val.1)) = _
+  rw [← truncatedExponentChamberMap_upper, AlgEquiv.apply_symm_apply]
 
 /-- Changing neither coefficients nor cutoff fixes every upper matching pair. -/
 @[simp]

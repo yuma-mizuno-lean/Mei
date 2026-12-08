@@ -120,7 +120,6 @@ variable {x y : WallComplement (fun P : C.walls => (P : Set V))}
 theorem orderedCrossings_pathImage (a : x ⟶ y) :
     (C.image e).orderedCrossings ((C.pathImage e).map a) =
       (C.orderedCrossings a).map (fun b => (C.wallImageEquiv e b.1, b.2)) := by
-  symm
   apply ((C.image e).orderedCrossings_eq_iff _ _).mpr
   refine ⟨List.pairwise_map.mpr (C.pairwise_orderedCrossings a), ?_⟩
   rintro ⟨Q, t⟩
@@ -141,7 +140,7 @@ theorem crossingLetter_pathImage
   have hv : e.toAffineEquiv.linear (y.val - x.val) = e y.val - e x.val :=
     e.toAffineEquiv.toAffineMap.linear_apply_vsub y.val x.val
   have hn := congrArg (fun f : V →ₗ[ℝ] ℝ => f (y.val - x.val)) (hν P)
-  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe] at hn
+  simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap] at hn
   simp only [crossingLetter_def, pathImage_obj_val, ← hv, hn]
   split <;> simp
 
@@ -262,7 +261,7 @@ theorem ker_imageNormal (ν : C.walls → V →ₗ[ℝ] ℝ)
     C.wallImageEquiv_coe]
   have hd : (affineSpan ℝ (e '' (P : Set V))).direction =
       ((affineSpan ℝ (P : Set V)).direction).map e.toAffineEquiv.linear.toLinearMap := by
-    simpa only [AffineEquiv.linear_toAffineMap, AffineEquiv.coe_coe] using
+    simpa only [AffineEquiv.linear_toAffineMap, AffineEquiv.coe_toAffineMap] using
       e.toAffineEquiv.toAffineMap.direction_affineSpan_image (P : Set V)
   rw [hd, Submodule.map_equiv_eq_comap_symm]
 
@@ -339,7 +338,7 @@ theorem segmentCrossingLetters_pathImage (a : x ⟶ y) :
     Function.comp_def]
   refine List.map_congr_left fun b _ => ?_
   have hn := congrArg (fun f : V →ₗ[ℝ] ℝ => f (y.val - x.val)) (hνν' b.1)
-  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe] at hn
+  simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap] at hn
   simp only [Prod.map_apply, id_eq, hdiff, hn]
 end TauCeti.FinitePolyhedralComplex
 namespace Quiver.Path

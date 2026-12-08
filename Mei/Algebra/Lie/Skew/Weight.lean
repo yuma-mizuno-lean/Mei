@@ -51,7 +51,7 @@ def weightMap : SkewLieAlgebra β hβ →ₗ[R] SkewLieAlgebra β hβ :=
 @[simp]
 theorem weightMap_single (n : Γ) (r : R) :
     weightMap β hβ χ (single β hβ n r) = single β hβ n (χ n * r) := by
-  rw [weightMap, LinearMap.comp_apply, LinearEquiv.coe_coe, toFinsupp_single,
+  rw [weightMap, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, toFinsupp_single,
     Finsupp.lsum_single, LinearMap.smul_apply, ← map_smul, smul_eq_mul]
 
 /-- The weight map multiplies each coefficient by its weight. -/

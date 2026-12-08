@@ -69,7 +69,7 @@ def shiftedBCHCorrespondenceHom {k l : ℕ} (h : k ≤ l)
     apply LinearMap.ext
     intro a
     simpa only [LinearMap.comp_apply, GradedCorrespondence.graph_right,
-      LinearEquiv.coe_coe] using
+      LinearEquiv.coe_toLinearMap] using
       (d.shiftedLieFiltration ℒ ℳ p).transition_truncatedBCHAction d ℒ h g a
   left_mem n a ha := d.transition_mem_shiftedQuotientGrading ℳ p h ha
   right_mem n a ha := d.transition_mem_shiftedQuotientGrading ℳ p h ha
@@ -82,7 +82,7 @@ def shiftedBCHCorrespondenceHom {k l : ℕ} (h : k ≤ l)
     apply ((d.shiftedLieFiltration ℒ ℳ p).truncatedBCHAction d ℒ k
       ((d.truncationMap ℒ h).bchGroupMap g)).injective
     simpa only [shiftedBCHCorrespondence, GradedCorrespondence.graph_liftRight,
-      LinearMap.comp_apply, LinearEquiv.coe_coe, Submodule.subtype_apply,
+      LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, Submodule.subtype_apply,
       LinearEquiv.apply_symm_apply] using
       ((d.shiftedLieFiltration ℒ ℳ p).transition_truncatedBCHAction d ℒ h g
         (((d.shiftedLieFiltration ℒ ℳ p).truncatedBCHAction d ℒ l g).symm a)).symm

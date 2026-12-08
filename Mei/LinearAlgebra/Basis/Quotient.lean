@@ -38,7 +38,7 @@ def quotientOfCoordinates : Basis s R (M ⧸ U) := by
       simp [f, Finsupp.lsubtypeDomain_apply, Finsupp.subtypeDomain_extendDomain]⟩
   have hker : U = LinearMap.ker f := by
     ext x
-    simp only [LinearMap.mem_ker, f, LinearMap.comp_apply, LinearEquiv.coe_coe,
+    simp only [LinearMap.mem_ker, f, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
       Finsupp.lsubtypeDomain_apply, Finsupp.subtypeDomain_eq_zero_iff']
     exact hU x
   exact Basis.ofRepr ((Submodule.quotEquivOfEq U _ hker).trans

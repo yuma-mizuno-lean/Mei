@@ -28,6 +28,8 @@ follow Gross–Siebert, *An Invitation to Toric Degenerations*, §2.3
 
 public noncomputable section
 
+open TauCeti (FiniteSemilinearFamily)
+
 open Set AddMonoidAlgebra
 
 namespace Mei.FocusFocus

@@ -34,14 +34,15 @@ private theorem equiv_symm_filtered (k : ℕ) :
     G.submodule (k + 1) ≤ (F.submodule (k + 1)).comap e.symm.toLinearMap := by
   intro y hy
   rw [← he]
-  simpa only [Submodule.mem_comap, LinearEquiv.coe_coe, LinearEquiv.apply_symm_apply] using hy
+  simpa only [Submodule.mem_comap, LinearEquiv.coe_toLinearMap,
+    LinearEquiv.apply_symm_apply] using hy
 
 /-- Exact preservation of filtration terms also holds for the inverse equivalence. -/
 theorem comap_submodule_equiv_symm (k : ℕ) :
     (F.submodule k).comap e.symm.toLinearMap = G.submodule k := by
   ext y
   rw [Submodule.mem_comap, ← he k]
-  simp only [Submodule.mem_comap, LinearEquiv.coe_coe, LinearEquiv.apply_symm_apply]
+  simp only [Submodule.mem_comap, LinearEquiv.coe_toLinearMap, LinearEquiv.apply_symm_apply]
 
 /-- A filtration-preserving linear equivalence extends to completed modules. -/
 def completionEquiv : F.completion ≃ₗ[R] G.completion where

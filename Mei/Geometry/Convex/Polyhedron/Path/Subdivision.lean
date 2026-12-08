@@ -7,7 +7,7 @@ module
 
 public import TauCeti.Geometry.ScatteringDiagram.Path.Subdivision
 public import Mei.Geometry.Convex.Polyhedron.AdmissiblePath
-public import TauCeti.Geometry.ScatteringDiagram.Path.CrossingEvents
+public import TauCeti.Geometry.ScatteringDiagram.Path.Crossing.Events
 import Mei.Combinatorics.Quiver.Path
 
 /-!

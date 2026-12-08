@@ -97,7 +97,7 @@ theorem restrictScalarsEquiv_truncatedExpLieAction (k : ℕ)
   have hc : (e.conjAlgEquiv R) D = E.restrictScalars R := by
     ext b
     obtain ⟨a, rfl⟩ := e.surjective b
-    simpa only [LinearEquiv.conjAlgEquiv_apply, LinearMap.comp_apply, LinearEquiv.coe_coe,
+    simpa only [LinearEquiv.conjAlgEquiv_apply, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
       LinearEquiv.symm_apply_apply, LinearMap.restrictScalars_apply, e, D, E] using
       F.restrictScalarsEquiv_truncatedLieAction d ℒ k x a
   have he := (IsNilpotent.map_exp
@@ -105,7 +105,7 @@ theorem restrictScalarsEquiv_truncatedExpLieAction (k : ℕ)
       (F.restrictScalars R).submodule (F.restrictScalars R).antitone
       (F.restrictScalars R).zero_eq_top k x⟩ (e.conjAlgEquiv R))
   rw [hc, ← Module.End.restrictScalars_exp E] at he
-  simpa only [LinearEquiv.conjAlgEquiv_apply, LinearMap.comp_apply, LinearEquiv.coe_coe,
+  simpa only [LinearEquiv.conjAlgEquiv_apply, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
     LinearEquiv.symm_apply_apply, LinearMap.restrictScalars_apply,
     truncatedExpLieAction_apply, e, D, E] using
     LinearMap.congr_fun he (e a)

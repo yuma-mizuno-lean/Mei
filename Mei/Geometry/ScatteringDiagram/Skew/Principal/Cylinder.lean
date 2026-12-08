@@ -155,12 +155,12 @@ def projectedAdaptedPolynomialInput :
         intro hz
         exact (B.unfrozenBasis.ne_zero k) ((D.projectedPrincipalNormal_eq_zero_iff _).mp
           (LinearMap.toAddMonoidHom_injective hz))) 0
-      ((B.unfrozenBasis.positiveDegreesRay k).graph D.principalCharacter.toAddMonoidHom)
+      ((B.unfrozenBasis.positiveDegreesRay k).swappedGraph D.principalCharacter.toAddMonoidHom)
       (by
         rw [AddMonoidHom.comp_apply, AddMonoidHom.id_apply, ← AddMonoidHom.comp_apply,
           D.projectedPrincipalNormal_comp_fst]
         apply Int.cast_injective (α := ℚ)
-        simp only [SupportedRay.graph_generator, Module.Basis.positiveDegreesRay_generator,
+        simp only [SupportedRay.swappedGraph_generator, Module.Basis.positiveDegreesRay_generator,
           LinearMap.toAddMonoidHom_coe]
         rw [← D.principalEmbedding_apply, D.cast_principalNormal_principalEmbedding]
         simp)
@@ -179,7 +179,7 @@ theorem projectedAdaptedPolynomialInput_normal (k : B.unfrozenIndex) :
 @[simp]
 theorem projectedAdaptedPolynomialInput_ray (k : B.unfrozenIndex) :
     ((B.projectedAdaptedPolynomialInput (V := V) ℓ a h).wall k).ray =
-      (B.unfrozenBasis.positiveDegreesRay k).graph D.principalCharacter.toAddMonoidHom := by
+      (B.unfrozenBasis.positiveDegreesRay k).swappedGraph D.principalCharacter.toAddMonoidHom := by
   simp [projectedAdaptedPolynomialInput]
 
 /-- The support is the full hyperplane of the projected principal normal. -/

@@ -211,7 +211,7 @@ theorem completedBCHAction_completedMap_rayExp_eulerDerivInv_logOf
       ((fQ ^ (s * D.principalNormal n p.val) : (F).completionˣ) : (F).completion) *
         (F).toCompletion (single p c) := by
   have hpos : D.principalEmbedding n ∈ (e).monoid := by
-    rw [principalEmbedding_apply, PositiveDegrees.mem_graph_monoid]
+    rw [principalEmbedding_apply, PositiveDegrees.mem_swappedGraph_monoid]
     exact ⟨hn, rfl⟩
   have htan : χ (D.principalEmbedding n) = 0 := by
     simp only [AddMonoidHom.comp_apply, Int.coe_castAddHom, LinearMap.toAddMonoidHom_coe,

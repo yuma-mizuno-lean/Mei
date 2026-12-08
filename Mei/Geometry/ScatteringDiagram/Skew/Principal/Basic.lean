@@ -6,7 +6,9 @@ Authors: Codex
 module
 
 public import Mei.Geometry.ScatteringDiagram.Skew.Basic
-public import Mei.Algebra.PositiveDegrees.Graph
+public import TauCeti.Algebra.PositiveDegrees.Ray.Graph
+public import Mei.Algebra.PositiveDegrees.Ray.Basic
+public import TauCeti.Algebra.PositiveDegrees.FinitelyGenerated
 public import Mathlib.LinearAlgebra.Dual.Lemmas
 
 /-!
@@ -103,7 +105,7 @@ theorem principalEmbedding_injective : Function.Injective D.principalEmbedding :
 its degree is read from the retained unfrozen exponent. -/
 abbrev principalPositiveDegrees (d : PositiveDegrees D.unfrozen) :
     PositiveDegrees (Module.Dual ℤ D.sublattice × D.unfrozen) :=
-  d.graph D.principalCharacter.toAddMonoidHom
+  d.swappedGraph D.principalCharacter.toAddMonoidHom
 
 variable [Module.Free ℤ N]
 

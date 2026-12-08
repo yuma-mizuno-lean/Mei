@@ -6,7 +6,7 @@ Authors: Codex
 module
 
 public import Mei.Geometry.Convex.Polyhedron.AdmissiblePath
-public import Mei.Geometry.Convex.Sweep.Exceptional
+public import TauCeti.Analysis.Convex.Sweep.Exceptional
 
 /-!
 # Admissible backward segments in prescribed directions
@@ -66,7 +66,8 @@ theorem exists_ray_admissibilityArrangement
       rintro B hB
       obtain ⟨j, _, rfl⟩ := Finset.mem_image.mp hB
       exact (affineSpan ℝ (W j)).ne_top_of_finrank_direction_add_one_eq (hdim j)⟩
-  refine ⟨A.union (ExceptionalArrangement.ofSweeps cells vectors hcells), ?_⟩
+  refine ⟨A.union (ExceptionalArrangement.ofSweeps (cells ×ˢ vectors)
+    (fun p hp => hcells p.1 (Finset.mem_product.mp hp).1)), ?_⟩
   intro Q hQ
   obtain ⟨hwall, hsweep⟩ := ExceptionalArrangement.isGeneric_union.mp hQ
   have hQspan (j : ι) : Q ∉ affineSpan ℝ (W j) :=
@@ -77,8 +78,8 @@ theorem exists_ray_admissibilityArrangement
   have hregular (t : ℝ) : Q + t • v ∉ singularSupport W := by
     intro ht
     obtain ⟨B, hB, htB⟩ := Set.mem_iUnion₂.mp (hcover ht)
-    exact (ExceptionalArrangement.isGeneric_ofSweeps_iff cells vectors hcells Q).mp hsweep
-      (B : Set V) (Finset.mem_image.mpr ⟨B, hB, rfl⟩) v hv t
+    exact ExceptionalArrangement.isGeneric_ofSweeps_iff.mp hsweep ((B : Set V), v)
+      (Finset.mem_product.mpr ⟨Finset.mem_image.mpr ⟨B, hB, rfl⟩, hv⟩) t
       (by rw [AffineSubspace.affineSpan_coe]; exact htB)
   have htrans (j : ι) {t : ℝ} (ht : Q + t • v ∈ W j) :
       v ∉ (affineSpan ℝ (W j)).direction := by

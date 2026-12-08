@@ -31,7 +31,7 @@ open TauCeti (IsLocallyClosedPolyhedron IsRationalNormalPolyhedron IsRationalSem
 
 open Set
 
-namespace Mei.FiniteSemilinearFamily
+namespace TauCeti.FiniteSemilinearFamily
 
 variable {N V ι : Type*} [AddCommGroup N] [NormedAddCommGroup V] [NormedSpace ℝ V]
   {i : N →+ V} {h : TauCeti.Toric.IsIntegralLattice i} [Finite ι]
@@ -82,4 +82,4 @@ theorem exists_ofDomains_polyhedralCharts :
     ofDomainsChartEquiv_apply_fst hD hdisj hcover,
     ofDomainsChartEquiv_apply_snd_fst hD hdisj hcover⟩
 
-end Mei.FiniteSemilinearFamily
+end TauCeti.FiniteSemilinearFamily

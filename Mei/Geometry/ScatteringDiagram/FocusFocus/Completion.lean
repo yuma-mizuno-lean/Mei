@@ -72,7 +72,7 @@ theorem mem_restrictedThetaCoefficients (f : (ℤ × ℤ) → PowerSeries K) :
       (Function.support fun i => Ideal.Quotient.mk (I ^ (k + 1))
         ((f i).truncTotal (k + 1))).Finite := by
   simp only [restrictedThetaCoefficients, Submodule.mem_comap,
-    ModuleFiltration.mem_restrictedFamilies, LinearEquiv.coe_coe,
+    ModuleFiltration.mem_restrictedFamilies, LinearEquiv.coe_toLinearMap,
     LinearEquiv.piCongrRight_apply]
   simp only [projection_principalModuleCompletionEquiv_symm, ne_eq,
     Submodule.Quotient.mk_eq_zero, AlgFiltration.toSubmodule_apply,

@@ -297,7 +297,7 @@ theorem crossingWord_eq_of_pencil (C : FinitePolyhedralComplex h)
     · exact segmentCrossingWord_eq_pencilPotential_of_le hU hℓ hwall hαβ hβ hL hLmem e hy hz hyz
     · have hrev := segmentCrossingWord_eq_pencilPotential_of_le hU hℓ hwall hαβ hβ hL hLmem
         (Quiver.reverse e) hz hy hzy
-      rw [C.segmentCrossingWord_reverse ν hν] at hrev
+      rw [C.segmentCrossingWord_reverse ν (fun P => (hν P).le)] at hrev
       rw [← inv_inv (C.segmentCrossingWord ν e), hrev, mul_inv_rev, inv_inv]
   have hpath {z : WallComplement (fun P : C.walls => (P : Set V))} (r : AdmissiblePLPath x z)
       (hr : ∀ w ∈ r.vertices, w.val ∈ U) :
