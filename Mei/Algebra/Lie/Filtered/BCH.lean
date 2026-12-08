@@ -57,7 +57,7 @@ local instance quotientRatModuleBCH (k : ℕ) : Module ℚ (F.quotient k) :=
 
 /-- The finite BCH representation on the coefficient quotient of the same order. -/
 noncomputable def truncatedBCHAction (k : ℕ) :
-    Mei.BCHGroup (d.truncatedLie ℒ k) →* (F.quotient k ≃ₗ[R] F.quotient k) :=
+    TauCeti.BCHGroup (d.truncatedLie ℒ k) →* (F.quotient k ≃ₗ[R] F.quotient k) :=
   (LinearMap.GeneralLinearGroup.generalLinearEquiv R (F.quotient k)).toMonoidHom.comp
     ((Units.map (F.truncatedEnvelopingAction d ℒ k).toMonoidHom).comp
       (truncatedBCHToUnits d ℒ k))
@@ -65,7 +65,7 @@ noncomputable def truncatedBCHAction (k : ℕ) :
 /-- Applying the truncated BCH action termwise to a finite word preserves its
 product as a linear endomorphism. -/
 theorem truncatedBCHAction_list_ofFn_prod_toLinearMap (k : ℕ) {n : ℕ}
-    (g : Fin n → Mei.BCHGroup (d.truncatedLie ℒ k)) :
+    (g : Fin n → TauCeti.BCHGroup (d.truncatedLie ℒ k)) :
     (List.ofFn (fun j => (F.truncatedBCHAction d ℒ k (g j)).toLinearMap)).prod =
       (F.truncatedBCHAction d ℒ k (List.ofFn g).prod).toLinearMap := by
   let act := (LinearEquiv.automorphismGroup.toLinearMapMonoidHom
@@ -76,17 +76,17 @@ theorem truncatedBCHAction_list_ofFn_prod_toLinearMap (k : ℕ) {n : ℕ}
     (map_list_prod act (List.ofFn g)).symm
 
 /-- The order-zero BCH group acts trivially on the coefficient quotient. -/
-theorem truncatedBCHAction_zero (g : Mei.BCHGroup (d.truncatedLie ℒ 0))
+theorem truncatedBCHAction_zero (g : TauCeti.BCHGroup (d.truncatedLie ℒ 0))
     (a : F.quotient 0) : F.truncatedBCHAction d ℒ 0 g a = a := by
   rw [Subsingleton.elim g 1, map_one, LinearEquiv.one_eq_refl, LinearEquiv.refl_apply]
 
 /-- The finite BCH representation is the exponential of the truncated Lie representation. -/
 @[simp]
-theorem truncatedBCHAction_apply (k : ℕ) (g : Mei.BCHGroup (d.truncatedLie ℒ k))
+theorem truncatedBCHAction_apply (k : ℕ) (g : TauCeti.BCHGroup (d.truncatedLie ℒ k))
     (a : F.quotient k) :
     F.truncatedBCHAction d ℒ k g a =
-      F.truncatedExpLieAction d ℒ k (Mei.BCHGroup.log g) a := by
-  have hn : IsNilpotent (truncatedLieToU d ℒ k (Mei.BCHGroup.log g)) :=
+      F.truncatedExpLieAction d ℒ k (TauCeti.BCHGroup.log g) a := by
+  have hn : IsNilpotent (truncatedLieToU d ℒ k (TauCeti.BCHGroup.log g)) :=
     ⟨k + 1, truncatedLieToU_pow_eq_zero d ℒ k _⟩
   simp only [truncatedBCHAction, MonoidHom.comp_apply, MulEquiv.coe_toMonoidHom,
     LinearMap.GeneralLinearGroup.coeFn_generalLinearEquiv, Units.coe_map,
@@ -94,11 +94,11 @@ theorem truncatedBCHAction_apply (k : ℕ) (g : Mei.BCHGroup (d.truncatedLie ℒ
   exact congrArg (fun f : Module.End R (F.quotient k) => f a)
     ((hn.map_exp (F.truncatedEnvelopingAction d ℒ k).toRingHom).trans
       (congrArg IsNilpotent.exp
-        (F.truncatedEnvelopingAction_truncatedLieToU d ℒ k (Mei.BCHGroup.log g))))
+        (F.truncatedEnvelopingAction_truncatedLieToU d ℒ k (TauCeti.BCHGroup.log g))))
 
 /-- The finite BCH representations commute with both group and coefficient truncation. -/
 theorem transition_truncatedBCHAction {k l : ℕ} (h : k ≤ l)
-    (g : Mei.BCHGroup (d.truncatedLie ℒ l)) (a : F.quotient l) :
+    (g : TauCeti.BCHGroup (d.truncatedLie ℒ l)) (a : F.quotient l) :
     F.transition h (F.truncatedBCHAction d ℒ l g a) =
       F.truncatedBCHAction d ℒ k ((d.truncationMap ℒ h).bchGroupMap g)
         (F.transition h a) := by
@@ -152,7 +152,7 @@ theorem completedBCHAction_injective [IsFiltrationDetected d ℒ F] :
   obtain ⟨m, rfl⟩ := (F.submodule (k + 1)).mkQ_surjective a
   have he := congrArg (fun e => F.projection k (e (F.of m))) hgh
   simpa only [projection_completedBCHAction, PositiveDegrees.projection_completedBCHExp,
-    truncatedBCHAction_apply, Mei.BCHGroup.log_exp, truncatedExpLieAction_apply,
+    truncatedBCHAction_apply, TauCeti.BCHGroup.log_exp, truncatedExpLieAction_apply,
     projection_of, Submodule.mkQ_apply] using he
 
 end Mei.ModuleFiltration
@@ -200,9 +200,9 @@ theorem truncatedExpLieAction_restrictScalarsEquiv (k : ℕ) (x : d.truncatedLie
 
 /-- The finite BCH group acts on each coefficient quotient by algebra automorphisms. -/
 noncomputable def truncatedBCHAction (k : ℕ) :
-    Mei.BCHGroup (d.truncatedLie ℒ k) →*
+    TauCeti.BCHGroup (d.truncatedLie ℒ k) →*
       ((A ⧸ F.ideal (k + 1)) ≃ₐ[R] (A ⧸ F.ideal (k + 1))) where
-  toFun g := F.truncatedExpLieAction d ℒ k (Mei.BCHGroup.log g)
+  toFun g := F.truncatedExpLieAction d ℒ k (TauCeti.BCHGroup.log g)
   map_one' := by
     apply AlgEquiv.ext
     intro a
@@ -220,25 +220,25 @@ noncomputable def truncatedBCHAction (k : ℕ) :
     simp only [AlgEquiv.mul_apply, e]
     exact (F.truncatedExpLieAction_restrictScalarsEquiv d ℒ k _ a).trans (he.trans
       ((F.truncatedExpLieAction_restrictScalarsEquiv d ℒ k _ _).symm.trans
-        (congrArg (F.truncatedExpLieAction d ℒ k (Mei.BCHGroup.log g))
+        (congrArg (F.truncatedExpLieAction d ℒ k (TauCeti.BCHGroup.log g))
           (F.truncatedExpLieAction_restrictScalarsEquiv d ℒ k _ a).symm)))
 
 /-- The finite algebra action is the already constructed truncated exponential. -/
 @[simp]
-theorem truncatedBCHAction_apply (k : ℕ) (g : Mei.BCHGroup (d.truncatedLie ℒ k))
+theorem truncatedBCHAction_apply (k : ℕ) (g : TauCeti.BCHGroup (d.truncatedLie ℒ k))
     (a : A ⧸ F.ideal (k + 1)) :
     F.truncatedBCHAction d ℒ k g a =
-      F.truncatedExpLieAction d ℒ k (Mei.BCHGroup.log g) a := (rfl)
+      F.truncatedExpLieAction d ℒ k (TauCeti.BCHGroup.log g) a := (rfl)
 
 /-- Coefficient truncation intertwines the finite BCH algebra actions. -/
 theorem factor_truncatedBCHAction {k l : ℕ} (h : k ≤ l)
-    (g : Mei.BCHGroup (d.truncatedLie ℒ l)) (a : A ⧸ F.ideal (l + 1)) :
+    (g : TauCeti.BCHGroup (d.truncatedLie ℒ l)) (a : A ⧸ F.ideal (l + 1)) :
     Ideal.Quotient.factor (F.antitone (Nat.add_le_add_right h 1))
         (F.truncatedBCHAction d ℒ l g a) =
       F.truncatedBCHAction d ℒ k ((d.truncationMap ℒ h).bchGroupMap g)
         (Ideal.Quotient.factor (F.antitone (Nat.add_le_add_right h 1)) a) := by
   rw [truncatedBCHAction_apply, truncatedBCHAction_apply, LieHom.log_bchGroupMap]
-  exact F.factor_truncatedExpLieAction d ℒ h (Mei.BCHGroup.log g) a
+  exact F.factor_truncatedExpLieAction d ℒ h (TauCeti.BCHGroup.log g) a
 
 /-- Integrate a filtration-raising derivation action to the completed BCH group. -/
 noncomputable def completedBCHAction :
@@ -251,7 +251,7 @@ noncomputable def completedBCHAction :
 theorem projection_completedBCHAction (g : d.completedBCHGroup ℒ)
     (a : F.completion) (k : ℕ) :
     F.projection k (F.completedBCHAction d ℒ g a) =
-      F.truncatedExpLieAction d ℒ k (Mei.BCHGroup.log (TauCeti.CompletedGroup.projection k g))
+      F.truncatedExpLieAction d ℒ k (TauCeti.BCHGroup.log (TauCeti.CompletedGroup.projection k g))
         (F.projection k a) := by
   exact F.projection_completedAlgebraAction _ _ g a k
 
@@ -259,7 +259,7 @@ theorem projection_completedBCHAction (g : d.completedBCHGroup ℒ)
 theorem completedBCHAction_unique
     (σ : d.completedBCHGroup ℒ →* (F.completion ≃ₐ[R] F.completion))
     (hσ : ∀ g a k, F.projection k (σ g a) =
-      F.truncatedExpLieAction d ℒ k (Mei.BCHGroup.log (TauCeti.CompletedGroup.projection k g))
+      F.truncatedExpLieAction d ℒ k (TauCeti.BCHGroup.log (TauCeti.CompletedGroup.projection k g))
         (F.projection k a)) : σ = F.completedBCHAction d ℒ :=
   F.completedAlgebraAction_unique _ _ σ hσ
 
@@ -300,7 +300,7 @@ theorem completedBCHAction_injective
     ← truncatedExpLieAction_restrictScalarsEquiv, ← truncatedExpLieAction_restrictScalarsEquiv,
     restrictScalarsEquiv_toModuleFiltration_mk]
   simpa only [projection_completedBCHAction, PositiveDegrees.projection_completedBCHExp,
-    Mei.BCHGroup.log_exp, projection_toCompletion] using he
+    TauCeti.BCHGroup.log_exp, projection_toCompletion] using he
 
 /-- On original Lie elements, the completed group action is the existing exponential action. -/
 @[simp]

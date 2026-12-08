@@ -46,7 +46,7 @@ open TauCeti (DirectedWallSpaces)
 
 noncomputable section
 
-open Set Mei Mei.Convex TauCeti.WallComplement Mei.BCHGroup
+open Set Mei Mei.Convex TauCeti.WallComplement TauCeti.BCHGroup
 
 namespace Mei.DirectedDiagram
 
@@ -91,7 +91,8 @@ theorem levelConsistent_succ_of_closed_residual
             ((cross Q).defect hk b t ht : d.truncatedLie ℒ (k + 1))) -
           ∑ j : D.active (k + 1), Finsupp.single (ω j)
             (if j.val ∈ s then 0 else
-              log (TauCeti.CompletedGroup.projection (k + 1) (D.wall j).label)))) = 0) :
+              log (L := d.truncatedLie ℒ (k + 1))
+                (TauCeti.CompletedGroup.projection (k + 1) (D.wall j).label)))) = 0) :
     D.LevelConsistent (k + 1) := by
   classical
   have := h.finiteDimensional
@@ -99,7 +100,7 @@ theorem levelConsistent_succ_of_closed_residual
   let A := ∑ Q, Finsupp.single (σ Q)
     ((cross Q).defect hk b t ht : d.truncatedLie ℒ (k + 1))
   let c := fun j : D.active (k + 1) => if j.val ∈ s then 0 else
-    log (TauCeti.CompletedGroup.projection (k + 1) (D.wall j).label)
+    log (L := d.truncatedLie ℒ (k + 1)) (TauCeti.CompletedGroup.projection (k + 1) (D.wall j).label)
   let B := ∑ j : D.active (k + 1), Finsupp.single (ω j) (c j)
   -- A primitive may introduce additional facets. Include all of them in the perturbation.
   obtain ⟨_, F, hF, _⟩ := PolyhedralCochain.exists_outgoing_primitive
@@ -216,7 +217,8 @@ theorem levelConsistent_succ_of_closed_residual
       exact he qD
     have hold : qE.addWeightOfEPs (fun u v => OrientedCell.intersectionPairing (R := R)
         ![u.val, v.val] A) =
-        log (E.levelPathProduct (k + 1) ((E.adaptedPathPrefunctor (k + 1)).mapPath qE)) := by
+        log (L := d.truncatedLie ℒ (k + 1))
+          (E.levelPathProduct (k + 1) ((E.adaptedPathPrefunctor (k + 1)).mapPath qE)) := by
       have hy : (FE.obj a).val ∉ ((E.adaptedComplex (k + 1)).codimensionGE 1).support := by
         rw [(E.adaptedComplex (k + 1)).support_codimensionAtLeast_one_eq_iUnion_walls
           (E.support_adaptedComplex (k + 1))]
@@ -256,14 +258,14 @@ theorem levelConsistent_succ_of_closed_residual
       have he := PolyhedralCochain.addWeightOfEPs_intersectionPairing_coboundaryPresentation_eq_sub
         (R := R) F (fun P hP τ hτ => ⟨.inr (.inr ⟨⟨P, hP⟩, ⟨τ, hτ⟩⟩), rfl⟩) q
       exact he.trans (sub_self _)
-    have hlog : log (D.levelPathProduct (k + 1) qD) = 0 := by
+    have hlog : log (L := d.truncatedLie ℒ (k + 1)) (D.levelPathProduct (k + 1) qD) = 0 := by
       simp only [map_sub] at hzero
       rw [Quiver.Path.addWeightOfEPs_sub, ← hA, ← hB, hold, hnew] at hzero
       rw [D.log_levelPathProduct_eq_crossingSum_add_restrict s hs qD, hprod]
       rw [sub_neg_eq_add] at hzero
       exact (add_comm _ _).trans hzero
     have hone : D.levelPathProduct (k + 1) qD = 1 := by
-      apply log_injective
+      apply log.injective
       rw [hlog, log_one]
     exact (hstable qD (by rwa [hv, hvD])).symm.trans hone
 

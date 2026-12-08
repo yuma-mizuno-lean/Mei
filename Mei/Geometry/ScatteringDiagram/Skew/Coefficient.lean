@@ -350,7 +350,7 @@ theorem projection_completedBCHAction_single_of_mem_degreeFiltration
     {g : d.completedBCHGroup 𝓛} {a : ℕ}
     (hg : g ∈ TauCeti.CompletedGroup.degreeFiltration (d.groupTower 𝓛) (a + 1)) {y : 𝔤}
     (hylog : (d.degreeIdeal 𝓛 (a + 1)).mkQ y =
-      Mei.BCHGroup.log (L := d.truncatedLie 𝓛 (a + 1))
+      TauCeti.BCHGroup.log (L := d.truncatedLie 𝓛 (a + 1))
         (TauCeti.CompletedGroup.projection (a + 1) g))
     (p : Qpr) :
     (Fpr).projection (a + 1) ((Fpr).completedBCHAction (R := R) e ℳ

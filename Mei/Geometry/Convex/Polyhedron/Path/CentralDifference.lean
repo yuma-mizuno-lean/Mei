@@ -50,7 +50,7 @@ open TauCeti (WallComplement AdmissiblePLPath)
 
 noncomputable section
 
-open Mei Mei.Convex TauCeti.WallComplement Mei.BCHGroup
+open Mei Mei.Convex TauCeti.WallComplement TauCeti.BCHGroup
 
 namespace Quiver.Path
 
@@ -66,7 +66,7 @@ variable {V ι R L L' : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [Finit
 the logarithmic label differences. Equality in the quotient is required only
 for wall indices actually crossed by the path. -/
 theorem log_wallPathProduct_mul_inv_eq_wallCrossingSum (p : AdmissiblePLPath x y)
-    (ν : ι → V →ₗ[ℝ] ℝ) (a b : ι → Mei.BCHGroup L)
+    (ν : ι → V →ₗ[ℝ] ℝ) (a b : ι → TauCeti.BCHGroup L)
     (ha : ∀ j k, affineSpan ℝ (W j) = affineSpan ℝ (W k) → Commute (a j) (a k))
     (hb : ∀ j k, affineSpan ℝ (W j) = affineSpan ℝ (W k) → Commute (b j) (b k))
     (f : L →ₗ⁅R⁆ L') (hc : f.ker ≤ LieAlgebra.center R L)
@@ -94,7 +94,7 @@ theorem map_log_wallPathProduct_mul_inv_eq_zero_of_notMem_recessionCone
     [FiniteDimensional ℝ V] {E : Type*} [AddCommGroup E]
     (hpoly : ∀ j, TauCeti.IsConvexPolyhedron (W j))
     (hdim : ∀ j, Module.finrank ℝ (affineSpan ℝ (W j)).direction + 1 = Module.finrank ℝ V)
-    (ν : ι → V →ₗ[ℝ] ℝ) (a b : ι → Mei.BCHGroup L)
+    (ν : ι → V →ₗ[ℝ] ℝ) (a b : ι → TauCeti.BCHGroup L)
     (ha : ∀ j k, affineSpan ℝ (W j) = affineSpan ℝ (W k) → Commute (a j) (a k))
     (hb : ∀ j k, affineSpan ℝ (W j) = affineSpan ℝ (W k) → Commute (b j) (b k))
     (f : L →ₗ⁅R⁆ L') (hc : f.ker ≤ LieAlgebra.center R L)
@@ -133,7 +133,7 @@ private theorem exists_eq_signedCrossingEvent_of_mem (ν : ι → V →ₗ[ℝ] 
 /-- The logarithm of a simultaneous signed crossing product is the signed sum of the
 individual logarithms, when labels of walls with equal affine spans have commuting
 logarithms. -/
-private theorem log_prod_signedCrossingEvent (ν : ι → V →ₗ[ℝ] ℝ) (a : ι → Mei.BCHGroup L)
+private theorem log_prod_signedCrossingEvent (ν : ι → V →ₗ[ℝ] ℝ) (a : ι → TauCeti.BCHGroup L)
     (ha : ∀ j k, affineSpan ℝ (W j) = affineSpan ℝ (W k) → ⁅log (a j), log (a k)⁆ = 0)
     {u v : WallComplement W} (e : u ⟶ v) (t : ℝ) :
     log (((signedCrossingEvent ν u v t).toList.map fun j => a j.1 ^ j.2).prod) =
@@ -152,7 +152,7 @@ private theorem log_prod_signedCrossingEvent (ν : ι → V →ₗ[ℝ] ℝ) (a 
   have hexp : (fun j : ι × ℤ => a j.1 ^ j.2) = fun j => exp (j.2 • log (a j.1)) := by
     funext j
     rw [exp_zsmul, exp_log]
-  have hcomm := hlie.imp fun _ _ hjk => commute_exp_of_lie_eq_zero _ _ hjk
+  have hcomm := hlie.imp fun _ _ hjk => commute_exp_of_lie_eq_zero hjk
   rw [hexp, ← (Finset.noncommProd_congr (Finset.toList_toFinset S).symm (fun _ _ => rfl)
     hcomm).trans (Finset.noncommProd_toFinset _ _ _ (Finset.nodup_toList S)),
     ← exp_sum_of_lie_eq_zero S _ hlie, log_exp]
@@ -164,7 +164,7 @@ sum of the differences of the individual logarithms. Unlike
 `Quiver.Path.log_wallPathProduct_mul_inv_eq_wallCrossingSum`, the labels need not agree
 wall by wall: only the combined labels of each simultaneous crossing are compared. -/
 theorem log_wallPathProduct_mul_inv_eq_wallCrossingSum_sub [FiniteDimensional ℝ V]
-    (hclosed : ∀ j, IsClosed (W j)) (ν : ι → V →ₗ[ℝ] ℝ) (a b : ι → Mei.BCHGroup L)
+    (hclosed : ∀ j, IsClosed (W j)) (ν : ι → V →ₗ[ℝ] ℝ) (a b : ι → TauCeti.BCHGroup L)
     (ha : ∀ j k, affineSpan ℝ (W j) = affineSpan ℝ (W k) → ⁅log (a j), log (a k)⁆ = 0)
     (hb : ∀ j k, affineSpan ℝ (W j) = affineSpan ℝ (W k) → ⁅log (b j), log (b k)⁆ = 0)
     (f : L →ₗ⁅R⁆ L') (hc : f.ker ≤ LieAlgebra.center R L)
@@ -187,7 +187,7 @@ theorem log_wallPathProduct_mul_inv_eq_wallCrossingSum_sub [FiniteDimensional �
     obtain ⟨u, v, e, t, ht, rfl⟩ :=
       exists_eq_signedCrossingEvent_of_mem ν p (List.mem_reverse.mp hS)
     obtain ⟨u', v', e', he'⟩ := exists_segmentCrossingEvents_eq_singleton hclosed ν e ht
-    have hprod (c : ι → Mei.BCHGroup L) (hc) :
+    have hprod (c : ι → TauCeti.BCHGroup L) (hc) :
         e'.toPath.wallPathProduct ν c hc =
           ((signedCrossingEvent ν u v t).toList.map fun j => c j.1 ^ j.2).prod := by
       rw [wallPathProduct_eq_prod_signedCrossingEvents, Quiver.Hom.toPath,

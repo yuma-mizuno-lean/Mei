@@ -73,13 +73,13 @@ theorem truncatedExpLieAction_apply (k : ℕ) (x : d.truncatedLie ℒ k)
 variable [LieAlgebra ℚ L] [IsScalarTower ℚ R L]
 
 /-- The finite inner BCH action is conjugation by the canonical enveloping unit. -/
-theorem truncatedBCHAction_apply (k : ℕ) (g : Mei.BCHGroup (d.truncatedLie ℒ k))
+theorem truncatedBCHAction_apply (k : ℕ) (g : TauCeti.BCHGroup (d.truncatedLie ℒ k))
     (a : U ⧸ (F).ideal (k + 1)) :
     (F).truncatedBCHAction d ℒ k g a =
       (truncatedBCHToUnits d ℒ k g : U ⧸ (F).ideal (k + 1)) * a *
         (truncatedBCHToUnits d ℒ k g⁻¹ : U ⧸ (F).ideal (k + 1)) := by
   simp only [TauCeti.AlgFiltration.truncatedBCHAction_apply,
-    truncatedExpLieAction_apply, coe_truncatedBCHToUnits, Mei.BCHGroup.log_inv, map_neg]
+    truncatedExpLieAction_apply, coe_truncatedBCHToUnits, TauCeti.BCHGroup.log_inv, map_neg]
 
 /-- The inner representation of every completed BCH label is conjugation by its
 canonical completed group-like unit. -/

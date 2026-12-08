@@ -52,8 +52,8 @@ theorem expToCompletion_logComponent_eq_of_ray_single
     · exact d.logComponent_eq_zero_of_notMem_rayDegrees ℒ hg hray
   apply TauCeti.CompletedGroup.ext
   intro k
-  apply Mei.BCHGroup.log_injective (L := d.truncatedLie ℒ k)
-  rw [projection_expToCompletion, Mei.BCHGroup.log_exp, log_projection_eq_mkQ_sum]
+  apply (TauCeti.BCHGroup.log (L := d.truncatedLie ℒ k)).injective
+  rw [projection_expToCompletion, TauCeti.BCHGroup.log_exp, log_projection_eq_mkQ_sum]
   by_cases hk : d.degree n ≤ k
   · congr 1
     exact (Finset.sum_eq_single_of_mem (f := fun n => (d.logComponent ℒ g n : L)) n
@@ -92,7 +92,7 @@ def completedRaySingleEquiv :
     intro k
     rw [map_mul, projection_expToCompletion, projection_expToCompletion,
       projection_expToCompletion, map_add]
-    apply Mei.BCHGroup.exp_add_of_lie_eq_zero
+    apply TauCeti.BCHGroup.exp_add_of_lie_eq_zero
     rw [← LieHom.map_lie]
     have hne : n + n ≠ n := by
       intro h

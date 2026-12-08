@@ -50,7 +50,7 @@ open TauCeti (DirectedWallSpaces)
 
 noncomputable section
 
-open Set Mei Mei.Convex Mei.BCHGroup
+open Set Mei Mei.Convex TauCeti.BCHGroup
 
 universe u v
 
@@ -98,9 +98,12 @@ theorem exists_joint_correction_potential
           ∃ z ∈ ℒ n, (E.wall a).label = d.expToCompletion ℒ z) ∧
         (∀ l : ℕ, a ∈ E.active l ↔ k + 1 ≤ l) ∧
         (c a : d.truncatedLie ℒ (k + 1)) =
-          log (TauCeti.CompletedGroup.projection (k + 1) (E.wall a).label) ∧
-        P.toLinearMap (log (TauCeti.CompletedGroup.projection (k + 1) (E.wall a).label)) =
-          log (TauCeti.CompletedGroup.projection (k + 1) (E.wall a).label)) ∧
+          log (L := d.truncatedLie ℒ (k + 1))
+            (TauCeti.CompletedGroup.projection (k + 1) (E.wall a).label) ∧
+        P.toLinearMap (log (L := d.truncatedLie ℒ (k + 1))
+          (TauCeti.CompletedGroup.projection (k + 1) (E.wall a).label)) =
+          log (L := d.truncatedLie ℒ (k + 1))
+            (TauCeti.CompletedGroup.projection (k + 1) (E.wall a).label)) ∧
       PolyhedralCochain.coboundary (PolyhedralCochain.ofFinsupp (R := R) f) =
         crossingDefectCochain σ hσ cross hk b t ht -
           ∑ a, PolyhedralCochain.mk (η a) (c a) := by
@@ -150,7 +153,8 @@ theorem exists_joint_correction_potential
     (π.kernelLogEquiv ⟨TauCeti.CompletedGroup.projection (k + 1) (E.wall a).label, hker a⟩)
   have hc (a : D.JointCorrectionIndex x p) :
       (c a : d.truncatedLie ℒ (k + 1)) =
-        log (TauCeti.CompletedGroup.projection (k + 1) (E.wall a).label) :=
+        log (L := d.truncatedLie ℒ (k + 1))
+          (TauCeti.CompletedGroup.projection (k + 1) (E.wall a).label) :=
     π.coe_kernelLogEquiv _
   let B := ∑ a, PolyhedralCochain.mk (R := R) (η a) (c a)
   -- Compare in the ambient Lie algebra, then use injectivity on cochains.

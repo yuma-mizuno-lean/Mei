@@ -42,7 +42,7 @@ that term. In degrees at most `a + 1`, its coefficients are the sums of those of
 
 The coefficients are `TauCeti.PositiveDegrees.filtrationCompletionComponent` of the exponential
 coordinate `TauCeti.PositiveDegrees.completedBCHExp`; the finite products are Mathlib's
-`Finset.noncommProd`, related to finite sums by `Mei.BCHGroup.exp_sum_of_lie_eq_zero`. The
+`Finset.noncommProd`, related to finite sums by `TauCeti.BCHGroup.exp_sum_of_lie_eq_zero`. The
 filtration statements use the commutator bound
 `TauCeti.PositiveDegrees.commutator_top_degreeFiltration_le`.
 -/
@@ -91,7 +91,7 @@ theorem homogeneousFactor_def (g : d.completedBCHGroup ℒ) (n : N) :
 @[simp]
 theorem projection_homogeneousFactor (g : d.completedBCHGroup ℒ) (n : N) (k : ℕ) :
     projection k (d.homogeneousFactor ℒ g n) =
-      Mei.BCHGroup.exp ((d.degreeIdeal ℒ k).mkQ (d.logComponent ℒ g n)) :=
+      TauCeti.BCHGroup.exp ((d.degreeIdeal ℒ k).mkQ (d.logComponent ℒ g n)) :=
   d.projection_expToCompletion ℒ k _
 
 /-- A homogeneous factor survives a cutoff exactly when its degree is retained
@@ -117,7 +117,7 @@ representative of the finite logarithm. -/
 theorem logComponent_eq_decompose (g : d.completedBCHGroup ℒ) {n : N} {k : ℕ}
     (hn : d.degree n ≤ k) {x : L}
     (hx : (d.degreeIdeal ℒ k).mkQ x =
-      Mei.BCHGroup.log (L := d.truncatedLie ℒ k) (projection k g)) :
+      TauCeti.BCHGroup.log (L := d.truncatedLie ℒ k) (projection k g)) :
     d.logComponent ℒ g n = DirectSum.decompose ℒ x n := by
   rw [logComponent, filtrationCompletionComponent_eq_quotientComponent d ℒ F _ n k hn,
     ← Mei.LieIdeal.completionProjection_apply, completionProjection_completedBCHExp_symm, ← hx,
@@ -130,19 +130,19 @@ theorem logComponent_eq_of_projection_eq {g g' : d.completedBCHGroup ℒ}
     (hg : projection k g = projection k g') :
     d.logComponent ℒ g n = d.logComponent ℒ g' n := by
   obtain ⟨x, hx⟩ := (d.degreeIdeal ℒ k).surjective_mkQ
-    (Mei.BCHGroup.log (L := d.truncatedLie ℒ k) (projection k g))
+    (TauCeti.BCHGroup.log (L := d.truncatedLie ℒ k) (projection k g))
   rw [d.logComponent_eq_decompose ℒ g hn hx,
-    d.logComponent_eq_decompose ℒ g' hn (hx.trans (congrArg Mei.BCHGroup.log hg))]
+    d.logComponent_eq_decompose ℒ g' hn (hx.trans (congrArg TauCeti.BCHGroup.log hg))]
 
 /-- A trivial finite projection has zero logarithmic coefficient in every
 retained degree. -/
 theorem logComponent_eq_zero_of_projection_eq_one {g : d.completedBCHGroup ℒ}
     {n : N} {k : ℕ} (hn : d.degree n ≤ k)
     (hg : projection k g = 1) : d.logComponent ℒ g n = 0 := by
-  have hl : Mei.BCHGroup.log (L := d.truncatedLie ℒ k)
+  have hl : TauCeti.BCHGroup.log (L := d.truncatedLie ℒ k)
       (projection k g) = 0 :=
-    (congrArg (Mei.BCHGroup.log (L := d.truncatedLie ℒ k)) hg).trans
-      (Mei.BCHGroup.log_one (L := d.truncatedLie ℒ k))
+    (congrArg (TauCeti.BCHGroup.log (L := d.truncatedLie ℒ k)) hg).trans
+      (TauCeti.BCHGroup.log_one (L := d.truncatedLie ℒ k))
   rw [d.logComponent_eq_decompose ℒ g hn (x := 0) ((map_zero _).trans hl.symm),
     DirectSum.decompose_zero]
   rfl
@@ -162,7 +162,7 @@ components of the original Lie element. -/
 theorem logComponent_expToCompletion (x : L) (n : N) :
     d.logComponent ℒ (d.expToCompletion ℒ x) n = DirectSum.decompose ℒ x n := by
   apply d.logComponent_eq_decompose ℒ _ (Int.self_le_toNat (d.degree n))
-  rw [projection_expToCompletion, Mei.BCHGroup.log_exp]
+  rw [projection_expToCompletion, TauCeti.BCHGroup.log_exp]
 
 /-- A homogeneous factor retains the original logarithmic coefficient in its degree. -/
 @[simp]
@@ -214,7 +214,7 @@ theorem projection_homogeneousFactor_of_lt (g : d.completedBCHGroup ℒ) {n : N}
   rw [projection_homogeneousFactor,
     (d.degreeIdeal ℒ k).mkQ_eq_zero.mpr (d.le_degreeIdeal ℒ hn (d.logComponent ℒ g
       n).property)]
-  exact Mei.BCHGroup.exp_zero
+  exact TauCeti.BCHGroup.exp_zero
 
 /-- A homogeneous factor projects trivially at order `k` unless its degree is retained
 there and its coefficient is nonzero. -/
@@ -246,7 +246,7 @@ theorem commute_homogeneousFactor {g : d.completedBCHGroup ℒ} {n m : N}
 /-- At order `k`, the finite logarithm is the class of the sum of the coefficients
 retained at that order. -/
 theorem log_projection_eq_mkQ_sum (g : d.completedBCHGroup ℒ) (k : ℕ) :
-    Mei.BCHGroup.log (L := d.truncatedLie ℒ k) (projection k g) =
+    TauCeti.BCHGroup.log (L := d.truncatedLie ℒ k) (projection k g) =
       (d.degreeIdeal ℒ k).mkQ
         (∑ n ∈ (d.finite_cutoff k).toFinset, (d.logComponent ℒ g n : L)) := by
   let e := d.filtrationCompletionEquivPi ℒ F (fun k => d.degreeIdeal_toSubmodule ℒ k)
@@ -264,11 +264,11 @@ theorem exists_logComponent_ne_zero_of_projection_ne_one {g : d.completedBCHGrou
     ∃ n, d.degree n ≤ k ∧ d.logComponent ℒ g n ≠ 0 := by
   by_contra! h0
   apply hg
-  rw [← Mei.BCHGroup.exp_log (L := d.truncatedLie ℒ k) (projection k g),
+  rw [← TauCeti.BCHGroup.exp_log (L := d.truncatedLie ℒ k) (projection k g),
     d.log_projection_eq_mkQ_sum ℒ g k, Finset.sum_eq_zero fun n hn => by
       rw [h0 n (d.mem_cutoff.mp ((d.finite_cutoff k).mem_toFinset.mp hn)).2,
         ZeroMemClass.coe_zero], map_zero]
-  exact Mei.BCHGroup.exp_zero
+  exact TauCeti.BCHGroup.exp_zero
 
 variable {ℒ} in
 /-- Completed labels commute when all their logarithmic coefficients do. -/
@@ -278,10 +278,10 @@ theorem commute_of_lie_logComponent_eq_zero {g g' : d.completedBCHGroup ℒ}
   apply TauCeti.CompletedGroup.ext
   intro k
   rw [map_mul, map_mul,
-    ← Mei.BCHGroup.exp_log (L := d.truncatedLie ℒ k) (projection k g),
-    ← Mei.BCHGroup.exp_log (L := d.truncatedLie ℒ k) (projection k g'),
+    ← TauCeti.BCHGroup.exp_log (L := d.truncatedLie ℒ k) (projection k g),
+    ← TauCeti.BCHGroup.exp_log (L := d.truncatedLie ℒ k) (projection k g'),
     log_projection_eq_mkQ_sum, log_projection_eq_mkQ_sum]
-  refine (Mei.BCHGroup.commute_exp_of_lie_eq_zero _ _ ?_).eq
+  refine (TauCeti.BCHGroup.commute_exp_of_lie_eq_zero ?_).eq
   rw [← LieHom.map_lie, sum_lie]
   simp only [lie_sum, h, Finset.sum_const_zero, map_zero]
 
@@ -302,9 +302,9 @@ theorem projection_eq_noncommProd_homogeneousFactor {g : d.completedBCHGroup ℒ
   have hcomm (t : Finset N) : (t : Set N).Pairwise fun a b => Commute (f a) (f b) :=
     fun n _ m _ _ => (d.commute_homogeneousFactor ℒ (hg n m)).map _
   have hc : projection k g = c.noncommProd f (hcomm c) := by
-    rw [← Mei.BCHGroup.exp_log (L := d.truncatedLie ℒ k) (projection k g),
+    rw [← TauCeti.BCHGroup.exp_log (L := d.truncatedLie ℒ k) (projection k g),
       log_projection_eq_mkQ_sum, map_sum,
-      Mei.BCHGroup.exp_sum_of_lie_eq_zero c _ fun n _ m _ _ => by
+      TauCeti.BCHGroup.exp_sum_of_lie_eq_zero c _ fun n _ m _ _ => by
         beta_reduce
         rw [← LieHom.map_lie, hg n m, map_zero]]
     exact Finset.noncommProd_congr rfl (fun n _ => (d.projection_expToCompletion ℒ k _).symm) _
@@ -331,15 +331,15 @@ theorem logComponent_eq_of_projection_eq_noncommProd {g : d.completedBCHGroup �
   by_cases hP : n ∈ d.monoid
   · let k := (d.degree n).toNat
     have hk : d.degree n ≤ k := Int.self_le_toNat _
-    have hg : projection k g = Mei.BCHGroup.exp
+    have hg : projection k g = TauCeti.BCHGroup.exp
         ((d.degreeIdeal ℒ k).mkQ (∑ m ∈ (d.finite_cutoff k).toFinset, (x m : L))) := by
-      rw [h k, map_sum, Mei.BCHGroup.exp_sum_of_lie_eq_zero _ _ fun a _ b _ _ => by
+      rw [h k, map_sum, TauCeti.BCHGroup.exp_sum_of_lie_eq_zero _ _ fun a _ b _ _ => by
         beta_reduce
         rw [← LieHom.map_lie, hx a b, map_zero]]
       exact Finset.noncommProd_congr rfl (fun n _ => d.projection_expToCompletion ℒ k _) _
     have hlog : (d.degreeIdeal ℒ k).mkQ (∑ m ∈ (d.finite_cutoff k).toFinset, (x m : L)) =
-        Mei.BCHGroup.log (L := d.truncatedLie ℒ k) (projection k g) := by
-      rw [hg, Mei.BCHGroup.log_exp]
+        TauCeti.BCHGroup.log (L := d.truncatedLie ℒ k) (projection k g) := by
+      rw [hg, TauCeti.BCHGroup.log_exp]
     rw [d.logComponent_eq_decompose ℒ g hk hlog, DirectSum.decompose_sum]
     apply Subtype.ext
     rw [DirectSum.sum_apply, Submodule.coe_sum,
@@ -368,13 +368,13 @@ theorem mem_degreeFiltration_succ_iff {g : d.completedBCHGroup ℒ} {a : ℕ} :
   constructor
   · intro hg n hn
     have h0 : (d.degreeIdeal ℒ a).mkQ 0 =
-        Mei.BCHGroup.log (L := d.truncatedLie ℒ a) (projection a g) :=
-      (map_zero _).trans ((congrArg (Mei.BCHGroup.log (L := d.truncatedLie ℒ a)) hg).trans
-        (Mei.BCHGroup.log_one (L := d.truncatedLie ℒ a))).symm
+        TauCeti.BCHGroup.log (L := d.truncatedLie ℒ a) (projection a g) :=
+      (map_zero _).trans ((congrArg (TauCeti.BCHGroup.log (L := d.truncatedLie ℒ a)) hg).trans
+        (TauCeti.BCHGroup.log_one (L := d.truncatedLie ℒ a))).symm
     rw [d.logComponent_eq_decompose ℒ g hn h0, DirectSum.decompose_zero]
     rfl
   · intro hg
-    rw [← Mei.BCHGroup.exp_log (L := d.truncatedLie ℒ a) (projection a g),
+    rw [← TauCeti.BCHGroup.exp_log (L := d.truncatedLie ℒ a) (projection a g),
       log_projection_eq_mkQ_sum]
     rw [Finset.sum_eq_zero fun n hn => by
       rw [hg n (d.mem_cutoff.mp ((d.finite_cutoff a).mem_toFinset.mp hn)).2,
@@ -390,10 +390,10 @@ theorem logComponent_mul_of_mem_degreeFiltration {g h : d.completedBCHGroup ℒ}
     {n : N} (hn : d.degree n ≤ a + b + 1) :
     d.logComponent ℒ (g * h) n = d.logComponent ℒ g n + d.logComponent ℒ h n := by
   obtain ⟨x, hx⟩ := (d.degreeIdeal ℒ (a + b + 1)).surjective_mkQ
-    (Mei.BCHGroup.log (L := d.truncatedLie ℒ (a + b + 1))
+    (TauCeti.BCHGroup.log (L := d.truncatedLie ℒ (a + b + 1))
       (projection (a + b + 1) g))
   obtain ⟨y, hy⟩ := (d.degreeIdeal ℒ (a + b + 1)).surjective_mkQ
-    (Mei.BCHGroup.log (L := d.truncatedLie ℒ (a + b + 1))
+    (TauCeti.BCHGroup.log (L := d.truncatedLie ℒ (a + b + 1))
       (projection (a + b + 1) h))
   have hxa := (d.mem_degreeIdeal_iff_of_mkQ_eq_log_projection ℒ
     (by omega : a ≤ a + b + 1) g hx).mpr hg
@@ -403,20 +403,20 @@ theorem logComponent_mul_of_mem_degreeFiltration {g h : d.completedBCHGroup ℒ}
     ⁅(d.degreeIdeal ℒ (a + b + 1)).mkQ x, (d.degreeIdeal ℒ (a + b + 1)).mkQ y⁆ = 0 := by
     rw [← LieHom.map_lie, LieIdeal.mkQ_eq_zero]
     exact d.lie_degreeIdeal_le ℒ a b (LieSubmodule.lie_mem_lie hxa hya)
-  have hexp : Mei.BCHGroup.exp ((d.degreeIdeal ℒ (a + b + 1)).mkQ (x + y)) =
+  have hexp : TauCeti.BCHGroup.exp ((d.degreeIdeal ℒ (a + b + 1)).mkQ (x + y)) =
       projection (a + b + 1) g * projection (a + b + 1) h := by
-    rw [map_add, Mei.BCHGroup.exp_add_of_lie_eq_zero _ _ hlie, hx, hy,
-      Mei.BCHGroup.exp_log (L := d.truncatedLie ℒ (a + b + 1))
+    rw [map_add, TauCeti.BCHGroup.exp_add_of_lie_eq_zero hlie, hx, hy,
+      TauCeti.BCHGroup.exp_log (L := d.truncatedLie ℒ (a + b + 1))
         (projection (a + b + 1) g),
-      Mei.BCHGroup.exp_log (L := d.truncatedLie ℒ (a + b + 1))
+      TauCeti.BCHGroup.exp_log (L := d.truncatedLie ℒ (a + b + 1))
         (projection (a + b + 1) h)]
     -- The products in the group tower and in the BCH group are the same operation.
     rfl
   have hxy : (d.degreeIdeal ℒ (a + b + 1)).mkQ (x + y) =
-      Mei.BCHGroup.log (L := d.truncatedLie ℒ (a + b + 1))
+      TauCeti.BCHGroup.log (L := d.truncatedLie ℒ (a + b + 1))
         (projection (a + b + 1) (g * h)) := by
     rw [map_mul]
-    exact (Mei.BCHGroup.log_exp _).symm.trans (congrArg Mei.BCHGroup.log hexp)
+    exact (TauCeti.BCHGroup.log_exp _).symm.trans (congrArg TauCeti.BCHGroup.log hexp)
   rw [d.logComponent_eq_decompose ℒ _ hn hxy, d.logComponent_eq_decompose ℒ g hn hx,
     d.logComponent_eq_decompose ℒ h hn hy, DirectSum.decompose_add, DirectSum.add_apply]
 

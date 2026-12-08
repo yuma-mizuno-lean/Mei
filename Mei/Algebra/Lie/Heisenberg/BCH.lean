@@ -25,7 +25,7 @@ public section
 
 namespace Mei
 
-open TauCeti LieModule Mei.BCHGroup
+open TauCeti LieModule TauCeti.BCHGroup
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 

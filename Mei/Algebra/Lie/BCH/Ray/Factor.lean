@@ -28,7 +28,7 @@ diagrams*, §9.2, arXiv:2503.03719v1).
 The ray factor reassembles the selected coefficients through the product description
 `TauCeti.PositiveDegrees.filtrationCompletionEquivPi` of the degree completion and the exponential
 coordinate `TauCeti.PositiveDegrees.completedBCHExp`. The product formula combines
-`TauCeti.PositiveDegrees.log_projection_eq_mkQ_sum` with `Mei.BCHGroup.exp_sum_of_lie_eq_zero`,
+`TauCeti.PositiveDegrees.log_projection_eq_mkQ_sum` with `TauCeti.BCHGroup.exp_sum_of_lie_eq_zero`,
 using that every nonzero allowed degree lies on exactly one supported ray.
 -/
 
@@ -148,7 +148,7 @@ open Classical in
 /-- At order `k`, the logarithm of a ray factor is the class of the sum of the
 coefficients of the label in the actual ray degrees retained at that order. -/
 theorem log_projection_rayFactor (g : d.completedBCHGroup ℒ) (w : SupportedRay d) (k : ℕ) :
-    Mei.BCHGroup.log (L := d.truncatedLie ℒ k) (projection k (d.rayFactor ℒ g w)) =
+    TauCeti.BCHGroup.log (L := d.truncatedLie ℒ k) (projection k (d.rayFactor ℒ g w)) =
       (d.degreeIdeal ℒ k).mkQ (∑ n ∈ (d.finite_cutoff k).toFinset,
         if n ∈ w.rayDegrees then (d.logComponent ℒ g n : L) else 0) := by
   rw [log_projection_eq_mkQ_sum]
@@ -211,10 +211,10 @@ theorem projection_eq_noncommProd_rayFactor [Module.Free ℤ N] {g : d.completed
       ite_eq_left hw]
     intro v _ hvw
     exact ite_eq_right fun hv => hvw (SupportedRay.eq_of_mem_rayDegrees hv hw)
-  rw [← Mei.BCHGroup.exp_log (L := d.truncatedLie ℒ k) (projection k g),
-    log_projection_eq_mkQ_sum, ← hsum, map_sum, Mei.BCHGroup.exp_sum_of_lie_eq_zero s _ hx]
+  rw [← TauCeti.BCHGroup.exp_log (L := d.truncatedLie ℒ k) (projection k g),
+    log_projection_eq_mkQ_sum, ← hsum, map_sum, TauCeti.BCHGroup.exp_sum_of_lie_eq_zero s _ hx]
   refine Finset.noncommProd_congr rfl (fun w _ => ?_) _
   rw [← d.log_projection_rayFactor ℒ g w k]
-  exact Mei.BCHGroup.exp_log (L := d.truncatedLie ℒ k) _
+  exact TauCeti.BCHGroup.exp_log (L := d.truncatedLie ℒ k) _
 
 end TauCeti.PositiveDegrees

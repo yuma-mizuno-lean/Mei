@@ -429,7 +429,8 @@ theorem completedBCHAction_completedBCHExp_completedTropicalTangentField (u : (G
     rw [← h0, ← (G).factor_projection (Nat.zero_le k), ← hv]
     rfl
   rw [AlgFiltration.projection_completedBCHAction, PositiveDegrees.projection_completedBCHExp,
-    Mei.BCHGroup.log_exp, completionProjection_completedTropicalTangentField d ρ m k u v hv.symm]
+    TauCeti.BCHGroup.log_exp,
+    completionProjection_completedTropicalTangentField d ρ m k u v hv.symm]
   rw [AlgFiltration.projection_toCompletion, map_mul, AlgFiltration.projection_completedExp,
     AlgFiltration.projection_toCompletion]
   rw [LieIdeal.mkQ_apply, AlgFiltration.truncatedExpLieAction_mk,

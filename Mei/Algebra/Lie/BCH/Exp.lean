@@ -53,28 +53,28 @@ theorem exp_map_bch (f : L →ₗ⁅ℚ⁆ A) (I : Ideal A) (hI : IsNilpotent I)
 
 /-- Integrate a representation into a nilpotent associative ideal by finite exponentials. -/
 noncomputable def bchExpHom (f : L →ₗ⁅ℚ⁆ A) (I : Ideal A) (hI : IsNilpotent I)
-    (hf : ∀ x, f x ∈ I) : Mei.BCHGroup L →* Aˣ where
-  toFun g := TauCeti.nilpotentExpUnit (I.isNilpotent_of_mem hI (hf (Mei.BCHGroup.log g)))
+    (hf : ∀ x, f x ∈ I) : TauCeti.BCHGroup L →* Aˣ where
+  toFun g := TauCeti.nilpotentExpUnit (I.isNilpotent_of_mem hI (hf (TauCeti.BCHGroup.log g)))
   map_one' := by
     apply Units.ext
     simp [IsNilpotent.exp_zero]
   map_mul' g h := by
     apply Units.ext
-    simpa only [TauCeti.coe_nilpotentExpUnit, Units.val_mul, Mei.BCHGroup.log_mul] using
-      f.exp_map_bch I hI hf (Mei.BCHGroup.log g) (Mei.BCHGroup.log h)
+    simpa only [TauCeti.coe_nilpotentExpUnit, Units.val_mul, TauCeti.BCHGroup.log_mul] using
+      f.exp_map_bch I hI hf (TauCeti.BCHGroup.log g) (TauCeti.BCHGroup.log h)
 
 /-- The integrated homomorphism is the finite exponential in logarithmic coordinates. -/
 @[simp]
 theorem coe_bchExpHom (f : L →ₗ⁅ℚ⁆ A) (I : Ideal A) (hI : IsNilpotent I)
-    (hf : ∀ x, f x ∈ I) (g : Mei.BCHGroup L) :
-    (f.bchExpHom I hI hf g : A) = IsNilpotent.exp (f (Mei.BCHGroup.log g)) := by
+    (hf : ∀ x, f x ∈ I) (g : TauCeti.BCHGroup L) :
+    (f.bchExpHom I hI hf g : A) = IsNilpotent.exp (f (TauCeti.BCHGroup.log g)) := by
   simp [bchExpHom]
 
 /-- Taking the finite logarithm recovers the represented Lie coordinate. -/
 @[simp↓]
 theorem log_bchExpHom (f : L →ₗ⁅ℚ⁆ A) (I : Ideal A) (hI : IsNilpotent I)
-    (hf : ∀ x, f x ∈ I) (g : Mei.BCHGroup L) :
-    IsNilpotent.log (f.bchExpHom I hI hf g : A) = f (Mei.BCHGroup.log g) := by
+    (hf : ∀ x, f x ∈ I) (g : TauCeti.BCHGroup L) :
+    IsNilpotent.log (f.bchExpHom I hI hf g : A) = f (TauCeti.BCHGroup.log g) := by
   rw [coe_bchExpHom]
   exact IsNilpotent.log_exp (I.isNilpotent_of_mem hI (hf _))
 
@@ -84,12 +84,12 @@ theorem bchExpHom_injective_iff (f : L →ₗ⁅ℚ⁆ A) (I : Ideal A) (hI : Is
     Function.Injective (f.bchExpHom I hI hf) ↔ Function.Injective f := by
   constructor
   · intro h x y hxy
-    apply Mei.BCHGroup.exp.injective
+    apply TauCeti.BCHGroup.exp.injective
     apply h
     apply Units.ext
     simp [hxy]
   · intro h g g' he
-    apply Mei.BCHGroup.log_injective
+    apply TauCeti.BCHGroup.log.injective
     apply h
     simpa only [log_bchExpHom] using
       congrArg (fun u : Aˣ => IsNilpotent.log (u : A)) he
@@ -119,6 +119,6 @@ theorem map_bchExpHom (f : L →ₗ⁅ℚ⁆ A) (I : Ideal A) (hI : IsNilpotent 
   simp only [MonoidHom.comp_apply, Units.coe_map]
   rw [coe_bchExpHom f, coe_bchExpHom (φ.toLieHom.comp f)]
   simpa only [LieHom.comp_apply, AlgHom.toLieHom_apply, AlgHom.coe_toMonoidHom] using
-    (I.isNilpotent_of_mem hI (hf (Mei.BCHGroup.log g))).map_exp φ
+    (I.isNilpotent_of_mem hI (hf (TauCeti.BCHGroup.log g))).map_exp φ
 
 end LieHom

@@ -61,7 +61,7 @@ open Classical in
 labels of the active walls `j` with `a j = i`. -/
 def familyLog (k : ℕ) (i : κ) : d.truncatedLie ℒ k :=
   ∑ j ∈ (Set.toFinite (D.active k)).toFinset with a j = i,
-    Mei.BCHGroup.log (L := d.truncatedLie ℒ k)
+    TauCeti.BCHGroup.log (L := d.truncatedLie ℒ k)
         (TauCeti.CompletedGroup.projection k (D.wall j).label)
 
 /-- Any finite set of walls of the family `i` containing its active walls computes the family
@@ -69,7 +69,7 @@ logarithm. -/
 theorem familyLog_eq_sum (k : ℕ) (i : κ) (s : Finset ι) (hs : ∀ j ∈ s, a j = i)
     (hact : ∀ j ∈ D.active k, a j = i → j ∈ s) :
     D.familyLog a k i =
-      ∑ j ∈ s, Mei.BCHGroup.log (L := d.truncatedLie ℒ k)
+      ∑ j ∈ s, TauCeti.BCHGroup.log (L := d.truncatedLie ℒ k)
         (TauCeti.CompletedGroup.projection k (D.wall j).label) := by
   classical
   unfold familyLog
@@ -80,7 +80,7 @@ theorem familyLog_eq_sum (k : ℕ) (i : κ) (s : Finset ι) (hs : ∀ j ∈ s, a
     have hna : j ∉ D.active k := fun ha =>
       hj (Finset.mem_filter.mpr ⟨(Set.toFinite (D.active k)).mem_toFinset.mpr ha, hs j hjs⟩)
     rw [(D.mem_active k j).not_left.mp hna]
-    exact Mei.BCHGroup.log_one
+    exact TauCeti.BCHGroup.log_one
 
 variable {a} (S : κ → Set V) (ν : κ → Λ →+ ℤ)
 
@@ -92,7 +92,7 @@ theorem log_combinedLabel_eq_sum_familyLog (hS : ∀ j, (D.wall j).support = S (
     (hν : ∀ j, (D.wall j).normal = ν (a j)) (k : ℕ) (θ v : V)
     (hθ : θ ∉ singularSupport (fun j : D.active k => (D.wall j).support)) (t : Finset κ)
     (ht : ∀ j ∈ D.active k, a j ∈ t) :
-    Mei.BCHGroup.log (D.combinedLabel k θ v hθ) = ∑ i ∈ t,
+    TauCeti.BCHGroup.log (D.combinedLabel k θ v hθ) = ∑ i ∈ t,
       if θ ∈ S i then
         (if 0 < h.realCharacter (ν i) v then -1 else 1 : ℤ) • D.familyLog a k i else 0 := by
   classical
@@ -100,10 +100,10 @@ theorem log_combinedLabel_eq_sum_familyLog (hS : ∀ j, (D.wall j).support = S (
   let A := (Set.toFinite (D.active k)).toFinset
   let G (j : ι) : d.truncatedLie ℒ k := if θ ∈ (D.wall j).support then
     (if 0 < h.realCharacter (D.wall j).normal v then -1 else 1 : ℤ) •
-      Mei.BCHGroup.log (L := d.truncatedLie ℒ k)
+      TauCeti.BCHGroup.log (L := d.truncatedLie ℒ k)
         (TauCeti.CompletedGroup.projection k (D.wall j).label)
     else 0
-  have hsum : Mei.BCHGroup.log (D.combinedLabel k θ v hθ) = ∑ j ∈ A, G j :=
+  have hsum : TauCeti.BCHGroup.log (D.combinedLabel k θ v hθ) = ∑ j ∈ A, G j :=
     (D.log_combinedLabel_eq_sum k θ v hθ).trans
       (Finset.sum_subtype A (fun j => (Set.toFinite (D.active k)).mem_toFinset) G).symm
   rw [hsum, ← Finset.sum_fiberwise_of_maps_to (g := a) (t := t)
@@ -133,7 +133,7 @@ theorem levelEquivalent_of_familyLog_eq (E : DirectedDiagram (d := d) h H ι') {
   let t := (Set.toFinite (D.active k)).toFinset.image a ∪
     (Set.toFinite (E.active k)).toFinset.image b
   refine (D.levelEquivalent_iff_combinedLabel_eq E k).mpr fun θ v hD hE _ _ =>
-    Mei.BCHGroup.log_injective ?_
+    TauCeti.BCHGroup.log.injective ?_
   rw [D.log_combinedLabel_eq_sum_familyLog S ν hDS hDν k θ v hD t fun j hj =>
       Finset.mem_union_left _
         (Finset.mem_image_of_mem a ((Set.toFinite (D.active k)).mem_toFinset.mpr hj)),

@@ -61,7 +61,7 @@ theorem homogeneousHistory_truncatedBCHAction_normal_eq
     (h𝓝 : ∀ q, 𝓝 q = (ℳ q).map (F.submodule (k + 1)).mkQ)
     {n : ℕ} (g : Fin n → d.truncatedGroup ℒ k)
     (w : Fin n → SupportedRay d) (m : Fin n → Λ →+ ℤ)
-    (hg : ∀ j, Mei.BCHGroup.log (g j) ∈ H.truncatedRayLieSubalgebra (w j) (m j) k)
+    (hg : ∀ j, TauCeti.BCHGroup.log (g j) ∈ H.truncatedRayLieSubalgebra (w j) (m j) k)
     (r : Fin n → Γ) (r₀ : Γ) (a : 𝓝 r₀)
     (hne : homogeneousHistory 𝓝
       (fun j => (F.truncatedBCHAction d ℒ k (g j)).toLinearMap) r a ≠ 0)
@@ -88,7 +88,7 @@ normal velocity at each encounter. The ambient shift can have any degree. -/
 theorem homogeneousHistory_shiftedBCHAction_normal_eq
     (k : ℕ) {n : ℕ} (g : Fin n → d.truncatedGroup ℒ k)
     (w : Fin n → SupportedRay d) (m : Fin n → Λ →+ ℤ)
-    (hg : ∀ j, Mei.BCHGroup.log (g j) ∈ H.truncatedRayLieSubalgebra (w j) (m j) k)
+    (hg : ∀ j, TauCeti.BCHGroup.log (g j) ∈ H.truncatedRayLieSubalgebra (w j) (m j) k)
     (r : Fin n → Γ) (r₀ : Γ) (a : (d.shiftedQuotientGrading ℳ p k).piece r₀)
     (hne : homogeneousHistory (d.shiftedQuotientGrading ℳ p k).piece
       (fun j => ((d.shiftedLieFiltration ℒ ℳ p).truncatedBCHAction d ℒ k

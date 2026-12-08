@@ -49,7 +49,7 @@ variable {N R L : Type*} [AddCommMonoid N] [CommRing R]
 -- Tower objects must compute to expose their concrete tensor-product coordinates.
 @[expose]
 def baseChangeGroupTower : ℕᵒᵖ ⥤ GrpCat where
-  obj k := GrpCat.of (Mei.BCHGroup (S ⊗[R] d.truncatedLie ℒ k.unop))
+  obj k := GrpCat.of (TauCeti.BCHGroup (S ⊗[R] d.truncatedLie ℒ k.unop))
   map f := GrpCat.ofHom (LieHom.baseChange S
     (d.truncationMap ℒ (leOfHom f.unop))).bchGroupMap
   map_id k := by
@@ -194,13 +194,13 @@ theorem completedBCHBaseChangeEquiv_mem_degreeFiltration (a : ℕ)
   | succ k =>
     simp only [TauCeti.CompletedGroup.degreeFiltration_succ, MonoidHom.mem_ker,
       projection_completedBCHBaseChangeEquiv]
-    have h (y : Mei.BCHGroup (d.truncatedLie (fun n => (ℒ n).baseChange S) k)) :
+    have h (y : TauCeti.BCHGroup (d.truncatedLie (fun n => (ℒ n).baseChange S) k)) :
         (d.truncatedBaseChangeEquiv (S := S) ℒ k).toLieHom.bchGroupMap y = 1 ↔ y = 1 := by
       constructor
       · intro hy
-        apply Mei.BCHGroup.log_injective
+        apply TauCeti.BCHGroup.log.injective
         apply (d.truncatedBaseChangeEquiv (S := S) ℒ k).injective
-        simpa using congrArg Mei.BCHGroup.log hy
+        simpa using congrArg TauCeti.BCHGroup.log hy
       · rintro rfl
         exact map_one _
     exact h (TauCeti.CompletedGroup.projection k x)

@@ -166,7 +166,7 @@ theorem eventually_exists_log_defect_eq {q v : V}
         (e : x ⟶ y),
         x.val = q - a • v ∧ y.val = q + a • v ∧
         x.val ∈ interior (c.minus : Set V) ∧ y.val ∈ interior (c.plus : Set V) ∧
-        Mei.BCHGroup.log ((t c.plus)⁻¹ * D.levelPathProduct (k + 1) e.toPath * t c.minus) =
+        TauCeti.BCHGroup.log ((t c.plus)⁻¹ * D.levelPathProduct (k + 1) e.toPath * t c.minus) =
           (c.defect hk b t ht : d.truncatedLie ℒ (k + 1)) := by
   filter_upwards [c.eventually_mem_interiors hq hv,
     D.eventually_exists_levelPathProduct_eq_wallCrossingLabel

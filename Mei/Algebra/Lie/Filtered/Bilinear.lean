@@ -83,7 +83,7 @@ theorem truncatedExpLieAction_quotientBilinear (k : ℕ) (z : d.truncatedLie ℒ
 variable [LieAlgebra ℚ L] [IsScalarTower ℚ R L]
 
 /-- Matching finite BCH actions preserve a filtered bilinear pairing. -/
-theorem truncatedBCHAction_quotientBilinear (k : ℕ) (g : Mei.BCHGroup (d.truncatedLie ℒ k))
+theorem truncatedBCHAction_quotientBilinear (k : ℕ) (g : TauCeti.BCHGroup (d.truncatedLie ℒ k))
     (x : F.quotient k) (y : G.quotient k) :
     H.truncatedBCHAction d ℒ k g (quotientBilinear F G H f hf k x y) =
       quotientBilinear F G H f hf k (F.truncatedBCHAction d ℒ k g x)

@@ -40,7 +40,7 @@ open TauCeti (DirectedWallSpaces)
 
 noncomputable section
 
-open Set Mei Mei.Convex Mei.BCHGroup
+open Set Mei Mei.Convex TauCeti.BCHGroup
 
 namespace Mei.DirectedDiagram
 
@@ -78,10 +78,12 @@ theorem levelEquivalent_of_correction_cochain_eq
       let _ := Fintype.ofFinite (D.active (k + 1))
       let _ := Fintype.ofFinite (E.active (k + 1))
       (∑ j : D.active (k + 1), PolyhedralCochain.mk (R := R) (σ j)
-        (if j.val ∈ s then 0 else log (projection (k + 1) (D.wall j).label) :
+        (if j.val ∈ s then 0 else log (L := d.truncatedLie ℒ (k + 1))
+          (projection (k + 1) (D.wall j).label) :
           d.truncatedLie ℒ (k + 1))) =
       ∑ j : E.active (k + 1), PolyhedralCochain.mk (τ j)
-        (if j.val ∈ t then 0 else log (projection (k + 1) (E.wall j).label) :
+        (if j.val ∈ t then 0 else log (L := d.truncatedLie ℒ (k + 1))
+          (projection (k + 1) (E.wall j).label) :
           d.truncatedLie ℒ (k + 1))) :
     D.LevelEquivalent E (k + 1) := by
   classical
@@ -92,8 +94,10 @@ theorem levelEquivalent_of_correction_cochain_eq
   have hsum := p.wallCrossingSum_eq_of_cochain_eq (R := R) q
     (fun j : D.active (k + 1) => h.realCharacter (D.wall j).normal)
     (fun j : E.active (k + 1) => h.realCharacter (E.wall j).normal)
-    (fun j => if j.val ∈ s then 0 else log (projection (k + 1) (D.wall j).label))
-    (fun j => if j.val ∈ t then 0 else log (projection (k + 1) (E.wall j).label))
+    (fun j => if j.val ∈ s then 0 else log (L := d.truncatedLie ℒ (k + 1))
+      (projection (k + 1) (D.wall j).label))
+    (fun j => if j.val ∈ t then 0 else log (L := d.truncatedLie ℒ (k + 1))
+      (projection (k + 1) (E.wall j).label))
     (fun j hj => hν j (by intro hjs; simp only [hjs, ite_true, ne_self_iff_false] at hj))
     (fun j hj => hμ j (by intro hjt; simp only [hjt, ite_true, ne_self_iff_false] at hj))
     hc hσ hτ hpq
@@ -102,7 +106,7 @@ theorem levelEquivalent_of_correction_cochain_eq
     ((E.restrictPathPrefunctor t (k + 1)).mapPath q)
     ((D.vertices_restrictPathPrefunctor s (k + 1) p).trans
       (hpq.trans (E.vertices_restrictPathPrefunctor t (k + 1) q).symm))
-  apply log_injective
+  apply (log (L := d.truncatedLie ℒ (k + 1))).injective
   rw [D.log_levelPathProduct_eq_crossingSum_add_restrict s hs p,
     E.log_levelPathProduct_eq_crossingSum_add_restrict t ht q, hsum, hprod]
 

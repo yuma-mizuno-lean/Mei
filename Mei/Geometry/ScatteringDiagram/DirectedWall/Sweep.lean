@@ -235,7 +235,8 @@ theorem exists_sweep_correction_wall_of_truncated_of_ker_eq [Module.Free ℤ Γ]
       W.support = Set.sweep ℝ P (i (ρ W.ray.generator)) ∧
       n ∈ W.ray.rayDegrees ∧
       (∃ a ∈ ℒ n, W.label = d.expToCompletion ℒ (-a)) ∧ W.Outgoing ∧
-      Mei.BCHGroup.log (TauCeti.CompletedGroup.projection k W.label) = -c ∧
+      TauCeti.BCHGroup.log (L := d.truncatedLie ℒ k)
+        (TauCeti.CompletedGroup.projection k W.label) = -c ∧
       ∀ l : ℕ, TauCeti.CompletedGroup.projection l W.label = 1 ↔ c = 0 ∨ (l : ℤ) < d.degree n := by
   rw [H.truncated_wall] at hc
   obtain ⟨a, haw, hac⟩ := Submodule.mem_map.mp hc
@@ -253,7 +254,7 @@ theorem exists_sweep_correction_wall_of_truncated_of_ker_eq [Module.Free ℤ Γ]
   obtain ⟨W, hnormal, hs, hsr, hnW, hlabel, hout, hproj⟩ :=
     exists_sweep_correction_wall_of_ker_eq hP hne n hn htrans hm hker a haw
   refine ⟨W, hnormal, hs, hsr, hnW, ⟨a, ha, hlabel⟩, hout, ?_, ?_⟩
-  · rw [hlabel, PositiveDegrees.projection_expToCompletion, Mei.BCHGroup.log_exp, map_neg]
+  · rw [hlabel, PositiveDegrees.projection_expToCompletion, TauCeti.BCHGroup.log_exp, map_neg]
     exact congrArg Neg.neg hac
   · intro l
     rw [hproj l, haz]
@@ -274,7 +275,8 @@ theorem exists_swept_correction_wall_of_truncated [Module.Free ℤ Γ]
       W.support = Set.sweep ℝ J (i (ρ W.ray.generator)) ∧
       n ∈ W.ray.rayDegrees ∧
       (∃ a ∈ ℒ n, W.label = d.expToCompletion ℒ (-a)) ∧ W.Outgoing ∧
-      Mei.BCHGroup.log (TauCeti.CompletedGroup.projection k W.label) = -c ∧
+      TauCeti.BCHGroup.log (L := d.truncatedLie ℒ k)
+        (TauCeti.CompletedGroup.projection k W.label) = -c ∧
       ∀ l : ℕ, TauCeti.CompletedGroup.projection l W.label = 1 ↔ c = 0 ∨ (l : ℤ) < d.degree n := by
   obtain ⟨m, hm, hker, hwall⟩ :=
     (H.truncated d k).exists_joint_sweep_normal C hJ n htrans
@@ -302,7 +304,8 @@ theorem exists_cooriented_sweep [Module.Free ℤ Γ]
         (σ.sweep (ρ n) htrans).orientation.evalSign (fun _ : Fin 1 => v)) ∧
       n ∈ W.ray.rayDegrees ∧
       (∃ a ∈ ℒ n, W.label = d.expToCompletion ℒ (-a)) ∧ W.Outgoing ∧
-      Mei.BCHGroup.log (TauCeti.CompletedGroup.projection k W.label) = -c ∧
+      TauCeti.BCHGroup.log (L := d.truncatedLie ℒ k)
+        (TauCeti.CompletedGroup.projection k W.label) = -c ∧
       ∀ l : ℕ, TauCeti.CompletedGroup.projection l W.label = 1 ↔
         c = 0 ∨ (l : ℤ) < d.degree n := by
   obtain ⟨m, hm, hker, hsign, hwall⟩ := H.exists_cooriented_sweep_normal σ (ρ n) htrans m₀ h₀

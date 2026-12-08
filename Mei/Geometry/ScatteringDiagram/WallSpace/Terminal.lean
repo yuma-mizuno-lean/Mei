@@ -67,7 +67,7 @@ local notation "weight" => fun r => m (ρ (p + r))
 have a unique common lift, linear in any incoming parameter module. No
 nonvanishing or one-sided support hypothesis on the incoming map is required. -/
 theorem existsUnique_shiftedBCH_terminalGraphLift
-    (hg : Mei.BCHGroup.log g ∈ H.truncatedRayLieSubalgebra w m k)
+    (hg : TauCeti.BCHGroup.log g ∈ H.truncatedRayLieSubalgebra w m k)
     (α : E →ₗ[R] (F).quotient k) :
     ∃! l : E →ₗ[R] (F).quotient k,
       (GradedCorrespondence.graph 𝓝 𝓝 θ).left.comp l =
@@ -82,7 +82,7 @@ theorem existsUnique_shiftedBCH_terminalGraphLift
 negative-side value lies in `Pneg` and whose positive-side value lies in `Ppos`.
 Transport positivity is required only on the corresponding normal-sign branches. -/
 theorem existsUnique_shiftedBCH_terminalGraphLift_mem_addSubmonoid
-    (hg : Mei.BCHGroup.log g ∈ H.truncatedRayLieSubalgebra w m k)
+    (hg : TauCeti.BCHGroup.log g ∈ H.truncatedRayLieSubalgebra w m k)
     (Pos : Γ → AddSubmonoid ((F).quotient k))
     (Pneg Ppos : AddSubmonoid ((F).quotient k))
     (hLcross : ∀ r (a : 𝓝 r), 0 < weight r →

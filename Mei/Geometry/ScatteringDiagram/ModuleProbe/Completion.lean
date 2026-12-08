@@ -43,7 +43,7 @@ variable {R M Γ : Type*} [CommRing R] [AddCommGroup M] [Module R M]
 
 private def moduleBCHComponent (k : ℕ) :
     Multiplicative (d.shiftedFiltration ℳ p).completion →*
-      Mei.BCHGroup ((positiveDegrees d p).truncatedLie (grading d ℳ p ℒ) k) :=
+      TauCeti.BCHGroup ((positiveDegrees d p).truncatedLie (grading d ℳ p ℒ) k) :=
   (((positiveDegrees d p).truncationMap (grading d ℳ p ℒ)
       (Nat.le_succ k)).bchGroupMap.comp (moduleBCHInclusion d ℳ p ℒ k)).comp
     ((d.shiftedFiltration ℳ p).projection k).toAddMonoidHom.toMultiplicative
@@ -51,7 +51,7 @@ private def moduleBCHComponent (k : ℕ) :
 private theorem moduleBCHComponent_apply (k : ℕ)
     (a : Multiplicative (d.shiftedFiltration ℳ p).completion) :
     moduleBCHComponent d ℳ p ℒ k a =
-      Mei.BCHGroup.exp ((positiveDegrees d p).truncationMap (grading d ℳ p ℒ)
+      TauCeti.BCHGroup.exp ((positiveDegrees d p).truncationMap (grading d ℳ p ℒ)
         (Nat.le_succ k) (moduleQuotientInclusion d ℳ p ℒ k
           ((d.shiftedFiltration ℳ p).projection k a.toAdd))) := by
   simp [moduleBCHComponent, AddMonoidHom.toMultiplicative]
@@ -63,7 +63,7 @@ private theorem moduleBCHComponent_compatible (k l : ℕ) (h : k ≤ l) :
   apply MonoidHom.ext
   intro a
   -- `groupTower_map_hom` alone leaves categorical object types in `MonoidHom.comp`;
-  -- subsequent rewrites cannot match through the unexposed `Mei.BCHGroup` wrapper.
+  -- subsequent rewrites cannot match through the unexposed `TauCeti.BCHGroup` wrapper.
   -- Specify the concrete quotient types as well as the transition map.
   change ((positiveDegrees d p).truncationMap (grading d ℳ p ℒ) h).bchGroupMap
     (moduleBCHComponent d ℳ p ℒ l a) = moduleBCHComponent d ℳ p ℒ k a
@@ -98,7 +98,7 @@ theorem projection_completedModuleBCHInclusion (k : ℕ)
       moduleBCHInclusion d ℳ p ℒ k
         (Multiplicative.ofAdd ((d.shiftedFiltration ℳ p).projection k a.toAdd)) := by
     rw [moduleBCHComponent_apply, moduleBCHInclusion_apply, toAdd_ofAdd]
-    exact congrArg Mei.BCHGroup.exp
+    exact congrArg TauCeti.BCHGroup.exp
       ((truncationMap_moduleQuotientInclusion d ℳ p ℒ (Nat.le_succ k) _).trans
         (congrArg (moduleQuotientInclusion d ℳ p ℒ k)
           ((d.shiftedFiltration ℳ p).transition_projection (Nat.le_succ k) a.toAdd)))
@@ -128,7 +128,7 @@ theorem completedModuleBCHInclusion_of (a : shiftedSubmodule ℳ d.monoid p) :
   | zero =>
     -- The categorical tower object hides the concrete trivial order-zero BCH group.
     exact @Subsingleton.elim
-      (Mei.BCHGroup ((positiveDegrees d p).truncatedLie (grading d ℳ p ℒ) 0)) _ _ _
+      (TauCeti.BCHGroup ((positiveDegrees d p).truncatedLie (grading d ℳ p ℒ) 0)) _ _ _
   | succ k =>
     simp only [projection_completedModuleBCHInclusion, ModuleFiltration.projection_of,
       moduleBCHInclusion_apply, toAdd_ofAdd, moduleQuotientInclusion_mk,
@@ -162,7 +162,7 @@ theorem base_conj_completedModuleBCHInclusion (g : d.completedBCHGroup ℒ)
   | zero =>
     -- The categorical tower object hides the concrete trivial order-zero BCH group.
     exact @Subsingleton.elim
-      (Mei.BCHGroup ((positiveDegrees d p).truncatedLie (grading d ℳ p ℒ) 0)) _ _ _
+      (TauCeti.BCHGroup ((positiveDegrees d p).truncatedLie (grading d ℳ p ℒ) 0)) _ _ _
   | succ k =>
     have hb : TauCeti.CompletedGroup.projection (k + 1)
         ((baseGradedLieHom d ℳ p ℒ).completedMap g) =

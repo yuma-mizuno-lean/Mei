@@ -29,7 +29,7 @@ abelian-ray presentations of scattering diagrams of Gross–Hacking–Keel–Kon
 
 The commensurability argument uses `LinearMap.exists_pos_smul_eq_of_ker_le_ker` and
 `KSSpace.normal_eq_zero_iff`; ray uniqueness is `SupportedRay.eq_of_mem_rayDegrees`, and
-commutation is `Mei.BCHGroup.commute_of_lie_log_eq_zero`.
+commutation is `TauCeti.BCHGroup.commute_of_lie_log_eq_zero`.
 -/
 
 public section
@@ -121,14 +121,15 @@ theorem commute_of_mem_bchSubgroup [Module.Free ℤ N] [IsPositiveGrading d ℒ]
     [Algebra ℚ R] [LieAlgebra ℚ L] [IsScalarTower ℚ R L] [LieRing.IsNilpotent L]
     {σ : Set V} {n : N} (hn : n ∈ d.monoid) (hn0 : n ≠ 0)
     (hσ : ∀ θ ∈ σ, s.evaluation θ n = 0)
-    (hker : LinearMap.ker (s.normal n) ≤ vectorSpan ℝ σ) {g g' : Mei.BCHGroup L}
+    (hker : LinearMap.ker (s.normal n) ≤ vectorSpan ℝ σ) {g g' : TauCeti.BCHGroup L}
     (hg : g ∈ (orthogonalLieSubalgebra ℒ (s.evaluation '' σ)).bchSubgroupOver)
     (hg' : g' ∈ (orthogonalLieSubalgebra ℒ (s.evaluation '' σ)).bchSubgroupOver) :
     Commute g g' := by
   obtain ⟨w, hw⟩ := d.exists_supportedRay hn hn0
   rw [s.orthogonalLieSubalgebra_eq_rayLieSubalgebra ℒ hw hσ hker,
     LieSubalgebra.mem_bchSubgroupOver] at hg hg'
-  exact Mei.BCHGroup.commute_of_lie_log_eq_zero g g' (lie_eq_zero_of_mem_rayLieSubalgebra ℒ hg hg')
+  exact TauCeti.BCHGroup.commute_of_lie_log_eq_zero g g'
+    (lie_eq_zero_of_mem_rayLieSubalgebra ℒ hg hg')
 
 end KSSpace
 
@@ -222,7 +223,7 @@ theorem commute_label_of_affineSpan_eq [Module.Free ℤ N] [IsAbelianRays d ℒ]
   have hg := D.label_mem_bchSubgroup_rayLieSubalgebra P hw
   have hg' := D.label_mem_bchSubgroup_rayLieSubalgebra P' hw'
   rw [LieSubalgebra.mem_bchSubgroupOver] at hg hg'
-  exact Mei.BCHGroup.commute_of_lie_log_eq_zero _ _
+  exact TauCeti.BCHGroup.commute_of_lie_log_eq_zero _ _
     (lie_eq_zero_of_mem_rayLieSubalgebra (d.truncatedGrading ℒ k) hg hg')
 
 end KSComplex

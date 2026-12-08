@@ -97,7 +97,7 @@ theorem mem_wallGroup_restrictScalars_iff (w : SupportedRay d) (m : Λ →+ ℤ)
   refine forall_congr' fun k => ?_
   -- The projection has a categorical tower-object type; re-elaborate it as a BCH group element.
   generalize (TauCeti.CompletedGroup.projection k g :
-    Mei.BCHGroup (d.truncatedLie (fun n => (ℒ n).restrictScalars R) k)) = x
+    TauCeti.BCHGroup (d.truncatedLie (fun n => (ℒ n).restrictScalars R) k)) = x
   rw [LieHom.log_bchGroupMap (d.truncatedRestrictScalarsEquiv (R := R) ℒ k).toLieHom x]
   exact H.truncatedRestrictScalarsEquiv_mem_truncatedRayLieSubalgebra_iff w m k _
 

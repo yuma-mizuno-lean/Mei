@@ -44,7 +44,7 @@ open TauCeti (DirectedWallSpaces)
 
 noncomputable section
 
-open Set Mei Mei.Convex TauCeti.WallComplement Mei.BCHGroup
+open Set Mei Mei.Convex TauCeti.WallComplement TauCeti.BCHGroup
 
 namespace Mei.DirectedDiagram
 
@@ -152,7 +152,7 @@ theorem pathProduct_crossingDefectDiagram
     A.normal A.label hcomm p
     (fun _ _ a _ => (K.mem_bchSubgroupOver _).mpr (hlabel a.1))
   rw [Submodule.mem_bot, sub_eq_zero, ← A.pathProduct_eq_wallPathProduct hcomm] at he
-  apply log_injective
+  apply log.injective
   rw [he, log_inv_mul_levelPathProduct_mul_eq_neg_wallCrossingSum_defect
     σ hσ cross hk b t ht p P Q hx hy]
   simp only [A, crossingDefectDiagram_normal, crossingDefectDiagram_label, log_exp]

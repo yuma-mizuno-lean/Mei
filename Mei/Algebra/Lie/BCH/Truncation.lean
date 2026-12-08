@@ -53,7 +53,7 @@ theorem truncatedBCHCompletionEquiv_symm_apply (k : ℕ) (g : d.truncatedGroup �
 @[simp]
 theorem truncatedBCHCompletionEquiv_expToCompletion (k : ℕ) (x : d.truncatedLie ℒ k) :
     d.truncatedBCHCompletionEquiv ℒ k
-      (d.expToCompletion (d.truncatedGrading ℒ k) x) = Mei.BCHGroup.exp x := by
+      (d.expToCompletion (d.truncatedGrading ℒ k) x) = TauCeti.BCHGroup.exp x := by
   rw [truncatedBCHCompletionEquiv, bchCompletionEquiv_symm_expToCompletion]
 
 /-- Quotienting the Lie algebra and then completing induces exactly the finite

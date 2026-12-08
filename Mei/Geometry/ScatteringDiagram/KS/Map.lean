@@ -63,7 +63,7 @@ def map (D : KSComplex s d ℒ C k)
       (d.truncatedGrading ℳ k) (f.truncatedMap k (by simp))
       (fun n x hx => by simpa using f.truncatedMap_mem k (by simp) hx)
       (s.evaluation '' (P : Set V))
-    exact ⟨Mei.BCHGroup.log (D.label P),
+    exact ⟨TauCeti.BCHGroup.log (D.label P),
       (LieSubalgebra.mem_bchSubgroupOver _ _).mp (D.label_mem P), rfl⟩
 
 /-- Coefficient change retains coorienting degrees. -/

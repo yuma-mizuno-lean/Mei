@@ -200,7 +200,7 @@ def completedCoefficientLog (g : d.completedBCHGroup ℒ) : (𝓕).completionIde
 @[simp]
 theorem projection_completedCoefficientLog (g : d.completedBCHGroup ℒ) (k : ℕ) :
     (𝓕).projection k (completedCoefficientLog q β d g) =
-      truncatedCoefficientInclusion q β d k (Mei.BCHGroup.log (projection k g)) := by
+      truncatedCoefficientInclusion q β d k (TauCeti.BCHGroup.log (projection k g)) := by
   have hc : (completedCoefficientLog q β d g : (𝓕).completion) =
       (𝓕).completedInnerMap d ℒ j hj ((d.completedBCHExp ℒ).symm g) := by
     simpa only [completedCoefficientLog] using!
@@ -235,17 +235,17 @@ theorem coe_completedCoefficientLog_inv (g : d.completedBCHGroup ℒ) :
       -(completedCoefficientLog q β d g : (𝓕).completion) := by
   apply (𝓕).completion_ext
   intro k
-  have hg : Mei.BCHGroup.log (L := d.truncatedLie ℒ k) (projection k g⁻¹) =
-      -Mei.BCHGroup.log (L := d.truncatedLie ℒ k) (projection k g) :=
-    (congrArg (Mei.BCHGroup.log (L := d.truncatedLie ℒ k))
+  have hg : TauCeti.BCHGroup.log (L := d.truncatedLie ℒ k) (projection k g⁻¹) =
+      -TauCeti.BCHGroup.log (L := d.truncatedLie ℒ k) (projection k g) :=
+    (congrArg (TauCeti.BCHGroup.log (L := d.truncatedLie ℒ k))
       ((projection (F := d.groupTower ℒ) k).map_inv g)).trans
-        (Mei.BCHGroup.log_inv (projection k g))
+        (TauCeti.BCHGroup.log_inv (L := d.truncatedLie ℒ k) (projection k g))
   calc
     _ = truncatedCoefficientInclusion q β d k
-        (Mei.BCHGroup.log (projection k g⁻¹)) :=
+        (TauCeti.BCHGroup.log (projection k g⁻¹)) :=
       projection_completedCoefficientLog q β d g⁻¹ k
     _ = -truncatedCoefficientInclusion q β d k
-        (Mei.BCHGroup.log (projection k g)) :=
+        (TauCeti.BCHGroup.log (projection k g)) :=
       (congrArg (truncatedCoefficientInclusion q β d k) hg).trans (map_neg _ _)
     _ = -((𝓕).projection k (completedCoefficientLog q β d g)) :=
       congrArg Neg.neg (projection_completedCoefficientLog q β d g k).symm

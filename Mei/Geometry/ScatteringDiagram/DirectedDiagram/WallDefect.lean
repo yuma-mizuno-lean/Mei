@@ -85,8 +85,8 @@ theorem exists_adapted_wall_defects (k : ℕ) (hk : D.LevelConsistent k)
           (c : (d.truncationMap ℒ (Nat.le_succ k)).ker),
           Pminus ≠ Pplus ∧ (Pminus : Set V) ∩ (Pplus : Set V) = (Q : Set V) ∧
           (c : d.truncatedLie ℒ (k + 1)) =
-            Mei.BCHGroup.log ((t Pplus)⁻¹ * D.wallCrossingLabel Q ν hν * t Pminus) ∧
-          Mei.BCHGroup.log ((t Pminus)⁻¹ * D.wallCrossingLabel Q (-ν)
+            TauCeti.BCHGroup.log ((t Pplus)⁻¹ * D.wallCrossingLabel Q ν hν * t Pminus) ∧
+          TauCeti.BCHGroup.log ((t Pminus)⁻¹ * D.wallCrossingLabel Q (-ν)
             (by simpa using hν) * t Pplus) =
             -(c : d.truncatedLie ℒ (k + 1)) ∧
           ∀ᶠ a : ℝ in 𝓝[>] 0,
@@ -95,7 +95,7 @@ theorem exists_adapted_wall_defects (k : ℕ) (hk : D.LevelConsistent k)
               x.val = θ - a • v ∧ y.val = θ + a • v ∧
               x.val ∈ interior (Pminus : Set V) ∧ y.val ∈ interior (Pplus : Set V) ∧
               D.levelPathProduct (k + 1) e.toPath = D.wallCrossingLabel Q ν hν ∧
-              Mei.BCHGroup.log ((t Pplus)⁻¹ * D.levelPathProduct (k + 1) e.toPath * t Pminus) =
+              TauCeti.BCHGroup.log ((t Pplus)⁻¹ * D.levelPathProduct (k + 1) e.toPath * t Pminus) =
                 (c : d.truncatedLie ℒ (k + 1)) := by
   obtain ⟨B, t, hbB, htB, ht⟩ := D.exists_adapted_chamber_lifts (Nat.le_succ k) hk b hb
   refine ⟨B, t, hbB, htB, ht, ?_⟩
@@ -116,10 +116,10 @@ theorem exists_adapted_wall_defects (k : ℕ) (hk : D.LevelConsistent k)
   let c := (d.truncationMap ℒ (Nat.le_succ k)).logDefect
     (t Pminus) (t Pplus) (D.wallCrossingLabel Q ν hν) hX
   have hc : (c : d.truncatedLie ℒ (k + 1)) =
-      Mei.BCHGroup.log ((t Pplus)⁻¹ * D.wallCrossingLabel Q ν hν * t Pminus) :=
+      TauCeti.BCHGroup.log ((t Pplus)⁻¹ * D.wallCrossingLabel Q ν hν * t Pminus) :=
     LieHom.coe_logDefect _ _ _ _ _
   refine ⟨Pminus, Pplus, c, hne, hinter, hc, ?_, ?_⟩
-  · rw [D.wallCrossingLabel_neg Q ν hν, hc, ← Mei.BCHGroup.log_inv]
+  · rw [D.wallCrossingLabel_neg Q ν hν, hc, ← TauCeti.BCHGroup.log_inv]
     congr 1
     group
   · filter_upwards [hcross] with a ha

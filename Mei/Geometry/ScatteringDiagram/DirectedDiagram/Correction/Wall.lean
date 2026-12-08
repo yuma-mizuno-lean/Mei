@@ -39,7 +39,7 @@ open TauCeti (DirectedWallSpaces)
 
 noncomputable section
 
-open Set Mei Mei.Convex Mei.BCHGroup
+open Set Mei Mei.Convex TauCeti.BCHGroup
 
 namespace Mei.DirectedDiagram
 
@@ -64,21 +64,21 @@ theorem exists_outgoingWall_joint_obstruction {k : ℕ} {J : Set V}
       (p : AdmissiblePLPath x x), (∀ z ∈ p.vertices, z.val ∈ Metric.ball q r) →
       ∀ n : Γ, d.degree n = k →
         let c := (DirectSum.decompose (d.truncatedGrading ℒ k)
-          (log (D.levelPathProduct k p)) n : d.truncatedLie ℒ k)
+          (log (L := d.truncatedLie ℒ k) (D.levelPathProduct k p)) n : d.truncatedLie ℒ k)
         c ≠ 0 → ∃ (W : DirectedWall (d := d) h H) (a : L),
           W.Outgoing ∧ W.support = Set.sweep ℝ J (i (ρ n)) ∧ n ∈ W.ray.rayDegrees ∧
           (h.realCharacter W.normal).ker = (affineSpan ℝ J).direction ⊔ ℝ ∙ i (ρ n) ∧
           a ∈ H.wall n W.normal ∧ W.label = d.expToCompletion ℒ (-a) ∧
           (d.degreeIdeal ℒ k).mkQ a = c ∧
           (∀ l : ℕ, l < k → TauCeti.CompletedGroup.projection l W.label = 1) ∧
-          log (TauCeti.CompletedGroup.projection k W.label) = -c ∧
+          log (L := d.truncatedLie ℒ k) (TauCeti.CompletedGroup.projection k W.label) = -c ∧
           TauCeti.CompletedGroup.projection k W.label ≠ 1 := by
   obtain ⟨r, hr, hlocal⟩ := P.exists_pos_joint_loop_obstruction hJ hq
   refine ⟨r, hr, fun x p hp n hn => ?_⟩
   dsimp only
   intro hc
   let c := (DirectSum.decompose (d.truncatedGrading ℒ k)
-    (log (D.levelPathProduct k p)) n : d.truncatedLie ℒ k)
+    (log (L := d.truncatedLie ℒ k) (D.levelPathProduct k p)) n : d.truncatedLie ℒ k)
   have htrans : i (ρ n) ∉ (affineSpan ℝ J).direction :=
     fun ht => hc ((hlocal x p hp n hn).1 ht)
   obtain ⟨m, hm, hker, hmem⟩ := (hlocal x p hp n hn).2 htrans
@@ -87,7 +87,7 @@ theorem exists_outgoingWall_joint_obstruction {k : ℕ} {J : Set V}
   have hpiece : d.truncatedGrading ℒ k n ≠ ⊥ := by
     intro heq
     have hz : c ∈ d.truncatedGrading ℒ k n := (DirectSum.decompose (d.truncatedGrading ℒ k)
-      (log (D.levelPathProduct k p)) n).property
+      (log (L := d.truncatedLie ℒ k) (D.levelPathProduct k p)) n).property
     rw [heq, Submodule.mem_bot] at hz
     exact hc hz
   have hcut := d.mem_cutoff_of_truncatedGrading_ne_bot ℒ hpiece
@@ -96,7 +96,7 @@ theorem exists_outgoingWall_joint_obstruction {k : ℕ} {J : Set V}
   obtain ⟨W, hnormal, hray, hsupp, hlabel, hout, hborn⟩ :=
     DirectedWall.exists_outgoing_sweep ((D.adaptedComplex k).rational J hcell.1)
       ((D.adaptedComplex k).nonempty J hcell.1) hw htrans hm hker ((H.wall n m).neg_mem ha)
-  have hlog : log (TauCeti.CompletedGroup.projection k W.label) = -c := by
+  have hlog : log (L := d.truncatedLie ℒ k) (TauCeti.CompletedGroup.projection k W.label) = -c := by
     rw [hlabel, PositiveDegrees.projection_expToCompletion, log_exp, map_neg]
     exact congrArg Neg.neg he
   refine ⟨W, a, hout, hsupp, hray ▸ hw, hnormal ▸ hker, hnormal ▸ ha,

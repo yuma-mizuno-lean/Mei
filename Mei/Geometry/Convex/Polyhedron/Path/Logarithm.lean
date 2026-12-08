@@ -30,7 +30,7 @@ open TauCeti (WallComplement AdmissiblePLPath)
 
 noncomputable section
 
-open Mei TauCeti.WallComplement Mei.BCHGroup
+open Mei TauCeti.WallComplement TauCeti.BCHGroup
 
 namespace Quiver.Path
 
@@ -43,7 +43,7 @@ variable {V ι R L : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [Finite �
 of wall transport is its signed linear crossing sum. Subgroup membership is
 required only for wall indices appearing in the path's actual crossing events. -/
 theorem log_wallPathProduct_sub_wallCrossingSum_mem (p : AdmissiblePLPath x y)
-    (ν : ι → V →ₗ[ℝ] ℝ) (label : ι → Mei.BCHGroup L)
+    (ν : ι → V →ₗ[ℝ] ℝ) (label : ι → TauCeti.BCHGroup L)
     (hcomm : ∀ a b, affineSpan ℝ (W a) = affineSpan ℝ (W b) →
       Commute (label a) (label b))
     (K : LieSubalgebra R L) (J : Submodule R L)

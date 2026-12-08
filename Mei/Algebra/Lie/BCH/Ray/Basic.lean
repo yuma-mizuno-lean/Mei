@@ -29,7 +29,7 @@ degrees and are themselves completed ray labels.
 
 The construction uses `TauCeti.rayLieSubalgebra`, Mathlib's subgroup intersections
 and inverse images, and `LieSubalgebra.bchSubgroupOver`. Commutation follows from
-`Mei.BCHGroup.commute_exp_of_lie_eq_zero` at every finite order. The levelwise
+`TauCeti.BCHGroup.commute_exp_of_lie_eq_zero` at every finite order. The levelwise
 subgroup, support-bound and commutation arguments follow
 `Mei.Geometry.ScatteringDiagram.WallSpace.Group`, replacing wall spaces with
 all homogeneous pieces on the ray. The splitting specializes
@@ -56,14 +56,14 @@ variable {N R L : Type*} [AddCommGroup N] [CommRing R]
 
 /-- A nonidentity BCH label belongs to at most one supported-ray subgroup. -/
 theorem eq_of_mem_bchSubgroup_rayLieSubalgebra [HasUniqueDiv N]
-    {v w : SupportedRay d} {g : Mei.BCHGroup L} (hg : g ≠ 1)
+    {v w : SupportedRay d} {g : TauCeti.BCHGroup L} (hg : g ≠ 1)
     (hv : g ∈ (rayLieSubalgebra ℒ v).bchSubgroupOver)
     (hw : g ∈ (rayLieSubalgebra ℒ w).bchSubgroupOver) : v = w := by
   by_contra hne
   have hz := (disjoint_rayLieSubalgebra ℒ hne).le_bot
     ⟨(LieSubalgebra.mem_bchSubgroupOver _ _).mp hv,
       (LieSubalgebra.mem_bchSubgroupOver _ _).mp hw⟩
-  exact hg (Mei.BCHGroup.log_injective (hz.trans Mei.BCHGroup.log_one.symm))
+  exact hg (TauCeti.BCHGroup.log.injective (hz.trans TauCeti.BCHGroup.log_one.symm))
 
 end Nilpotent
 
@@ -91,7 +91,7 @@ def completedRaySubgroup (w : SupportedRay d) : Subgroup (d.completedBCHGroup �
 @[simp]
 theorem mem_completedRaySubgroup (w : SupportedRay d) (g : d.completedBCHGroup ℒ) :
     g ∈ d.completedRaySubgroup ℒ w ↔ ∀ k,
-      Mei.BCHGroup.log (L := d.truncatedLie ℒ k) (TauCeti.CompletedGroup.projection k g) ∈
+      TauCeti.BCHGroup.log (L := d.truncatedLie ℒ k) (TauCeti.CompletedGroup.projection k g) ∈
         rayLieSubalgebra (d.truncatedGrading ℒ k) w := by
   simp only [completedRaySubgroup, Subgroup.mem_iInf]
   exact forall_congr' fun k => LieSubalgebra.mem_bchSubgroupOver _ _
@@ -104,7 +104,7 @@ theorem completedRaySubgroup_eq_bot_of_rayLieSubalgebra_eq_bot (w : SupportedRay
   rw [Subgroup.mem_bot]
   apply TauCeti.CompletedGroup.ext
   intro k
-  apply Mei.BCHGroup.log_injective (L := d.truncatedLie ℒ k)
+  apply (TauCeti.BCHGroup.log (L := d.truncatedLie ℒ k)).injective
   have hm := (d.mem_completedRaySubgroup ℒ w g).mp hg k
   rw [← map_rayLieSubalgebra_mkQ, hw] at hm
   obtain ⟨x, hx, he⟩ := (LieSubalgebra.mem_map _ _ _).mp hm
@@ -112,7 +112,7 @@ theorem completedRaySubgroup_eq_bot_of_rayLieSubalgebra_eq_bot (w : SupportedRay
   subst x
   rw [map_one]
   exact he.symm.trans (((d.degreeIdeal ℒ k).mkQ.map_zero).trans
-    (Mei.BCHGroup.log_one (L := d.truncatedLie ℒ k)).symm)
+    (TauCeti.BCHGroup.log_one (L := d.truncatedLie ℒ k)).symm)
 
 /-- Exponentials of elements of the original ray Lie algebra lie in its completed subgroup. -/
 theorem expToCompletion_mem_completedRaySubgroup {w : SupportedRay d} {x : L}
@@ -120,7 +120,7 @@ theorem expToCompletion_mem_completedRaySubgroup {w : SupportedRay d} {x : L}
     d.expToCompletion ℒ x ∈ d.completedRaySubgroup ℒ w := by
   rw [mem_completedRaySubgroup]
   intro k
-  rw [projection_expToCompletion, Mei.BCHGroup.log_exp, ← map_rayLieSubalgebra_mkQ]
+  rw [projection_expToCompletion, TauCeti.BCHGroup.log_exp, ← map_rayLieSubalgebra_mkQ]
   exact ⟨x, hx, rfl⟩
 
 /-- Every finite ray label lifts to a completed label on the same ray. -/
@@ -131,7 +131,7 @@ theorem exists_completedRaySubgroup_projection_eq (w : SupportedRay d) (k : ℕ)
   rw [LieSubalgebra.mem_bchSubgroupOver, ← d.map_rayLieSubalgebra_mkQ ℒ w k] at hg
   obtain ⟨x, hx, he⟩ := (LieSubalgebra.mem_map _ _ _).mp hg
   refine ⟨d.expToCompletion ℒ x, d.expToCompletion_mem_completedRaySubgroup ℒ hx, ?_⟩
-  rw [projection_expToCompletion, he, Mei.BCHGroup.exp_log]
+  rw [projection_expToCompletion, he, TauCeti.BCHGroup.exp_log]
 
 /-- Distinct primitive rays have no common nonidentity completed label. -/
 theorem disjoint_completedRaySubgroup [HasUniqueDiv N] {v w : SupportedRay d} (h : v ≠ w) :
@@ -142,13 +142,13 @@ theorem disjoint_completedRaySubgroup [HasUniqueDiv N] {v w : SupportedRay d} (h
   apply TauCeti.CompletedGroup.ext
   intro k
   rw [map_one]
-  apply Mei.BCHGroup.log_injective (L := d.truncatedLie ℒ k)
-  have hz : Mei.BCHGroup.log (L := d.truncatedLie ℒ k)
+  apply (TauCeti.BCHGroup.log (L := d.truncatedLie ℒ k)).injective
+  have hz : TauCeti.BCHGroup.log (L := d.truncatedLie ℒ k)
       (TauCeti.CompletedGroup.projection k g) = 0 :=
     (disjoint_rayLieSubalgebra (d.truncatedGrading ℒ k) h).le_bot
       ⟨(d.mem_completedRaySubgroup ℒ v g).mp hg.1 k,
         (d.mem_completedRaySubgroup ℒ w g).mp hg.2 k⟩
-  exact hz.trans (Mei.BCHGroup.log_one (L := d.truncatedLie ℒ k)).symm
+  exact hz.trans (TauCeti.BCHGroup.log_one (L := d.truncatedLie ℒ k)).symm
 
 /-- If every nonidentity finite projection lies on some supported ray, a nonidentity
 completed label lies on one unique supported ray. The ray may initially depend on
@@ -212,9 +212,9 @@ theorem projection_eq_one_of_notMem_raysAtOrder {w : SupportedRay d}
   obtain ⟨x, hx, he⟩ := (LieSubalgebra.mem_map _ _ _).mp
     ((d.map_rayLieSubalgebra_mkQ ℒ w k).symm ▸
       (d.mem_completedRaySubgroup ℒ w g).mp hg k)
-  apply Mei.BCHGroup.log_injective (L := d.truncatedLie ℒ k)
+  apply (TauCeti.BCHGroup.log (L := d.truncatedLie ℒ k)).injective
   exact (he.symm.trans ((d.degreeIdeal ℒ k).mkQ_eq_zero.mpr (hle hx))).trans
-    (Mei.BCHGroup.log_one (L := d.truncatedLie ℒ k)).symm
+    (TauCeti.BCHGroup.log_one (L := d.truncatedLie ℒ k)).symm
 
 /-- A choice of one completed label on each supported ray is finite at every order. -/
 theorem hasFiniteSupport_completedRaySubgroup [HasUniqueDiv N]
@@ -234,12 +234,13 @@ theorem commute_of_mem_completedRaySubgroup [IsAbelianRays d ℒ]
   apply TauCeti.CompletedGroup.ext
   intro k
   rw [map_mul, map_mul]
-  have hc := Mei.BCHGroup.commute_exp_of_lie_eq_zero _ _
+  have hc := TauCeti.BCHGroup.commute_exp_of_lie_eq_zero
     (lie_eq_zero_of_mem_rayLieSubalgebra (d.truncatedGrading ℒ k)
       ((d.mem_completedRaySubgroup ℒ w g).mp hg k)
       ((d.mem_completedRaySubgroup ℒ w h).mp hh k))
-  rw [Mei.BCHGroup.exp_log (L := d.truncatedLie ℒ k) (TauCeti.CompletedGroup.projection k g),
-    Mei.BCHGroup.exp_log (L := d.truncatedLie ℒ k) (TauCeti.CompletedGroup.projection k h)] at hc
+  rw [TauCeti.BCHGroup.exp_log (L := d.truncatedLie ℒ k) (TauCeti.CompletedGroup.projection k g),
+    TauCeti.BCHGroup.exp_log (L := d.truncatedLie ℒ k)
+      (TauCeti.CompletedGroup.projection k h)] at hc
   exact hc.eq
 
 /-- Abelian rays give abelian completed ray subgroups. -/

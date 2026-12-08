@@ -220,8 +220,9 @@ theorem commute_label_of_direction_eq (D E : DirectedWall (d := d) h H)
 commuting logarithms at every finite order. -/
 theorem lie_log_projection_eq_zero_of_direction_eq (D E : DirectedWall (d := d) h H)
     (he : (affineSpan ℝ D.support).direction = (affineSpan ℝ E.support).direction) (k : ℕ) :
-    ⁅Mei.BCHGroup.log (TauCeti.CompletedGroup.projection k D.label),
-      Mei.BCHGroup.log (TauCeti.CompletedGroup.projection k E.label)⁆ = 0 := by
+    ⁅TauCeti.BCHGroup.log (L := d.truncatedLie ℒ k) (TauCeti.CompletedGroup.projection k D.label),
+      TauCeti.BCHGroup.log (L := d.truncatedLie ℒ k)
+        (TauCeti.CompletedGroup.projection k E.label)⁆ = 0 := by
   obtain ⟨c, e, hc, he, hn⟩ := exists_ne_zero_zsmul_eq_normal_of_direction_eq D E he
   exact H.lie_eq_zero_of_mem_truncatedRayLieSubalgebra
     ((H.mem_wallGroup _ _ _).mp D.label_mem k) ((H.mem_wallGroup _ _ _).mp E.label_mem k) hc he hn

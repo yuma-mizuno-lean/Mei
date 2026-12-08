@@ -56,7 +56,8 @@ variable {N R L : Type*} [AddCommMonoid N] [CommRing R] [Algebra ℚ R]
   [GradedLieAlgebra ℒ] [IsPositiveGrading d ℒ]
 
 /-- The BCH group of the order-`k` nilpotent Lie quotient. -/
-abbrev _root_.TauCeti.PositiveDegrees.truncatedGroup (k : ℕ) := Mei.BCHGroup (d.truncatedLie ℒ k)
+abbrev _root_.TauCeti.PositiveDegrees.truncatedGroup (k : ℕ) :=
+  TauCeti.BCHGroup (d.truncatedLie ℒ k)
 
 /-- The tower of BCH groups of finite degree truncations. -/
 -- Objects must compute so that projections have their concrete BCH quotient types.
@@ -95,13 +96,13 @@ abbrev _root_.TauCeti.PositiveDegrees.completedBCHGroup := completedGroup (d.gro
 /-- The exponential of a Lie element in the degree-completed BCH group. The Lie
 algebra itself need not be nilpotent: exponentiation takes place in each quotient. -/
 def _root_.TauCeti.PositiveDegrees.expToCompletion (x : L) : d.completedBCHGroup ℒ :=
-  ⟨fun k => Mei.BCHGroup.exp ((d.degreeIdeal ℒ k).mkQ x),
+  ⟨fun k => TauCeti.BCHGroup.exp ((d.degreeIdeal ℒ k).mkQ x),
     (TauCeti.mem_completedGroup_iff _ _).mpr (by
       intro k l h
       -- The categorical tower arrow conceals the concrete BCH quotient groups.
       change (d.truncationMap ℒ h).bchGroupMap
-        (Mei.BCHGroup.exp ((d.degreeIdeal ℒ l).mkQ x)) =
-          Mei.BCHGroup.exp ((d.degreeIdeal ℒ k).mkQ x)
+        (TauCeti.BCHGroup.exp ((d.degreeIdeal ℒ l).mkQ x)) =
+          TauCeti.BCHGroup.exp ((d.degreeIdeal ℒ k).mkQ x)
       rw [LieHom.bchGroupMap_exp]
       congr 1
       exact d.truncationMap_mk ℒ h x)⟩
@@ -110,7 +111,7 @@ def _root_.TauCeti.PositiveDegrees.expToCompletion (x : L) : d.completedBCHGroup
 @[simp]
 theorem _root_.TauCeti.PositiveDegrees.projection_expToCompletion (k : ℕ) (x : L) :
     TauCeti.CompletedGroup.projection k (d.expToCompletion ℒ x) =
-      Mei.BCHGroup.exp ((d.degreeIdeal ℒ k).mkQ x) := by
+      TauCeti.BCHGroup.exp ((d.degreeIdeal ℒ k).mkQ x) := by
   rw [TauCeti.CompletedGroup.projection_apply]
   rfl
 
@@ -120,10 +121,10 @@ theorem _root_.TauCeti.PositiveDegrees.projection_expToCompletion_eq_one_iff
     {n : N} {x : L} (hx : x ∈ ℒ n) (k : ℕ) :
     TauCeti.CompletedGroup.projection k (d.expToCompletion ℒ x) = 1 ↔
       x = 0 ∨ (k : ℤ) < d.degree n := by
-  have hquot : Mei.BCHGroup.exp ((d.degreeIdeal ℒ k).mkQ x) =
+  have hquot : TauCeti.BCHGroup.exp ((d.degreeIdeal ℒ k).mkQ x) =
       (1 : d.truncatedGroup ℒ k) ↔ x = 0 ∨ (k : ℤ) < d.degree n := by
-    rw [← (Mei.BCHGroup.log_injective (L := d.truncatedLie ℒ k)).eq_iff,
-      Mei.BCHGroup.log_exp, Mei.BCHGroup.log_one, (d.degreeIdeal ℒ k).mkQ_eq_zero]
+    rw [← ((TauCeti.BCHGroup.log (L := d.truncatedLie ℒ k)).injective).eq_iff,
+      TauCeti.BCHGroup.log_exp, TauCeti.BCHGroup.log_one, (d.degreeIdeal ℒ k).mkQ_eq_zero]
     simpa only [← LieSubmodule.mem_toSubmodule, degreeIdeal_toSubmodule] using
       (d.mem_degreeSubmodule_of_mem_iff ℒ (k := k) hx)
   -- The tower projection and the concrete BCH quotient have the same identity.
@@ -133,7 +134,7 @@ theorem _root_.TauCeti.PositiveDegrees.projection_expToCompletion_eq_one_iff
 theorem _root_.TauCeti.PositiveDegrees.expToCompletion_zero : d.expToCompletion ℒ 0 = 1 := by
   apply TauCeti.CompletedGroup.ext
   intro k
-  rw [map_one, projection_expToCompletion, map_zero, Mei.BCHGroup.exp_zero]
+  rw [map_one, projection_expToCompletion, map_zero, TauCeti.BCHGroup.exp_zero]
   rfl
 
 @[simp]
@@ -142,7 +143,7 @@ theorem _root_.TauCeti.PositiveDegrees.expToCompletion_neg (x : L) :
   apply TauCeti.CompletedGroup.ext
   intro k
   rw [map_inv, projection_expToCompletion, projection_expToCompletion,
-    map_neg, Mei.BCHGroup.exp_neg]
+    map_neg, TauCeti.BCHGroup.exp_neg]
   rfl
 
 /-- Lie elements with zero bracket have commuting completed exponentials. -/
@@ -152,7 +153,7 @@ theorem _root_.TauCeti.PositiveDegrees.commute_expToCompletion_of_lie_eq_zero
   apply TauCeti.CompletedGroup.ext
   intro k
   rw [map_mul, map_mul, projection_expToCompletion, projection_expToCompletion]
-  apply Mei.BCHGroup.commute_exp_of_lie_eq_zero
+  apply TauCeti.BCHGroup.commute_exp_of_lie_eq_zero
   rw [← LieHom.map_lie, h, map_zero]
 
 section Nilpotent
@@ -160,7 +161,7 @@ section Nilpotent
 variable [LieRing.IsNilpotent L]
 
 /-- The canonical homomorphism from a nilpotent BCH group to its degree completion. -/
-def _root_.TauCeti.PositiveDegrees.bchToCompletion : Mei.BCHGroup L →* d.completedBCHGroup ℒ :=
+def _root_.TauCeti.PositiveDegrees.bchToCompletion : TauCeti.BCHGroup L →* d.completedBCHGroup ℒ :=
   TauCeti.CompletedGroup.lift (fun k => (d.degreeIdeal ℒ k).mkQ.bchGroupMap) (by
     intro k l h
     -- The lift uses categorical tower objects; state its law on the concrete BCH groups.
@@ -173,7 +174,7 @@ def _root_.TauCeti.PositiveDegrees.bchToCompletion : Mei.BCHGroup L →* d.compl
 
 /-- The canonical BCH homomorphism is computed by the Lie quotient at each order. -/
 @[simp]
-theorem _root_.TauCeti.PositiveDegrees.projection_bchToCompletion (k : ℕ) (g : Mei.BCHGroup L) :
+theorem _root_.TauCeti.PositiveDegrees.projection_bchToCompletion (k : ℕ) (g : TauCeti.BCHGroup L) :
     TauCeti.CompletedGroup.projection k (d.bchToCompletion ℒ g) =
       (d.degreeIdeal ℒ k).mkQ.bchGroupMap g := by
   unfold bchToCompletion
@@ -182,7 +183,7 @@ theorem _root_.TauCeti.PositiveDegrees.projection_bchToCompletion (k : ℕ) (g :
 /-- The canonical homomorphism sends an exponential to its completed exponential. -/
 @[simp]
 theorem _root_.TauCeti.PositiveDegrees.bchToCompletion_exp (x : L) :
-    d.bchToCompletion ℒ (Mei.BCHGroup.exp x) = d.expToCompletion ℒ x := by
+    d.bchToCompletion ℒ (TauCeti.BCHGroup.exp x) = d.expToCompletion ℒ x := by
   apply TauCeti.CompletedGroup.ext
   intro k
   rw [projection_bchToCompletion, LieHom.bchGroupMap_exp, projection_expToCompletion]
@@ -195,9 +196,9 @@ theorem _root_.TauCeti.PositiveDegrees.bchToCompletion_bijective
     rw [← LieHom.ker_eq_bot, LieIdeal.mkQ_ker, hk]
   refine ⟨?_, ?_⟩
   · intro x y hxy
-    apply Mei.BCHGroup.log_injective
+    apply TauCeti.BCHGroup.log.injective
     apply hinj
-    have hp := congrArg (fun z => Mei.BCHGroup.log (L := d.truncatedLie ℒ k)
+    have hp := congrArg (fun z => TauCeti.BCHGroup.log (L := d.truncatedLie ℒ k)
       (TauCeti.CompletedGroup.projection k z)) hxy
     simpa only [projection_bchToCompletion, LieHom.log_bchGroupMap] using hp
   · intro g
@@ -228,13 +229,13 @@ theorem _root_.TauCeti.PositiveDegrees.bchToCompletion_bijective
 
 /-- For a bounded positive grading, the BCH group equals its degree completion. -/
 def _root_.TauCeti.PositiveDegrees.bchCompletionEquiv {k : ℕ} (hk : d.degreeIdeal ℒ k = ⊥) :
-    Mei.BCHGroup L ≃* d.completedBCHGroup ℒ :=
+    TauCeti.BCHGroup L ≃* d.completedBCHGroup ℒ :=
   MulEquiv.ofBijective (d.bchToCompletion ℒ) (d.bchToCompletion_bijective ℒ hk)
 
 /-- The bounded-completion equivalence is the canonical BCH homomorphism. -/
 @[simp]
 theorem _root_.TauCeti.PositiveDegrees.bchCompletionEquiv_apply
-    {k : ℕ} (hk : d.degreeIdeal ℒ k = ⊥) (g : Mei.BCHGroup L) :
+    {k : ℕ} (hk : d.degreeIdeal ℒ k = ⊥) (g : TauCeti.BCHGroup L) :
     d.bchCompletionEquiv ℒ hk g = d.bchToCompletion ℒ g := (rfl)
 
 /-- The inverse bounded-completion equivalence recovers the original exponential. -/
@@ -242,7 +243,7 @@ theorem _root_.TauCeti.PositiveDegrees.bchCompletionEquiv_apply
 theorem _root_.TauCeti.PositiveDegrees.bchCompletionEquiv_symm_expToCompletion
     {k : ℕ} (hk : d.degreeIdeal ℒ k = ⊥)
     (x : L) :
-    (d.bchCompletionEquiv ℒ hk).symm (d.expToCompletion ℒ x) = Mei.BCHGroup.exp x := by
+    (d.bchCompletionEquiv ℒ hk).symm (d.expToCompletion ℒ x) = TauCeti.BCHGroup.exp x := by
   rw [← bchToCompletion_exp, ← bchCompletionEquiv_apply d ℒ hk, MulEquiv.symm_apply_apply]
 
 end Nilpotent

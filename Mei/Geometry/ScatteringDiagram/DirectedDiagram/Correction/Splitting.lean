@@ -41,7 +41,7 @@ open TauCeti (DirectedWallSpaces)
 
 noncomputable section
 
-open Set Mei Mei.Convex Mei.BCHGroup
+open Set Mei Mei.Convex TauCeti.BCHGroup
 
 universe u v w
 
@@ -106,7 +106,7 @@ theorem exists_consistent_kernel_extension
   have h0 := GradedLieHom.truncatedMap_eq_zero_of_idSubSectionComp_eq hsπ (k + 1) hfix
   have hproj : projection (k + 1) (π.completedMap (F.wall (.inr a)).label) = 1 := by
     rw [π.projection_completedMap_of_le (k + 1) (a := k + 1) (by simp)]
-    apply log_injective
+    apply log.injective
     have h1 := LieHom.log_bchGroupMap (π.truncatedMap (k + 1) (by simp))
       (projection (k + 1) (F.wall (.inr a)).label)
     exact h1.trans (h0.trans log_one.symm)

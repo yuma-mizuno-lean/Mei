@@ -99,10 +99,10 @@ theorem shiftedHomogeneousComponent_completedBCHAction_of_normal_eq_zero
       d.shiftedHomogeneousComponent ℳ p q a := by
   let F := d.shiftedLieFiltration ℒ ℳ p
   let k := (d.degree (q - p)).toNat
-  let gk : Mei.BCHGroup (d.truncatedLie ℒ k) := TauCeti.CompletedGroup.projection k g
+  let gk : TauCeti.BCHGroup (d.truncatedLie ℒ k) := TauCeti.CompletedGroup.projection k g
   have hk : d.degree (q - p) ≤ k := Int.self_le_toNat _
   have hp : F.projection k (F.completedBCHAction d ℒ g a) =
-      F.truncatedExpLieAction d ℒ k (Mei.BCHGroup.log gk) (F.projection k a) :=
+      F.truncatedExpLieAction d ℒ k (TauCeti.BCHGroup.log gk) (F.projection k a) :=
     (F.projection_completedBCHAction d ℒ g a k).trans
       (F.truncatedBCHAction_apply d ℒ k gk (F.projection k a))
   calc
@@ -151,7 +151,7 @@ variable {Γ : Type} {Λ R L M : Type*} [AddCommGroup Γ] [AddCommMonoid Λ]
 to the wall. Normal degree is evaluated after adding the ambient shift. -/
 theorem shiftedBCHAction_eq_self_of_normal_eq_zero
     {w : SupportedRay d} {m : Λ →+ ℤ} {k : ℕ} {g : d.truncatedGroup ℒ k}
-    (hg : Mei.BCHGroup.log g ∈ H.truncatedRayLieSubalgebra w m k)
+    (hg : TauCeti.BCHGroup.log g ∈ H.truncatedRayLieSubalgebra w m k)
     {r : Γ} {a : (d.shiftedLieFiltration ℒ ℳ p).quotient k}
     (ha : a ∈ (d.shiftedQuotientGrading ℳ p k).piece r)
     (hr : m (ρ (p + r)) = 0) :

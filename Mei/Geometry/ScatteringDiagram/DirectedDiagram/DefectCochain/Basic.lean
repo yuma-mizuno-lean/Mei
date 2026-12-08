@@ -202,7 +202,7 @@ incident chamber lifts. -/
 @[simp]
 theorem coe_defect :
     (c.defect hk b t ht : d.truncatedLie ℒ (k + 1)) =
-      Mei.BCHGroup.log ((t c.plus)⁻¹ *
+      TauCeti.BCHGroup.log ((t c.plus)⁻¹ *
         D.wallCrossingLabel ⟨σ.carrier, hσ⟩ (h.realCharacter c.normal) c.ker_normal *
         t c.minus) := LieHom.coe_logDefect _ _ _ _ _
 
