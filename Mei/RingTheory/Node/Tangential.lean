@@ -71,6 +71,7 @@ def exponentIncomingLift (i : Fin 2) (p : {p : ℤ × M | 0 ≤ p.1}) :
     (((curryAlgEquiv R).toLinearMap.comp (grade R p.val).subtype).codRestrict
       ((grade R[M] p.val.1).restrictScalars R)
       (fun u => by
+        -- Scalar restriction leaves the grade's membership and the composite's value unchanged.
         change curryAlgEquiv R u.val ∈ grade R[M] p.val.1
         exact curryAlgEquiv_mem_grade p.val u.val u.property))
 

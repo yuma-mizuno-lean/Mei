@@ -95,7 +95,7 @@ At a vertically transverse germ it is characterized by its negative exponential.
 def verticalCoefficient (k : ℕ) (θ : V × E)
     (hθ : θ ∉ singularSupport (fun a : D.active (k + 1) => (D.wall a).support)) :
     (F).quotient k :=
-  -moduleQuotientProjection d ℳ p ℒ k (BCHGroup.log (D.combinedLabel (k + 1) θ v hθ))
+  -moduleQuotientProjection d ℳ p ℒ k (Mei.BCHGroup.log (D.combinedLabel (k + 1) θ v hθ))
 
 omit [LieAlgebra ℚ L] [IsScalarTower ℚ R L] in
 /-- The coefficient is the negative coefficient projection of the upward logarithm. -/
@@ -103,7 +103,7 @@ theorem verticalCoefficient_def (k : ℕ) (θ : V × E)
     (hθ : θ ∉ singularSupport (fun a : D.active (k + 1) => (D.wall a).support)) :
     verticalCoefficient d ℳ p ℒ H h h' D k θ hθ =
       -moduleQuotientProjection d ℳ p ℒ k
-        (BCHGroup.log (D.combinedLabel (k + 1) θ v hθ)) := (rfl)
+        (Mei.BCHGroup.log (D.combinedLabel (k + 1) θ v hθ)) := (rfl)
 
 /-- Exponentiating the negative coefficient recovers the entire upward crossing
 label, including all simultaneous indexed module walls. -/
@@ -116,7 +116,7 @@ theorem moduleBCHInclusion_neg_verticalCoefficient (k : ℕ) (θ : V × E)
   obtain ⟨a, ha, _⟩ := (baseBCHProjection_eq_one_iff d ℳ p ℒ k _).mp
     (baseBCHProjection_combinedLabel_vertical_eq_one d ℳ p ℒ H h h' D k θ hθ hv)
   simp only [verticalCoefficient_def, neg_neg, ← ha, moduleBCHInclusion_apply,
-    toAdd_ofAdd, BCHGroup.log_exp, moduleQuotientProjection_inclusion]
+    toAdd_ofAdd, Mei.BCHGroup.log_exp, moduleQuotientProjection_inclusion]
 
 /-- The vertical coefficient is uniquely characterized by the negative
 exponential giving the upward crossing label. -/

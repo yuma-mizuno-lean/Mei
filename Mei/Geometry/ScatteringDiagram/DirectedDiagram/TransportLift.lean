@@ -147,7 +147,7 @@ def defect (t : D.TransportLift k hk x₀) (p : AdmissiblePLPath y z) :
 @[simp]
 theorem coe_defect (t : D.TransportLift k hk x₀) (p : AdmissiblePLPath y z) :
     (t.defect p : d.truncatedLie ℒ (k + 1)) =
-      BCHGroup.log ((t z)⁻¹ * D.levelPathProduct (k + 1) p * t y) :=
+      Mei.BCHGroup.log ((t z)⁻¹ * D.levelPathProduct (k + 1) p * t y) :=
   LieHom.coe_logDefect _ _ _ _ _
 
 /-- Two paths with the same endpoints have equal defects exactly when they have equal
@@ -157,7 +157,7 @@ theorem defect_eq_defect_iff (t : D.TransportLift k hk x₀) (p q : AdmissiblePL
   refine ⟨fun he => ?_, fun he => by simp only [defect, he]⟩
   have he' := congrArg Subtype.val he
   rw [coe_defect, coe_defect] at he'
-  simpa using BCHGroup.log_injective he'
+  simpa using Mei.BCHGroup.log_injective he'
 
 /-- A defect vanishes exactly when the path product is the quotient of the lifts. -/
 @[simp]
@@ -196,7 +196,7 @@ theorem defect_reverse (t : D.TransportLift k hk x₀) (p : AdmissiblePLPath y z
 /-- Around a loop the defect is the logarithm of the loop product, independently of
 the lifts: the loop product is central. -/
 theorem coe_defect_of_loop (t : D.TransportLift k hk x₀) (p : AdmissiblePLPath y y) :
-    (t.defect p : d.truncatedLie ℒ (k + 1)) = BCHGroup.log (D.levelPathProduct (k + 1) p) := by
+    (t.defect p : d.truncatedLie ℒ (k + 1)) = Mei.BCHGroup.log (D.levelPathProduct (k + 1) p) := by
   let f := d.truncationMap ℒ (Nat.le_succ k)
   have hker : D.levelPathProduct (k + 1) p ∈ f.bchGroupMap.ker :=
     MonoidHom.mem_ker.mpr (mul_eq_right.mp (t.truncation_levelPathProduct_mul p))
@@ -219,8 +219,8 @@ theorem levelConsistent_succ_iff_defect_loop (t : D.TransportLift k hk x₀) :
   rw [levelConsistent_iff_loops]
   refine forall₂_congr fun y p => ?_
   rw [← Subtype.val_inj, coe_defect_of_loop, ZeroMemClass.coe_zero]
-  exact ⟨fun he => by rw [he, BCHGroup.log_one], fun he => by
-    simpa using congrArg BCHGroup.exp he⟩
+  exact ⟨fun he => by rw [he, Mei.BCHGroup.log_one], fun he => by
+    simpa using congrArg Mei.BCHGroup.exp he⟩
 
 /-- The order-`(k + 1)` transport has zero defects. -/
 @[simp]
@@ -242,14 +242,14 @@ def gauge (t t' : D.TransportLift k hk x₀)
 @[simp]
 theorem coe_gauge (t t' : D.TransportLift k hk x₀)
     (y : WallComplement (fun j : D.active (k + 1) => (D.wall j).support)) :
-    (t.gauge t' y : d.truncatedLie ℒ (k + 1)) = BCHGroup.log ((t y)⁻¹ * t' y) :=
+    (t.gauge t' y : d.truncatedLie ℒ (k + 1)) = Mei.BCHGroup.log ((t y)⁻¹ * t' y) :=
   LieHom.coe_kernelLogEquiv _ _
 
 /-- A lift is recovered from another by multiplying with the exponential of the gauge. -/
 theorem mul_exp_gauge (t t' : D.TransportLift k hk x₀)
     (y : WallComplement (fun j : D.active (k + 1) => (D.wall j).support)) :
-    t y * BCHGroup.exp (t.gauge t' y : d.truncatedLie ℒ (k + 1)) = t' y := by
-  rw [coe_gauge, BCHGroup.exp_log, mul_inv_cancel_left]
+    t y * Mei.BCHGroup.exp (t.gauge t' y : d.truncatedLie ℒ (k + 1)) = t' y := by
+  rw [coe_gauge, Mei.BCHGroup.exp_log, mul_inv_cancel_left]
 
 /-- Changing lifts changes defects by the coboundary of the gauge. -/
 theorem defect_eq_add_gauge_sub_gauge (t t' : D.TransportLift k hk x₀)
@@ -285,7 +285,7 @@ theorem coe_defect_toPath_eq_combinedLabel (t : D.TransportLift k hk x₀) (e : 
     (hθ : θ ∉ singularSupport (fun j : D.active (k + 1) => (D.wall j).support))
     (s : ℝ) (hcross : ∀ j r, (j, r) ∈ crossings y z ↔ θ ∈ (D.wall j).support ∧ r = s) :
     (t.defect e.toPath : d.truncatedLie ℒ (k + 1)) =
-      BCHGroup.log ((t z)⁻¹ * D.combinedLabel (k + 1) θ (z.val - y.val) hθ * t y) := by
+      Mei.BCHGroup.log ((t z)⁻¹ * D.combinedLabel (k + 1) θ (z.val - y.val) hθ * t y) := by
   rw [coe_defect, D.levelPathProduct_toPath_eq_combinedLabel (k + 1) e θ hθ s hcross]
 
 end TransportLift

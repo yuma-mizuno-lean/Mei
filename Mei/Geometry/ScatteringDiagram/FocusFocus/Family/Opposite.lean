@@ -97,7 +97,7 @@ variable (h : TauCeti.Toric.IsIntegralLattice
 the broken lines of the common focus-focus family correspond to the surviving binomial indices
 with nonzero crossing height. -/
 def slabThetaFamilyOppositeFiberEquiv (hQ : Q.1 / (n : ℝ) < 0) :
-    (slabThetaFamily t c n b h).fiber Q ≃ SlabBranchIndex t c n b Q :=
+    (slabThetaFamily t c n b h).Fiber Q ≃ SlabBranchIndex t c n b Q :=
   (slabThetaFamilyChartFiberEquiv t c n b h Q).symm.trans
     ((slabThetaOppositeChartEquiv t c n b hQ).trans (slabChartIndexEquiv t c n b Q hQ))
 
@@ -105,7 +105,7 @@ def slabThetaFamilyOppositeFiberEquiv (hQ : Q.1 / (n : ℝ) < 0) :
 broken line from its crossing chart label. -/
 @[simp]
 theorem slabThetaFamilyOppositeFiberEquiv_apply_val (hQ : Q.1 / (n : ℝ) < 0)
-    (z : (slabThetaFamily t c n b h).fiber Q) :
+    (z : (slabThetaFamily t c n b h).Fiber Q) :
     (slabThetaFamilyOppositeFiberEquiv t c n b h hQ z).val =
       ((slabThetaOppositeChartEquiv t c n b hQ
         ((slabThetaFamilyChartFiberEquiv t c n b h Q).symm z)).val.1.val) := by
@@ -116,7 +116,7 @@ side exactly when the crossing height is positive. -/
 @[simp]
 theorem slabThetaFamilyOppositeFiberEquiv_symm_fst (hQ : Q.1 / (n : ℝ) < 0)
     (j : SlabBranchIndex t c n b Q) :
-    ((slabThetaFamilyOppositeFiberEquiv t c n b h hQ).symm j).1 =
+    ((slabThetaFamilyOppositeFiberEquiv t c n b h hQ).symm j).chart =
       .inr (.inl (⟨j.val, j.property.1⟩,
         decide (0 < Q.2 - ((b + j.val.val : ℤ) : ℝ) * Q.1 / n))) := by
   simp [slabThetaFamilyOppositeFiberEquiv]
@@ -124,8 +124,8 @@ theorem slabThetaFamilyOppositeFiberEquiv_symm_fst (hQ : Q.1 / (n : ℝ) < 0)
 /-- In the opposite chamber, the chart label of a broken line is the crossing chart of its
 binomial index under `slabThetaFamilyOppositeFiberEquiv`. -/
 theorem slabThetaFamily_fiber_fst_of_opposite (hQ : Q.1 / (n : ℝ) < 0)
-    (z : (slabThetaFamily t c n b h).fiber Q) :
-    z.1 = .inr (.inl (⟨(slabThetaFamilyOppositeFiberEquiv t c n b h hQ z).val,
+    (z : (slabThetaFamily t c n b h).Fiber Q) :
+    z.chart = .inr (.inl (⟨(slabThetaFamilyOppositeFiberEquiv t c n b h hQ z).val,
       (slabThetaFamilyOppositeFiberEquiv t c n b h hQ z).property.1⟩,
         decide (0 < Q.2 - ((b + (slabThetaFamilyOppositeFiberEquiv t c n b h hQ z).val.val :
           ℤ) : ℝ) * Q.1 / n))) := by
@@ -135,8 +135,8 @@ theorem slabThetaFamily_fiber_fst_of_opposite (hQ : Q.1 / (n : ℝ) < 0)
 /-- In the opposite chamber, the whole weight of the broken line of the binomial index `j` is
 the decoration `c t^{|n|} binom(|n|, j) z^{(-|n|, b + j)}`. -/
 theorem slabThetaChartWeight_of_opposite (hQ : Q.1 / (n : ℝ) < 0)
-    (z : (slabThetaFamily t c n b h).fiber Q) :
-    slabThetaChartWeight t c n b z.1 =
+    (z : (slabThetaFamily t c n b h).Fiber Q) :
+    slabThetaChartWeight t c n b z.chart =
       single (-(n.natAbs : ℤ), b + (slabThetaFamilyOppositeFiberEquiv t c n b h hQ z).val.val)
         (c * t ^ n.natAbs *
           (n.natAbs.choose (slabThetaFamilyOppositeFiberEquiv t c n b h hQ z).val.val : R)) := by
@@ -145,7 +145,7 @@ theorem slabThetaChartWeight_of_opposite (hQ : Q.1 / (n : ℝ) < 0)
 /-- The number of broken lines of the common family ending in the opposite chamber is the
 number of surviving binomial indices with nonzero crossing height. -/
 theorem card_slabThetaFamily_fiber_of_opposite (hQ : Q.1 / (n : ℝ) < 0) :
-    Nat.card ((slabThetaFamily t c n b h).fiber Q) = Nat.card (SlabBranchIndex t c n b Q) :=
+    Nat.card ((slabThetaFamily t c n b h).Fiber Q) = Nat.card (SlabBranchIndex t c n b Q) :=
   Nat.card_congr (slabThetaFamilyOppositeFiberEquiv t c n b h hQ)
 
 end Mei.FocusFocus

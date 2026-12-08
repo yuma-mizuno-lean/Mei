@@ -20,7 +20,7 @@ and inverse images agree with those of Lie subalgebras.
 Modulo any submodule containing all brackets of the subalgebra, BCH is addition, so
 the logarithm of a product in the subgroup is the sum of the logarithms of its
 factors. This passes to the abelian quotient of the subalgebra, where BCH is
-addition by `Mei.bch_eq_add`.
+addition by `TauCeti.bch_eq_add_of_lie_eq_zero`.
 
 For a Lie ideal the subgroup is normal: it is the kernel of the group map induced
 by the Lie quotient. The corresponding group quotient is the BCH group of the
@@ -32,7 +32,7 @@ public section
 
 noncomputable section
 
-open Mei BCHGroup
+open Mei Mei.BCHGroup
 
 variable {R L L' : Type*} [CommRing R] [Algebra ℚ R]
   [LieRing L] [LieAlgebra R L] [LieAlgebra ℚ L] [IsScalarTower ℚ R L]
@@ -44,18 +44,18 @@ namespace LieSubalgebra
 
 /-- Lie subalgebras are closed under the BCH operation. -/
 theorem bch_mem (K : LieSubalgebra R L) {x y : L} (hx : x ∈ K) (hy : y ∈ K) :
-    bch x y ∈ K := by
-  have h : ((bch (⟨x, hx⟩ : K) ⟨y, hy⟩ : K) : L) = bch x y := by
+    TauCeti.bch x y ∈ K := by
+  have h : ((TauCeti.bch (⟨x, hx⟩ : K) ⟨y, hy⟩ : K) : L) = TauCeti.bch x y := by
     simpa only [LieHom.restrictScalars_apply, LieSubalgebra.coe_incl] using
-      (K.incl.restrictScalars ℚ).map_meiBch (⟨x, hx⟩ : K) ⟨y, hy⟩
+      (K.incl.restrictScalars ℚ).map_bch (⟨x, hx⟩ : K) ⟨y, hy⟩
   rw [← h]
-  exact (bch (⟨x, hx⟩ : K) ⟨y, hy⟩).property
+  exact (TauCeti.bch (⟨x, hx⟩ : K) ⟨y, hy⟩).property
 
 /-- Modulo any submodule containing all brackets of a Lie subalgebra, BCH on that subalgebra
 is addition. -/
 theorem bch_sub_add_mem (K : LieSubalgebra R L) (J : Submodule R L)
     (hJ : ∀ x ∈ K, ∀ y ∈ K, ⁅x, y⁆ ∈ J) {x y : L} (hx : x ∈ K) (hy : y ∈ K) :
-    bch x y - (x + y) ∈ J := by
+    TauCeti.bch x y - (x + y) ∈ J := by
   let I : LieIdeal ℚ K :=
     { carrier := {z | (z : L) ∈ J}
       add_mem' := J.add_mem
@@ -70,17 +70,18 @@ theorem bch_sub_add_mem (K : LieSubalgebra R L) (J : Submodule R L)
     exact hJ a a.property b b.property
   let x' : K := ⟨x, hx⟩
   let y' : K := ⟨y, hy⟩
-  have hbch : ((bch x' y' : K) : L) = bch x y := by
+  have hbch : ((TauCeti.bch x' y' : K) : L) = TauCeti.bch x y := by
     simpa only [LieHom.restrictScalars_apply, LieSubalgebra.coe_incl] using
-      (K.incl.restrictScalars ℚ).map_meiBch x' y'
-  have hI : bch x' y' - (x' + y') ∈ I := by
-    rw [← LieIdeal.mkQ_eq_zero, map_sub, LieHom.map_meiBch, bch_eq_add, map_add, sub_self]
+      (K.incl.restrictScalars ℚ).map_bch x' y'
+  have hI : TauCeti.bch x' y' - (x' + y') ∈ I := by
+    rw [← LieIdeal.mkQ_eq_zero, map_sub, LieHom.map_bch,
+      TauCeti.bch_eq_add_of_lie_eq_zero (this.trivial _ _), map_add, sub_self]
   -- Membership in `I` is membership of the underlying element of `L` in `J`.
-  have hJ' : ((bch x' y' - (x' + y') : K) : L) ∈ J := hI
+  have hJ' : ((TauCeti.bch x' y' - (x' + y') : K) : L) ∈ J := hI
   rwa [AddSubgroupClass.coe_sub, AddMemClass.coe_add, hbch] at hJ'
 
 /-- The subgroup consisting of exponentials of elements of a Lie subalgebra. -/
-def bchSubgroupOver (K : LieSubalgebra R L) : Subgroup (BCHGroup L) where
+def bchSubgroupOver (K : LieSubalgebra R L) : Subgroup (Mei.BCHGroup L) where
   carrier := {g | log g ∈ K}
   one_mem' := by simp
   mul_mem' hx hy := by simpa only [Set.mem_ofPred_eq, log_mul] using K.bch_mem hx hy
@@ -90,13 +91,13 @@ def bchSubgroupOver (K : LieSubalgebra R L) : Subgroup (BCHGroup L) where
 
 /-- Membership in the exponential subgroup is tested by logarithm. -/
 @[simp]
-theorem mem_bchSubgroupOver (K : LieSubalgebra R L) (g : BCHGroup L) :
+theorem mem_bchSubgroupOver (K : LieSubalgebra R L) (g : Mei.BCHGroup L) :
     g ∈ K.bchSubgroupOver ↔ log g ∈ K := by simp [bchSubgroupOver]
 
 /-- Modulo any submodule containing all brackets of a Lie subalgebra, the logarithm of a
 product in its exponential subgroup is the sum of the logarithms of the factors. -/
 theorem log_list_prod_sub_sum_mem (K : LieSubalgebra R L) (J : Submodule R L)
-    (hJ : ∀ x ∈ K, ∀ y ∈ K, ⁅x, y⁆ ∈ J) {l : List (BCHGroup L)}
+    (hJ : ∀ x ∈ K, ∀ y ∈ K, ⁅x, y⁆ ∈ J) {l : List (Mei.BCHGroup L)}
     (hl : ∀ g ∈ l, g ∈ K.bchSubgroupOver) : log l.prod - (l.map log).sum ∈ J := by
   induction l with
   | nil => simp
@@ -122,7 +123,7 @@ theorem bchSubgroup_le_bchSubgroup {K H : LieSubalgebra R L} :
     exact h hg
 
 /-- Exponential coordinates identify the intrinsic BCH group with its ambient subgroup. -/
-def bchSubgroupEquiv (K : LieSubalgebra R L) : BCHGroup K ≃* K.bchSubgroupOver where
+def bchSubgroupEquiv (K : LieSubalgebra R L) : Mei.BCHGroup K ≃* K.bchSubgroupOver where
   toFun g := ⟨K.incl.bchGroupMap g, by simp⟩
   invFun g := exp ⟨log g.val, g.property⟩
   left_inv g := by apply log_injective; apply Subtype.ext; simp
@@ -131,15 +132,15 @@ def bchSubgroupEquiv (K : LieSubalgebra R L) : BCHGroup K ≃* K.bchSubgroupOver
 
 /-- The subgroup equivalence exponentiates the ambient logarithm. -/
 @[simp]
-theorem coe_bchSubgroupEquiv (K : LieSubalgebra R L) (g : BCHGroup K) :
-    (K.bchSubgroupEquiv g : BCHGroup L) = exp ((log g : K) : L) := by
+theorem coe_bchSubgroupEquiv (K : LieSubalgebra R L) (g : Mei.BCHGroup K) :
+    (K.bchSubgroupEquiv g : Mei.BCHGroup L) = exp ((log g : K) : L) := by
   apply log_injective
   simp [bchSubgroupEquiv]
 
 /-- The inverse equivalence has the same logarithm, regarded as an element of the subalgebra. -/
 @[simp]
 theorem coe_log_bchSubgroupEquiv_symm (K : LieSubalgebra R L) (g : K.bchSubgroupOver) :
-    ((log (K.bchSubgroupEquiv.symm g) : K) : L) = log (g : BCHGroup L) := by
+    ((log (K.bchSubgroupEquiv.symm g) : K) : L) = log (g : Mei.BCHGroup L) := by
   simp [bchSubgroupEquiv]
 
 /-- Exponentiation commutes with inverse images of Lie subalgebras. -/
@@ -186,14 +187,14 @@ instance bchSubgroupOver_normal (I : LieIdeal R L) : I.toLieSubalgebra.bchSubgro
 
 /-- Taking the quotient commutes with forming the BCH group. -/
 def bchQuotientEquivOver (I : LieIdeal R L) :
-    BCHGroup L ⧸ I.toLieSubalgebra.bchSubgroupOver ≃* BCHGroup (L ⧸ I) :=
+    Mei.BCHGroup L ⧸ I.toLieSubalgebra.bchSubgroupOver ≃* Mei.BCHGroup (L ⧸ I) :=
   QuotientGroup.liftEquiv _ (fun g => by
     obtain ⟨x, hx⟩ := I.surjective_mkQ (log g)
     exact ⟨exp x, by rw [I.mkQ.bchGroupMap_exp, hx, exp_log]⟩) (by simp)
 
 /-- The quotient comparison is induced by the BCH map of the Lie quotient. -/
 @[simp]
-theorem bchQuotientEquivOver_mk (I : LieIdeal R L) (g : BCHGroup L) :
+theorem bchQuotientEquivOver_mk (I : LieIdeal R L) (g : Mei.BCHGroup L) :
     I.bchQuotientEquivOver (QuotientGroup.mk g) = I.mkQ.bchGroupMap g := (rfl)
 
 /-- The inverse quotient comparison sends an exponential class to the group class. -/

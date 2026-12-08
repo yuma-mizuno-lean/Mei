@@ -17,7 +17,7 @@ logarithms by `exp (ad x)`. In particular, a central Lie commutator gives the
 three-factor exponential interchange relation.
 
 The identity is tested in a free nilpotent quotient using
-`Mei.FreeLieAlgebra.quotientEnvelopingMap_injective` and then evaluated in the
+`TauCeti.FreeLieAlgebra.lowerCentralQuotientι_injective` and then evaluated in the
 desired Lie algebra. Thus the underlying module need not be free. The associative
 calculation uses `TauCeti.expAd_apply_eq_exp_mul_exp_neg`, Mathlib's
 `IsNilpotent.exp_smul`, and the finite BCH exponential identity.
@@ -26,6 +26,8 @@ The associative conjugation calculation adapts the private
 -/
 
 public section
+
+open TauCeti.UniversalEnvelopingAlgebra
 
 namespace Mei
 
@@ -54,9 +56,9 @@ theorem bchOfClass_conj (c : ℕ) (hc : lowerCentralSeries ℚ L L c = ⊥)
   have hfree (a b : Q) :
       bchOfClass c hQ (bchOfClass c hQ a b) (-a) =
         TauCeti.expAd a (hnil a).exists_pow_apply_eq_zero b := by
-    let i := quotientEnvelopingMap ℚ (Fin 2) c
-    have ha := isNilpotent_quotientEnvelopingMap ℚ (Fin 2) c a
-    have hb := isNilpotent_quotientEnvelopingMap ℚ (Fin 2) c b
+    let i := lowerCentralQuotientι ℚ F c
+    have ha := isNilpotent_lowerCentralQuotientι ℚ F c a
+    have hb := isNilpotent_lowerCentralQuotientι ℚ F c b
     have hconj : IsNilpotent.exp (i a) * IsNilpotent.exp (i b) *
         IsNilpotent.exp (-i a) =
           IsNilpotent.exp (i (TauCeti.expAd a (hnil a).exists_pow_apply_eq_zero b)) := by
@@ -66,11 +68,12 @@ theorem bchOfClass_conj (c : ℕ) (hc : lowerCentralSeries ℚ L L c = ⊥)
       simpa only [ConjAct.units_smul_def, ConjAct.ofConjAct_toConjAct,
         TauCeti.coe_nilpotentExpUnit, TauCeti.coe_inv_nilpotentExpUnit] using
         (IsNilpotent.exp_smul (ConjAct.toConjAct (TauCeti.nilpotentExpUnit ha)) hb).symm
-    apply quotientEnvelopingMap_injective ℚ (Fin 2) c
-    apply (IsNilpotent.log_exp (isNilpotent_quotientEnvelopingMap ℚ (Fin 2) c _)).symm.trans
+    apply TauCeti.FreeLieAlgebra.lowerCentralQuotientι_injective ℚ (Fin 2)
+      (TauCeti.UniversalEnvelopingAlgebra.ι_injective ℚ F) c
+    apply (IsNilpotent.log_exp (isNilpotent_lowerCentralQuotientι ℚ F c _)).symm.trans
     rw [exp_quotientEnvelopingMap_bchOfClass, exp_quotientEnvelopingMap_bchOfClass,
       map_neg, hconj]
-    exact IsNilpotent.log_exp (isNilpotent_quotientEnvelopingMap ℚ (Fin 2) c _)
+    exact IsNilpotent.log_exp (isNilpotent_lowerCentralQuotientι ℚ F c _)
   let a : Q := LieSubmodule.Quotient.mk (_root_.FreeLieAlgebra.of ℚ 0)
   let b : Q := LieSubmodule.Quotient.mk (_root_.FreeLieAlgebra.of ℚ 1)
   let f := liftLowerCentralQuotient ℚ c hc ![x, y]
@@ -92,7 +95,7 @@ variable [LieRing.IsNilpotent L] {R : Type*} [CommRing R] [LieAlgebra R L]
 
 /-- BCH conjugation is the exponential adjoint action. -/
 theorem bch_conj (x y : L) (hx : IsNilpotent (LieAlgebra.ad R L x)) :
-    bch (bch x y) (-x) = TauCeti.expAd x hx.exists_pow_apply_eq_zero y := by
+    TauCeti.bch (TauCeti.bch x y) (-x) = TauCeti.expAd x hx.exists_pow_apply_eq_zero y := by
   obtain ⟨c, hc⟩ := IsNilpotent.nilpotent ℚ L L
   have hx' : IsNilpotent (LieAlgebra.ad ℚ L x) :=
     isNilpotent_toEnd_of_isNilpotent ℚ L L x

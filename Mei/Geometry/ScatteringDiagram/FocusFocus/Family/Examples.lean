@@ -57,7 +57,7 @@ theorem one_one_div_neg {n : ℤ} (hn : n < 0) : ((1, 1) : ℝ × ℝ).1 / (n : 
 of the common family at `(1, 1)` are indexed by all binomial indices `j ≤ |n|`. -/
 def slabThetaFamilyFiberOneOneEquiv {n : ℤ} (hn : n < 0)
     (ht : ∀ j : Fin (n.natAbs + 1), t ^ n.natAbs * (n.natAbs.choose j.val : R) ≠ 0) :
-    (slabThetaFamily t 1 n 0 h).fiber (1, 1) ≃ Fin (n.natAbs + 1) :=
+    (slabThetaFamily t 1 n 0 h).Fiber (1, 1) ≃ Fin (n.natAbs + 1) :=
   (slabThetaFamilyOppositeFiberEquiv t 1 n 0 h (one_one_div_neg hn)).trans
     (Equiv.subtypeUnivEquiv fun j =>
       ⟨by simpa only [one_mul] using ht j, (crossingHeight_one_one_pos hn j.val).ne'⟩)
@@ -67,7 +67,7 @@ def slabThetaFamilyFiberOneOneEquiv {n : ℤ} (hn : n < 0)
 theorem slabThetaChartWeight_slabThetaFamilyFiberOneOneEquiv_symm {n : ℤ} (hn : n < 0)
     (ht : ∀ j : Fin (n.natAbs + 1), t ^ n.natAbs * (n.natAbs.choose j.val : R) ≠ 0)
     (j : Fin (n.natAbs + 1)) :
-    slabThetaChartWeight t 1 n 0 ((slabThetaFamilyFiberOneOneEquiv t h hn ht).symm j).1 =
+    slabThetaChartWeight t 1 n 0 ((slabThetaFamilyFiberOneOneEquiv t h hn ht).symm j).chart =
       single (-(n.natAbs : ℤ), (j.val : ℤ)) (t ^ n.natAbs * (n.natAbs.choose j.val : R)) := by
   rw [slabThetaChartWeight_of_opposite t 1 n 0 h (one_one_div_neg hn)]
   simp [slabThetaFamilyFiberOneOneEquiv]
@@ -75,9 +75,9 @@ theorem slabThetaChartWeight_slabThetaFamilyFiberOneOneEquiv_symm {n : ℤ} (hn 
 /-- If `t ≠ 0`, the incoming monomial `X = ϑ_{-1, 0}` from the left has exactly two
 broken lines ending at `(1, 1)`, with weights `t z^{(-1, 0)}` and `t z^{(-1, 1)}`. -/
 theorem exists_slabThetaFamily_fiber_one_one_neg_one (ht : t ≠ 0) :
-    ∃ e : Fin 2 ≃ (slabThetaFamily t 1 (-1) 0 h).fiber (1, 1),
-      slabThetaChartWeight t 1 (-1) 0 (e 0).1 = single (-1, 0) t ∧
-        slabThetaChartWeight t 1 (-1) 0 (e 1).1 = single (-1, 1) t := by
+    ∃ e : Fin 2 ≃ (slabThetaFamily t 1 (-1) 0 h).Fiber (1, 1),
+      slabThetaChartWeight t 1 (-1) 0 (e 0).chart = single (-1, 0) t ∧
+        slabThetaChartWeight t 1 (-1) 0 (e 1).chart = single (-1, 1) t := by
   have hall : ∀ j : Fin ((-1 : ℤ).natAbs + 1),
       t ^ (-1 : ℤ).natAbs * ((-1 : ℤ).natAbs.choose j.val : R) ≠ 0 := by
     intro j
@@ -92,10 +92,10 @@ theorem exists_slabThetaFamily_fiber_one_one_neg_one (ht : t ≠ 0) :
 three broken lines ending at `(1, 1)`, with weights `t² z^{(-2, 0)}`, `2 t² z^{(-2, 1)}` and
 `t² z^{(-2, 2)}`. -/
 theorem exists_slabThetaFamily_fiber_one_one_neg_two (ht : (2 : R) * t ^ 2 ≠ 0) :
-    ∃ e : Fin 3 ≃ (slabThetaFamily t 1 (-2) 0 h).fiber (1, 1),
-      slabThetaChartWeight t 1 (-2) 0 (e 0).1 = single (-2, 0) (t ^ 2) ∧
-        slabThetaChartWeight t 1 (-2) 0 (e 1).1 = single (-2, 1) (2 * t ^ 2) ∧
-          slabThetaChartWeight t 1 (-2) 0 (e 2).1 = single (-2, 2) (t ^ 2) := by
+    ∃ e : Fin 3 ≃ (slabThetaFamily t 1 (-2) 0 h).Fiber (1, 1),
+      slabThetaChartWeight t 1 (-2) 0 (e 0).chart = single (-2, 0) (t ^ 2) ∧
+        slabThetaChartWeight t 1 (-2) 0 (e 1).chart = single (-2, 1) (2 * t ^ 2) ∧
+          slabThetaChartWeight t 1 (-2) 0 (e 2).chart = single (-2, 2) (t ^ 2) := by
   have ht' : t ^ 2 ≠ 0 := fun h0 => ht (by rw [h0, mul_zero])
   have hall : ∀ j : Fin ((-2 : ℤ).natAbs + 1),
       t ^ (-2 : ℤ).natAbs * ((-2 : ℤ).natAbs.choose j.val : R) ≠ 0 := by
@@ -117,9 +117,9 @@ open Polynomial in
 and `X²` from the left have respectively two and three broken lines ending at `(1, 1)`. -/
 theorem card_slabThetaFamily_fiber_one_one_truncated :
     Nat.card ((slabThetaFamily (Ideal.Quotient.mk (Ideal.span {(X : ℤ[X]) ^ 3}) X) 1 (-1) 0
-        h).fiber (1, 1)) = 2 ∧
+        h).Fiber (1, 1)) = 2 ∧
       Nat.card ((slabThetaFamily (Ideal.Quotient.mk (Ideal.span {(X : ℤ[X]) ^ 3}) X) 1 (-2) 0
-        h).fiber (1, 1)) = 3 := by
+        h).Fiber (1, 1)) = 3 := by
   -- A nonzero multiple of `t^d` survives in `ℤ[t]/(t³)` for `d ≤ 2`.
   have key (m d : ℕ) (hd : d ≤ 2) (hm : m ≠ 0) :
       (m : ℤ[X] ⧸ Ideal.span {(X : ℤ[X]) ^ 3}) *
@@ -143,7 +143,7 @@ theorem card_slabThetaFamily_fiber_one_one_truncated :
 /-- Over `ZMod 2` with `t = 1`, the middle decoration `2 t² z^{(-2, 1)}` of `X²` vanishes, so its
 broken line is discarded and only two broken lines end at `(1, 1)`. -/
 theorem card_slabThetaFamily_fiber_one_one_neg_two_zmod_two :
-    Nat.card ((slabThetaFamily (1 : ZMod 2) 1 (-2) 0 h).fiber (1, 1)) = 2 := by
+    Nat.card ((slabThetaFamily (1 : ZMod 2) 1 (-2) 0 h).Fiber (1, 1)) = 2 := by
   -- Every crossing height is nonzero, so only the binomial decorations select branches.
   let e : SlabBranchIndex (1 : ZMod 2) 1 (-2) 0 (1, 1) ≃
       {j : Fin ((-2 : ℤ).natAbs + 1) //

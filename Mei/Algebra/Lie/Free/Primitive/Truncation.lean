@@ -23,6 +23,8 @@ The filtered Dynkin identity converts the coproduct defect into an Euler defect;
 
 public section
 
+open TauCeti.UniversalEnvelopingAlgebra
+
 open TauCeti.FreeLieAlgebra
 
 open scoped TensorProduct
@@ -52,10 +54,10 @@ theorem exists_sub_ι_mem_augmentation_pow_of_reducedComul_mem {N : ℕ} {a : U}
 theorem quotient_mem_range_quotientEnvelopingMap_of_reducedComul_mem (c : ℕ) {a : U}
     (ha : a ∈ J)
     (hred : Coalgebra.comul (R := R) a - 1 ⊗ₜ[R] a - a ⊗ₜ[R] 1 ∈ T (c + 1)) :
-    Ideal.Quotient.mk (J ^ (c + 1)) a ∈ (quotientEnvelopingMap R S c).range := by
+    Ideal.Quotient.mk (J ^ (c + 1)) a ∈ (lowerCentralQuotientι R F c).range := by
   obtain ⟨x, hx⟩ := exists_sub_ι_mem_augmentation_pow_of_reducedComul_mem R S ha hred
   refine ⟨LieSubmodule.Quotient.mk x, ?_⟩
-  rw [LieHom.coe_toLinearMap, quotientEnvelopingMap_mk]
+  rw [LieHom.coe_toLinearMap, lowerCentralQuotientι_mk]
   exact (Ideal.Quotient.eq.mpr hx).symm
 
 end Mei.FreeLieAlgebra

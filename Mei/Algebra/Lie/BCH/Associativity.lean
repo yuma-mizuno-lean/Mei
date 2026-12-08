@@ -25,6 +25,8 @@ BCH to multiplication of finite exponentials.
 
 public section
 
+open TauCeti.UniversalEnvelopingAlgebra
+
 namespace Mei
 
 open LieModule
@@ -57,19 +59,19 @@ theorem exp_map_bchOfClass (c : ℕ) (hc : lowerCentralSeries ℚ L L c = ⊥)
   have hq (a : UniversalEnvelopingAlgebra ℚ F) :
       q (Ideal.Quotient.mk (J ^ (c + 1)) a) = u a := by
     exact AlgHom.congr_fun (Ideal.Quotient.liftₐ_comp (J ^ (c + 1)) u hu) a
-  have he : q.toLieHom.comp (quotientEnvelopingMap ℚ (Fin 2) c) = f.comp l := by
+  have he : q.toLieHom.comp (lowerCentralQuotientι ℚ F c) = f.comp l := by
     apply LieIdeal.lieHom_qext (lowerCentralSeries ℚ F F c)
     intro z
     simp only [LieHom.comp_apply, AlgHom.toLieHom_apply, LieIdeal.mkQ_apply]
-    rw [quotientEnvelopingMap_mk ℚ (Fin 2) c z, hq]
+    rw [lowerCentralQuotientι_mk ℚ F c z, hq]
     simp only [l, u, UniversalEnvelopingAlgebra.lift_ι_apply, LieHom.comp_apply]
     rw [liftLowerCentralQuotient_mk]
   have h := congrArg q (exp_lowerCentralQuotientι_bchElement c)
   have hnil (z : F) : IsNilpotent (Ideal.Quotient.mk (J ^ (c + 1))
       (UniversalEnvelopingAlgebra.ι ℚ z)) := by
-    simpa only [quotientEnvelopingMap_mk] using
-      isNilpotent_quotientEnvelopingMap ℚ (Fin 2) c (LieSubmodule.Quotient.mk z)
-  rw [IsNilpotent.map_exp (isNilpotent_quotientEnvelopingMap ℚ (Fin 2) c _),
+    simpa only [lowerCentralQuotientι_mk] using
+      isNilpotent_lowerCentralQuotientι ℚ F c (LieSubmodule.Quotient.mk z)
+  rw [IsNilpotent.map_exp (isNilpotent_lowerCentralQuotientι ℚ F c _),
     map_mul, IsNilpotent.map_exp (hnil _), IsNilpotent.map_exp (hnil _)] at h
   have he' := LieHom.congr_fun he (bchElement c)
   simp only [LieHom.comp_apply, AlgHom.toLieHom_apply] at he'
@@ -95,17 +97,17 @@ local notation "J" => TauCeti.HopfIdeal.toIdeal (TauCeti.HopfIdeal.augmentation 
 finite augmentation quotient. -/
 theorem exp_quotientEnvelopingMap_bchOfClass
     (hc : lowerCentralSeries ℚ (F ⧸ C) (F ⧸ C) c = ⊥) (x y : F ⧸ C) :
-    IsNilpotent.exp (quotientEnvelopingMap ℚ S c (bchOfClass c hc x y)) =
-      IsNilpotent.exp (quotientEnvelopingMap ℚ S c x) *
-        IsNilpotent.exp (quotientEnvelopingMap ℚ S c y) := by
+    IsNilpotent.exp (lowerCentralQuotientι ℚ F c (bchOfClass c hc x y)) =
+      IsNilpotent.exp (lowerCentralQuotientι ℚ F c x) *
+        IsNilpotent.exp (lowerCentralQuotientι ℚ F c y) := by
   let I := Ideal.map (Ideal.Quotient.mk (J ^ (c + 1))) J
   have hI : I ^ (c + 1) = ⊥ := by
     rw [← Ideal.map_pow_of_surjective J _ (Ideal.Quotient.mk_surjective) (c + 1)]
     exact Ideal.map_quotient_self (J ^ (c + 1))
-  apply exp_map_bchOfClass c hc (quotientEnvelopingMap ℚ S c) I hI
+  apply exp_map_bchOfClass c hc (lowerCentralQuotientι ℚ F c) I hI
   intro z
   obtain ⟨z, rfl⟩ := LieIdeal.surjective_mkQ C z
-  rw [LieIdeal.mkQ_apply, quotientEnvelopingMap_mk]
+  rw [LieIdeal.mkQ_apply, lowerCentralQuotientι_mk]
   exact Ideal.mem_map_of_mem _ (TauCeti.UniversalEnvelopingAlgebra.ι_mem_augmentation ℚ F z)
 
 end FreeLieAlgebra
@@ -123,20 +125,21 @@ theorem bchOfClass_assoc (c : ℕ) (hc : lowerCentralSeries ℚ L L c = ⊥) (x 
   have hfree (a b d : Q) :
       bchOfClass c hQ (bchOfClass c hQ a b) d =
         bchOfClass c hQ a (bchOfClass c hQ b d) := by
-    let i := quotientEnvelopingMap ℚ (Fin 3) c
-    apply quotientEnvelopingMap_injective ℚ (Fin 3) c
+    let i := lowerCentralQuotientι ℚ F c
+    apply TauCeti.FreeLieAlgebra.lowerCentralQuotientι_injective ℚ (Fin 3)
+      (TauCeti.UniversalEnvelopingAlgebra.ι_injective ℚ F) c
     calc
       i (bchOfClass c hQ (bchOfClass c hQ a b) d) =
           IsNilpotent.log (IsNilpotent.exp
             (i (bchOfClass c hQ (bchOfClass c hQ a b) d))) :=
-        (IsNilpotent.log_exp (isNilpotent_quotientEnvelopingMap ℚ (Fin 3) c _)).symm
+        (IsNilpotent.log_exp (isNilpotent_lowerCentralQuotientι ℚ F c _)).symm
       _ = IsNilpotent.log (IsNilpotent.exp
             (i (bchOfClass c hQ a (bchOfClass c hQ b d)))) := by
         apply congrArg IsNilpotent.log
-        simp only [i, exp_quotientEnvelopingMap_bchOfClass (Fin 3) c hQ]
+        simp only [i, F, exp_quotientEnvelopingMap_bchOfClass (Fin 3) c hQ]
         exact mul_assoc _ _ _
       _ = i (bchOfClass c hQ a (bchOfClass c hQ b d)) :=
-        IsNilpotent.log_exp (isNilpotent_quotientEnvelopingMap ℚ (Fin 3) c _)
+        IsNilpotent.log_exp (isNilpotent_lowerCentralQuotientι ℚ F c _)
   let f := liftLowerCentralQuotient ℚ c hc ![x, y, z]
   have h := congrArg f (hfree
     (LieSubmodule.Quotient.mk (_root_.FreeLieAlgebra.of ℚ 0))

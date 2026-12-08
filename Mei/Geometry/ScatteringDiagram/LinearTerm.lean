@@ -19,7 +19,7 @@ and the other walls have homogeneous logarithms of lower degrees.
 
 This concerns the linear sum, not the logarithm of the product: nonlinear
 commutator terms may survive. No commutativity of different wall labels is
-assumed. The proof combines `BCHGroup.exp_zsmul` with the half-space telescoping
+assumed. The proof combines `Mei.BCHGroup.exp_zsmul` with the half-space telescoping
 formula `Quiver.Path.wallCrossingSum_eq_sum_side_sub`.
 
 The role of this cancellation in joint obstructions follows Travis Mandel,

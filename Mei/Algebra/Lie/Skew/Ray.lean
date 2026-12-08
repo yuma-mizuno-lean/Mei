@@ -168,7 +168,7 @@ theorem rayExp_congr_degree {n₁ n₂ : Γ} (h : n₁ = n₂) (hn₁ : n₁ ∈
 @[simp]
 theorem projection_rayExp (k : ℕ) (f : R⟦X⟧) :
     TauCeti.CompletedGroup.projection k (rayExp β hβ hn hn0 f) =
-      BCHGroup.exp ((d.degreeIdeal ℒ k).mkQ (rayPartialSum β hβ hn hn0 k f)) := by
+      Mei.BCHGroup.exp ((d.degreeIdeal ℒ k).mkQ (rayPartialSum β hβ hn hn0 k f)) := by
   rw [rayExp, PositiveDegrees.projection_completedBCHExp, completionProjection_raySeries]
 
 @[simp]
@@ -209,9 +209,9 @@ theorem commute_rayExp_of_eq_zero {n' : Γ} (hn' : n' ∈ d.monoid) (hn0' : n' �
 /-- Logarithm of the order-`k` projection, for reading coefficients. -/
 private theorem log_projection_rayExp (k : ℕ) (f : R⟦X⟧) :
     (d.degreeIdeal ℒ k).mkQ (rayPartialSum β hβ hn hn0 k f) =
-      BCHGroup.log (L := d.truncatedLie ℒ k)
+      Mei.BCHGroup.log (L := d.truncatedLie ℒ k)
         (TauCeti.CompletedGroup.projection k (rayExp β hβ hn hn0 f)) := by
-  rw [projection_rayExp, BCHGroup.log_exp]
+  rw [projection_rayExp, Mei.BCHGroup.log_exp]
 
 /-- The logarithmic coefficient of a ray label in degree `(j+1)n` is `f_{j+1} X_{(j+1)n}`. -/
 @[simp]

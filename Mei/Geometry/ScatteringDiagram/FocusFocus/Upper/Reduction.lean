@@ -54,11 +54,13 @@ theorem coe_truncatedUpperSlabMap (z : upperSlabAlgebra τ k) :
       (truncatedExponentChamberMap φ hl 1 z.val.1,
         truncatedExponentChamberMap φ hl 0 z.val.2) := by
   let w := (upperSlabEquiv K k).symm z
+  -- Unfold the composite ring homomorphism to evaluate the two slab equivalences.
   change ((upperSlabEquiv K' l) (truncatedSlabMap φ hl w)).val = _
   rw [coe_upperSlabEquiv, truncatedSlabMap_fst, truncatedSlabMap_snd]
   have hw : w.val = _ := coe_upperSlabEquiv_symm K k z
   rw [hw]
   refine Prod.ext ?_ rfl
+  -- Reduce the first projection of the explicit pair before commuting the chamber maps.
   change upperTruncatedExponentChamber K' l 1
     (truncatedExponentChamberMap φ hl 1
       ((upperTruncatedExponentChamber K k 1).symm z.val.1)) = _

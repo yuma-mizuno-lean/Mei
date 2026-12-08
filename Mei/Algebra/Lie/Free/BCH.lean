@@ -26,6 +26,8 @@ The explicit formula through degree three uses
 
 public section
 
+open TauCeti.UniversalEnvelopingAlgebra
+
 open TauCeti.FreeLieAlgebra
 
 open scoped TensorProduct
@@ -126,7 +128,7 @@ theorem exists_primitive_representative_log_exp_product (c : ℕ) (x y : F) :
 /-- Exponential products have unique preimages in the free nilpotent Lie quotient. -/
 theorem existsUnique_exp_quotientEnvelopingMap_eq_exp_mul_exp [Module.Free R F] (c : ℕ) (x y : F) :
     ∃! z : F ⧸ LieModule.lowerCentralSeries R F F c,
-      IsNilpotent.exp (quotientEnvelopingMap R S c z) =
+      IsNilpotent.exp (lowerCentralQuotientι R F c z) =
         IsNilpotent.exp (Ideal.Quotient.mk (J ^ (c + 1))
           (_root_.UniversalEnvelopingAlgebra.ι R x)) *
         IsNilpotent.exp (Ideal.Quotient.mk (J ^ (c + 1))
@@ -139,15 +141,16 @@ theorem existsUnique_exp_quotientEnvelopingMap_eq_exp_mul_exp [Module.Free R F] 
   · dsimp only
     rw [hzlog, IsNilpotent.exp_log hnil]
   · intro w hw
-    apply quotientEnvelopingMap_injective R S c
-    rw [hzlog, ← hw, IsNilpotent.log_exp (isNilpotent_quotientEnvelopingMap R S c w)]
+    apply TauCeti.FreeLieAlgebra.lowerCentralQuotientι_injective R S
+      (TauCeti.UniversalEnvelopingAlgebra.ι_injective R F) c
+    rw [hzlog, ← hw, IsNilpotent.log_exp (isNilpotent_lowerCentralQuotientι R F c w)]
 
 /-- The finite logarithm of an exponential product belongs to the canonical Lie image. -/
 theorem log_exp_product_mem_range_quotientEnvelopingMap (c : ℕ) (x y : F) :
     IsNilpotent.log (IsNilpotent.exp (Ideal.Quotient.mk (J ^ (c + 1))
         (_root_.UniversalEnvelopingAlgebra.ι R x)) *
       IsNilpotent.exp (Ideal.Quotient.mk (J ^ (c + 1))
-        (_root_.UniversalEnvelopingAlgebra.ι R y))) ∈ (quotientEnvelopingMap R S c).range := by
+        (_root_.UniversalEnvelopingAlgebra.ι R y))) ∈ (lowerCentralQuotientι R F c).range := by
   obtain ⟨a, ha, hred, himage, _⟩ := exists_primitive_representative_log_exp_product R S c x y
   rw [← himage]
   exact quotient_mem_range_quotientEnvelopingMap_of_reducedComul_mem R S c ha hred

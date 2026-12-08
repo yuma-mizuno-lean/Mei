@@ -135,7 +135,7 @@ def slabSingularFamilyFiberEquiv
     (hj : Q.2 - ((b + j : ℤ) : ℝ) * Q.1 / n = 0)
     {s : ℝ} (hs : |s| < -(Q.1 / (n : ℝ))) (hs₀ : s ≠ 0) :
     slabSingularResolutionCharts t c n b Q j (decide (0 < s)) ≃
-      (slabThetaFamily t c n b h).fiber (Q.1, Q.2 + s) :=
+      (slabThetaFamily t c n b h).Fiber (Q.1, Q.2 + s) :=
   (Equiv.subtypeEquivRight fun α =>
     (mem_slabThetaChartDomain_singular_iff t c hQ hj hs hs₀ α).symm).trans
     (slabThetaFamilyChartFiberEquiv t c n b h (Q.1, Q.2 + s))
@@ -147,7 +147,7 @@ theorem slabSingularFamilyFiberEquiv_fst
     (hj : Q.2 - ((b + j : ℤ) : ℝ) * Q.1 / n = 0)
     {s : ℝ} (hs : |s| < -(Q.1 / (n : ℝ))) (hs₀ : s ≠ 0)
     (α : slabSingularResolutionCharts t c n b Q j (decide (0 < s))) :
-    (slabSingularFamilyFiberEquiv t c h hQ hj hs hs₀ α).1 = α.val := by
+    (slabSingularFamilyFiberEquiv t c h hQ hj hs hs₀ α).chart = α.val := by
   simp [slabSingularFamilyFiberEquiv]
 
 open Classical in

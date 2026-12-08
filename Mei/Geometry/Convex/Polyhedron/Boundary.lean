@@ -6,7 +6,6 @@ Authors: Codex
 module
 
 public import TauCeti.Analysis.Convex.Polyhedron.Boundary
-public import Mei.Analysis.Convex.Intrinsic
 
 /-!
 # Active inequalities at boundary points

@@ -134,7 +134,7 @@ theorem mapPositiveCompletion_completedCoefficientLog (g : d.completedBCHGroup â
     PositiveDegrees.projection_completedBCHRestrictScalarsEquiv,
     GradedLieHom.projection_completedMap,
     PositiveDegrees.projection_completedBCHRestrictScalarsEquiv_symm,
-    LieHom.log_bchGroupMap, BCHGroup.log_exp]
+    LieHom.log_bchGroupMap, Mei.BCHGroup.log_exp]
   exact quotientMap_truncatedCoefficientInclusion d e T Ï†.toRatAlgHom h k _
 
 /-- Quantum transport preserves the exponential that implements the completed

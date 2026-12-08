@@ -80,8 +80,8 @@ theorem groupTowerRestrictScalarsIso_hom_app_hom (k : ℕᵒᵖ) :
 @[simp]
 theorem groupTowerRestrictScalarsIso_inv_app_exp (k : ℕᵒᵖ)
     (x : d.truncatedLie ℒ k.unop) :
-    (d.groupTowerRestrictScalarsIso (R := R) ℒ).inv.app k (BCHGroup.exp x) =
-      BCHGroup.exp ((d.truncatedRestrictScalarsEquiv (R := R) ℒ k.unop).symm x) := by
+    (d.groupTowerRestrictScalarsIso (R := R) ℒ).inv.app k (Mei.BCHGroup.exp x) =
+      Mei.BCHGroup.exp ((d.truncatedRestrictScalarsEquiv (R := R) ℒ k.unop).symm x) := by
   exact (d.truncatedRestrictScalarsEquiv (R := R) ℒ k.unop).bchGroupEquiv_symm_exp x
 
 /-- Restricting scalars preserves the completed BCH group, at every finite order. -/
@@ -105,10 +105,10 @@ theorem projection_completedBCHRestrictScalarsEquiv (k : ℕ)
 theorem projection_completedBCHRestrictScalarsEquiv_symm (k : ℕ)
     (x : d.completedBCHGroup ℒ) :
     projection k ((d.completedBCHRestrictScalarsEquiv (R := R) ℒ).symm x) =
-      BCHGroup.exp ((d.truncatedRestrictScalarsEquiv (R := R) ℒ k).symm
-        (BCHGroup.log (projection k x))) := by
+      Mei.BCHGroup.exp ((d.truncatedRestrictScalarsEquiv (R := R) ℒ k).symm
+        (Mei.BCHGroup.log (projection k x))) := by
   rw [completedBCHRestrictScalarsEquiv, TauCeti.CompletedGroup.projection_congr_symm]
-  conv_lhs => arg 2; rw [← BCHGroup.exp_log (projection k x)]
+  conv_lhs => arg 2; rw [← Mei.BCHGroup.exp_log (projection k x)]
   exact d.groupTowerRestrictScalarsIso_inv_app_exp (R := R) ℒ _ _
 
 /-- The comparison preserves and reflects triviality at every finite cutoff. -/

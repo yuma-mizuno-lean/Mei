@@ -129,7 +129,7 @@ when its logarithm lies in the orthogonal Lie subalgebra. -/
 @[simp]
 theorem mem_hyperplaneLabels {b : N} {k : ℕ} (g : d.truncatedGroup ℒ k) :
     g ∈ hyperplaneLabels j h d ℒ b k ↔
-      BCHGroup.log g ∈ orthogonalLieSubalgebra (d.truncatedGrading ℒ k)
+      Mei.BCHGroup.log g ∈ orthogonalLieSubalgebra (d.truncatedGrading ℒ k)
         ((KSSpace.continuousDual h).evaluation '' {θ : W →L[ℝ] ℝ | θ (j b) = 0}) :=
   LieSubalgebra.mem_bchSubgroupOver _ _
 

@@ -20,7 +20,7 @@ homomorphisms via `LieHom.bchGroupMap`, by restriction of scalars to `ℚ`.
 Lie equivalences induce group equivalences, and scalar restriction leaves the
 induced homomorphisms unchanged.
 
-The group law uses the bound-independent operation `Mei.bch`; its associativity
+The group law uses the bound-independent operation `TauCeti.bch`; its associativity
 comes from finite enveloping quotients in `Mei.Algebra.Lie.BCH.Associativity`.
 The power formulas express multiplication along a single Lie algebra direction, and
 finite pairwise commuting families exponentiate their sum to Mathlib's unordered
@@ -81,11 +81,11 @@ theorem exp_neg [Neg L] (x : L) : exp (-x) = (exp x)⁻¹ := by
 
 variable [LieRing L] [LieAlgebra ℚ L] [LieRing.IsNilpotent L]
 
-instance : Mul (BCHGroup L) := ⟨fun g h => exp (bch (log g) (log h))⟩
+instance : Mul (BCHGroup L) := ⟨fun g h => exp (TauCeti.bch (log g) (log h))⟩
 
 /-- The logarithm computes multiplication by BCH. -/
 @[simp]
-theorem log_mul (g h : BCHGroup L) : log (g * h) = bch (log g) (log h) :=
+theorem log_mul (g h : BCHGroup L) : log (g * h) = TauCeti.bch (log g) (log h) :=
   log_exp _
 
 /-- The universal BCH polynomial makes every nilpotent rational Lie algebra a group. -/
@@ -93,21 +93,24 @@ instance : Group (BCHGroup L) where
   mul := (· * ·)
   one := 1
   inv := Inv.inv
-  mul_assoc g h k := by apply log_injective; simp only [log_mul, bch_assoc]
-  one_mul g := by apply log_injective; simp only [log_mul, log_one, bch_zero_left]
-  mul_one g := by apply log_injective; simp only [log_mul, log_one, bch_zero_right]
-  inv_mul_cancel g := by apply log_injective; simp only [log_mul, log_inv, bch_neg_left, log_one]
+  mul_assoc g h k := by apply log_injective; simp only [log_mul, TauCeti.bch_assoc]
+  one_mul g := by apply log_injective; simp only [log_mul, log_one, TauCeti.zero_bch]
+  mul_one g := by apply log_injective; simp only [log_mul, log_one, TauCeti.bch_zero]
+  inv_mul_cancel g := by
+    apply log_injective
+    rw [log_mul, log_inv, log_one, TauCeti.bch_eq_add_of_lie_eq_zero (by simp)]
+    exact neg_add_cancel _
 
 /-- Exponentiating BCH gives the ordered group product. -/
 @[simp]
-theorem exp_bch (x y : L) : exp (bch x y) = exp x * exp y := by
+theorem exp_bch (x y : L) : exp (TauCeti.bch x y) = exp x * exp y := by
   apply log_injective
   simp only [log_exp, log_mul]
 
 /-- Commuting Lie algebra elements have additive exponential coordinates. -/
 theorem exp_add_of_lie_eq_zero (x y : L) (h : ⁅x, y⁆ = 0) :
     exp (x + y) = exp x * exp y := by
-  rw [← bch_eq_add_of_lie_eq_zero x y h, exp_bch]
+  rw [← TauCeti.bch_eq_add_of_lie_eq_zero h, exp_bch]
 
 /-- Elements with zero Lie bracket exponentiate to commuting group elements. -/
 theorem commute_exp_of_lie_eq_zero (x y : L) (h : ⁅x, y⁆ = 0) :
@@ -163,7 +166,7 @@ end Mei
 
 namespace LieHom
 
-open Mei BCHGroup
+open Mei Mei.BCHGroup
 
 variable {R L L' L'' : Type*} [CommRing R] [Algebra ℚ R]
   [LieRing L] [LieAlgebra ℚ L] [LieAlgebra R L] [IsScalarTower ℚ R L]
@@ -174,12 +177,12 @@ variable {R L L' L'' : Type*} [CommRing R] [Algebra ℚ R]
   [LieRing.IsNilpotent L'']
 
 /-- A Lie homomorphism induces a homomorphism of algebraic BCH groups. -/
-noncomputable def bchGroupMap (f : L →ₗ⁅R⁆ L') : BCHGroup L →* BCHGroup L' where
+noncomputable def bchGroupMap (f : L →ₗ⁅R⁆ L') : Mei.BCHGroup L →* Mei.BCHGroup L' where
   toFun g := exp (f (log g))
   map_one' := by simp
   map_mul' g h := by
     simpa only [log_mul, exp_bch, restrictScalars_apply] using
-      congrArg exp ((f.restrictScalars ℚ).map_meiBch (log g) (log h))
+      congrArg exp ((f.restrictScalars ℚ).map_bch (log g) (log h))
 
 /-- The induced group homomorphism agrees with the Lie homomorphism in exponential
 coordinates. -/
@@ -188,7 +191,7 @@ theorem bchGroupMap_exp (f : L →ₗ⁅R⁆ L') (x : L) :
     f.bchGroupMap (exp x) = exp (f x) := by simp [bchGroupMap]
 
 @[simp]
-theorem log_bchGroupMap (f : L →ₗ⁅R⁆ L') (g : BCHGroup L) :
+theorem log_bchGroupMap (f : L →ₗ⁅R⁆ L') (g : Mei.BCHGroup L) :
     log (f.bchGroupMap g) = f (log g) := by simp [bchGroupMap]
 
 /-- An injective Lie homomorphism induces an injective homomorphism of BCH groups. -/
@@ -205,7 +208,7 @@ theorem bchGroupMap_surjective {f : L →ₗ⁅R⁆ L'} (hf : Function.Surjectiv
 /-- The identity Lie homomorphism induces the identity group homomorphism. -/
 @[simp]
 theorem bchGroupMap_id :
-    (LieHom.id : L →ₗ⁅R⁆ L).bchGroupMap = MonoidHom.id (BCHGroup L) := by
+    (LieHom.id : L →ₗ⁅R⁆ L).bchGroupMap = MonoidHom.id (Mei.BCHGroup L) := by
   ext g
   simp [bchGroupMap]
 
@@ -241,7 +244,7 @@ end LieHom
 
 namespace LieEquiv
 
-open Mei BCHGroup
+open Mei Mei.BCHGroup
 
 variable {R L L' : Type*} [CommRing R] [Algebra ℚ R]
   [LieRing L] [LieAlgebra R L] [LieAlgebra ℚ L] [IsScalarTower ℚ R L]
@@ -250,7 +253,7 @@ variable {R L L' : Type*} [CommRing R] [Algebra ℚ R]
   [LieRing.IsNilpotent L']
 
 /-- A Lie equivalence induces an equivalence of BCH groups. -/
-def bchGroupEquiv (e : L ≃ₗ⁅R⁆ L') : BCHGroup L ≃* BCHGroup L' where
+def bchGroupEquiv (e : L ≃ₗ⁅R⁆ L') : Mei.BCHGroup L ≃* Mei.BCHGroup L' where
   __ := e.toLieHom.bchGroupMap
   invFun g := exp (e.symm (log g))
   left_inv g := by apply log_injective; simp
@@ -259,7 +262,7 @@ def bchGroupEquiv (e : L ≃ₗ⁅R⁆ L') : BCHGroup L ≃* BCHGroup L' where
 /-- The induced equivalence has the group homomorphism induced by the Lie map. -/
 @[simp]
 theorem coe_bchGroupEquiv (e : L ≃ₗ⁅R⁆ L') :
-    (e.bchGroupEquiv : BCHGroup L →* BCHGroup L') = e.toLieHom.bchGroupMap := (rfl)
+    (e.bchGroupEquiv : Mei.BCHGroup L →* Mei.BCHGroup L') = e.toLieHom.bchGroupMap := (rfl)
 
 /-- The induced equivalence acts by the Lie equivalence in exponential coordinates. -/
 @[simp]
@@ -269,7 +272,7 @@ theorem bchGroupEquiv_exp (e : L ≃ₗ⁅R⁆ L') (x : L) :
 
 /-- Logarithm intertwines the induced equivalence with the original Lie equivalence. -/
 @[simp]
-theorem log_bchGroupEquiv (e : L ≃ₗ⁅R⁆ L') (g : BCHGroup L) :
+theorem log_bchGroupEquiv (e : L ≃ₗ⁅R⁆ L') (g : Mei.BCHGroup L) :
     log (e.bchGroupEquiv g) = e (log g) := by
   exact e.toLieHom.log_bchGroupMap g
 

@@ -108,7 +108,7 @@ theorem intersectionPairing_eq_log_defect_of_positive_crossing
     ((OrientedCell.intersectionPairing (R := R) ![x.val, y.val]
       (∑ P, Finsupp.single (σ P) ((cross P).defect hk b t ht)) :
         (d.truncationMap ℒ (Nat.le_succ k)).ker) : d.truncatedLie ℒ (k + 1)) =
-      BCHGroup.log ((t (cross Q).plus)⁻¹ *
+      Mei.BCHGroup.log ((t (cross Q).plus)⁻¹ *
         D.levelPathProduct (k + 1) (((D.adaptedPathPrefunctor (k + 1)).map e).toPath) *
         t (cross Q).minus) := by
   have he' : crossings x y = {(⟨(σ Q).carrier, (hσ Q).symm ▸ Q.property⟩, s)} := by
@@ -134,7 +134,7 @@ theorem intersectionPairing_eq_log_defect_of_negative_crossing
     ((OrientedCell.intersectionPairing (R := R) ![x.val, y.val]
       (∑ P, Finsupp.single (σ P) ((cross P).defect hk b t ht)) :
         (d.truncationMap ℒ (Nat.le_succ k)).ker) : d.truncatedLie ℒ (k + 1)) =
-      BCHGroup.log ((t (cross Q).minus)⁻¹ *
+      Mei.BCHGroup.log ((t (cross Q).minus)⁻¹ *
         D.levelPathProduct (k + 1) (((D.adaptedPathPrefunctor (k + 1)).map e).toPath) *
         t (cross Q).plus) := by
   have he' : crossings x y =
@@ -205,7 +205,7 @@ theorem intersectionPairing_eq_log_defect_of_subsingleton_crossings
     ((OrientedCell.intersectionPairing (R := R) ![x.val, y.val]
       (∑ W, Finsupp.single (σ W) ((cross W).defect hk b t ht)) :
         (d.truncationMap ℒ (Nat.le_succ k)).ker) : d.truncatedLie ℒ (k + 1)) =
-      BCHGroup.log ((t Q)⁻¹ *
+      Mei.BCHGroup.log ((t Q)⁻¹ *
         D.levelPathProduct (k + 1) (((D.adaptedPathPrefunctor (k + 1)).map e).toPath) * t P) := by
   have hcell (A B : (D.adaptedComplex (k + 1)).cellsOfCodimension 0) {z : V}
       (ha : z ∈ interior (A : Set V)) (hb : z ∈ interior (B : Set V)) : A = B := by
@@ -219,7 +219,7 @@ theorem intersectionPairing_eq_log_defect_of_subsingleton_crossings
       intersectionPairing_eq_zero_of_crossings_eq_empty σ hσ cross hk b t ht e hempty P hx
     have hPQ := hcell P Q hyP hy
     simp only [hpair, ZeroMemClass.coe_zero, hprod, mul_one, hPQ,
-      inv_mul_cancel, BCHGroup.log_one]
+      inv_mul_cancel, Mei.BCHGroup.log_one]
   · have hsingle := he.eq_singleton_of_mem hWs
     have hν : h.realCharacter (cross W).normal (y.val - x.val) ≠ 0 := by
       intro hz

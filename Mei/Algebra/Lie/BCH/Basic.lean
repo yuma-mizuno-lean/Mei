@@ -6,7 +6,7 @@ Authors: Codex
 module
 
 public import Mei.Algebra.Lie.Free.BCH
-import TauCeti.Algebra.Lie.BCHGroup
+public import TauCeti.Algebra.Lie.BCHGroup
 
 /-!
 # Evaluation of the universal BCH element
@@ -108,63 +108,13 @@ section Nilpotent
 
 variable [LieRing.IsNilpotent L]
 
-/-- BCH in a nilpotent rational Lie algebra, evaluated at any valid nilpotency bound. -/
-noncomputable def bch (x y : L) : L :=
-  TauCeti.bch x y
-
 /-- Any explicit nilpotency bound computes the bound-independent BCH operation. -/
 theorem bch_eq_bchOfClass (c : ℕ) (hc : lowerCentralSeries ℚ L L c = ⊥) (x y : L) :
-    bch x y = bchOfClass c hc x y := by
-  rw [bch, bchOfClass, TauCeti.bch_eq_liftQ x y
+    TauCeti.bch x y = bchOfClass c hc x y := by
+  rw [bchOfClass, TauCeti.bch_eq_liftQ x y
     (LieHom.lowerCentralSeries_le_ker (_root_.FreeLieAlgebra.lift ℚ ![x, y]) hc)]
   obtain ⟨z, hz⟩ := LieIdeal.surjective_mkQ (C c) (TauCeti.FreeLieAlgebra.bchElement c)
   rw [← hz, LieIdeal.mkQ_apply, LieIdeal.liftQ_apply, liftLowerCentralQuotient_mk]
-
-/-- BCH commutes with Lie homomorphisms between nilpotent rational Lie algebras. -/
-@[simp]
-theorem _root_.LieHom.map_meiBch [LieRing.IsNilpotent L'] (f : L →ₗ⁅ℚ⁆ L') (x y : L) :
-    f (bch x y) = bch (f x) (f y) := by
-  exact LieHom.map_bch f x y
-
-end Nilpotent
-
-/-- BCH is addition in an abelian rational Lie algebra. -/
-@[simp]
-theorem bch_eq_add [IsLieAbelian L] (x y : L) : bch x y = x + y := by
-  rw [bch_eq_bchOfClass 1 ((trivial_iff_lower_central_eq_bot ℚ L L).mp inferInstance)]
-  exact bchOfClass_one _ x y
-
-section Nilpotent
-
-variable [LieRing.IsNilpotent L]
-
-/-- Commuting elements have additive BCH, even in a nonabelian nilpotent Lie algebra. -/
-theorem bch_eq_add_of_lie_eq_zero (x y : L) (h : ⁅x, y⁆ = 0) : bch x y = x + y := by
-  exact TauCeti.bch_eq_add_of_lie_eq_zero h
-
-/-- Associativity comes from the canonical BCH operation. -/
-theorem bch_assoc (x y z : L) : bch (bch x y) z = bch x (bch y z) :=
-  TauCeti.bch_assoc x y z
-
-/-- Zero is a left identity for BCH. -/
-@[simp]
-theorem bch_zero_left (x : L) : bch 0 x = x := by
-  exact TauCeti.zero_bch x
-
-/-- Zero is a right identity for BCH. -/
-@[simp]
-theorem bch_zero_right (x : L) : bch x 0 = x := by
-  exact TauCeti.bch_zero x
-
-/-- Negation gives a right inverse for BCH. -/
-@[simp]
-theorem bch_neg_right (x : L) : bch x (-x) = 0 := by
-  simpa using bch_eq_add_of_lie_eq_zero x (-x) (by simp)
-
-/-- Negation gives a left inverse for BCH. -/
-@[simp]
-theorem bch_neg_left (x : L) : bch (-x) x = 0 := by
-  simpa using bch_eq_add_of_lie_eq_zero (-x) x (by simp)
 
 end Nilpotent
 

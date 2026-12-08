@@ -120,7 +120,7 @@ noncomputable def wallGroup (w : SupportedRay d) (m : Λ →+ ℤ) :
 @[simp]
 theorem mem_wallGroup (w : SupportedRay d) (m : Λ →+ ℤ) (g : d.completedBCHGroup ℒ) :
     g ∈ H.wallGroup w m ↔ ∀ k,
-      BCHGroup.log (L := d.truncatedLie ℒ k) (TauCeti.CompletedGroup.projection k g) ∈
+      Mei.BCHGroup.log (L := d.truncatedLie ℒ k) (TauCeti.CompletedGroup.projection k g) ∈
         H.truncatedRayLieSubalgebra w m k := by
   simp only [wallGroup, Subgroup.mem_iInf]
   exact forall_congr' fun k => LieSubalgebra.mem_bchSubgroupOver _ _
@@ -154,7 +154,7 @@ theorem expToCompletion_mem_wallGroup {w : SupportedRay d} {m : Λ →+ ℤ} {x 
     (hx : x ∈ H.raySubmodule w m) : d.expToCompletion ℒ x ∈ H.wallGroup w m := by
   rw [mem_wallGroup]
   intro k
-  rw [TauCeti.PositiveDegrees.projection_expToCompletion, BCHGroup.log_exp,
+  rw [TauCeti.PositiveDegrees.projection_expToCompletion, Mei.BCHGroup.log_exp,
     mem_truncatedRayLieSubalgebra]
   exact ⟨x, hx, rfl⟩
 
@@ -178,7 +178,7 @@ theorem decompose_log_projection_eq_zero_of_notMem_rayDegrees
     {w : SupportedRay d} {m : Λ →+ ℤ} {g : d.completedBCHGroup ℒ}
     (hg : g ∈ H.wallGroup w m) (k : ℕ) {n : Γ} (hn : n ∉ w.rayDegrees) :
     (DirectSum.decompose (d.truncatedGrading ℒ k)
-      (BCHGroup.log (TauCeti.CompletedGroup.projection k g)) n : d.truncatedLie ℒ k) = 0 := by
+      (Mei.BCHGroup.log (TauCeti.CompletedGroup.projection k g)) n : d.truncatedLie ℒ k) = 0 := by
   obtain ⟨y, hy, he⟩ := (H.mem_truncatedRayLieSubalgebra w m k _).mp
     ((H.mem_wallGroup w m g).mp hg k)
   rw [← he, LieIdeal.mkQ_apply, d.decompose_truncatedGrading_mk,
@@ -189,10 +189,10 @@ theorem decompose_log_projection_eq_zero_of_notMem_rayDegrees
 theorem projection_eq_one_of_notMem_raysAtOrder {w : SupportedRay d} {m : Λ →+ ℤ}
     {g : d.completedBCHGroup ℒ} (hg : g ∈ H.wallGroup w m) (k : ℕ)
     (hw : w ∉ d.raysAtOrder k) : TauCeti.CompletedGroup.projection k g = 1 := by
-  apply BCHGroup.log_injective (L := d.truncatedLie ℒ k)
+  apply Mei.BCHGroup.log_injective (L := d.truncatedLie ℒ k)
   have h := (H.mem_wallGroup w m g).mp hg k
   rw [H.truncatedRayLieSubalgebra_eq_bot w m k hw, LieSubalgebra.mem_bot] at h
-  exact h.trans BCHGroup.log_one.symm
+  exact h.trans Mei.BCHGroup.log_one.symm
 
 /-- A vanishing ray wall space has no nonidentity completed wall labels. -/
 theorem wallGroup_eq_bot_of_raySubmodule_eq_bot (w : SupportedRay d) (m : Λ →+ ℤ)
@@ -202,13 +202,13 @@ theorem wallGroup_eq_bot_of_raySubmodule_eq_bot (w : SupportedRay d) (m : Λ →
   apply TauCeti.CompletedGroup.ext
   intro k
   rw [map_one]
-  apply BCHGroup.log_injective (L := d.truncatedLie ℒ k)
+  apply Mei.BCHGroup.log_injective (L := d.truncatedLie ℒ k)
   obtain ⟨y, hy, heq⟩ := (H.mem_truncatedRayLieSubalgebra w m k _).mp
     ((H.mem_wallGroup w m g).mp hg k)
   rw [h, Submodule.mem_bot] at hy
   subst y
   exact ((map_zero (d.degreeIdeal ℒ k).mkQ).symm.trans heq).symm.trans
-    (BCHGroup.log_one (L := d.truncatedLie ℒ k)).symm
+    (Mei.BCHGroup.log_one (L := d.truncatedLie ℒ k)).symm
 
 /-- A normal that does not annihilate the geometric direction of a supported ray has
 trivial wall group on that ray. -/
@@ -258,11 +258,11 @@ theorem commute_of_mem_wallGroup_of_forall {w v : SupportedRay d} {m m' : Λ →
   apply TauCeti.CompletedGroup.ext
   intro k
   rw [map_mul, map_mul]
-  have hc := BCHGroup.commute_exp_of_lie_eq_zero _ _
+  have hc := Mei.BCHGroup.commute_exp_of_lie_eq_zero _ _
     (H.lie_eq_zero_of_mem_truncatedRayLieSubalgebra_of_forall hlie
       ((H.mem_wallGroup w m g).mp hg k) ((H.mem_wallGroup v m' h).mp hh k))
-  rw [BCHGroup.exp_log (L := d.truncatedLie ℒ k) (TauCeti.CompletedGroup.projection k g),
-    BCHGroup.exp_log (L := d.truncatedLie ℒ k) (TauCeti.CompletedGroup.projection k h)] at hc
+  rw [Mei.BCHGroup.exp_log (L := d.truncatedLie ℒ k) (TauCeti.CompletedGroup.projection k g),
+    Mei.BCHGroup.exp_log (L := d.truncatedLie ℒ k) (TauCeti.CompletedGroup.projection k h)] at hc
   exact hc.eq
 
 /-- Completed labels with proportional normals commute, with no restriction on

@@ -143,19 +143,19 @@ variable [Algebra ℚ R] [LieAlgebra ℚ L] [IsScalarTower ℚ R L]
 /-- A finite BCH label projects to the identity exactly when it is a coefficient
 label. The coefficient is uniquely determined. -/
 theorem baseBCHProjection_eq_one_iff (k : ℕ)
-    (g : BCHGroup ((positiveDegrees d p).truncatedLie (grading d ℳ p ℒ) (k + 1))) :
+    (g : Mei.BCHGroup ((positiveDegrees d p).truncatedLie (grading d ℳ p ℒ) (k + 1))) :
     (baseQuotientProjection d ℳ p ℒ (k + 1)).bchGroupMap g = 1 ↔
       ∃! a, moduleBCHInclusion d ℳ p ℒ k a = g := by
   rw [(moduleBCHInclusion_injective d ℳ p ℒ k).existsUnique_iff_exists]
   constructor
   · intro hg
-    have hz : baseQuotientProjection d ℳ p ℒ (k + 1) (BCHGroup.log g) = 0 := by
-      simpa only [LieHom.log_bchGroupMap, BCHGroup.log_one] using congrArg BCHGroup.log hg
+    have hz : baseQuotientProjection d ℳ p ℒ (k + 1) (Mei.BCHGroup.log g) = 0 := by
+      simpa only [LieHom.log_bchGroupMap, Mei.BCHGroup.log_one] using congrArg Mei.BCHGroup.log hg
     have he : moduleBCHInclusion d ℳ p ℒ k
-        (Multiplicative.ofAdd (moduleQuotientProjection d ℳ p ℒ k (BCHGroup.log g))) = g := by
+        (Multiplicative.ofAdd (moduleQuotientProjection d ℳ p ℒ k (Mei.BCHGroup.log g))) = g := by
       rw [moduleBCHInclusion_apply, toAdd_ofAdd,
         moduleQuotientInclusion_projection_of_base_eq_zero d ℳ p ℒ k _ hz,
-        BCHGroup.exp_log]
+        Mei.BCHGroup.exp_log]
     exact ⟨_, he⟩
   · rintro ⟨a, rfl⟩
     simp
@@ -163,7 +163,7 @@ theorem baseBCHProjection_eq_one_iff (k : ℕ)
 /-- Any finite probe label acts on module labels by its projected base action.
 The base is truncated once more to act on relative order `k` coefficients. -/
 theorem conj_moduleBCHInclusion (k : ℕ)
-    (g : BCHGroup ((positiveDegrees d p).truncatedLie (grading d ℳ p ℒ) (k + 1)))
+    (g : Mei.BCHGroup ((positiveDegrees d p).truncatedLie (grading d ℳ p ℒ) (k + 1)))
     (a : Multiplicative ((d.shiftedFiltration ℳ p).quotient k)) :
     g * moduleBCHInclusion d ℳ p ℒ k a * g⁻¹ =
       moduleBCHInclusion d ℳ p ℒ k (Multiplicative.ofAdd
@@ -175,7 +175,7 @@ theorem conj_moduleBCHInclusion (k : ℕ)
   let s := ((baseGradedLieHom d ℳ p ℒ).truncatedMap (a := k + 1) (k + 1)
     (by simp)).bchGroupMap
   have hs : (baseQuotientProjection d ℳ p ℒ (k + 1)).bchGroupMap (s b) = b := by
-    apply BCHGroup.log_injective
+    apply Mei.BCHGroup.log_injective
     simp [s]
   have hker : (baseQuotientProjection d ℳ p ℒ (k + 1)).bchGroupMap.ker ≤
       (moduleBCHInclusion d ℳ p ℒ k).range := by
@@ -320,16 +320,16 @@ theorem completedBaseProjection_eq_one_iff
   · intro hg
     -- Recover a finite coefficient from each logarithm in the finite kernel.
     have hz (k : ℕ) : baseQuotientProjection d ℳ p ℒ (k + 1)
-        (BCHGroup.log (L := (positiveDegrees d p).truncatedLie
+        (Mei.BCHGroup.log (L := (positiveDegrees d p).truncatedLie
           (grading d ℳ p ℒ) (k + 1)) (TauCeti.CompletedGroup.projection (k + 1) g)) = 0 := by
       have hp : (baseQuotientProjection d ℳ p ℒ (k + 1)).bchGroupMap
           (TauCeti.CompletedGroup.projection (k + 1) g) = 1 := by
         rw [← projection_completedBaseProjection, hg, map_one]
         rfl
       obtain ⟨a, ha, _⟩ := (baseBCHProjection_eq_one_iff d ℳ p ℒ k _).mp hp
-      rw [← ha, moduleBCHInclusion_apply, BCHGroup.log_exp, baseQuotientProjection_module]
+      rw [← ha, moduleBCHInclusion_apply, Mei.BCHGroup.log_exp, baseQuotientProjection_module]
     let a₀ (k : ℕ) := moduleQuotientProjection d ℳ p ℒ k
-      (BCHGroup.log (L := (positiveDegrees d p).truncatedLie
+      (Mei.BCHGroup.log (L := (positiveDegrees d p).truncatedLie
         (grading d ℳ p ℒ) (k + 1)) (TauCeti.CompletedGroup.projection (k + 1) g))
     -- Truncation compatibility glues these coefficients into one completed element.
     have ha : (fun k : ℕᵒᵖ => a₀ k.unop) ∈ (d.shiftedFiltration ℳ p).completionSubmodule := by
@@ -342,7 +342,7 @@ theorem completedBaseProjection_eq_one_iff
       have hl := (((positiveDegrees d p).truncationMap (grading d ℳ p ℒ)
         (Nat.add_le_add_right h 1)).log_bchGroupMap
           (TauCeti.CompletedGroup.projection (l + 1) g)).symm.trans
-        (congrArg (BCHGroup.log (L := (positiveDegrees d p).truncatedLie
+        (congrArg (Mei.BCHGroup.log (L := (positiveDegrees d p).truncatedLie
           (grading d ℳ p ℒ) (k + 1))) hp)
       exact (transition_moduleQuotientProjection d ℳ p ℒ h _).trans
         (congrArg (moduleQuotientProjection d ℳ p ℒ k) hl)
@@ -356,9 +356,9 @@ theorem completedBaseProjection_eq_one_iff
     | succ k =>
       rw [projection_completedModuleBCHInclusion, toAdd_ofAdd,
         ModuleFiltration.projection_mk, moduleBCHInclusion_apply, toAdd_ofAdd]
-      exact (congrArg BCHGroup.exp
+      exact (congrArg Mei.BCHGroup.exp
         (moduleQuotientInclusion_projection_of_base_eq_zero d ℳ p ℒ k _ (hz k))).trans
-          (BCHGroup.exp_log _)
+          (Mei.BCHGroup.exp_log _)
   · rintro ⟨a, rfl⟩
     exact completedBaseProjection_module d ℳ p ℒ a
 
@@ -420,13 +420,13 @@ theorem projection_completedKernelEquiv (g : (π).ker) (k : ℕ) :
     (d.shiftedFiltration ℳ p).projection k
         (completedKernelEquiv d ℳ p ℒ g).toAdd =
       moduleQuotientProjection d ℳ p ℒ k
-        (BCHGroup.log (L := (positiveDegrees d p).truncatedLie
+        (Mei.BCHGroup.log (L := (positiveDegrees d p).truncatedLie
           (grading d ℳ p ℒ) (k + 1)) (TauCeti.CompletedGroup.projection (k + 1) g.val)) := by
   have he := congrArg (TauCeti.CompletedGroup.projection (k + 1))
     (completedModuleBCHInclusion_completedKernelEquiv d ℳ p ℒ g)
   rw [projection_completedModuleBCHInclusion, moduleBCHInclusion_apply,
     toAdd_ofAdd] at he
-  rw [← he, BCHGroup.log_exp, moduleQuotientProjection_inclusion]
+  rw [← he, Mei.BCHGroup.log_exp, moduleQuotientProjection_inclusion]
 
 /-- Extracting a conjugated kernel label gives the base action on its
 coefficient, for an arbitrary transporting probe label. -/

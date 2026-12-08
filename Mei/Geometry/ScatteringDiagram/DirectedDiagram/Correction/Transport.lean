@@ -45,7 +45,7 @@ open TauCeti (DirectedWallSpaces)
 
 noncomputable section
 
-open Set Mei Mei.Convex BCHGroup
+open Set Mei Mei.Convex Mei.BCHGroup
 
 namespace Mei.DirectedDiagram
 
@@ -73,7 +73,7 @@ theorem log_levelPathProduct_mul_inv_restrict_eq_crossingSum
       p.wallCrossingSum (fun j : D.active (k + 1) => h.realCharacter (D.wall j).normal)
         (fun j => if j.val ∈ s then 0 else
           log (TauCeti.CompletedGroup.projection (k + 1) (D.wall j).label)) := by
-  let a : D.active (k + 1) → BCHGroup (d.truncatedLie ℒ (k + 1)) := fun j =>
+  let a : D.active (k + 1) → Mei.BCHGroup (d.truncatedLie ℒ (k + 1)) := fun j =>
     (TauCeti.CompletedGroup.projection (k + 1) (D.wall j).label : d.truncatedGroup ℒ (k + 1))
   let b := fun j : D.active (k + 1) => if j.val ∈ s then a j else 1
   have hb : ∀ j j' : D.active (k + 1),
@@ -175,7 +175,7 @@ theorem log_levelPathProduct_eq_crossingSum_add_restrict
   have hlie : ⁅log (A * B⁻¹), log B⁆ = 0 := by
     rw [← lie_skew, (d.ker_truncationMap_succ_le_center ℒ k hmem) (log B), neg_zero]
   have he : log A = log (A * B⁻¹) + log B := by
-    rw [← bch_eq_add_of_lie_eq_zero _ _ hlie, ← log_mul, inv_mul_cancel_right]
+    rw [← TauCeti.bch_eq_add_of_lie_eq_zero hlie, ← log_mul, inv_mul_cancel_right]
   rw [D.log_levelPathProduct_mul_inv_restrict_eq_crossingSum s hs p] at he
   exact he
 

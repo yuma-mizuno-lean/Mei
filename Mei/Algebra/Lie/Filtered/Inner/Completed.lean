@@ -72,7 +72,7 @@ theorem completedBCHAction_exp_eq_inner (x : d.filtrationCompletedLie ℒ) (a : 
   apply F.completion_ext
   intro k
   simp only [projection_completedBCHAction, PositiveDegrees.projection_completedBCHExp,
-    BCHGroup.log_exp, map_mul, projection_completedExp, Submodule.coe_neg,
+    Mei.BCHGroup.log_exp, map_mul, projection_completedExp, Submodule.coe_neg,
     coe_completedInnerElement, map_neg, projection_completedInnerMap]
   exact F.truncatedExpLieAction_eq_inner d ℒ j hj hinner k _ _
 

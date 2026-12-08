@@ -42,7 +42,7 @@ noncomputable section
 
 namespace Mei
 
-open BCHGroup
+open Mei.BCHGroup
 
 variable {N R L A : Type*} [AddCommMonoid N] [CommRing R] [Algebra ℚ R]
   [LieRing L] [LieAlgebra R L] [LieAlgebra ℚ L] [IsScalarTower ℚ R L]
@@ -54,13 +54,13 @@ section Product
 variable [SetLike.GradedBracket ℒ ℒ] [LieRing.IsNilpotent L]
 
 /-- Recombine one element of each sign subgroup, in positive-zero-negative order. -/
-def signProduct (a : ∀ s, (signSubalgebra ℒ θ s).bchSubgroupOver) : BCHGroup L :=
+def signProduct (a : ∀ s, (signSubalgebra ℒ θ s).bchSubgroupOver) : Mei.BCHGroup L :=
   a .pos * a .zero * a .neg
 
 /-- The ordered multiplication formula for sign recombination. -/
 @[simp]
 theorem signProduct_apply (a : ∀ s, (signSubalgebra ℒ θ s).bchSubgroupOver) :
-    signProduct ℒ θ a = (a .pos : BCHGroup L) * a .zero * a .neg := (rfl)
+    signProduct ℒ θ a = (a .pos : Mei.BCHGroup L) * a .zero * a .neg := (rfl)
 
 end Product
 
@@ -72,11 +72,11 @@ variable [LieRing.IsNilpotent L]
 
 private def signCoordinates : L ≃ (∀ s, (signSubalgebra ℒ θ s).bchSubgroupOver) where
   toFun x s := ⟨exp (signDecomposition ℒ θ x s : L), by simp⟩
-  invFun a := ∑ s, log (a s : BCHGroup L)
+  invFun a := ∑ s, log (a s : Mei.BCHGroup L)
   left_inv x := by simpa only [log_exp] using sum_signDecomposition ℒ θ x
   right_inv a := by
     let b : ∀ s, signSubalgebra ℒ θ s := fun s =>
-      ⟨log (a s : BCHGroup L), (LieSubalgebra.mem_bchSubgroupOver _ _).mp (a s).property⟩
+      ⟨log (a s : Mei.BCHGroup L), (LieSubalgebra.mem_bchSubgroupOver _ _).mp (a s).property⟩
     have hb := (signDecomposition_eq_iff ℒ θ (∑ s, (b s : L)) b).mpr rfl
     funext s
     apply Subtype.ext
@@ -172,7 +172,7 @@ def _root_.TauCeti.PositiveDegrees.lowerSignFactors {k l : ℕ} (h : k ≤ l)
 @[simp]
 theorem _root_.TauCeti.PositiveDegrees.coe_lowerSignFactors {k l : ℕ} (h : k ≤ l)
     (a : ∀ s, (signSubalgebra (d.truncatedGrading ℒ l) θ s).bchSubgroupOver) (s : SignType) :
-    (lowerSignFactors ℒ θ d h a s : BCHGroup (d.truncatedLie ℒ k)) =
+    (lowerSignFactors ℒ θ d h a s : Mei.BCHGroup (d.truncatedLie ℒ k)) =
       (d.truncationMap ℒ h).bchGroupMap (a s) := (rfl)
 
 /-- Lowering sign factors commutes with multiplying them. -/

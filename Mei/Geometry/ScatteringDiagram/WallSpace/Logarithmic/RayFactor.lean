@@ -141,7 +141,7 @@ theorem logComponent_completedBCHExp_completedTropicalTangentField_eq_decompose
     d.logComponent ℒ (d.completedBCHExp ℒ (completedTropicalTangentField d ρ χ u)) q =
       DirectSum.decompose ℒ (tropicalTangentField d ρ χ v) q :=
   d.logComponent_eq_decompose ℒ _ hq (x := tropicalTangentField d ρ χ v) (by
-    rw [PositiveDegrees.projection_completedBCHExp, BCHGroup.log_exp,
+    rw [PositiveDegrees.projection_completedBCHExp, Mei.BCHGroup.log_exp,
       completionProjection_completedTropicalTangentField d ρ χ _ u v hv])
 
 /-- The logarithmic coefficients of a completed tangent label `exp(u ∂_n)` lie in the

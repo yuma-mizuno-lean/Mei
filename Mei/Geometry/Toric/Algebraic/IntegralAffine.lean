@@ -34,6 +34,7 @@ variable {N N' V V' : Type*} [AddCommGroup N] [AddCommGroup N']
     (h' : IsIntegralLattice i') (σ : N ≃+ N') :
     (ofLatticeEquiv h h' σ).toAffineEquiv = (h.extendEquiv h' σ).toAffineEquiv := by
   ext x
+  -- Both coercions to functions evaluate the corresponding affine equivalence.
   change ofLatticeEquiv h h' σ x = h.extendEquiv h' σ x
   rw [ofLatticeEquiv_apply, ← LinearEquiv.coe_toLinearMap, h.extendEquiv_toLinearMap]
 

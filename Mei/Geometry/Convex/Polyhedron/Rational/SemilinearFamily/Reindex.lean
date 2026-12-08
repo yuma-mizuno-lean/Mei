@@ -51,19 +51,31 @@ theorem reindex_reindex (d : μ ≃ κ) : (F.reindex e).reindex d = F.reindex (d
   by ext <;> rfl
 
 /-- Reindexing retains the actual parameter point in each endpoint fiber. -/
-def fiberReindexEquiv (Q : W) : (F.reindex e).fiber Q ≃ F.fiber Q := by
-  unfold fiber reindex
-  exact Equiv.sigmaCongrLeft (β := fun c => {x : F.domain c // F.eval c x = Q}) e
+def fiberReindexEquiv (Q : W) : (F.reindex e).Fiber Q ≃ F.Fiber Q where
+  toFun z := ⟨e z.chart, z.point, z.eval_eq⟩
+  invFun z := by
+    have hc : e (e.symm z.chart) = z.chart := e.apply_symm_apply z.chart
+    have he (c : ι) (h : c = z.chart) :
+        F.eval c ⟨z.point.val, h.symm ▸ z.point.property⟩ = Q := by
+      subst c
+      exact z.eval_eq
+    refine ⟨e.symm z.chart, ⟨z.point.val, ?_⟩, ?_⟩
+    · rw [reindex_domain, hc]
+      exact z.point.property
+    · rw [reindex_eval]
+      exact he _ hc
+  left_inv z := Fiber.ext _ (e.symm_apply_apply z.chart) rfl
+  right_inv z := Fiber.ext _ (e.apply_symm_apply z.chart) rfl
 
 @[simp]
-theorem fiberReindexEquiv_label (Q : W) (z : (F.reindex e).fiber Q) :
-    (F.fiberReindexEquiv e Q z).1 = e z.1 := (rfl)
+theorem fiberReindexEquiv_label (Q : W) (z : (F.reindex e).Fiber Q) :
+    (F.fiberReindexEquiv e Q z).chart = e z.chart := (rfl)
 
 @[simp]
-theorem fiberReindexEquiv_point (Q : W) (z : (F.reindex e).fiber Q) :
-    (F.fiberReindexEquiv e Q z).2.val.val = z.2.val.val := (rfl)
+theorem fiberReindexEquiv_point (Q : W) (z : (F.reindex e).Fiber Q) :
+    (F.fiberReindexEquiv e Q z).point.val = z.point.val := (rfl)
 
-instance (Q : W) [Finite (F.fiber Q)] : Finite ((F.reindex e).fiber Q) :=
+instance (Q : W) [Finite (F.Fiber Q)] : Finite ((F.reindex e).Fiber Q) :=
   Finite.of_equiv _ (F.fiberReindexEquiv e Q).symm
 
 /-- Being a finite branch is independent of chart names. -/
@@ -76,10 +88,10 @@ theorem isFiniteBranch_reindex_iff : (F.reindex e).IsFiniteBranch ↔ F.IsFinite
 /-- Renaming chart labels and their weights preserves the fiber sum. -/
 @[simp]
 theorem weightedEvaluation_reindex {M : Type*} [AddCommMonoid M]
-    (weight : ι → M) (Q : W) [Finite (F.fiber Q)] :
+    (weight : ι → M) (Q : W) [Finite (F.Fiber Q)] :
     (F.reindex e).weightedEvaluation (weight ∘ e) Q = F.weightedEvaluation weight Q := by
-  let := Fintype.ofFinite ((F.reindex e).fiber Q)
-  let := Fintype.ofFinite (F.fiber Q)
+  let := Fintype.ofFinite ((F.reindex e).Fiber Q)
+  let := Fintype.ofFinite (F.Fiber Q)
   simp only [weightedEvaluation_def]
   exact Fintype.sum_equiv (F.fiberReindexEquiv e Q) _ _
     (fun _ => by simp only [Function.comp_apply, fiberReindexEquiv_label])

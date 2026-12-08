@@ -151,20 +151,20 @@ theorem eval_mem_target (a : μ) (x : F.domain (S.chart a)) (hx : x.val ∈ S.so
 /-- Over a target stratum, source strata index the actual fiber, retaining the chart
 and source stratum of every point. The source and target stratum indices may be infinite. -/
 theorem exists_fiberEquiv {b : κ} {w : W} (hw : w ∈ S.target b) :
-    ∃ e : {a // S.stratum a = b} ≃ F.fiber w,
-      ∀ a, (e a).1 = S.chart a ∧ ((e a).2.val : V) ∈ S.source a := by
+    ∃ e : {a // S.stratum a = b} ≃ F.Fiber w,
+      ∀ a, (e a).chart = S.chart a ∧ ((e a).point : V) ∈ S.source a := by
   choose g _ hbij heval using S.exists_affineMap
   -- Each source stratum over `b` has exactly one point over `w`.
   choose x hx hxw using fun a : {a // S.stratum a = b} => (hbij a).surjOn (a.property ▸ hw)
   have hdom (a : {a // S.stratum a = b}) : x a ∈ F.domain (S.chart a) :=
     S.domain_eq _ ▸ mem_iUnion₂.mpr ⟨a, rfl, hx a⟩
-  let e (a : {a // S.stratum a = b}) : F.fiber w :=
+  let e (a : {a // S.stratum a = b}) : F.Fiber w :=
     ⟨S.chart a, ⟨x a, hdom a⟩, (heval a ⟨x a, hdom a⟩ (hx a)).trans (hxw a)⟩
   have he_bij : Function.Bijective e := by
     refine ⟨fun a a' he => ?_, ?_⟩
     · by_contra hne
-      have hxx : x a = x a' := congrArg (fun p : F.fiber w => (p.2.val : V)) he
-      exact (S.disjoint_source a a' (congrArg Sigma.fst he)
+      have hxx : x a = x a' := congrArg (fun p : F.Fiber w => (p.point : V)) he
+      exact (S.disjoint_source a a' (congrArg Fiber.chart he)
         (Subtype.coe_injective.ne hne)).ne_of_mem (hx a) (hxx ▸ hx a') rfl
     · rintro ⟨c, y, hy⟩
       have hy' : (y : V) ∈ ⋃ (a) (_ : S.chart a = c), S.source a := by
@@ -177,13 +177,13 @@ theorem exists_fiberEquiv {b : κ} {w : W} (hw : w ∈ S.target b) :
         exact (S.pairwise_disjoint_target hne).ne_of_mem (S.eval_mem_target a y hya) hw hy
       have hxy : x ⟨a, hab⟩ = y :=
         (hbij a).injOn (hx ⟨a, hab⟩) hya ((hxw ⟨a, hab⟩).trans (hy.symm.trans (heval a y hya)))
-      exact ⟨⟨a, hab⟩, Sigma.ext rfl (heq_of_eq (Subtype.ext (Subtype.ext hxy)))⟩
+      exact ⟨⟨a, hab⟩, Fiber.ext F rfl hxy⟩
   exact ⟨Equiv.ofBijective e he_bij, fun a => ⟨rfl, hx a⟩⟩
 
 /-- Over a point `w` of the target stratum `b`, the fiber cardinality is the number
 of source strata mapped onto `b`. -/
 theorem nat_card_fiber {b : κ} {w : W} (hw : w ∈ S.target b) :
-    Nat.card (F.fiber w) = Nat.card {a // S.stratum a = b} := by
+    Nat.card (F.Fiber w) = Nat.card {a // S.stratum a = b} := by
   obtain ⟨e, -⟩ := S.exists_fiberEquiv hw
   exact (Nat.card_congr e).symm
 
@@ -192,12 +192,12 @@ label. Distinct domain points of one chart, and points of different charts with 
 same image, remain distinct fiber points. -/
 theorem exists_fiberEquiv_of_mem_target {b : κ} {w w' : W}
     (hw : w ∈ S.target b) (hw' : w' ∈ S.target b) :
-    ∃ e : F.fiber w ≃ F.fiber w', ∀ x, (e x).1 = x.1 := by
+    ∃ e : F.Fiber w ≃ F.Fiber w', ∀ x, (e x).chart = x.chart := by
   obtain ⟨e, he⟩ := S.exists_fiberEquiv hw
   obtain ⟨e', he'⟩ := S.exists_fiberEquiv hw'
   refine ⟨e.symm.trans e', fun x => ?_⟩
   exact (he' (e.symm x)).1.trans
-    ((he (e.symm x)).1.symm.trans (congrArg Sigma.fst (e.apply_symm_apply x)))
+    ((he (e.symm x)).1.symm.trans (congrArg Fiber.chart (e.apply_symm_apply x)))
 
 end BranchStratification
 
@@ -264,7 +264,7 @@ theorem exists_partition_nat_card_fiber_eq (hF : F.IsFiniteBranch) :
     ∃ (κ : Type) (_ : Finite κ) (T : κ → Set W),
       (∀ b, (T b).Nonempty ∧ IsLocallyClosedPolyhedron h' (T b)) ∧
         (Pairwise fun b b' => Disjoint (T b) (T b')) ∧ (⋃ b, T b) = univ ∧
-          ∀ b, ∀ w ∈ T b, ∀ w' ∈ T b, Nat.card (F.fiber w) = Nat.card (F.fiber w') := by
+          ∀ b, ∀ w ∈ T b, ∀ w' ∈ T b, Nat.card (F.Fiber w) = Nat.card (F.Fiber w') := by
   obtain ⟨κ, μ, _, _, ⟨S⟩⟩ := hF.exists_branchStratification
   exact ⟨κ, inferInstance, S.target,
     fun b => ⟨S.nonempty_target b, S.isLocallyClosedPolyhedron_target b⟩,

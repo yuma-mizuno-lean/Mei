@@ -43,7 +43,7 @@ open TauCeti (DirectedWallSpaces)
 
 noncomputable section
 
-open Set Mei TauCeti.WallComplement BCHGroup
+open Set Mei TauCeti.WallComplement Mei.BCHGroup
 
 namespace Mei.DirectedDiagram
 

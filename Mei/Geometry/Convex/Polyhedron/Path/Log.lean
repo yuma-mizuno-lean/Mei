@@ -31,7 +31,7 @@ open TauCeti (WallComplement AdmissiblePLPath)
 
 noncomputable section
 
-open Mei TauCeti.WallComplement BCHGroup
+open Mei TauCeti.WallComplement Mei.BCHGroup
 
 namespace LieSubalgebra
 
@@ -44,7 +44,7 @@ variable {V ι R L : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [Finite �
 any submodule containing the brackets of the Lie subalgebra of crossed labels. -/
 theorem log_wallPathProduct_sub_crossingSum_mem (K : LieSubalgebra R L) (J : Submodule R L)
     (hJ : ∀ a ∈ K, ∀ b ∈ K, ⁅a, b⁆ ∈ J)
-    (ν : ι → V →ₗ[ℝ] ℝ) (label : ι → BCHGroup L)
+    (ν : ι → V →ₗ[ℝ] ℝ) (label : ι → Mei.BCHGroup L)
     (comm : ∀ a b, affineSpan ℝ (W a) = affineSpan ℝ (W b) →
       Commute (label a) (label b)) (p : AdmissiblePLPath x y)
     (hp : ∀ S ∈ p.signedCrossingEvents ν, ∀ a ∈ S, label a.1 ∈ K.bchSubgroupOver) :

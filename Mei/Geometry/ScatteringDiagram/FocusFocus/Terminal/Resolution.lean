@@ -172,9 +172,9 @@ the chosen side, retaining the complete chart label rather than its image. -/
 def slabThetaTerminalResolutionEquiv {v : ℝ}
     {Q : ℝ × ℝ} (hQ : Q ∈ slabTerminalDomain n b v)
     (right : Bool) (hside : Q ∈ incomingSlabDomain right) :
-    (slabThetaFamily t c n b h).fiber Q ≃
+    (slabThetaFamily t c n b h).Fiber Q ≃
       SlabThetaTerminalResolution t c n b v right :=
-  (Equiv.cast (congrArg (fun F => F.fiber Q) (slabThetaFamily_def t c n b h))).trans
+  (Equiv.cast (congrArg (fun F => F.Fiber Q) (slabThetaFamily_def t c n b h))).trans
     ((FiniteSemilinearFamily.fiberOfDomainsEquiv _ _ Q).trans
       (Equiv.subtypeEquivRight fun α =>
         mem_slabThetaChartDomain_iff_terminal_resolution t c n b α hQ right hside))
@@ -184,12 +184,12 @@ def slabThetaTerminalResolutionEquiv {v : ℝ}
 theorem slabThetaTerminalResolutionEquiv_apply_val {v : ℝ}
     {Q : ℝ × ℝ} (hQ : Q ∈ slabTerminalDomain n b v)
     (right : Bool) (hside : Q ∈ incomingSlabDomain right)
-    (z : (slabThetaFamily t c n b h).fiber Q) :
-    (slabThetaTerminalResolutionEquiv t c n b h hQ right hside z).val = z.1 := by
+    (z : (slabThetaFamily t c n b h).Fiber Q) :
+    (slabThetaTerminalResolutionEquiv t c n b h hQ right hside z).val = z.chart := by
   simp only [slabThetaTerminalResolutionEquiv, Equiv.trans_apply,
     Equiv.subtypeEquivRight_apply, FiniteSemilinearFamily.fiberOfDomainsEquiv_apply_val,
     Equiv.cast_apply]
-  exact FiniteSemilinearFamily.fiber_cast_fst (slabThetaFamily_def t c n b h) Q z
+  exact FiniteSemilinearFamily.fiber_cast_chart (slabThetaFamily_def t c n b h) Q z
 
 /-- Reconstructing an actual fiber from its incident history retains its label. -/
 @[simp]
@@ -197,11 +197,11 @@ theorem slabThetaTerminalResolutionEquiv_symm_apply_fst {v : ℝ}
     {Q : ℝ × ℝ} (hQ : Q ∈ slabTerminalDomain n b v)
     (right : Bool) (hside : Q ∈ incomingSlabDomain right)
     (z : SlabThetaTerminalResolution t c n b v right) :
-    ((slabThetaTerminalResolutionEquiv t c n b h hQ right hside).symm z).1 =
+    ((slabThetaTerminalResolutionEquiv t c n b h hQ right hside).symm z).chart =
       z.val := by
   simp only [slabThetaTerminalResolutionEquiv, Equiv.symm_trans_apply,
     ← Equiv.cast_symm, Equiv.cast_apply]
-  rw [FiniteSemilinearFamily.fiber_cast_fst (slabThetaFamily_def t c n b h).symm]
+  rw [FiniteSemilinearFamily.fiber_cast_chart (slabThetaFamily_def t c n b h).symm]
   simp only [FiniteSemilinearFamily.fiberOfDomainsEquiv_symm_apply_fst,
     Equiv.subtypeEquivRight_symm_apply]
 
@@ -216,7 +216,7 @@ theorem slabThetaFamily_weightedEvaluation_eq_terminal_resolution
       ∑ z : SlabThetaTerminalResolution t c n b v right,
         slabThetaChartWeight t c n b z.val := by
   classical
-  let := Fintype.ofFinite ((slabThetaFamily t c n b h).fiber Q)
+  let := Fintype.ofFinite ((slabThetaFamily t c n b h).Fiber Q)
   let := Fintype.ofFinite (SlabThetaTerminalResolution t c n b v right)
   rw [FiniteSemilinearFamily.weightedEvaluation_def]
   exact Fintype.sum_equiv

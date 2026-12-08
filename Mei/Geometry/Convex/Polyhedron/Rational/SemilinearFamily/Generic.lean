@@ -54,7 +54,7 @@ theorem exists_fiberEquivArrangement {κ μ : Type*} [Finite κ]
     ∃ E : ExceptionalArrangement ℝ W,
       (∀ b, frontier (S.target b) ⊆ {w | ¬ E.IsGeneric w}) ∧
         ∀ w, E.IsGeneric w → ∀ᶠ w' in 𝓝 w,
-          ∃ e : F.fiber w ≃ F.fiber w', ∀ x, (e x).1 = x.1 := by
+          ∃ e : F.Fiber w ≃ F.Fiber w', ∀ x, (e x).chart = x.chart := by
   obtain ⟨E, hfrontier, hstable⟩ := Mei.IsRationalSemilinear.exists_membershipArrangement
     (fun b => (S.isLocallyClosedPolyhedron_target b).isRationalSemilinear)
   refine ⟨E, hfrontier, fun w hw => ?_⟩
@@ -71,7 +71,7 @@ family are locally in bijection, preserving the chart label of each fiber point.
 theorem exists_fiberEquivArrangement (hF : F.IsFiniteBranch) :
     ∃ E : ExceptionalArrangement ℝ W,
       ∀ w, E.IsGeneric w → ∀ᶠ w' in 𝓝 w,
-        ∃ e : F.fiber w ≃ F.fiber w', ∀ x, (e x).1 = x.1 := by
+        ∃ e : F.Fiber w ≃ F.Fiber w', ∀ x, (e x).chart = x.chart := by
   obtain ⟨κ, μ, _, _, ⟨S⟩⟩ := hF.exists_branchStratification
   obtain ⟨E, -, hE⟩ := S.exists_fiberEquivArrangement
   exact ⟨E, hE⟩
@@ -80,10 +80,10 @@ theorem exists_fiberEquivArrangement (hF : F.IsFiniteBranch) :
 one finite exceptional arrangement, including for nonclosed branch domains. -/
 theorem exists_isLocallyConstant_nat_card_fiber (hF : F.IsFiniteBranch) :
     ∃ E : ExceptionalArrangement ℝ W,
-      IsLocallyConstant (fun w : {w // E.IsGeneric w} => Nat.card (F.fiber w.val)) := by
+      IsLocallyConstant (fun w : {w // E.IsGeneric w} => Nat.card (F.Fiber w.val)) := by
   obtain ⟨E, hE⟩ := hF.exists_fiberEquivArrangement
   refine ⟨E, Set.isLocallyConstant_domRestrict_of_eventually_eq
-    {w | E.IsGeneric w} (f := fun w => Nat.card (F.fiber w)) fun w hw => ?_⟩
+    {w | E.IsGeneric w} (f := fun w => Nat.card (F.Fiber w)) fun w hw => ?_⟩
   exact (hE w hw).mono fun w' hw' => by
     obtain ⟨e, -⟩ := hw'
     exact (Nat.card_congr e).symm
@@ -95,11 +95,11 @@ theorem exists_isLocallyConstant_finsum_fiber (hF : F.IsFiniteBranch) :
     ∃ E : ExceptionalArrangement ℝ W,
       ∀ {A : Type*} [AddCommMonoid A] (weight : ι → A),
         IsLocallyConstant (fun w : {w // E.IsGeneric w} =>
-          ∑ᶠ x : F.fiber w.val, weight x.1) := by
+          ∑ᶠ x : F.Fiber w.val, weight x.chart) := by
   obtain ⟨E, hE⟩ := hF.exists_fiberEquivArrangement
   refine ⟨E, fun {A} _ weight =>
     Set.isLocallyConstant_domRestrict_of_eventually_eq {w | E.IsGeneric w}
-      (f := fun w => ∑ᶠ x : F.fiber w, weight x.1) fun w hw => ?_⟩
+      (f := fun w => ∑ᶠ x : F.Fiber w, weight x.chart) fun w hw => ?_⟩
   exact (hE w hw).mono fun w' hw' => by
     obtain ⟨e, he⟩ := hw'
     exact (finsum_eq_of_bijective e e.bijective fun x => congrArg weight (he x).symm).symm

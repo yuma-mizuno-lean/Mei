@@ -46,42 +46,42 @@ local notation "π" =>
 
 /-- Levelwise exponential identifies the Lie and BCH group completions as sets. -/
 noncomputable def completedBCHExp : d.filtrationCompletedLie ℒ ≃ d.completedBCHGroup ℒ where
-  toFun x := ⟨fun k => BCHGroup.exp (π k x), (TauCeti.mem_completedGroup_iff _ _).mpr (by
+  toFun x := ⟨fun k => Mei.BCHGroup.exp (π k x), (TauCeti.mem_completedGroup_iff _ _).mpr (by
     intro k l h
     -- The categorical tower map conceals the concrete BCH quotient homomorphism.
-    change (d.truncationMap ℒ h).bchGroupMap (BCHGroup.exp (π l x)) =
-      BCHGroup.exp (π k x)
+    change (d.truncationMap ℒ h).bchGroupMap (Mei.BCHGroup.exp (π l x)) =
+      Mei.BCHGroup.exp (π k x)
     rw [LieHom.bchGroupMap_exp, truncationMap_eq_factor,
       Mei.LieIdeal.factor_completionProjection])⟩
   invFun g := ⟨fun k =>
-    BCHGroup.log (L := d.truncatedLie ℒ k.unop) (projection k.unop g),
+    Mei.BCHGroup.log (L := d.truncatedLie ℒ k.unop) (projection k.unop g),
     (ModuleFiltration.mem_completionSubmodule_iff _ _).mpr (by
       intro k l h
       rw [Mei.LieIdeal.completionFiltration_transition, LieHom.coe_toLinearMap]
-      have hg := congrArg (BCHGroup.log (L := d.truncatedLie ℒ k))
+      have hg := congrArg (Mei.BCHGroup.log (L := d.truncatedLie ℒ k))
         (TauCeti.CompletedGroup.map_projection k l h g)
       -- Rewrite the categorical arrow at its concrete quotient group type.
-      change BCHGroup.log (L := d.truncatedLie ℒ k) ((d.truncationMap ℒ h).bchGroupMap
+      change Mei.BCHGroup.log (L := d.truncatedLie ℒ k) ((d.truncationMap ℒ h).bchGroupMap
         (projection l g)) =
-          BCHGroup.log (L := d.truncatedLie ℒ k) (projection k g) at hg
+          Mei.BCHGroup.log (L := d.truncatedLie ℒ k) (projection k g) at hg
       simpa only [truncationMap_eq_factor] using
         ((d.truncationMap ℒ h).log_bchGroupMap (projection l g)).symm.trans hg)⟩
   left_inv x := by
     apply ModuleFiltration.completion_ext
     intro k
     simp only [ModuleFiltration.projection_mk, TauCeti.CompletedGroup.projection_apply,
-      BCHGroup.log_exp, Mei.LieIdeal.completionProjection_apply]
+      Mei.BCHGroup.log_exp, Mei.LieIdeal.completionProjection_apply]
   right_inv g := by
     apply TauCeti.CompletedGroup.ext
     intro k
     simp only [TauCeti.CompletedGroup.projection_apply, Mei.LieIdeal.completionProjection_apply,
       ModuleFiltration.projection_mk]
-    exact BCHGroup.exp_log (L := d.truncatedLie ℒ k) (g.val k)
+    exact Mei.BCHGroup.exp_log (L := d.truncatedLie ℒ k) (g.val k)
 
 /-- Projection of the completed exponential is the finite exponential coordinate. -/
 @[simp]
 theorem projection_completedBCHExp (k : ℕ) (x : d.filtrationCompletedLie ℒ) :
-    projection k (d.completedBCHExp ℒ x) = BCHGroup.exp (π k x) := by
+    projection k (d.completedBCHExp ℒ x) = Mei.BCHGroup.exp (π k x) := by
   rw [TauCeti.CompletedGroup.projection_apply, completedBCHExp]
   rfl
 
@@ -89,7 +89,7 @@ theorem projection_completedBCHExp (k : ℕ) (x : d.filtrationCompletedLie ℒ) 
 @[simp]
 theorem completionProjection_completedBCHExp_symm (k : ℕ) (g : d.completedBCHGroup ℒ) :
     π k ((d.completedBCHExp ℒ).symm g) =
-      BCHGroup.log (L := d.truncatedLie ℒ k) (projection k g) := by
+      Mei.BCHGroup.log (L := d.truncatedLie ℒ k) (projection k g) := by
   rw [Mei.LieIdeal.completionProjection_apply, completedBCHExp]
   exact ModuleFiltration.projection_mk _ _ _ k
 
@@ -98,7 +98,7 @@ theorem completionProjection_completedBCHExp_symm (k : ℕ) (g : d.completedBCHG
 theorem completedBCHExp_zero : d.completedBCHExp ℒ 0 = 1 := by
   apply TauCeti.CompletedGroup.ext
   intro k
-  rw [projection_completedBCHExp, map_zero, BCHGroup.exp_zero]
+  rw [projection_completedBCHExp, map_zero, Mei.BCHGroup.exp_zero]
   exact ((projection (F := d.groupTower ℒ) k).map_one).symm
 
 /-- Negation of a completed Lie coordinate gives inversion in the completed group. -/
@@ -107,7 +107,7 @@ theorem completedBCHExp_neg (x : d.filtrationCompletedLie ℒ) :
     d.completedBCHExp ℒ (-x) = (d.completedBCHExp ℒ x)⁻¹ := by
   apply TauCeti.CompletedGroup.ext
   intro k
-  rw [projection_completedBCHExp, map_neg, BCHGroup.exp_neg]
+  rw [projection_completedBCHExp, map_neg, Mei.BCHGroup.exp_neg]
   exact (congrArg Inv.inv (d.projection_completedBCHExp ℒ k x).symm).trans
     ((projection k).map_inv (d.completedBCHExp ℒ x)).symm
 
@@ -118,7 +118,7 @@ theorem completedBCHExp_add_of_lie_eq_zero {x y : d.filtrationCompletedLie ℒ} 
   intro k
   rw [map_mul, projection_completedBCHExp, projection_completedBCHExp,
     projection_completedBCHExp, map_add]
-  apply BCHGroup.exp_add_of_lie_eq_zero
+  apply Mei.BCHGroup.exp_add_of_lie_eq_zero
   rw [← LieHom.map_lie, h, map_zero]
 
 /-- Integer multiples of a completed Lie coordinate give integer powers. -/
@@ -127,7 +127,7 @@ theorem completedBCHExp_zsmul (x : d.filtrationCompletedLie ℒ) (n : ℤ) :
   apply TauCeti.CompletedGroup.ext
   intro k
   rw [map_zpow, projection_completedBCHExp, projection_completedBCHExp, map_zsmul,
-    BCHGroup.exp_zsmul]
+    Mei.BCHGroup.exp_zsmul]
   -- The power on the right is taken in the categorical tower object.
   rfl
 

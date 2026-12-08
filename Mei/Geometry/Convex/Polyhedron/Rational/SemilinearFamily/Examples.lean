@@ -148,14 +148,14 @@ theorem foldStratification_stratum (σ : SignType) : (foldStratification h).stra
 
 /-- Over a positive point the folding family has two points: one in each half-line. -/
 theorem nat_card_fiber_foldFamily_of_pos {w : ℝ} (hw : 0 < w) :
-    Nat.card ((foldFamily h).fiber w) = 2 := by
+    Nat.card ((foldFamily h).Fiber w) = 2 := by
   rw [(foldStratification h).nat_card_fiber (b := 1) (by simpa [sign_eq_one_iff] using hw),
     Nat.card_eq_fintype_card]
   simp only [foldStratification_stratum]
   decide
 
 /-- Over zero the folding family has one point. -/
-theorem nat_card_fiber_foldFamily_zero : Nat.card ((foldFamily h).fiber 0) = 1 := by
+theorem nat_card_fiber_foldFamily_zero : Nat.card ((foldFamily h).Fiber 0) = 1 := by
   rw [(foldStratification h).nat_card_fiber (b := 0) (by simp),
     Nat.card_eq_fintype_card]
   simp only [foldStratification_stratum]
@@ -163,7 +163,7 @@ theorem nat_card_fiber_foldFamily_zero : Nat.card ((foldFamily h).fiber 0) = 1 :
 
 /-- Over a negative point the folding family is empty. -/
 theorem nat_card_fiber_foldFamily_of_neg {w : ℝ} (hw : w < 0) :
-    Nat.card ((foldFamily h).fiber w) = 0 := by
+    Nat.card ((foldFamily h).Fiber w) = 0 := by
   rw [(foldStratification h).nat_card_fiber (b := -1) (by simpa [sign_eq_neg_one_iff] using hw),
     Nat.card_eq_fintype_card]
   simp only [foldStratification_stratum]

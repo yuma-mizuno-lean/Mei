@@ -25,7 +25,7 @@ logarithmic differences. Integer powers multiply these differences by the expone
 
 These are the algebraic coefficient operations needed to turn central transport
 errors into additive cochains. They use Mei's `LieHom.bchGroupMap`, its kernel
-description, and `Mei.bch_eq_add_of_lie_eq_zero`. No surjectivity, grading,
+description, and `TauCeti.bch_eq_add_of_lie_eq_zero`. No surjectivity, grading,
 freeness, or finite dimensionality is required.
 -/
 
@@ -35,7 +35,7 @@ noncomputable section
 
 namespace LieHom
 
-open Mei BCHGroup
+open Mei Mei.BCHGroup
 
 variable {R L L' : Type*} [CommRing R] [Algebra ℚ R]
   [LieRing L] [LieAlgebra R L] [LieAlgebra ℚ L] [IsScalarTower ℚ R L]
@@ -46,7 +46,7 @@ variable {R L L' : Type*} [CommRing R] [Algebra ℚ R]
 
 /-- A central Lie kernel exponentiates to a central group kernel. -/
 theorem ker_bchGroupMap_le_center (hc : f.ker ≤ LieAlgebra.center R L) :
-    f.bchGroupMap.ker ≤ Subgroup.center (BCHGroup L) := by
+    f.bchGroupMap.ker ≤ Subgroup.center (Mei.BCHGroup L) := by
   intro g hg
   have hg' : log g ∈ f.ker := by
     simpa only [ker_bchGroupMap, LieSubalgebra.mem_bchSubgroupOver,
@@ -58,7 +58,7 @@ theorem ker_bchGroupMap_le_center (hc : f.ker ≤ LieAlgebra.center R L) :
 
 /-- Multiplication within an abelian kernel is addition in logarithmic coordinates. -/
 theorem log_mul_of_mem_ker_bchGroupMap [IsLieAbelian f.ker]
-    (g a : BCHGroup L) (hg : g ∈ f.bchGroupMap.ker) (ha : a ∈ f.bchGroupMap.ker) :
+    (g a : Mei.BCHGroup L) (hg : g ∈ f.bchGroupMap.ker) (ha : a ∈ f.bchGroupMap.ker) :
     log (g * a) = log g + log a := by
   let x : f.ker := ⟨log g, by
     simpa only [ker_bchGroupMap, LieSubalgebra.mem_bchSubgroupOver,
@@ -68,13 +68,13 @@ theorem log_mul_of_mem_ker_bchGroupMap [IsLieAbelian f.ker]
       LieIdeal.mem_toLieSubalgebra] using ha⟩
   have hxy : ⁅(x : L), (y : L)⁆ = 0 := by
     exact congrArg (fun z : f.ker => (z : L)) (trivial_lie_zero f.ker f.ker x y)
-  exact (log_mul g a).trans (bch_eq_add_of_lie_eq_zero _ _ hxy)
+  exact (log_mul g a).trans (TauCeti.bch_eq_add_of_lie_eq_zero hxy)
 
 /-- Logarithm identifies an abelian BCH kernel with the multiplicative version
 of its additive Lie kernel. -/
 def kernelLogEquiv [IsLieAbelian f.ker] :
     f.bchGroupMap.ker ≃* Multiplicative f.ker where
-  toFun g := Multiplicative.ofAdd ⟨log (g : BCHGroup L), by
+  toFun g := Multiplicative.ofAdd ⟨log (g : Mei.BCHGroup L), by
     rw [LieHom.mem_ker, ← log_bchGroupMap, (MonoidHom.mem_ker.mp g.property), log_one]⟩
   invFun x := ⟨exp ((Multiplicative.toAdd x : f.ker) : L), by
     simp only [MonoidHom.mem_ker, bchGroupMap_exp]
@@ -91,18 +91,18 @@ def kernelLogEquiv [IsLieAbelian f.ker] :
 theorem coe_kernelLogEquiv [IsLieAbelian f.ker]
     (g : f.bchGroupMap.ker) :
     ((Multiplicative.toAdd (f.kernelLogEquiv g) : f.ker) : L) =
-      log (g : BCHGroup L) := (rfl)
+      log (g : Mei.BCHGroup L) := (rfl)
 
 /-- The inverse kernel comparison is the ambient exponential. -/
 @[simp]
 theorem coe_kernelLogEquiv_symm [IsLieAbelian f.ker]
     (x : Multiplicative f.ker) :
-    ((f.kernelLogEquiv).symm x : BCHGroup L) =
+    ((f.kernelLogEquiv).symm x : Mei.BCHGroup L) =
       exp ((Multiplicative.toAdd x : f.ker) : L) := (rfl)
 
 /-- The logarithmic error of a crossing between two endpoint lifts, valued in the
 Lie kernel. The lower-order equation supplies kernel membership. -/
-def logDefect (s t X : BCHGroup L)
+def logDefect (s t X : Mei.BCHGroup L)
     (hX : f.bchGroupMap X * f.bchGroupMap s = f.bchGroupMap t) : f.ker :=
   ⟨log (t⁻¹ * X * s), by
     rw [LieHom.mem_ker, ← log_bchGroupMap]
@@ -110,13 +110,13 @@ def logDefect (s t X : BCHGroup L)
 
 /-- The defect is the logarithm of the gauged crossing. -/
 @[simp]
-theorem coe_logDefect (s t X : BCHGroup L)
+theorem coe_logDefect (s t X : Mei.BCHGroup L)
     (hX : f.bchGroupMap X * f.bchGroupMap s = f.bchGroupMap t) :
     (f.logDefect s t X hX : L) = log (t⁻¹ * X * s) := (rfl)
 
 /-- A defect vanishes exactly when the crossing is the quotient of the lifts. -/
 @[simp]
-theorem logDefect_eq_zero_iff (s t X : BCHGroup L)
+theorem logDefect_eq_zero_iff (s t X : Mei.BCHGroup L)
     (hX : f.bchGroupMap X * f.bchGroupMap s = f.bchGroupMap t) :
     f.logDefect s t X hX = 0 ↔ X = t * s⁻¹ := by
   rw [← Subtype.val_inj]
@@ -132,14 +132,14 @@ theorem logDefect_eq_zero_iff (s t X : BCHGroup L)
 
 /-- The identity crossing with the same lift at both ends has zero defect. -/
 @[simp]
-theorem logDefect_one (s : BCHGroup L) :
+theorem logDefect_one (s : Mei.BCHGroup L) :
     f.logDefect s s 1 (by simp) = 0 := by
   apply Subtype.ext
   simp
 
 /-- Successive crossing defects add, with the second crossing on the left. -/
 theorem logDefect_mul [IsLieAbelian f.ker]
-    (s t u X Y : BCHGroup L)
+    (s t u X Y : Mei.BCHGroup L)
     (hX : f.bchGroupMap X * f.bchGroupMap s = f.bchGroupMap t)
     (hY : f.bchGroupMap Y * f.bchGroupMap t = f.bchGroupMap u) :
     f.logDefect s u (Y * X) (by simp only [map_mul, mul_assoc, hX, hY]) =
@@ -154,7 +154,7 @@ theorem logDefect_mul [IsLieAbelian f.ker]
 
 /-- Reversing a crossing negates its defect. -/
 @[simp]
-theorem logDefect_inv (s t X : BCHGroup L)
+theorem logDefect_inv (s t X : Mei.BCHGroup L)
     (hX : f.bchGroupMap X * f.bchGroupMap s = f.bchGroupMap t) :
     f.logDefect t s X⁻¹ (by rw [map_inv, ← hX]; group) =
       -f.logDefect s t X hX := by
@@ -166,7 +166,7 @@ theorem logDefect_inv (s t X : BCHGroup L)
 /-- Changing the endpoint lifts by kernel exponentials changes the defect by
 the difference of their additive coordinates. -/
 theorem logDefect_change_lifts [IsLieAbelian f.ker]
-    (s t X : BCHGroup L)
+    (s t X : Mei.BCHGroup L)
     (hX : f.bchGroupMap X * f.bchGroupMap s = f.bchGroupMap t) (a b : f.ker) :
     f.logDefect (s * exp (a : L)) (t * exp (b : L)) X
       (by simpa only [map_mul, bchGroupMap_exp, LieHom.mem_ker.mp a.property,
@@ -192,7 +192,7 @@ theorem logDefect_change_lifts [IsLieAbelian f.ker]
 /-- Around a closed triangle the logarithm of the ordered holonomy is the sum
 of the three crossing defects. In particular this sum is independent of the lifts. -/
 theorem log_triangle_eq_sum_logDefect (hc : f.ker ≤ LieAlgebra.center R L)
-    (s t u X Y Z : BCHGroup L)
+    (s t u X Y Z : Mei.BCHGroup L)
     (hX : f.bchGroupMap X * f.bchGroupMap s = f.bchGroupMap t)
     (hY : f.bchGroupMap Y * f.bchGroupMap t = f.bchGroupMap u)
     (hZ : f.bchGroupMap Z * f.bchGroupMap u = f.bchGroupMap s) :
@@ -217,7 +217,7 @@ theorem log_triangle_eq_sum_logDefect (hc : f.ker ≤ LieAlgebra.center R L)
 /-- Raising two lifts of the same element to the same integer power multiplies
 their central logarithmic difference by that integer. -/
 theorem log_zpow_mul_inv_zpow_of_eq (hc : f.ker ≤ LieAlgebra.center R L)
-    (a b : BCHGroup L) (hab : f.bchGroupMap a = f.bchGroupMap b) (z : ℤ) :
+    (a b : Mei.BCHGroup L) (hab : f.bchGroupMap a = f.bchGroupMap b) (z : ℤ) :
     log (a ^ z * (b ^ z)⁻¹) = z • log (a * b⁻¹) := by
   have hcomm : Commute b (a * b⁻¹) := Subgroup.mem_center_iff.mp
     (f.ker_bchGroupMap_le_center hc (by
@@ -232,7 +232,7 @@ theorem log_zpow_mul_inv_zpow_of_eq (hc : f.ker ≤ LieAlgebra.center R L)
 the logarithm of the quotient of their products is the sum of their logarithmic
 differences. The individual lists need not consist of commuting elements. -/
 theorem log_prod_mul_inv_prod_of_eq (hc : f.ker ≤ LieAlgebra.center R L)
-    {ι : Type*} (l : List ι) (a b : ι → BCHGroup L)
+    {ι : Type*} (l : List ι) (a b : ι → Mei.BCHGroup L)
     (hab : ∀ j ∈ l, f.bchGroupMap (a j) = f.bchGroupMap (b j)) :
     log ((l.map a).prod * ((l.map b).prod)⁻¹) =
       (l.map fun j => log (a j * (b j)⁻¹)).sum := by

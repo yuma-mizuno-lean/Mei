@@ -264,10 +264,11 @@ theorem projection_coefficientCompletedMap (k : ℕ) (g : d.completedBCHGroup �
     LieHom.bchGroupMap_exp]
   -- The projection has a categorical tower-object type. Re-elaborate the RHS
   -- with the concrete quotient before rewriting it as an exponential.
-  change BCHGroup.exp _ =
+  change Mei.BCHGroup.exp _ =
     (coefficientTruncatedMap β hβ γ hγ φ hφ d k).bchGroupMap
-      (TauCeti.CompletedGroup.projection k g : BCHGroup (d.truncatedLie ℒR k))
-  rw [← BCHGroup.exp_log (TauCeti.CompletedGroup.projection k g : BCHGroup (d.truncatedLie ℒR k)),
+      (TauCeti.CompletedGroup.projection k g : Mei.BCHGroup (d.truncatedLie ℒR k))
+  rw [← Mei.BCHGroup.exp_log
+    (TauCeti.CompletedGroup.projection k g : Mei.BCHGroup (d.truncatedLie ℒR k)),
     LieHom.bchGroupMap_exp]
   congr 1
   simp [coefficientTruncatedMap]
@@ -305,12 +306,12 @@ theorem coefficientCompletedMap_comp {T : Type u} [CommRing T] [Algebra ℚ T]
   intro k
   simp only [MonoidHom.comp_apply, projection_coefficientCompletedMap]
   -- Re-express the categorical projection as its concrete BCH quotient.
-  generalize (TauCeti.CompletedGroup.projection k g : BCHGroup (d.truncatedLie ℒR k)) = x
-  rw [← BCHGroup.exp_log x]
+  generalize (TauCeti.CompletedGroup.projection k g : Mei.BCHGroup (d.truncatedLie ℒR k)) = x
+  rw [← Mei.BCHGroup.exp_log x]
   simp only [LieHom.bchGroupMap_exp]
   congr 1
   exact DFunLike.congr_fun
-    (coefficientTruncatedMap_comp β hβ γ hγ φ hφ d δ hδ ψ hψ k) (BCHGroup.log x)
+    (coefficientTruncatedMap_comp β hβ γ hγ φ hφ d δ hδ ψ hψ k) (Mei.BCHGroup.log x)
 
 variable {d} {n : Γ} (hn : n ∈ d.monoid) (hn0 : n ≠ 0)
 

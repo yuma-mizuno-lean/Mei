@@ -235,7 +235,7 @@ theorem pathDecoratedFamily_isFiniteBranch : (F).IsFiniteBranch :=
 
 /-- The family fiber is exactly the disjoint union of actual decorated ray
 fibers, with the full path and component history as its label. -/
-def pathDecoratedFamilyFiberEquiv (X : V) : (F).fiber X ≃
+def pathDecoratedFamilyFiberEquiv (X : V) : (F).Fiber X ≃
     (Σ p : (s : Type _), PathDecoratedRay T ℳ i₀ x v ν ε c P W S C p.val X) :=
   ((FiniteSemilinearFamily.fiberOfDomainsEquiv _ _ X).trans
     (admissibleRayFiberEquiv W S X (fun t : Labels => t.1.val.length)
@@ -253,8 +253,8 @@ local notation "e" X:max =>
 
 /-- The fiber comparison retains the entire encounter path and degree history. -/
 @[simp]
-theorem pathDecoratedFamilyFiberEquiv_type (X : V) (z : (F).fiber X) :
-    (⟨((e X) z).1, ((e X) z).2.1⟩ : Labels) = z.1 := by
+theorem pathDecoratedFamilyFiberEquiv_type (X : V) (z : (F).Fiber X) :
+    (⟨((e X) z).1, ((e X) z).2.1⟩ : Labels) = z.chart := by
   let z' := FiniteSemilinearFamily.fiberOfDomainsEquiv _ _ X z
   have he := congrArg Sigma.fst (admissibleRayFiberEquiv_symm_apply W S X
     (fun t : Labels => t.1.val.length) (fun t => t.1.val.reverseArrowLabels ν)
@@ -263,12 +263,12 @@ theorem pathDecoratedFamilyFiberEquiv_type (X : V) (z : (F).fiber X) :
   exact he.trans (FiniteSemilinearFamily.fiberOfDomainsEquiv_apply_val _ _ X z)
 
 /-- Closed-path extension agrees with the full actual ray, including its tail. -/
-theorem pathDecoratedFamilyFiberEquiv_path (X : V) (z : (F).fiber X) :
-    ((e X) z).2.2.ray.toContinuousMap = (path z.1) X := by
+theorem pathDecoratedFamilyFiberEquiv_path (X : V) (z : (F).Fiber X) :
+    ((e X) z).2.2.ray.toContinuousMap = (path z.chart) X := by
   exact ((e X) z).2.path_eq.trans (congrArg (fun t : Labels => (path t) X)
     (pathDecoratedFamilyFiberEquiv_type T ℳ i₀ x s v ν ε c P W S C h hD X z))
 
-instance (X : V) : Finite ((F).fiber X) :=
+instance (X : V) : Finite ((F).Fiber X) :=
   Finite.of_equiv
     (Σ p : (s : Type _), PathDecoratedRay T ℳ i₀ x v ν ε c P W S C p.val X) (e X).symm
 
@@ -277,7 +277,7 @@ chamber module, retaining multiplicities even for coincident spatial paths. -/
 theorem pathDecoratedFamily_weightedEvaluation (X : V) :
     (F).weightedEvaluation (fun t => t.1.val.homogeneousHistory T ℳ t.2.val x) X =
       pathDecoratedEvaluation T ℳ i₀ x s v ν ε c P W S C X := by
-  let := Fintype.ofFinite ((F).fiber X)
+  let := Fintype.ofFinite ((F).Fiber X)
   let := Fintype.ofFinite
     (Σ p : (s : Type _), PathDecoratedRay T ℳ i₀ x v ν ε c P W S C p.val X)
   rw [FiniteSemilinearFamily.weightedEvaluation_def, pathDecoratedEvaluation]
@@ -327,7 +327,7 @@ theorem pathDecoratedChartEquiv_apply_path {κ : Labels → Type*} {B : ∀ t, �
       z).2.2.2.ray.toContinuousMap = (path z.1) z.2.2.val := by
   let z' := FiniteSemilinearFamily.ofDomainsChartEquiv
     (hD := hD) hdisj hcover z
-  have hz' : z'.2.1 = z.1 :=
+  have hz' : z'.2.chart = z.1 :=
     FiniteSemilinearFamily.ofDomainsChartEquiv_apply_snd_fst _ hdisj hcover z
   have hz'X : z'.1 = z.2.2.val :=
     FiniteSemilinearFamily.ofDomainsChartEquiv_apply_fst _ hdisj hcover z

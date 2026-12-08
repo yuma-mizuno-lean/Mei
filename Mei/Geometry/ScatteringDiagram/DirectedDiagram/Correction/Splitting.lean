@@ -41,7 +41,7 @@ open TauCeti (DirectedWallSpaces)
 
 noncomputable section
 
-open Set Mei Mei.Convex BCHGroup
+open Set Mei Mei.Convex Mei.BCHGroup
 
 universe u v w
 

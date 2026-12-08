@@ -52,13 +52,13 @@ variable [LieRing.IsNilpotent L]
 
 /-- Any class-three bound computes the bound-independent BCH operation. -/
 theorem bch_eq_of_class_three (hc : lowerCentralSeries ℚ L L 3 = ⊥) (x y : L) :
-    bch x y = x + y + (1 / 2 : ℚ) • ⁅x, y⁆ +
+    TauCeti.bch x y = x + y + (1 / 2 : ℚ) • ⁅x, y⁆ +
       (1 / 12 : ℚ) • (⁅x, ⁅x, y⁆⁆ + ⁅y, ⁅y, x⁆⁆) := by
   rw [bch_eq_bchOfClass 3 hc, bchOfClass_three]
 
 /-- Any class-two bound computes BCH by the half-commutator formula. -/
 theorem bch_eq_of_class_two (hc : lowerCentralSeries ℚ L L 2 = ⊥) (x y : L) :
-    bch x y = x + y + (1 / 2 : ℚ) • ⁅x, y⁆ := by
+    TauCeti.bch x y = x + y + (1 / 2 : ℚ) • ⁅x, y⁆ := by
   rw [bch_eq_bchOfClass 2 hc, bchOfClass_two]
 
 end Mei

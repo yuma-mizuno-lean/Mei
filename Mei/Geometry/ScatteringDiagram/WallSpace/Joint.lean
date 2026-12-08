@@ -48,7 +48,7 @@ namespace TauCeti.DirectedWallSpaces
 
 open Mei
 
-open Mei BCHGroup
+open Mei Mei.BCHGroup
 
 variable {Γ Λ R L : Type*} [AddCommMonoid Λ] [CommRing R] [LieRing L] [LieAlgebra R L]
 
@@ -98,7 +98,7 @@ section Product
 
 variable [AddCommMonoid Γ] {ρ : Γ →+ Λ} {ℒ : Γ → Submodule R L} (H : DirectedWallSpaces ρ ℒ)
   {W : AddSubmonoid Λ} [Algebra ℚ R] [LieAlgebra ℚ L] [IsScalarTower ℚ R L]
-  [LieRing.IsNilpotent L] {l : List (BCHGroup L)}
+  [LieRing.IsNilpotent L] {l : List (Mei.BCHGroup L)}
 
 /-- The logarithm of a product of labels at a joint differs from the sum of the logarithms of
 the factors by a transverse element. -/

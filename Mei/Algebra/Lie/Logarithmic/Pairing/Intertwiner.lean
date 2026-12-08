@@ -89,12 +89,12 @@ theorem bchActionIntertwiner_coefficient_app
 corresponding finite Lie quotients. -/
 @[simp]
 theorem bchActionIntertwiner_labelMap_map (k : ℕᵒᵖ)
-    (g : BCHGroup (d.truncatedLie (tropicalSubalgebraGrading ρ U d)
+    (g : Mei.BCHGroup (d.truncatedLie (tropicalSubalgebraGrading ρ U d)
       (p.degreeMap.modulus k.unop))) :
     (((p.bchActionIntertwiner hT heval).labelMap.app k).toFunctor.map
-      (X := SingleObj.star (BCHGroup (d.truncatedLie (tropicalSubalgebraGrading ρ U d)
+      (X := SingleObj.star (Mei.BCHGroup (d.truncatedLie (tropicalSubalgebraGrading ρ U d)
         (p.degreeMap.modulus k.unop))))
-      (Y := SingleObj.star (BCHGroup (d.truncatedLie (tropicalSubalgebraGrading ρ U d)
+      (Y := SingleObj.star (Mei.BCHGroup (d.truncatedLie (tropicalSubalgebraGrading ρ U d)
         (p.degreeMap.modulus k.unop)))) g) =
       (p.gradedLieHom.truncatedMap k.unop le_rfl).bchGroupMap g :=
   (F).bchActionIntertwiner_labelMap_map d (tropicalSubalgebraGrading ρ U d)

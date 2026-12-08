@@ -146,10 +146,10 @@ variable [Algebra ℚ R] [LieAlgebra ℚ L] [IsScalarTower ℚ R L]
 /-- In every degree, the nonlinear homogeneous part of a joint product lies in the wall space
 with normal contracted against its total geometric degree. -/
 theorem decompose_log_list_prod_sub_mem_wall_inf_ker
-    (f g : Λ →+ ℤ) {l : List (BCHGroup L)}
+    (f g : Λ →+ ℤ) {l : List (Mei.BCHGroup L)}
     (hl : ∀ a ∈ l, a ∈ (H.jointSubalgebra (f.ker ⊓ g.ker).toAddSubmonoid).bchSubgroupOver)
     {n : Γ} :
-    (DirectSum.decompose ℒ (BCHGroup.log l.prod - (l.map BCHGroup.log).sum) n : L) ∈
+    (DirectSum.decompose ℒ (Mei.BCHGroup.log l.prod - (l.map Mei.BCHGroup.log).sum) n : L) ∈
       H.wall n (f (ρ n) • g - g (ρ n) • f) :=
   H.decompose_mem_wall_of_mem_transverseJointSubmodule_inf_ker f g
     (H.log_list_prod_sub_sum_mem_transverseJointSubmodule hl)

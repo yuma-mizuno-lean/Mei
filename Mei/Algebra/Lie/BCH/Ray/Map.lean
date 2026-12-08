@@ -135,7 +135,7 @@ theorem completedMap_eq_self_of_mem_completedRaySubgroup
   rw [f.projection_completedMap_of_le k (a := k) (by simp)]
   -- Read the tower projection as an element of the concrete finite BCH group.
   let y : d.truncatedGroup ℒ k := TauCeti.CompletedGroup.projection k g
-  apply BCHGroup.log_injective
+  apply Mei.BCHGroup.log_injective
   refine ((f.truncatedMap (a := k) k (by simp)).log_bchGroupMap y).trans ?_
   have hle : (rayLieSubalgebra (d.truncatedGrading ℒ k) w).toSubmodule ≤
       LinearMap.eqLocus (f.truncatedMap (a := k) k (by simp)).toLinearMap LinearMap.id := by

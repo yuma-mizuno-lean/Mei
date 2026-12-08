@@ -106,7 +106,7 @@ theorem singleFaceTransferFamily_isFiniteBranch : (F).IsFiniteBranch :=
 open Classical in
 /-- Inclusion-family fibers reconstruct the original admissible transfer rays.
 No coincident paths or distinct degree labels are identified. -/
-def singleFaceTransferFamilyFiberEquiv (Q : V) : (F).fiber Q ≃ Rays Q :=
+def singleFaceTransferFamilyFiberEquiv (Q : V) : (F).Fiber Q ≃ Rays Q :=
   (FiniteSemilinearFamily.fiberOfDomainsEquiv _ _ Q).trans
     (admissibleRayFiberEquiv (fun _ : Unit => {x | ν x = b}) (fun _ : Unit => Z) Q
       (fun _ : labels => 1) (fun _ _ => ν) (fun _ _ => b)
@@ -118,8 +118,8 @@ local notation "e" Q => C.singleFaceTransferFamilyFiberEquiv p a h w₀ w ν b Z
 open Classical in
 /-- Reconstruction preserves the entire output-degree label. -/
 @[simp]
-theorem singleFaceTransferFamilyFiberEquiv_label (Q : V) (z : (F).fiber Q) :
-    ((e Q) z).1 = z.1 := by
+theorem singleFaceTransferFamilyFiberEquiv_label (Q : V) (z : (F).Fiber Q) :
+    ((e Q) z).1 = z.chart := by
   let z' := FiniteSemilinearFamily.fiberOfDomainsEquiv _ _ Q z
   have he := congrArg Sigma.fst (admissibleRayFiberEquiv_symm_apply
     (fun _ : Unit => {x | ν x = b}) (fun _ : Unit => Z) Q
@@ -132,7 +132,7 @@ open Classical in
 /-- The inverse comparison retains the ray's original output-degree label. -/
 @[simp]
 theorem singleFaceTransferFamilyFiberEquiv_symm_label (Q : V) (r : Rays Q) :
-    ((e Q).symm r).1 = r.1 := by
+    ((e Q).symm r).chart = r.1 := by
   have he := C.singleFaceTransferFamilyFiberEquiv_label p a h w₀ w ν b Z hν hZ hsemi
     Q ((e Q).symm r)
   simpa only [Equiv.apply_symm_apply] using he.symm
@@ -141,14 +141,14 @@ open Classical in
 /-- The family path is the whole actual ray, including its individual incoming
 tail and its continuation after time zero. -/
 @[simp↓]
-theorem singleFaceTransferFamilyFiberEquiv_path (Q : V) (z : (F).fiber Q) :
-    ((e Q) z).2.ray.toContinuousMap = (path z.1.val) Q := by
+theorem singleFaceTransferFamilyFiberEquiv_path (Q : V) (z : (F).Fiber Q) :
+    ((e Q) z).2.ray.toContinuousMap = (path z.chart.val) Q := by
   rw [AdmissibleRayRealization.toContinuousMap_eq_backwardPath,
     singleFaceTransferFamilyFiberEquiv_label]
 
 open Classical in
-instance (Q : V) : Finite ((F).fiber Q) :=
-  (C.singleFaceTransferFamily_isFiniteBranch p a h w₀ w ν b Z hν hZ hsemi).finite_sigmaFiber Q
+instance (Q : V) : Finite ((F).Fiber Q) :=
+  (C.singleFaceTransferFamily_isFiniteBranch p a h w₀ w ν b Z hν hZ hsemi).finite_fiber Q
 
 open Classical in
 /-- Summing the branch weights in the shared family computes exactly the
@@ -156,7 +156,7 @@ existing weighted sum over actual transfer rays, with whole decorations. -/
 theorem singleFaceTransferFamily_weightedEvaluation (Q : V) :
     (F).weightedEvaluation (fun q => (C.transfer p q.val a : M)) Q =
       C.singleFaceTransferEvaluation p a u v ν b Z Q := by
-  let := Fintype.ofFinite ((F).fiber Q)
+  let := Fintype.ofFinite ((F).Fiber Q)
   let := Fintype.ofFinite (Rays Q)
   rw [FiniteSemilinearFamily.weightedEvaluation_def, singleFaceTransferEvaluation_def]
   exact Fintype.sum_equiv (e Q) _ _ (fun z => by

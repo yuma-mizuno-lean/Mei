@@ -83,7 +83,7 @@ theorem truncatedBCHAction_combinedLabel_mem_normalDegreeSubmodule_iff
         (if 0 < h.realCharacter (D.wall b).normal v then -1 else 1 : ℤ)) k
     rw [H.mem_truncatedRayLieSubalgebra] at hg
     obtain ⟨x, hx, he⟩ := hg
-    have hg' : BCHGroup.log ((projection k (D.wall b).label : d.truncatedGroup ℒ k) ^
+    have hg' : Mei.BCHGroup.log ((projection k (D.wall b).label : d.truncatedGroup ℒ k) ^
         (if 0 < h.realCharacter (D.wall b).normal v then -1 else 1 : ℤ)) ∈
         H.truncatedRayLieSubalgebra (D.wall b).ray (D.wall j).normal k := by
       apply (H.mem_truncatedRayLieSubalgebra ..).mpr
