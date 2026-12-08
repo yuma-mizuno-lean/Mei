@@ -29,7 +29,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: yuma-mizuno-lean/TauCetiTools
-          ref: 55c5688c7da05d823ce92fd1e0782ba50c0da0a3
+          ref: 336c1ea7a8e5bfb9d233ac5ad19d48b70215f080
           path: .tauceti-tools
           persist-credentials: false
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262

@@ -35,7 +35,7 @@ completed_dir = "Completed"
 # Switch back to TauCetiProject/TauCetiTools once upstream carries the same fix.
 [tools.tools]
 repo = "yuma-mizuno-lean/TauCetiTools"
-ref = "55c5688c7da05d823ce92fd1e0782ba50c0da0a3"
+ref = "336c1ea7a8e5bfb9d233ac5ad19d48b70215f080"
 [tools.review]
 repo = "yuma-mizuno-lean/TauCetiReview"
 ref = "b19c3618f1699feedc761d899b0459523da62aaa"
