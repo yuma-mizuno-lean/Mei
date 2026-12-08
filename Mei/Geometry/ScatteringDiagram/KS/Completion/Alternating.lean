@@ -114,14 +114,14 @@ variable (j) in
 exponential of the Lie algebra orthogonal to that hyperplane. -/
 def hyperplaneLabels (b : N) (k : ℕ) : Subgroup (d.truncatedGroup ℒ k) :=
   (orthogonalLieSubalgebra (d.truncatedGrading ℒ k)
-    ((KSSpace.continuousDual h).evaluation '' {θ : W →L[ℝ] ℝ | θ (j b) = 0})).bchSubgroup
+    ((KSSpace.continuousDual h).evaluation '' {θ : W →L[ℝ] ℝ | θ (j b) = 0})).bchSubgroupOver
 
 variable {h d ℒ}
 
 theorem hyperplaneLabels_def (b : N) (k : ℕ) :
     hyperplaneLabels j h d ℒ b k =
       (orthogonalLieSubalgebra (d.truncatedGrading ℒ k)
-        ((KSSpace.continuousDual h).evaluation '' {θ : W →L[ℝ] ℝ | θ (j b) = 0})).bchSubgroup :=
+        ((KSSpace.continuousDual h).evaluation '' {θ : W →L[ℝ] ℝ | θ (j b) = 0})).bchSubgroupOver :=
   (rfl)
 
 /-- A group element is an admissible label on the hyperplane `ker (evaluation at b)` exactly
@@ -129,9 +129,9 @@ when its logarithm lies in the orthogonal Lie subalgebra. -/
 @[simp]
 theorem mem_hyperplaneLabels {b : N} {k : ℕ} (g : d.truncatedGroup ℒ k) :
     g ∈ hyperplaneLabels j h d ℒ b k ↔
-      BCHGroup.log g ∈ orthogonalLieSubalgebra (d.truncatedGrading ℒ k)
+      TauCeti.BCHGroup.log g ∈ orthogonalLieSubalgebra (d.truncatedGrading ℒ k)
         ((KSSpace.continuousDual h).evaluation '' {θ : W →L[ℝ] ℝ | θ (j b) = 0}) :=
-  LieSubalgebra.mem_bchSubgroup _ _
+  LieSubalgebra.mem_bchSubgroupOver _ _
 
 open scoped Classical in
 /-- The KS complex of a stage at cutoff `k`. At `true`, the unique wall `ker (evaluation at b)`

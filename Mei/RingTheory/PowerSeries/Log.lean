@@ -6,34 +6,21 @@ Authors: Codex
 module
 
 public import Mathlib.RingTheory.PowerSeries.Log
-import TauCeti.RingTheory.PowerSeries.Log
+public import TauCeti.RingTheory.PowerSeries.Log.Basic
 
 /-!
-# Coefficient naturality of formal logarithms
+# Linear coefficient of a formal logarithm
 
-The formal logarithm of a constant-one series commutes with coefficient maps
-between rational algebras. This allows logarithmic wall labels to specialize
-with their wall functions. We use Mathlib's `PowerSeries.map_subst` and `map_log`.
-Rescaling the variable also commutes with the formal logarithm of a constant-one series, by
-Mathlib's `PowerSeries.rescale_eq_subst` and `PowerSeries.subst_comp_subst_apply`.
-The linear coefficient of a constant-one series agrees with that of its logarithm,
-by the logarithmic derivative identity `PowerSeries.logDeriv_mul`.
+A constant-one power series and its formal logarithm have the same linear coefficient.
+The logarithmic derivative identity gives this equality, which allows the first-order
+coefficient to be read directly from the original series.
 -/
 
 public section
 
 namespace PowerSeries
 
-variable {R S : Type*} [CommRing R] [CommRing S] [Algebra ℚ R] [Algebra ℚ S]
-
-/-- Specializing a constant-one series commutes with its formal logarithm. -/
-@[simp]
-theorem map_logOf (φ : R →+* S) (f : PowerSeries R) (hf : constantCoeff f = 1) :
-    map φ (logOf f) = logOf (map φ f) := by
-  have hs := map_subst (h := φ)
-    (HasSubst.of_constantCoeff_zero' (by simp [hf]) : HasSubst (f - 1)) (log R)
-  rw [map_log] at hs
-  simpa only [PowerSeries.map, logOf_eq, map_sub, map_one] using hs
+variable {R : Type*} [CommRing R] [Algebra ℚ R]
 
 /-- A constant-one series and its formal logarithm have the same linear coefficient. -/
 @[simp]
@@ -43,12 +30,5 @@ theorem coeff_one_logOf {f : PowerSeries R} (hf : constantCoeff f = 1) :
   rw [coeff_zero_eq_constantCoeff_apply, map_mul, hf, mul_one,
     ← coeff_zero_eq_constantCoeff_apply, coeff_logDeriv, coeff_derivative] at h
   simpa using h
-
-/-- Rescaling the variable of a constant-one series commutes with its formal logarithm. -/
-theorem logOf_rescale (a : R) (f : PowerSeries R) (hf : constantCoeff f = 1) :
-    logOf (rescale a f) = rescale a (logOf f) := by
-  have hs : HasSubst (f - 1) := HasSubst.of_constantCoeff_zero' (by simp [hf])
-  rw [logOf_eq, logOf_eq, rescale_eq_subst a (subst _ _),
-    subst_comp_subst_apply hs (HasSubst.smul_X' a), ← rescale_eq_subst, map_sub, map_one]
 
 end PowerSeries

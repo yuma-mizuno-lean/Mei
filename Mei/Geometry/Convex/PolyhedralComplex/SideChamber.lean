@@ -7,6 +7,7 @@ module
 
 public import Mei.Geometry.Convex.Polyhedron.Path.Chamber
 public import Mei.Geometry.Convex.PolyhedralComplex.Strata
+import Mathlib.Algebra.Module.LinearMap.DivisionRing
 
 /-!
 # The chambers on the two sides of a cooriented wall

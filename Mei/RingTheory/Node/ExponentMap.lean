@@ -16,7 +16,7 @@ exponents, the two chamber maps, and the incoming lifts. The resulting morphism
 of graded correspondences compares individual homogeneous transfers, including
 coefficient quotients that kill the smoothing parameter or an incoming coefficient.
 
-We use `TauCeti.NodeAlgebra.map`, `AddMonoidAlgebra.curryAlgEquiv_mapAlgHom`,
+We use `TauCeti.NodeAlgebra.mapRingHom`, `AddMonoidAlgebra.curryAlgEquiv_mapAlgHom`,
 and `GradedCorrespondence.Hom`. The slab interpretation follows
 Gross–Hacking–Siebert, *Theta functions on varieties with effective anti-canonical
 class*, Definitions 3.1–3.3, arXiv:1601.07081v4.
@@ -49,14 +49,18 @@ local instance : IsScalarTower R S (NodeAlgebra S[M] a') :=
 
 /-- Changing coefficients commutes with the left full-exponent chamber map. -/
 theorem exponentLeftMap_map (x : NodeAlgebra R[M] a) :
-    exponentLeftMap a' (TauCeti.NodeAlgebra.map (S := S[M]) a x) = ψ (exponentLeftMap a x) := by
+    exponentLeftMap a'
+      (TauCeti.NodeAlgebra.mapRingHom (algebraMap R[M] S[M]) (q := a) (q' := a') rfl x) =
+        ψ (exponentLeftMap a x) := by
   apply (curryAlgEquiv S).injective
   simp only [curry_exponentLeftMap, leftLaurentMap_map,
     curryAlgEquiv_mapAlgHom_ofId]
 
 /-- Changing coefficients commutes with the right full-exponent chamber map. -/
 theorem exponentRightMap_map (x : NodeAlgebra R[M] a) :
-    exponentRightMap a' (TauCeti.NodeAlgebra.map (S := S[M]) a x) = ψ (exponentRightMap a x) := by
+    exponentRightMap a'
+      (TauCeti.NodeAlgebra.mapRingHom (algebraMap R[M] S[M]) (q := a) (q' := a') rfl x) =
+        ψ (exponentRightMap a x) := by
   apply (curryAlgEquiv S).injective
   simp only [curry_exponentRightMap, rightLaurentMap_map,
     curryAlgEquiv_mapAlgHom_ofId]
@@ -64,7 +68,8 @@ theorem exponentRightMap_map (x : NodeAlgebra R[M] a) :
 /-- Incoming lifts retain their normal and tangential exponents under coefficient change. -/
 theorem map_exponentIncomingLift (i : Fin 2) (p : {p : ℤ × M | 0 ≤ p.1})
     (u : grade R p.val) :
-    TauCeti.NodeAlgebra.map (S := S[M]) a (exponentIncomingLift a i p u) =
+    TauCeti.NodeAlgebra.mapRingHom (algebraMap R[M] S[M]) (q := a) (q' := a') rfl
+      (exponentIncomingLift a i p u) =
       exponentIncomingLift a' i p
         ⟨ψ u, mapAlgHom_mem_gradeBy (Algebra.ofId R S) u.property⟩ := by
   simp only [exponentIncomingLift_apply, map_incomingLift,

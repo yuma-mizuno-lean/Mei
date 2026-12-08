@@ -7,6 +7,7 @@ module
 
 public import Mei.Geometry.Convex.PolyhedralComplex.Basic
 public import TauCeti.Geometry.Convex.PolyhedralComplex.Skeleton
+public import TauCeti.Geometry.ScatteringDiagram.Path.Crossing.Word
 public import Mei.Geometry.Convex.Polyhedron.SingularSupport
 public import Mei.Geometry.Convex.Polyhedron.Face
 import TauCeti.LinearAlgebra.AffineSpace.Transverse
@@ -35,7 +36,7 @@ All cells may be unbounded and may have lineality.
 ## References
 
 * Mathlib's `IsExposed` common-face condition and relative interiors.
-* Mei's `Mei.Convex.intrinsicFrontier_eq_iUnion_active` and
+* `TauCeti.intrinsicFrontier_eq_iUnion_active` and
   `AffineMap.finrank_direction_inter_zero_lt`.
 * Mei's `AffineSubspace.finrank_direction_inf_add_one_lt`.
 * Mei's `AffineSubspace.subsingleton_inter_of_disjoint_direction`.
@@ -141,7 +142,8 @@ theorem intrinsicFrontier_subset_support_codimensionAtLeast (C : FinitePolyhedra
   have := h.finiteDimensional
   obtain ⟨n, g, hpres⟩ := TauCeti.isConvexPolyhedron_iff.mp (C.isConvexPolyhedron hP)
   intro x hx
-  rw [Mei.Convex.intrinsicFrontier_eq_iUnion_active g hpres] at hx
+  rw [TauCeti.intrinsicFrontier_eq_iUnion_active g
+    (TauCeti.eq_setOf_mem_affineSpan_and (k := ℝ) hpres)] at hx
   obtain ⟨j, ⟨p, hp, hgp⟩, hxP, hgx⟩ := Set.mem_iUnion₂.mp hx
   let F := {y ∈ P | g j y = 0}
   have hxF : x ∈ F := ⟨hxP, hgx⟩
@@ -203,17 +205,6 @@ theorem singularSupport_walls_subset_support_codimensionAtLeast (C : FinitePolyh
       ⟨C.inter_mem_cells (C.mem_cells_of_mem_walls P.property)
         (C.mem_cells_of_mem_walls Q.property) ⟨x, hxP, hxQ⟩, ?_⟩, hxP, hxQ⟩
     omega
-
-/-- Away from the singular support there is at most one incident wall, including
-when different walls have the same supporting hyperplane. -/
-theorem eq_of_mem_wall_of_notMem_singularSupport (C : FinitePolyhedralComplex h)
-    {P Q : C.walls} {x : V} (hxP : x ∈ (P : Set V)) (hxQ : x ∈ (Q : Set V))
-    (hx : x ∉ TauCeti.singularSupport (fun W : C.walls => (W : Set V))) : P = Q := by
-  apply Subtype.ext
-  exact C.eq_of_mem_intrinsicInterior
-    (C.mem_cells_of_mem_walls P.property) (C.mem_cells_of_mem_walls Q.property)
-    (TauCeti.mem_intrinsicInterior_of_notMem_singularSupport hxP hx)
-    (TauCeti.mem_intrinsicInterior_of_notMem_singularSupport hxQ hx)
 
 section JointGeometry
 

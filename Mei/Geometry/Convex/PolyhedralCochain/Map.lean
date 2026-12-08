@@ -56,10 +56,10 @@ theorem map_injective (f : E →ₗ[R] E') (hf : Function.Injective f) :
     (by norm_num : (0 : ℝ) < 1)).mpr
   intro p v _ hv
   have htrans : ∀ σ ∈ (Finsupp.mapRange.linearMap f (g ())).support,
-      σ.IsTransverseToCarrier v := fun σ hσ => hv σ (Finsupp.support_mapRange (hf := f.map_zero) hσ)
-  have hzero := intersectionPairing_eq_of_ofFinsupp_eq_of_isTransverseToCarrier
+      σ.IsWeaklyTransverse v := fun σ hσ => hv σ (Finsupp.support_mapRange (hf := f.map_zero) hσ)
+  have hzero := intersectionPairing_eq_of_ofFinsupp_eq
     (hx.trans (map_zero ofFinsupp).symm) htrans
-    (by simp : ∀ σ ∈ (0 : OrientedCell h k →₀ E').support, σ.IsTransverseToCarrier v)
+    (by simp : ∀ σ ∈ (0 : OrientedCell h k →₀ E').support, σ.IsWeaklyTransverse v)
   have hnat := LinearMap.congr_fun (OrientedCell.intersectionPairing_comp_mapRange f v) (g ())
   simp only [LinearMap.comp_apply] at hnat
   apply hf

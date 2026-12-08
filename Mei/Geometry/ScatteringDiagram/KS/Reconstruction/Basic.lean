@@ -118,7 +118,7 @@ theorem arrangementSignFactor_mem (g : d.truncatedGroup ℒ k)
     (P : (d.arrangementComplex h k).cells) {θ : V →L[ℝ] ℝ}
     (hθ : θ ∈ intrinsicInterior ℝ (P : Set (V →L[ℝ] ℝ))) (s : SignType) :
     d.arrangementSignFactor h ℒ g P s ∈
-      (signSubalgebra (d.truncatedGrading ℒ k) (θ.toAddMonoidHom.comp i) s).bchSubgroup := by
+      (signSubalgebra (d.truncatedGrading ℒ k) (θ.toAddMonoidHom.comp i) s).bchSubgroupOver := by
   rw [d.arrangementSignFactor_eq h ℒ g P hθ s]
   exact ((signFactorizationEquiv ℒ _ d k).symm g s).property
 
@@ -145,7 +145,7 @@ theorem arrangementSignFactor_zero_mem_orthogonal (g : d.truncatedGroup ℒ k)
     (P : (d.arrangementComplex h k).cells) :
     d.arrangementSignFactor h ℒ g P 0 ∈
       (orthogonalLieSubalgebra (d.truncatedGrading ℒ k)
-        ((KSSpace.continuousDual h).evaluation '' (P : Set (V →L[ℝ] ℝ)))).bchSubgroup := by
+        ((KSSpace.continuousDual h).evaluation '' (P : Set (V →L[ℝ] ℝ)))).bchSubgroupOver := by
   obtain ⟨θ, hθ⟩ := d.arrangementCellPoint h P
   have he : ((KSSpace.continuousDual h).evaluation : _ → _) =
       fun φ : V →L[ℝ] ℝ => φ.toAddMonoidHom.comp i := by

@@ -71,9 +71,9 @@ variable [LieAlgebra ℚ L] [IsScalarTower ℚ R L]
 
 private theorem projection_groupLikeExp (k : ℕ) (x : d.filtrationCompletedLie ℒ) :
     (F).projection k ((groupLikeExp d ℒ x).val : (F).completion) =
-      (truncatedBCHToUnits d ℒ k (BCHGroup.exp (π k x)) : U ⧸ (F).ideal (k + 1)) := by
+      (truncatedBCHToUnits d ℒ k (TauCeti.BCHGroup.exp (π k x)) : U ⧸ (F).ideal (k + 1)) := by
   simp only [coe_groupLikeExp, TauCeti.AlgFiltration.projection_completedExp,
-    projection_completedLieToU, coe_truncatedBCHToUnits, BCHGroup.log_exp]
+    projection_completedLieToU, coe_truncatedBCHToUnits, TauCeti.BCHGroup.log_exp]
 
 private theorem projection_groupLikeExp_symm (k : ℕ) (g : d.completedBCHGroup ℒ) :
     (F).projection k ((groupLikeExp d ℒ ((d.completedBCHExp ℒ).symm g)).val :
@@ -82,7 +82,7 @@ private theorem projection_groupLikeExp_symm (k : ℕ) (g : d.completedBCHGroup 
         U ⧸ (F).ideal (k + 1)) := by
   rw [projection_groupLikeExp, PositiveDegrees.completionProjection_completedBCHExp_symm]
   exact congrArg (fun a => (truncatedBCHToUnits d ℒ k a : U ⧸ (F).ideal (k + 1)))
-    (BCHGroup.exp_log (L := d.truncatedLie ℒ k) (TauCeti.CompletedGroup.projection k g))
+    (TauCeti.BCHGroup.exp_log (L := d.truncatedLie ℒ k) (TauCeti.CompletedGroup.projection k g))
 
 /-- The canonical homomorphism from completed BCH labels to completed group-like units. -/
 noncomputable def completedBCHToGroupLike : d.completedBCHGroup ℒ →* G where

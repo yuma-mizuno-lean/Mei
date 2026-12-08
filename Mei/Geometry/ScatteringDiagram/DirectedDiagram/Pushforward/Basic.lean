@@ -185,10 +185,11 @@ private theorem wallPathProduct_wallComplementMap_pushforward (k : ℕ) {a : ℕ
         (fun j l hjl => D.activeLabels_commute a (Set.inclusion _ j) (Set.inclusion _ l) hjl)) := by
   let r : (D.pushforward P).active k → ℝ :=
     fun j => ((P.realCharacter_normalMap (D.wall j).normal).choose : ℝ)
-  have hs := q.wallPathProduct_smul_normal (fun j => h.realCharacter (D.wall j).normal) r
-    (fun j => Rat.cast_pos.mpr (P.realCharacter_normalMap (D.wall j).normal).choose_spec.1)
+  have hs := Quiver.Path.wallPathProduct_smul
+    (fun j : (D.pushforward P).active k => h.realCharacter (D.wall j).normal)
     (fun j => TauCeti.CompletedGroup.projection a (D.wall j).label)
-    (fun j l hjl => D.activeLabels_commute a (Set.inclusion _ j) (Set.inclusion _ l) hjl)
+    (fun j l hjl => D.activeLabels_commute a (Set.inclusion _ j) (Set.inclusion _ l) hjl) r
+    (fun j => Rat.cast_pos.mpr (P.realCharacter_normalMap (D.wall j).normal).choose_spec.1) q
   refine (q.wallPathProduct_wallComplementMap P.spatialMap (Equiv.refl _) _
     (fun j => r j • h.realCharacter (D.wall j).normal) _ (fun j => ?_) _ _ _ _ _
     (fun j => D.projection_pushforward_wall_label P k ha j)).trans (congrArg _ hs)

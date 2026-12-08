@@ -32,6 +32,8 @@ Degenerations*, §§2.2–2.3 (arXiv:0808.2749v2), and Gross–Hacking–Siebert
 
 public noncomputable section
 
+open TauCeti (FiniteSemilinearFamily)
+
 open TauCeti (IsLocallyClosedPolyhedron IsRationalNormalPolyhedron IsRationalSemilinear)
 
 open Set AddMonoidAlgebra
@@ -237,23 +239,23 @@ theorem slabThetaFamily_eval (α : SlabThetaChartIndex t c n b)
 theorem slabThetaFamily_isFiniteBranch : (slabThetaFamily t c n b h).IsFiniteBranch :=
   FiniteSemilinearFamily.isFiniteBranch_ofDomains ..
 
-instance (Q : ℝ × ℝ) : Finite ((slabThetaFamily t c n b h).fiber Q) :=
+instance (Q : ℝ × ℝ) : Finite ((slabThetaFamily t c n b h).Fiber Q) :=
   inferInstanceAs (Finite ((FiniteSemilinearFamily.ofDomains
     (slabThetaChartDomain t c n b)
-    (isRationalSemilinear_slabThetaChartDomain t c n b h)).fiber Q))
+    (isRationalSemilinear_slabThetaChartDomain t c n b h)).Fiber Q))
 
 /-- The fiber of the common family at `Q` is the set of complete charts whose
 domain contains `Q`. -/
 def slabThetaFamilyChartFiberEquiv (Q : ℝ × ℝ) :
     {α : SlabThetaChartIndex t c n b // Q ∈ slabThetaChartDomain t c n b α} ≃
-      (slabThetaFamily t c n b h).fiber Q :=
+      (slabThetaFamily t c n b h).Fiber Q :=
   (FiniteSemilinearFamily.fiberOfDomainsEquiv _ _ Q).symm
 
 /-- The chart-to-fiber comparison preserves the chart label. -/
 @[simp]
 theorem slabThetaFamilyChartFiberEquiv_fst (Q : ℝ × ℝ)
     (z : {α : SlabThetaChartIndex t c n b // Q ∈ slabThetaChartDomain t c n b α}) :
-    (slabThetaFamilyChartFiberEquiv t c n b h Q z).1 = z.val := by
+    (slabThetaFamilyChartFiberEquiv t c n b h Q z).chart = z.val := by
   unfold slabThetaFamilyChartFiberEquiv slabThetaFamily
   simp
 
@@ -283,7 +285,7 @@ def slabThetaChartEquiv (Q : ℝ × ℝ) :
 /-- The shared endpoint fiber consists of the actual two ray sectors and the
 nonzero constant section. -/
 def slabThetaFamilyFiberEquiv (Q : ℝ × ℝ) :
-    (slabThetaFamily t c n b h).fiber Q ≃
+    (slabThetaFamily t c n b h).Fiber Q ≃
       (Σ α : IncomingSlabChartIndex c n b, IncomingSlabChartRay c n b α Q) ⊕
         (Σ upper : Bool, SlabChartRay t c n b upper Q) ⊕
           {_u : Unit // (n, b) = 0 ∧ c ≠ 0} :=
@@ -341,7 +343,7 @@ theorem slabThetaFamilyFiberEquiv_incoming (Q : ℝ × ℝ)
     (α : IncomingSlabChartIndex c n b)
     (hQ : Q ∈ (slabThetaFamily t c n b h).domain (.inl α)) :
     slabThetaFamilyFiberEquiv t c n b h Q
-      ⟨.inl α, ⟨⟨Q, hQ⟩, by simp only [slabThetaFamily_eval]⟩⟩ =
+      ⟨.inl α, ⟨Q, hQ⟩, by simp only [slabThetaFamily_eval]⟩ =
         .inl ((incomingSlabChartRayEquiv c n b Q).symm (incomingSlabChartEquiv c n b Q
           ⟨α, by simpa only [slabThetaFamily_domain,
             slabThetaChartDomain_incoming] using hQ⟩)) := by
@@ -356,7 +358,7 @@ theorem slabThetaFamilyFiberEquiv_crossing (Q : ℝ × ℝ)
     (α : SlabChartIndex t c n)
     (hQ : Q ∈ (slabThetaFamily t c n b h).domain (.inr (.inl α))) :
     slabThetaFamilyFiberEquiv t c n b h Q
-      ⟨.inr (.inl α), ⟨⟨Q, hQ⟩, by simp only [slabThetaFamily_eval]⟩⟩ =
+      ⟨.inr (.inl α), ⟨Q, hQ⟩, by simp only [slabThetaFamily_eval]⟩ =
         .inr (.inl ((slabChartRayEquiv t c n b Q).symm (slabChartEquiv t c n b Q
           ⟨α, by simpa only [slabThetaFamily_domain,
             slabThetaChartDomain_crossing] using hQ⟩))) := by
@@ -370,7 +372,7 @@ theorem slabThetaFamilyFiberEquiv_crossing (Q : ℝ × ℝ)
 theorem slabThetaFamilyFiberEquiv_constant (Q : ℝ × ℝ) (u : Unit)
     (hQ : Q ∈ (slabThetaFamily t c n b h).domain (.inr (.inr u))) :
     slabThetaFamilyFiberEquiv t c n b h Q
-      ⟨.inr (.inr u), ⟨⟨Q, hQ⟩, by simp only [slabThetaFamily_eval]⟩⟩ =
+      ⟨.inr (.inr u), ⟨Q, hQ⟩, by simp only [slabThetaFamily_eval]⟩ =
       .inr (.inr ⟨u, by simpa only [slabThetaFamily_domain,
         mem_slabThetaChartDomain_constant] using hQ⟩) := by
   exact (congrArg (slabThetaChartEquiv t c n b Q)
@@ -382,34 +384,34 @@ theorem slabThetaFamilyFiberEquiv_constant (Q : ℝ × ℝ) (u : Unit)
 @[simp]
 theorem slabThetaFamilyFiberEquiv_symm_incoming_fst (Q : ℝ × ℝ)
     (β : Σ α : IncomingSlabChartIndex c n b, IncomingSlabChartRay c n b α Q) :
-    ((slabThetaFamilyFiberEquiv t c n b h Q).symm (.inl β)).1 =
+    ((slabThetaFamilyFiberEquiv t c n b h Q).symm (.inl β)).chart =
       .inl ((incomingSlabChartEquiv c n b Q).symm
         (incomingSlabChartRayEquiv c n b Q β)).val := by
   unfold slabThetaFamilyFiberEquiv slabThetaFamily
   simp only [Equiv.symm_trans_apply,
-    FiniteSemilinearFamily.fiberOfDomainsEquiv_symm_apply_fst,
+    FiniteSemilinearFamily.fiberOfDomainsEquiv_symm_apply_chart,
     slabThetaChartEquiv_symm_incoming_val]
 
 /-- Recover the binomial branch and side from its point in the endpoint fiber. -/
 @[simp]
 theorem slabThetaFamilyFiberEquiv_symm_crossing_fst (Q : ℝ × ℝ)
     (β : Σ upper : Bool, SlabChartRay t c n b upper Q) :
-    ((slabThetaFamilyFiberEquiv t c n b h Q).symm (.inr (.inl β))).1 =
+    ((slabThetaFamilyFiberEquiv t c n b h Q).symm (.inr (.inl β))).chart =
       .inr (.inl ((slabChartEquiv t c n b Q).symm (slabChartRayEquiv t c n b Q β)).val) := by
   unfold slabThetaFamilyFiberEquiv slabThetaFamily
   simp only [Equiv.symm_trans_apply,
-    FiniteSemilinearFamily.fiberOfDomainsEquiv_symm_apply_fst,
+    FiniteSemilinearFamily.fiberOfDomainsEquiv_symm_apply_chart,
     slabThetaChartEquiv_symm_crossing_val]
 
 /-- Recover the constant chart label from its point in the endpoint fiber. -/
 @[simp]
 theorem slabThetaFamilyFiberEquiv_symm_constant_fst (Q : ℝ × ℝ)
     (u : {_u : Unit // (n, b) = 0 ∧ c ≠ 0}) :
-    ((slabThetaFamilyFiberEquiv t c n b h Q).symm (.inr (.inr u))).1 =
+    ((slabThetaFamilyFiberEquiv t c n b h Q).symm (.inr (.inr u))).chart =
       .inr (.inr u.val) := by
   unfold slabThetaFamilyFiberEquiv slabThetaFamily
   simp only [Equiv.symm_trans_apply,
-    FiniteSemilinearFamily.fiberOfDomainsEquiv_symm_apply_fst,
+    FiniteSemilinearFamily.fiberOfDomainsEquiv_symm_apply_chart,
     slabThetaChartEquiv_symm_constant_val]
 
 /-- The comparison preserves the full compact-open path, including the original
@@ -449,10 +451,10 @@ theorem slabThetaChartEquiv_weight (Q : ℝ × ℝ)
 
 /-- The common family comparison preserves whole paths and incoming tails. -/
 theorem slabThetaFamilyFiberEquiv_path (Q : ℝ × ℝ)
-    (z : (slabThetaFamily t c n b h).fiber Q) :
+    (z : (slabThetaFamily t c n b h).Fiber Q) :
     Sum.elim (fun β => β.2.2.ray.toContinuousMap)
       (Sum.elim (fun β => β.2.val.2.ray.toContinuousMap) (fun _ => slabBranchPath 0 0 0 Q))
-      (slabThetaFamilyFiberEquiv t c n b h Q z) = slabThetaChartPath t c n b z.1 Q :=
+      (slabThetaFamilyFiberEquiv t c n b h Q z) = slabThetaChartPath t c n b z.chart Q :=
   (slabThetaChartEquiv_path t c n b Q
     (FiniteSemilinearFamily.fiberOfDomainsEquiv _ _ Q z)).trans
       (congrArg (fun α => slabThetaChartPath t c n b α Q)
@@ -460,10 +462,10 @@ theorem slabThetaFamilyFiberEquiv_path (Q : ℝ × ℝ)
 
 /-- Common-family weights agree with the whole decorations of the actual rays. -/
 theorem slabThetaFamilyFiberEquiv_weight (Q : ℝ × ℝ)
-    (z : (slabThetaFamily t c n b h).fiber Q) :
+    (z : (slabThetaFamily t c n b h).Fiber Q) :
     Sum.elim (fun β => β.2.decoration)
       (Sum.elim (fun β => β.2.val.decoration) (fun _ => single (0, 0) c))
-      (slabThetaFamilyFiberEquiv t c n b h Q z) = slabThetaChartWeight t c n b z.1 :=
+      (slabThetaFamilyFiberEquiv t c n b h Q z) = slabThetaChartWeight t c n b z.chart :=
   (slabThetaChartEquiv_weight t c n b Q
     (FiniteSemilinearFamily.fiberOfDomainsEquiv _ _ Q z)).trans
       (congrArg (slabThetaChartWeight t c n b)
@@ -541,8 +543,8 @@ theorem exists_slabThetaFamily_closedCharts :
         (intrinsicInterior ℝ (B α l))) ∧
       (∀ α, ⋃ j, intrinsicInterior ℝ (B α j) = slabThetaChartDomain t c n b α) ∧
       ∃ e : (Σ α, Σ j : κ α, intrinsicInterior ℝ (B α j)) ≃
-          (Σ Q, (slabThetaFamily t c n b h).fiber Q),
-        (∀ z, (e z).1 = z.2.2.val) ∧ ∀ z, (e z).2.1 = z.1 := by
+          (Σ Q, (slabThetaFamily t c n b h).Fiber Q),
+        (∀ z, (e z).1 = z.2.2.val) ∧ ∀ z, (e z).2.chart = z.1 := by
   obtain ⟨κ, hκ, B, hB, hdisj, hcover, e, he, ht⟩ :=
     FiniteSemilinearFamily.exists_ofDomains_polyhedralCharts
       (slabThetaChartDomain t c n b) (isRationalSemilinear_slabThetaChartDomain t c n b h)
@@ -562,7 +564,7 @@ theorem slabThetaFamily_weightedEvaluation (Q : ℝ × ℝ) :
   classical
   let := Fintype.ofFinite ((FiniteSemilinearFamily.ofDomains
     (slabThetaChartDomain t c n b)
-    (isRationalSemilinear_slabThetaChartDomain t c n b h)).fiber Q)
+    (isRationalSemilinear_slabThetaChartDomain t c n b h)).Fiber Q)
   let := Fintype.ofFinite
     {α : SlabThetaChartIndex t c n b // Q ∈ slabThetaChartDomain t c n b α}
   rw [slabThetaEvaluation_eq_sum_charts, FiniteSemilinearFamily.weightedEvaluation_def]
@@ -573,7 +575,9 @@ open Classical in
 /-- Restricting endpoints does not replace or truncate incoming histories. -/
 theorem slabThetaFamily_restrict_weightedEvaluation {U : Set (ℝ × ℝ)}
     (hU : IsRationalSemilinear h U) (Q : ℝ × ℝ) :
-    ((slabThetaFamily t c n b h).restrict hU).weightedEvaluation
+    ((slabThetaFamily t c n b h).restrict (fun _ => U)
+      (fun c' => ((slabThetaFamily t c n b h).isRationalPiecewiseAffine c').isRationalSemilinear
+        |>.inter hU)).weightedEvaluation
       (slabThetaChartWeight t c n b) Q =
         if Q ∈ U then slabThetaEvaluation t c n b Q else 0 := by
   calc

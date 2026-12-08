@@ -19,7 +19,7 @@ and the other walls have homogeneous logarithms of lower degrees.
 
 This concerns the linear sum, not the logarithm of the product: nonlinear
 commutator terms may survive. No commutativity of different wall labels is
-assumed. The proof combines `BCHGroup.exp_zsmul` with the half-space telescoping
+assumed. The proof combines `TauCeti.BCHGroup.exp_zsmul` with the half-space telescoping
 formula `Quiver.Path.wallCrossingSum_eq_sum_side_sub`.
 
 The role of this cancellation in joint obstructions follows Travis Mandel,
@@ -46,20 +46,20 @@ variable {V ι L E : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [Finite �
 /-- The linear sum of the logarithms of individual signed wall factors is the
 additive crossing sum of their logarithms. Coincident indexed walls are retained. -/
 theorem sum_log_signedCrossingEvents (p : AdmissiblePLPath x y)
-    (ν : ι → V →ₗ[ℝ] ℝ) (label : ι → Mei.BCHGroup L) :
+    (ν : ι → V →ₗ[ℝ] ℝ) (label : ι → TauCeti.BCHGroup L) :
     ((p.signedCrossingEvents ν).map
-      (fun S => ∑ a ∈ S, Mei.BCHGroup.log (label a.1 ^ a.2))).sum =
-        p.wallCrossingSum ν (fun j => Mei.BCHGroup.log (label j)) := by
+      (fun S => ∑ a ∈ S, TauCeti.BCHGroup.log (label a.1 ^ a.2))).sum =
+        p.wallCrossingSum ν (fun j => TauCeti.BCHGroup.log (label j)) := by
   simp [wallCrossingSum_def]
 
 /-- The linear logarithmic contribution around a loop vanishes under any additive
 projection that kills the logarithms of all walls other than full hyperplanes.
 No commutativity of the original labels or faithfulness of the projection is required. -/
 theorem map_sum_log_signedCrossingEvents_loop_eq_zero (p : AdmissiblePLPath x x)
-    (ν : ι → V →ₗ[ℝ] ℝ) (b : ι → ℝ) (label : ι → Mei.BCHGroup L) (f : L →+ E)
-    (hW : ∀ j, f (Mei.BCHGroup.log (label j)) ≠ 0 → W j = {v | ν j v = b j}) :
+    (ν : ι → V →ₗ[ℝ] ℝ) (b : ι → ℝ) (label : ι → TauCeti.BCHGroup L) (f : L →+ E)
+    (hW : ∀ j, f (TauCeti.BCHGroup.log (label j)) ≠ 0 → W j = {v | ν j v = b j}) :
     f (((p.signedCrossingEvents ν).map
-      (fun S => ∑ a ∈ S, Mei.BCHGroup.log (label a.1 ^ a.2))).sum) = 0 := by
+      (fun S => ∑ a ∈ S, TauCeti.BCHGroup.log (label a.1 ^ a.2))).sum) = 0 := by
   rw [sum_log_signedCrossingEvents, AddMonoidHom.map_wallCrossingSum]
   exact wallCrossingSum_loop_eq_zero p ν b _ hW
 

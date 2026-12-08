@@ -44,7 +44,7 @@ open TauCeti (DirectedWallSpaces)
 
 noncomputable section
 
-open Set Module Mei Mei.Convex TauCeti.WallComplement BCHGroup
+open Set Module Mei Mei.Convex TauCeti.WallComplement TauCeti.BCHGroup
 
 namespace Mei.DirectedDiagram
 
@@ -111,16 +111,20 @@ theorem exists_joint_correction_boundary
           a.2.val ∈ (E.wall a).ray.rayDegrees ∧
           (∃ c ∈ ℒ a.2.val, (E.wall a).label = d.expToCompletion ℒ (-c)) ∧
           (E.wall a).Outgoing ∧
-          log (TauCeti.CompletedGroup.projection (k + 1) (E.wall a).label) =
+          log (L := d.truncatedLie ℒ (k + 1))
+            (TauCeti.CompletedGroup.projection (k + 1) (E.wall a).label) =
             -(DirectSum.decompose (d.truncatedGrading ℒ (k + 1))
-              (log (D.levelPathProduct (k + 1) (γ a.1))) a.2.val : d.truncatedLie ℒ (k + 1)) ∧
+              (log (L := d.truncatedLie ℒ (k + 1))
+                (D.levelPathProduct (k + 1) (γ a.1))) a.2.val : d.truncatedLie ℒ (k + 1)) ∧
           ∀ l : ℕ, a ∈ E.active l ↔ k + 1 ≤ l) ∧
         let B := PolyhedralCochain.ofFinsupp (R := R)
           (∑ a : D.JointCorrectionIndex x γ,
             Finsupp.single ((τ a.1).sweep (ρ a.2.val) (htrans a))
-              (log (TauCeti.CompletedGroup.projection (k + 1) (E.wall a).label)))
+              (log (L := d.truncatedLie ℒ (k + 1))
+                (TauCeti.CompletedGroup.projection (k + 1) (E.wall a).label)))
         PolyhedralCochain.coboundary B =
-          ∑ J, PolyhedralCochain.mk (τ J) (log (D.levelPathProduct (k + 1) (γ J))) ∧
+          ∑ J, PolyhedralCochain.mk (τ J) (log (L := d.truncatedLie ℒ (k + 1))
+            (D.levelPathProduct (k + 1) (γ J))) ∧
         PolyhedralCochain.coboundary
           (PolyhedralCochain.map (d.truncationMap ℒ (Nat.le_succ k)).ker.subtype
             (crossingDefectCochain σ hσ cross hk b t ht) - B) = 0 := by

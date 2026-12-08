@@ -28,6 +28,8 @@ follow Gross–Siebert, *An Invitation to Toric Degenerations*, §2.3
 
 public noncomputable section
 
+open TauCeti (FiniteSemilinearFamily)
+
 open Set AddMonoidAlgebra
 
 namespace Mei.FocusFocus
@@ -188,9 +190,9 @@ private def chartFiberEquiv (Q : ℝ × ℝ) :
 /-- Actual target fibers are exactly the surviving source histories. No
 injectivity of the scalar map, nonzero input or generic endpoint is required. -/
 def slabThetaFamilySpecializationEquiv (Q : ℝ × ℝ) :
-    {z : (slabThetaFamily t c n b h).fiber Q //
-      mapRingHom (ℤ × ℤ) φ (slabThetaChartWeight t c n b z.1) ≠ 0} ≃
-        (slabThetaFamily (φ t) (φ c) n b h).fiber Q :=
+    {z : (slabThetaFamily t c n b h).Fiber Q //
+      mapRingHom (ℤ × ℤ) φ (slabThetaChartWeight t c n b z.chart) ≠ 0} ≃
+        (slabThetaFamily (φ t) (φ c) n b h).Fiber Q :=
   ((slabThetaFamilyChartFiberEquiv t c n b h Q).symm.subtypeEquiv (fun z => by
     have he := slabThetaFamilyChartFiberEquiv_fst t c n b h Q
       ((slabThetaFamilyChartFiberEquiv t c n b h Q).symm z)
@@ -202,10 +204,10 @@ def slabThetaFamilySpecializationEquiv (Q : ℝ × ℝ) :
 /-- The exact fiber comparison retains the entire specialized chart label. -/
 @[simp]
 theorem slabThetaFamilySpecializationEquiv_fst (Q : ℝ × ℝ)
-    (z : {z : (slabThetaFamily t c n b h).fiber Q //
-      mapRingHom (ℤ × ℤ) φ (slabThetaChartWeight t c n b z.1) ≠ 0}) :
-    (slabThetaFamilySpecializationEquiv t c n b φ h Q z).1 =
-      slabThetaChartSpecialization t c n b φ z.val.1 z.property := by
+    (z : {z : (slabThetaFamily t c n b h).Fiber Q //
+      mapRingHom (ℤ × ℤ) φ (slabThetaChartWeight t c n b z.chart) ≠ 0}) :
+    (slabThetaFamilySpecializationEquiv t c n b φ h Q z).chart =
+      slabThetaChartSpecialization t c n b φ z.val.chart z.property := by
   have he := slabThetaFamilyChartFiberEquiv_fst t c n b h Q
     ((slabThetaFamilyChartFiberEquiv t c n b h Q).symm z.val)
   rw [Equiv.apply_symm_apply] at he
@@ -223,14 +225,14 @@ theorem mapRingHom_slabThetaFamily_weightedEvaluation (Q : ℝ × ℝ) :
       (slabThetaFamily (φ t) (φ c) n b h).weightedEvaluation
         (slabThetaChartWeight (φ t) (φ c) n b) Q := by
   classical
-  let := Fintype.ofFinite ((slabThetaFamily t c n b h).fiber Q)
-  let := Fintype.ofFinite ((slabThetaFamily (φ t) (φ c) n b h).fiber Q)
-  let survivors := {z : (slabThetaFamily t c n b h).fiber Q |
-    mapRingHom (ℤ × ℤ) φ (slabThetaChartWeight t c n b z.1) ≠ 0}
+  let := Fintype.ofFinite ((slabThetaFamily t c n b h).Fiber Q)
+  let := Fintype.ofFinite ((slabThetaFamily (φ t) (φ c) n b h).Fiber Q)
+  let survivors := {z : (slabThetaFamily t c n b h).Fiber Q |
+    mapRingHom (ℤ × ℤ) φ (slabThetaChartWeight t c n b z.chart) ≠ 0}
   rw [FiniteSemilinearFamily.weightedEvaluation_def, map_sum,
     FiniteSemilinearFamily.weightedEvaluation_def]
   calc
-    _ = ∑ z : survivors, mapRingHom (ℤ × ℤ) φ (slabThetaChartWeight t c n b z.val.1) :=
+    _ = ∑ z : survivors, mapRingHom (ℤ × ℤ) φ (slabThetaChartWeight t c n b z.val.chart) :=
       Finset.sum_congr_set survivors _ _ (fun _ _ => rfl) (fun _ hz => not_ne_iff.mp hz)
     _ = _ := Fintype.sum_equiv (slabThetaFamilySpecializationEquiv t c n b φ h Q) _ _
       (fun z => by simp)

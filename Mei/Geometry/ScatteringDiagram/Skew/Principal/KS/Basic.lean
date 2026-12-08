@@ -186,8 +186,8 @@ def projectedWall (W : IndexedWall s d ℒ) :
   normal := (D.projectedPrincipalNormal W.ray.generator).toAddMonoidHom
   normal_ne_zero hz := W.ray.generator_ne_zero
     ((D.projectedPrincipalNormal_eq_zero_iff _).mp (LinearMap.toAddMonoidHom_injective hz))
-  ray := W.ray.graph p₁
-  normal_direction := by simp [SupportedRay.graph_generator]
+  ray := W.ray.swappedGraph p₁
+  normal_direction := by simp [SupportedRay.swappedGraph_generator]
   support := A.toLinearMap ⁻¹' W.support
   support_nonempty := ⟨0, by simp⟩
   rational_support :=
@@ -210,7 +210,7 @@ theorem projectedWall_normal :
   (rfl)
 
 @[simp]
-theorem projectedWall_ray : (A.projectedWall W).ray = W.ray.graph p₁ := (rfl)
+theorem projectedWall_ray : (A.projectedWall W).ray = W.ray.swappedGraph p₁ := (rfl)
 
 @[simp]
 theorem projectedWall_support : (A.projectedWall W).support = A.toLinearMap ⁻¹' W.support :=
@@ -231,7 +231,7 @@ theorem realCharacter_projectedWall_normal :
 /-- The degree of the projected wall is the principal exponent `r(n)` of the KS generator. -/
 theorem projectedWall_ray_generator :
     (A.projectedWall W).ray.generator = D.principalEmbedding W.ray.generator := by
-  simp [SupportedRay.graph_generator]
+  simp [SupportedRay.swappedGraph_generator]
 
 /-- The projected wall moves with spatial velocity `-p₁*(n)`. -/
 theorem projectedWall_direction :
@@ -247,7 +247,7 @@ theorem projectedWall_incoming_iff :
   rw [DirectedWall.incoming_iff, ← mem_recessionCone, projectedWall_support, ← hσ,
     ← PointedCone.coe_comap,
     PointedCone.recessionCone_coe, SetLike.mem_coe, PointedCone.mem_comap]
-  simp [SupportedRay.graph_generator]
+  simp [SupportedRay.swappedGraph_generator]
 
 /-- The projected wall is outgoing exactly when the KS wall misses the restriction of
 `p₁*(n)`. -/

@@ -9,7 +9,7 @@ public import Mei.Algebra.Lie.Filtered.Action
 public import Mei.Algebra.Lie.Graded.Completion
 public import Mei.Algebra.Lie.Graded.PositiveDegreeHom
 public import Mei.LinearAlgebra.ModuleFiltration.Map
-public import Mathlib.RingTheory.Nilpotent.Exp
+public import TauCeti.Algebra.Lie.Filtered.Module
 
 /-!
 # Exponential actions on completed coefficient modules
@@ -22,9 +22,8 @@ reflected. Equivariant filtration-preserving coefficient maps intertwine the exp
 before and after completion. No derivation rule or multiplication on the coefficient
 module is required.
 
-The construction uses `PositiveDegrees.truncatedLieAction` from Tau Ceti, Mathlib's finite
-nilpotent exponential, `LinearEquiv.ofLinearMap`, and the compatible-family lift
-`ModuleFiltration.lift`. Multiplicativity for the BCH group is a separate statement.
+The construction uses Tau Ceti's `PositiveDegrees.truncatedExpLieAction` on the finite
+quotients and `ModuleFiltration.lift` on compatible families.
 -/
 
 public section
@@ -51,13 +50,7 @@ local instance quotientRatModule (k : ℕ) : Module ℚ (F.quotient k) :=
 The inverse is the exponential of its negative. -/
 noncomputable def truncatedExpLieAction (k : ℕ) (x : d.truncatedLie ℒ k) :
     F.quotient k ≃ₗ[R] F.quotient k :=
-  LinearEquiv.ofLinearMap
-    (IsNilpotent.exp (d.truncatedLieAction ℒ F.submodule F.antitone F.zero_eq_top k x))
-    (IsNilpotent.exp (-(d.truncatedLieAction ℒ F.submodule F.antitone F.zero_eq_top k x)))
-    (IsNilpotent.exp_mul_exp_neg_self
-      ⟨k + 1, d.truncatedLieAction_pow_eq_zero ℒ F.submodule F.antitone F.zero_eq_top k x⟩)
-    (IsNilpotent.exp_neg_mul_exp_self
-      ⟨k + 1, d.truncatedLieAction_pow_eq_zero ℒ F.submodule F.antitone F.zero_eq_top k x⟩)
+  d.truncatedExpLieAction ℒ F.submodule F.antitone F.zero_eq_top k x
 
 /-- The finite automorphism evaluates by the nilpotent endomorphism exponential. -/
 @[simp]
@@ -65,45 +58,28 @@ theorem truncatedExpLieAction_apply (k : ℕ) (x : d.truncatedLie ℒ k)
     (a : F.quotient k) :
     F.truncatedExpLieAction d ℒ k x a =
       IsNilpotent.exp (d.truncatedLieAction ℒ F.submodule F.antitone F.zero_eq_top k x) a :=
-  (rfl)
+  LinearMap.congr_fun
+    (d.truncatedExpLieAction_toLinearMap ℒ F.submodule F.antitone F.zero_eq_top k x) a
 
 /-- Zero in the Lie truncation acts as the identity. -/
 @[simp]
 theorem truncatedExpLieAction_zero (k : ℕ) :
-    F.truncatedExpLieAction d ℒ k 0 = LinearEquiv.refl R (F.quotient k) := by
-  apply LinearEquiv.ext
-  intro a
-  simp [IsNilpotent.exp_zero]
+    F.truncatedExpLieAction d ℒ k 0 = LinearEquiv.refl R (F.quotient k) :=
+  d.truncatedExpLieAction_zero ℒ F.submodule F.antitone F.zero_eq_top k
 
 /-- Negation in the Lie truncation inverts the finite exponential. -/
 @[simp]
 theorem truncatedExpLieAction_neg (k : ℕ) (x : d.truncatedLie ℒ k) :
-    F.truncatedExpLieAction d ℒ k (-x) = (F.truncatedExpLieAction d ℒ k x).symm := by
-  apply LinearEquiv.ext
-  intro a
-  apply (F.truncatedExpLieAction d ℒ k x).injective
-  rw [LinearEquiv.apply_symm_apply, truncatedExpLieAction_apply,
-    truncatedExpLieAction_apply, map_neg]
-  exact LinearMap.congr_fun
-    (IsNilpotent.exp_mul_exp_neg_self
-      ⟨k + 1, d.truncatedLieAction_pow_eq_zero ℒ F.submodule F.antitone F.zero_eq_top k x⟩) a
+    F.truncatedExpLieAction d ℒ k (-x) = (F.truncatedExpLieAction d ℒ k x).symm :=
+  d.truncatedExpLieAction_neg ℒ F.submodule F.antitone F.zero_eq_top k x
 
 /-- Lie and coefficient transitions intertwine the finite exponential actions. -/
 theorem transition_truncatedExpLieAction {k l : ℕ} (h : k ≤ l)
     (x : d.truncatedLie ℒ l) (a : F.quotient l) :
     F.transition h (F.truncatedExpLieAction d ℒ l x a) =
       F.truncatedExpLieAction d ℒ k (d.truncationMap ℒ h x) (F.transition h a) := by
-  have hc : (d.truncatedLieAction ℒ F.submodule F.antitone F.zero_eq_top k
-        (d.truncationMap ℒ h x)).comp (F.transition h) =
-      (F.transition h).comp (d.truncatedLieAction ℒ F.submodule F.antitone F.zero_eq_top l x) := by
-    apply LinearMap.ext
-    intro q
-    exact (F.transition_truncatedLieAction d ℒ h x q).symm
-  simpa only [truncatedExpLieAction_apply, LinearMap.comp_apply] using
-    (LinearMap.congr_fun (Module.End.commute_exp_left_of_commute
-      ⟨l + 1, d.truncatedLieAction_pow_eq_zero ℒ F.submodule F.antitone F.zero_eq_top l x⟩
-      ⟨k + 1, d.truncatedLieAction_pow_eq_zero ℒ F.submodule F.antitone F.zero_eq_top k
-        (d.truncationMap ℒ h x)⟩ hc) a).symm
+  rw [F.transition_eq_factor]
+  exact d.factor_truncatedExpLieAction ℒ F.submodule F.antitone F.zero_eq_top h x a
 
 local notation "π" =>
   Mei.LieIdeal.completionProjection (d.degreeIdeal ℒ) (d.degreeIdeal_antitone ℒ)
@@ -115,7 +91,7 @@ private noncomputable def completedExpEnd (x : d.filtrationCompletedLie ℒ) :
       intro k l h
       apply LinearMap.ext
       intro a
-      simp only [LinearMap.comp_apply, LinearEquiv.coe_coe,
+      simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
         transition_truncatedExpLieAction, transition_projection]
       rw [PositiveDegrees.truncationMap_eq_factor, Mei.LieIdeal.factor_completionProjection])
 
@@ -130,7 +106,7 @@ noncomputable def completedExpLieAction (x : d.filtrationCompletedLie ℒ) :
       apply F.completion_ext
       intro k
       simp only [LinearMap.comp_apply, LinearMap.id_apply, completedExpEnd,
-        projection_lift, LinearEquiv.coe_coe, map_neg, truncatedExpLieAction_neg,
+        projection_lift, LinearEquiv.coe_toLinearMap, map_neg, truncatedExpLieAction_neg,
         LinearEquiv.apply_symm_apply])
     (by
       apply LinearMap.ext
@@ -138,7 +114,7 @@ noncomputable def completedExpLieAction (x : d.filtrationCompletedLie ℒ) :
       apply F.completion_ext
       intro k
       simp only [LinearMap.comp_apply, LinearMap.id_apply, completedExpEnd,
-        projection_lift, LinearEquiv.coe_coe, map_neg, truncatedExpLieAction_neg,
+        projection_lift, LinearEquiv.coe_toLinearMap, map_neg, truncatedExpLieAction_neg,
         LinearEquiv.symm_apply_apply])
 
 /-- The completed exponential is characterized by its finite-order actions. -/

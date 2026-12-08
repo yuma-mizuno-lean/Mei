@@ -94,7 +94,7 @@ theorem vectorSpan_horizontalLine : vectorSpan ℝ {p : ℝ × ℝ | p.2 = 0} = 
   vectorSpan_eq_horizontal (fun _ hp => hp) rfl rfl
 
 /-- The form `dy` is conormal to the horizontal direction. -/
-theorem dy_mem_conormalForms : dy ∈ horizontal.conormalForms (Fin 1) :=
+theorem dy_mem_conormalForms : dy ∈ horizontal.conormalForms (Fin 1) ℝ :=
   Submodule.mem_conormalForms.mpr fun v j hv => by
     rwa [Fin.fin_one_eq_zero j] at hv
 

@@ -92,7 +92,7 @@ theorem crossingWord_mem_of_triangles_mem (p : AdmissiblePLPath x x)
     simpa only [Subgroup.mem_op, MulOpposite.unop_mul, MulOpposite.unop_inv,
       MulOpposite.unop_op, t, dite_eq_left hu, dite_eq_left hv, w, crossingWord_cons,
       Quiver.Hom.toPath, crossingWord_nil, mul_one,
-      C.segmentCrossingWord_reverse ν hν] using hm
+      C.segmentCrossingWord_reverse ν (fun P => (hν P).le)] using hm
   have hchain : p.vertices.IsChain (fun u v => ∀ e : u ⟶ v,
       MulOpposite.op (t u) * w e * (MulOpposite.op (t v))⁻¹ ∈ K.op) := by
     apply List.isChain_iff_forall_rel_of_append_cons_cons.mpr

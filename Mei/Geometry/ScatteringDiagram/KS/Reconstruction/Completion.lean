@@ -32,7 +32,7 @@ namespace TauCeti.PositiveDegrees
 
 open Mei
 
-open Set Mei.Convex BCHGroup
+open Set Mei.Convex TauCeti.BCHGroup
 
 variable {N V R L : Type*} [AddCommGroup N]
   [NormedAddCommGroup V] [NormedSpace ℝ V]

@@ -266,28 +266,30 @@ variable {M : Type*} [LieRing M] [LieAlgebra ℚ M] [LieRing.IsNilpotent M]
 /-- The normal form `exp (-r • b) * exp (-s • a) * exp (-u • c)`. For the truncated label
 logarithms `a`, `b` and `c = ⁅a, b⁆`, with `s`, `r` the sides of the two hyperplanes and `u` the
 correction exponent, its quotients give the transport of the completed diagram. -/
-private def potential (a b c : M) (s r u : ℤ) : BCHGroup M :=
-  BCHGroup.exp ((-r) • b) * BCHGroup.exp ((-s) • a) * BCHGroup.exp ((-u) • c)
+private def potential (a b c : M) (s r u : ℤ) : TauCeti.BCHGroup M :=
+  TauCeti.BCHGroup.exp ((-r) • b) * TauCeti.BCHGroup.exp ((-s) • a) *
+    TauCeti.BCHGroup.exp ((-u) • c)
 
 /-- The quotient of two normal forms, after merging the central factors: if `⁅a, c⁆ = 0`, it is
 the conjugate of `exp ((s₂ - s₁) • a + (u₂ - u₁) • c)` by `exp ((-r₁) • b)`, followed by
 `exp ((r₂ - r₁) • b)`. -/
 private theorem potential_mul_inv_eq {a b c : M} (hac : ⁅a, c⁆ = 0) (s₁ r₁ u₁ s₂ r₂ u₂ : ℤ) :
     potential a b c s₁ r₁ u₁ * (potential a b c s₂ r₂ u₂)⁻¹ =
-      BCHGroup.exp ((-r₁) • b) * BCHGroup.exp ((s₂ - s₁) • a + (u₂ - u₁) • c) *
-        BCHGroup.exp (r₂ • b) := by
+      TauCeti.BCHGroup.exp ((-r₁) • b) * TauCeti.BCHGroup.exp ((s₂ - s₁) • a + (u₂ - u₁) • c) *
+        TauCeti.BCHGroup.exp (r₂ • b) := by
   have hca : ⁅c, a⁆ = 0 := by rw [← lie_skew, hac, neg_zero]
-  have hinv (n : ℤ) (x : M) : (BCHGroup.exp ((-n) • x))⁻¹ = BCHGroup.exp (n • x) := by
-    rw [← BCHGroup.exp_neg, neg_smul, neg_neg]
+  have hinv (n : ℤ) (x : M) :
+      (TauCeti.BCHGroup.exp ((-n) • x))⁻¹ = TauCeti.BCHGroup.exp (n • x) := by
+    rw [← TauCeti.BCHGroup.exp_neg, neg_smul, neg_neg]
   -- The central factors merge, and commute past `exp (s₂ • a)`.
-  have hcomm : Commute (BCHGroup.exp ((-u₁ + u₂) • c)) (BCHGroup.exp (s₂ • a)) :=
-    BCHGroup.commute_exp_of_lie_eq_zero _ _ (by simp [hca])
+  have hcomm : Commute (TauCeti.BCHGroup.exp ((-u₁ + u₂) • c)) (TauCeti.BCHGroup.exp (s₂ • a)) :=
+    TauCeti.BCHGroup.commute_exp_of_lie_eq_zero (by simp [hca])
   simp only [potential, mul_inv_rev, hinv, mul_assoc]
-  rw [← mul_assoc (BCHGroup.exp ((-u₁) • c)), BCHGroup.exp_zsmul_mul_exp_zsmul,
-    ← mul_assoc (BCHGroup.exp ((-u₁ + u₂) • c)), hcomm.eq, mul_assoc,
-    ← mul_assoc (BCHGroup.exp ((-s₁) • a)), BCHGroup.exp_zsmul_mul_exp_zsmul,
-    ← mul_assoc (BCHGroup.exp ((-s₁ + s₂) • a)),
-    ← BCHGroup.exp_add_of_lie_eq_zero _ _ (by simp [hac]), neg_add_eq_sub, neg_add_eq_sub]
+  rw [← mul_assoc (TauCeti.BCHGroup.exp ((-u₁) • c)), TauCeti.BCHGroup.exp_zsmul_mul_exp_zsmul,
+    ← mul_assoc (TauCeti.BCHGroup.exp ((-u₁ + u₂) • c)), hcomm.eq, mul_assoc,
+    ← mul_assoc (TauCeti.BCHGroup.exp ((-s₁) • a)), TauCeti.BCHGroup.exp_zsmul_mul_exp_zsmul,
+    ← mul_assoc (TauCeti.BCHGroup.exp ((-s₁ + s₂) • a)),
+    ← TauCeti.BCHGroup.exp_add_of_lie_eq_zero (by simp [hac]), neg_add_eq_sub, neg_add_eq_sub]
 
 /-- If `⁅a, b⁆ = c` is central for `a` and `b`, two normal forms differing in only one of the
 first two exponents have quotient `exp ((s₂ - s₁) a + (r₂ - r₁) b + (r₁ (s₂ - s₁) + u₂ - u₁) c)`.
@@ -295,16 +297,16 @@ The extra multiple of `c` is the commutator of `b ^ r₁` with `a ^ (s₂ - s₁
 private theorem potential_mul_inv {a b c : M} (hab : ⁅a, b⁆ = c) (hac : ⁅a, c⁆ = 0)
     (hbc : ⁅b, c⁆ = 0) {s₁ r₁ u₁ s₂ r₂ u₂ : ℤ} (h : s₁ = s₂ ∨ r₁ = r₂) :
     potential a b c s₁ r₁ u₁ * (potential a b c s₂ r₂ u₂)⁻¹ =
-      BCHGroup.exp ((s₂ - s₁) • a + (r₂ - r₁) • b + (r₁ * (s₂ - s₁) + (u₂ - u₁)) • c) := by
+      TauCeti.BCHGroup.exp ((s₂ - s₁) • a + (r₂ - r₁) • b + (r₁ * (s₂ - s₁) + (u₂ - u₁)) • c) := by
   rw [potential_mul_inv_eq hac]
   rcases h with rfl | rfl
   · -- Only the second exponent changes: everything else is central.
     have hcb : ⁅c, b⁆ = 0 := by rw [← lie_skew, hbc, neg_zero]
-    have hcomm : Commute (BCHGroup.exp ((-r₁) • b))
-        (BCHGroup.exp ((s₁ - s₁) • a + (u₂ - u₁) • c)) :=
-      BCHGroup.commute_exp_of_lie_eq_zero _ _ (by simp [hbc])
-    rw [hcomm.eq, mul_assoc, BCHGroup.exp_zsmul_mul_exp_zsmul,
-      ← BCHGroup.exp_add_of_lie_eq_zero _ _ (by simp [hcb, sub_self])]
+    have hcomm : Commute (TauCeti.BCHGroup.exp ((-r₁) • b))
+        (TauCeti.BCHGroup.exp ((s₁ - s₁) • a + (u₂ - u₁) • c)) :=
+      TauCeti.BCHGroup.commute_exp_of_lie_eq_zero (by simp [hbc])
+    rw [hcomm.eq, mul_assoc, TauCeti.BCHGroup.exp_zsmul_mul_exp_zsmul,
+      ← TauCeti.BCHGroup.exp_add_of_lie_eq_zero (by simp [hcb, sub_self])]
     congr 1
     module
   · -- Only the first exponent changes: conjugate by `exp ((-r₁) • b)`.
@@ -313,7 +315,7 @@ private theorem potential_mul_inv {a b c : M} (hab : ⁅a, b⁆ = c) (hac : ⁅a
       simp only [zsmul_lie, lie_add, lie_zsmul, hba, hbc, smul_neg, smul_zero, add_zero]
       module
     rw [show r₁ • b = -((-r₁) • b) by rw [neg_smul, neg_neg],
-      BCHGroup.exp_mul_exp_mul_exp_neg_of_lie_lie_eq_zero (by rw [hlie]; simp [hbc]), hlie]
+      TauCeti.BCHGroup.exp_mul_exp_mul_exp_neg_of_lie_lie_eq_zero (by rw [hlie]; simp [hbc]), hlie]
     congr 1
     module
 
@@ -350,12 +352,13 @@ theorem lie_labelLog_commutatorLog (j : Fin 2) : ⁅P.labelLog k j, P.commutator
 
 /-- The label exponentials satisfy `exp a * exp b = exp b * exp c * exp a`. -/
 theorem exp_labelLog_mul_exp_labelLog :
-    BCHGroup.exp (P.labelLog k 0) * BCHGroup.exp (P.labelLog k 1) =
-      BCHGroup.exp (P.labelLog k 1) * BCHGroup.exp (P.commutatorLog k) *
-        BCHGroup.exp (P.labelLog k 0) := by
-  have hbc := P.lie_labelLog_commutatorLog k 1
-  exact BCHGroup.exp_mul_exp_eq_exp_mul_exp_mul (P.lie_labelLog k)
-    (P.lie_labelLog_commutatorLog k 0) hbc
+    TauCeti.BCHGroup.exp (P.labelLog k 0) * TauCeti.BCHGroup.exp (P.labelLog k 1) =
+      TauCeti.BCHGroup.exp (P.labelLog k 1) * TauCeti.BCHGroup.exp (P.commutatorLog k) *
+        TauCeti.BCHGroup.exp (P.labelLog k 0) := by
+  rw [← P.lie_labelLog k]
+  exact TauCeti.BCHGroup.exp_mul_exp_eq_exp_mul_exp_lie_mul_exp
+      (by rw [P.lie_labelLog k]; exact P.lie_labelLog_commutatorLog k 0)
+      (by rw [P.lie_labelLog k]; exact P.lie_labelLog_commutatorLog k 1)
 
 section Completion
 
@@ -365,24 +368,25 @@ variable {w : SupportedRay d} (hw : P.degree 0 + P.degree 1 ∈ w.rayDegrees)
 /-- The order-`k` projection of a hyperplane label is the exponential of its logarithm. -/
 theorem projection_completion_label_inl (j : Fin 2) :
     projection k ((P.completion h θ₀ hw hμ).wall (.inl j)).label =
-      BCHGroup.exp (P.labelLog k j) := by
+      TauCeti.BCHGroup.exp (P.labelLog k j) := by
   rw [completion_wall_inl, hyperplane_label, PositiveDegrees.projection_expToCompletion,
     labelLog]
 
 /-- The order-`k` projection of the correction label is the exponential of its logarithm. -/
 theorem projection_completion_label_inr (u : Unit) :
     projection k ((P.completion h θ₀ hw hμ).wall (.inr u)).label =
-      BCHGroup.exp (P.commutatorLog k) := by
+      TauCeti.BCHGroup.exp (P.commutatorLog k) := by
   rw [completion_wall_inr, correction_label, PositiveDegrees.projection_expToCompletion,
     commutatorLog]
 
 /-- If the correction label vanishes at order `k`, the two hyperplane labels commute, and the
 completed diagram is consistent at order `k`. -/
 theorem levelConsistent_completion_of_exp_commutatorLog_eq_one
-    (hC : BCHGroup.exp (P.commutatorLog k) = 1) :
+    (hC : TauCeti.BCHGroup.exp (P.commutatorLog k) = 1) :
     (P.completion h θ₀ hw hμ).LevelConsistent k := by
   set D := P.completion h θ₀ hw hμ
-  have hcomm : Commute (BCHGroup.exp (P.labelLog k 0)) (BCHGroup.exp (P.labelLog k 1)) := by
+  have hcomm : Commute (TauCeti.BCHGroup.exp (P.labelLog k 0))
+      (TauCeti.BCHGroup.exp (P.labelLog k 1)) := by
     have := P.exp_labelLog_mul_exp_labelLog k
     rwa [hC, mul_one] at this
   have hinl (j : D.active k) : ∃ l : Fin 2, j.val = .inl l := by
@@ -406,15 +410,16 @@ theorem levelConsistent_completion_of_exp_commutatorLog_eq_one
     exacts [Commute.refl _, hcomm, hcomm.symm, Commute.refl _]
 
 /-- If the correction label does not vanish at order `k`, every wall is active at order `k`. -/
-theorem mem_active_completion (hC : BCHGroup.exp (P.commutatorLog k) ≠ 1)
+theorem mem_active_completion (hC : TauCeti.BCHGroup.exp (P.commutatorLog k) ≠ 1)
     (j : Fin 2 ⊕ Unit) : j ∈ (P.completion h θ₀ hw hμ).active k := by
-  have hc0 : P.commutatorLog k ≠ 0 := fun h0 => hC (by rw [h0, BCHGroup.exp_zero])
+  have hc0 : P.commutatorLog k ≠ 0 := fun h0 => hC (by rw [h0, TauCeti.BCHGroup.exp_zero])
   have hexp_ne {x : d.truncatedLie ℒ k} (hx : x ≠ 0) :
-      BCHGroup.exp x ≠ (1 : (d.groupTower ℒ).obj (Opposite.op k)) := by
+      TauCeti.BCHGroup.exp x ≠ (1 : (d.groupTower ℒ).obj (Opposite.op k)) := by
     rw [d.groupTower_obj_one]
     intro h1
     apply hx
-    simpa only [BCHGroup.log_exp, BCHGroup.log_one] using congrArg BCHGroup.log h1
+    simpa only [TauCeti.BCHGroup.log_exp, TauCeti.BCHGroup.log_one] using
+      congrArg TauCeti.BCHGroup.log h1
   rw [mem_active]
   rcases j with j | u
   · rw [P.projection_completion_label_inl]
@@ -430,7 +435,7 @@ theorem mem_active_completion (hC : BCHGroup.exp (P.commutatorLog k) ≠ 1)
 
 /-! ### Walls through a regular point -/
 
-variable {k} (hC : BCHGroup.exp (P.commutatorLog k) ≠ 1) {θ : V}
+variable {k} (hC : TauCeti.BCHGroup.exp (P.commutatorLog k) ≠ 1) {θ : V}
   (hθ : θ ∉ singularSupport
     (fun j : (P.completion h θ₀ hw hμ).active k => ((P.completion h θ₀ hw hμ).wall j).support))
 
@@ -512,7 +517,7 @@ include hC in
 /-- The logarithm of a combined label of the completed diagram at a regular point is the signed
 sum of the logarithms of the walls through the point. -/
 theorem log_combinedLabel_completion (v : V) :
-    BCHGroup.log ((P.completion h θ₀ hw hμ).combinedLabel k θ v hθ) =
+    TauCeti.BCHGroup.log ((P.completion h θ₀ hw hμ).combinedLabel k θ v hθ) =
       ((if P.coord h θ₀ 0 θ = 0 then
           (if 0 < h.realCharacter (P.normal 0) v then -1 else 1 : ℤ) • P.labelLog k 0 else 0) +
         if P.coord h θ₀ 1 θ = 0 then
@@ -527,9 +532,9 @@ theorem log_combinedLabel_completion (v : V) :
   let G : Fin 2 ⊕ Unit → d.truncatedLie ℒ k := fun j =>
     if θ ∈ (D.wall j).support then
       (if 0 < h.realCharacter (D.wall j).normal v then -1 else 1 : ℤ) •
-        BCHGroup.log (L := d.truncatedLie ℒ k) (projection k (D.wall j).label)
+        TauCeti.BCHGroup.log (L := d.truncatedLie ℒ k) (projection k (D.wall j).label)
     else 0
-  have hsum : BCHGroup.log (D.combinedLabel k θ v hθ) = ∑ j, G j := by
+  have hsum : TauCeti.BCHGroup.log (D.combinedLabel k θ v hθ) = ∑ j, G j := by
     let := Fintype.ofFinite (D.active k)
     rw [D.log_combinedLabel_eq_sum k θ v hθ]
     -- `Equiv.subtypeUnivEquiv` sends an active index to its underlying index.
@@ -537,7 +542,7 @@ theorem log_combinedLabel_completion (v : V) :
       G (fun _ => rfl)
   rw [hsum, Fintype.sum_sum_type, Fin.sum_univ_two, Fintype.sum_unique]
   simp only [G, D, P.projection_completion_label_inl, P.projection_completion_label_inr,
-    BCHGroup.log_exp]
+    TauCeti.BCHGroup.log_exp]
   simp only [completion_wall_inl, completion_wall_inr, hyperplane_normal, correction_normal,
     mem_hyperplane_support_iff, mem_correction_support_iff, P.realCharacter_bracketNormal]
 
@@ -596,8 +601,8 @@ private theorem eventually_localPotential_mul_inv :
     potential_mul_inv (P.lie_labelLog k) (P.lie_labelLog_commutatorLog k 0)
       (P.lie_labelLog_commutatorLog k 1) (side_add_eq_side_sub_or hreg hs₀ hs₁)]
   -- Compare logarithms: the three integer coefficients are the jumps of the potential.
-  apply BCHGroup.log_injective
-  rw [BCHGroup.log_exp, P.log_combinedLabel_completion h θ₀ hw hμ hC hθ v]
+  apply TauCeti.BCHGroup.log.injective
+  rw [TauCeti.BCHGroup.log_exp, P.log_combinedLabel_completion h θ₀ hw hμ hC hθ v]
   have hjump := cornerJump_eq_rayJump α β p₀ p₁ _ (σ * ℓ₀ v) (σ * ℓ₁ v)
     (σ * (α * ℓ₁ v - β * ℓ₀ v)) (P.rayCoeff_ne_zero_or_ne_zero hμ) rfl (by ring) hs₀ hs₁ hsq hreg
     (fun h0 => hne (ht 0 h0)) (fun h2 h2' => hne (ht₂ h2 h2'))
@@ -611,7 +616,7 @@ private theorem eventually_localPotential_mul_inv :
 variable (k) in
 /-- The completed diagram is consistent at order `k`. -/
 theorem levelConsistent_completion : (P.completion h θ₀ hw hμ).LevelConsistent k := by
-  by_cases hC : BCHGroup.exp (P.commutatorLog k) = 1
+  by_cases hC : TauCeti.BCHGroup.exp (P.commutatorLog k) = 1
   · exact P.levelConsistent_completion_of_exp_commutatorLog_eq_one h θ₀ k hw hμ hC
   have hall := P.mem_active_completion h θ₀ k hw hμ hC
   refine (P.completion h θ₀ hw hμ).levelConsistent_of_local k

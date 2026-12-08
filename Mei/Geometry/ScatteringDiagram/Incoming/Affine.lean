@@ -309,7 +309,7 @@ def unmapChart {e : V ≃ᴬ[ℝ] W} (γ : AffineIncomingTail (S.mapChart e) a) 
       rw [ContinuousAffineEquiv.toAffineEquiv_symm, AffineEquiv.linear_symm]
     rw [hlin, γ.velocity, hinv]
     simp only [AffineIncomingSource.mapChart_degree, AddMonoidHom.comp_apply,
-      LinearMap.toAddMonoidHom_coe, LinearEquiv.coe_coe, map_neg,
+      LinearMap.toAddMonoidHom_coe, LinearEquiv.coe_toLinearMap, map_neg,
       LinearEquiv.symm_apply_apply]
   eventually_mem := γ.eventually_mem.mono fun t ht => by
     rcases ht with ⟨x, hx, hxt⟩

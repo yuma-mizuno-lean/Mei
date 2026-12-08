@@ -51,7 +51,7 @@ open TauCeti (DirectedWallSpaces)
 
 noncomputable section
 
-open Set Mei Mei.Convex TauCeti.WallComplement BCHGroup
+open Set Mei Mei.Convex TauCeti.WallComplement TauCeti.BCHGroup
 open scoped symmDiff
 
 namespace Mei.DirectedDiagram
@@ -160,15 +160,18 @@ private theorem wallPathProduct_indicatorLabel_eq {s t : Set ι} [DecidablePred 
       ((DirectSum.component R Γ (fun m => d.truncatedGrading ℒ (k + 1) m) n).comp
         (DirectSum.decomposeLinearEquiv (d.truncatedGrading ℒ (k + 1))).toLinearMap)
       ).toAddMonoidHom
-    have hcomp (g : d.completedBCHGroup ℒ) : f (log (TauCeti.CompletedGroup.projection (k + 1) g)) =
+    have hcomp (g : d.completedBCHGroup ℒ) : f (log (L := d.truncatedLie ℒ (k + 1))
+      (TauCeti.CompletedGroup.projection (k + 1) g)) =
         (DirectSum.decompose (d.truncatedGrading ℒ (k + 1))
-          (log (TauCeti.CompletedGroup.projection (k + 1) g)) n : d.truncatedLie ℒ (k + 1)) :=
+          (log (L := d.truncatedLie ℒ (k + 1))
+            (TauCeti.CompletedGroup.projection (k + 1) g)) n : d.truncatedLie ℒ (k + 1)) :=
       -- `f` is the degree-`n` component map by construction.
       (rfl)
     -- A nonzero coefficient comes from a wall of exactly one subdiagram with `n` on its ray.
     have hwall (j : F.active (k + 1)) (hj : f (c j) ≠ 0) :
         (F.wall j).Outgoing ∧ n ∈ (F.wall j).ray.rayDegrees := by
-      have hne : f (log (TauCeti.CompletedGroup.projection (k + 1) (F.wall j).label)) ≠ 0 ∧
+      have hne : f (log (L := d.truncatedLie ℒ (k + 1))
+        (TauCeti.CompletedGroup.projection (k + 1) (F.wall j).label)) ≠ 0 ∧
           j.val ∈ s ∆ t := by
         by_cases hjs : j.val ∈ s <;> by_cases hjt : j.val ∈ t <;>
           simp_all [c, a, b, indicatorLabel, mem_symmDiff]
@@ -189,7 +192,7 @@ private theorem wallPathProduct_indicatorLabel_eq {s t : Set ι} [DecidablePred 
     rw [← f.map_wallCrossingSum r ν c] at he
     exact he
   rw [← mul_inv_eq_one]
-  apply log_injective
+  apply log.injective
   rw [hdiff r, hsum, log_one]
 
 variable (F) in

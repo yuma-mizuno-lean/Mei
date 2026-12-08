@@ -173,7 +173,7 @@ def image : DirectedWall (d := d') h' H' where
   direction_support := by
     have hd : (affineSpan ℝ (e '' W.support)).direction =
         (affineSpan ℝ W.support).direction.map e.toAffineEquiv.linear.toLinearMap := by
-      simpa only [AffineEquiv.linear_toAffineMap, AffineEquiv.coe_coe] using
+      simpa only [AffineEquiv.linear_toAffineMap, AffineEquiv.coe_toAffineMap] using
         e.toAffineEquiv.toAffineMap.direction_affineSpan_image W.support
     rw [hd, W.direction_support, E.realCharacter_comp_tangentEquiv_symm e hE,
       LinearMap.ker_comp, Submodule.map_equiv_eq_comap_symm]

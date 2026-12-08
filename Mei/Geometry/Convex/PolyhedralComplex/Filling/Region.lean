@@ -96,7 +96,7 @@ theorem map_crossingWord_routes_eq_of_filling
       hU x e₁ e₂ f hf₁ hf₂ hfU)
   have he := MonoidHom.mem_ker.mp hm
   simp only [Quiver.Path.crossingWord_cons, Quiver.Hom.toPath,
-    Quiver.Path.crossingWord_nil, mul_one, C.segmentCrossingWord_reverse ν hν,
+    Quiver.Path.crossingWord_nil, mul_one, C.segmentCrossingWord_reverse ν (fun P => (hν P).le),
     map_mul, map_inv] at he ⊢
   have he' : (φ (C.segmentCrossingWord ν (e₁ 1)) *
       φ (C.segmentCrossingWord ν (e₂ 0)))⁻¹ *

@@ -183,7 +183,6 @@ crosses a wall of `C` contained in it, at the same time. -/
 theorem orderedCrossings_coarsen (hCD : C.IsSubdivision D) (e : x ⟶ y) (e' : x' ⟶ y')
     (hx : x.val = x'.val) (hy : y.val = y'.val) :
     D.orderedCrossings e' = (C.orderedCrossings e).filterMap coarsenCrossing := by
-  symm
   apply (D.orderedCrossings_eq_iff e' _).mpr
   constructor
   · exact (C.pairwise_orderedCrossings e).filterMap _ (by

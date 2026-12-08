@@ -8,7 +8,8 @@ module
 public import Mathlib.GroupTheory.Subgroup.Saturated
 public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 public import Mathlib.LinearAlgebra.StdBasis
-public import Mei.Algebra.PositiveDegrees.Graph
+public import TauCeti.Algebra.PositiveDegrees.Ray.Graph
+public import TauCeti.Algebra.PositiveDegrees.FinitelyGenerated
 
 /-!
 # Finite alphabet lifts of positive degrees
@@ -88,7 +89,7 @@ variable {M : Type*} [AddCommGroup M] {E : Type*} [Fintype E] (m : E → M)
 letters `(m α, e_α)` in `M × (E → ℤ)`, graded by the number of letters. It is the graph
 of `b ↦ ∑ α, b α • m α` over the nonnegative orthant. -/
 def finiteAlphabet : PositiveDegrees (M × (E → ℤ)) :=
-  (orthant E).graph (Fintype.linearCombination ℤ m).toAddMonoidHom
+  (orthant E).swappedGraph (Fintype.linearCombination ℤ m).toAddMonoidHom
 
 /-- An element of `M × (E → ℤ)` is allowed in the finite alphabet exactly when its letter
 counts are nonnegative and its first coordinate is the corresponding sum of exponents. -/

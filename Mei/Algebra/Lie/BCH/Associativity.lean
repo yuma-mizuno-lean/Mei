@@ -10,25 +10,23 @@ public import Mei.Algebra.Lie.UniversalEnveloping.Augmentation.Basic
 public import Mei.RingTheory.Ideal.Operations
 
 /-!
-# Associativity of algebraic BCH
+# The BCH exponential in a Lie representation
 
-The universal BCH operation is associative in every nilpotent rational Lie algebra,
-without freeness or finite-dimensionality assumptions. The proof tests the identity
-in a three-generator free nilpotent quotient, where the canonical enveloping map is
-injective, and then evaluates its generators in the desired algebra.
-
-The exponential identity uses `Mei.FreeLieAlgebra.exp_quotientEnvelopingMap_bchElement`,
-Mathlib's enveloping universal property, and the finite exponential/logarithm inverse
-laws. More generally, a Lie representation into a nilpotent associative ideal sends
-BCH to multiplication of finite exponentials.
+A Lie representation with image in a nilpotent associative ideal sends finite BCH
+evaluation to multiplication of exponentials. The augmentation quotient of the free
+enveloping algebra allows the universal exponential identity to be transported along
+the representation.
 -/
 
 public section
+
+open TauCeti.UniversalEnvelopingAlgebra
 
 namespace Mei
 
 open LieModule
 open Mei.FreeLieAlgebra
+open TauCeti.FreeLieAlgebra (bchElement exp_lowerCentralQuotientι_bchElement)
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
@@ -56,19 +54,19 @@ theorem exp_map_bchOfClass (c : ℕ) (hc : lowerCentralSeries ℚ L L c = ⊥)
   have hq (a : UniversalEnvelopingAlgebra ℚ F) :
       q (Ideal.Quotient.mk (J ^ (c + 1)) a) = u a := by
     exact AlgHom.congr_fun (Ideal.Quotient.liftₐ_comp (J ^ (c + 1)) u hu) a
-  have he : q.toLieHom.comp (quotientEnvelopingMap ℚ (Fin 2) c) = f.comp l := by
+  have he : q.toLieHom.comp (lowerCentralQuotientι ℚ F c) = f.comp l := by
     apply LieIdeal.lieHom_qext (lowerCentralSeries ℚ F F c)
     intro z
     simp only [LieHom.comp_apply, AlgHom.toLieHom_apply, LieIdeal.mkQ_apply]
-    rw [quotientEnvelopingMap_mk ℚ (Fin 2) c z, hq]
+    rw [lowerCentralQuotientι_mk ℚ F c z, hq]
     simp only [l, u, UniversalEnvelopingAlgebra.lift_ι_apply, LieHom.comp_apply]
     rw [liftLowerCentralQuotient_mk]
-  have h := congrArg q (exp_quotientEnvelopingMap_bchElement c)
+  have h := congrArg q (exp_lowerCentralQuotientι_bchElement c)
   have hnil (z : F) : IsNilpotent (Ideal.Quotient.mk (J ^ (c + 1))
       (UniversalEnvelopingAlgebra.ι ℚ z)) := by
-    simpa only [quotientEnvelopingMap_mk] using
-      isNilpotent_quotientEnvelopingMap ℚ (Fin 2) c (LieSubmodule.Quotient.mk z)
-  rw [IsNilpotent.map_exp (isNilpotent_quotientEnvelopingMap ℚ (Fin 2) c _),
+    simpa only [lowerCentralQuotientι_mk] using
+      isNilpotent_lowerCentralQuotientι ℚ F c (LieSubmodule.Quotient.mk z)
+  rw [IsNilpotent.map_exp (isNilpotent_lowerCentralQuotientι ℚ F c _),
     map_mul, IsNilpotent.map_exp (hnil _), IsNilpotent.map_exp (hnil _)] at h
   have he' := LieHom.congr_fun he (bchElement c)
   simp only [LieHom.comp_apply, AlgHom.toLieHom_apply] at he'
@@ -80,78 +78,5 @@ theorem exp_map_bchOfClass (c : ℕ) (hc : lowerCentralSeries ℚ L L c = ⊥)
   simpa only [hq, u,
     UniversalEnvelopingAlgebra.lift_ι_apply, LieHom.comp_apply,
     _root_.FreeLieAlgebra.lift_of_apply, Matrix.cons_val_zero, Matrix.cons_val_one] using h
-
-namespace FreeLieAlgebra
-
-variable (S : Type*) (c : ℕ)
-
-local notation "F" => _root_.FreeLieAlgebra ℚ S
-local notation "C" => lowerCentralSeries ℚ F F c
-local notation "U" => UniversalEnvelopingAlgebra ℚ F
-local notation "J" => TauCeti.HopfIdeal.toIdeal (TauCeti.HopfIdeal.augmentation ℚ U)
-
-/-- BCH in a free nilpotent quotient exponentiates to multiplication in its
-finite augmentation quotient. -/
-theorem exp_quotientEnvelopingMap_bchOfClass
-    (hc : lowerCentralSeries ℚ (F ⧸ C) (F ⧸ C) c = ⊥) (x y : F ⧸ C) :
-    IsNilpotent.exp (quotientEnvelopingMap ℚ S c (bchOfClass c hc x y)) =
-      IsNilpotent.exp (quotientEnvelopingMap ℚ S c x) *
-        IsNilpotent.exp (quotientEnvelopingMap ℚ S c y) := by
-  let I := Ideal.map (Ideal.Quotient.mk (J ^ (c + 1))) J
-  have hI : I ^ (c + 1) = ⊥ := by
-    rw [← Ideal.map_pow_of_surjective J _ (Ideal.Quotient.mk_surjective) (c + 1)]
-    exact Ideal.map_quotient_self (J ^ (c + 1))
-  apply exp_map_bchOfClass c hc (quotientEnvelopingMap ℚ S c) I hI
-  intro z
-  obtain ⟨z, rfl⟩ := LieIdeal.surjective_mkQ C z
-  rw [LieIdeal.mkQ_apply, quotientEnvelopingMap_mk]
-  exact Ideal.mem_map_of_mem _ (TauCeti.UniversalEnvelopingAlgebra.ι_mem_augmentation ℚ F z)
-
-end FreeLieAlgebra
-
-/-- Finite BCH evaluation is associative at every valid nilpotency bound. -/
-theorem bchOfClass_assoc (c : ℕ) (hc : lowerCentralSeries ℚ L L c = ⊥) (x y z : L) :
-    bchOfClass c hc (bchOfClass c hc x y) z =
-      bchOfClass c hc x (bchOfClass c hc y z) := by
-  let F := _root_.FreeLieAlgebra ℚ (Fin 3)
-  let C : LieIdeal ℚ F := lowerCentralSeries ℚ F F c
-  let Q := F ⧸ C
-  have hQ : lowerCentralSeries ℚ Q Q c = ⊥ := by
-    rw [← LieIdeal.lowerCentralSeries_map_eq c C.surjective_mkQ,
-      LieIdeal.map_eq_bot_iff, LieIdeal.mkQ_ker]
-  have hfree (a b d : Q) :
-      bchOfClass c hQ (bchOfClass c hQ a b) d =
-        bchOfClass c hQ a (bchOfClass c hQ b d) := by
-    let i := quotientEnvelopingMap ℚ (Fin 3) c
-    apply quotientEnvelopingMap_injective ℚ (Fin 3) c
-    calc
-      i (bchOfClass c hQ (bchOfClass c hQ a b) d) =
-          IsNilpotent.log (IsNilpotent.exp
-            (i (bchOfClass c hQ (bchOfClass c hQ a b) d))) :=
-        (IsNilpotent.log_exp (isNilpotent_quotientEnvelopingMap ℚ (Fin 3) c _)).symm
-      _ = IsNilpotent.log (IsNilpotent.exp
-            (i (bchOfClass c hQ a (bchOfClass c hQ b d)))) := by
-        apply congrArg IsNilpotent.log
-        simp only [i, exp_quotientEnvelopingMap_bchOfClass (Fin 3) c hQ]
-        exact mul_assoc _ _ _
-      _ = i (bchOfClass c hQ a (bchOfClass c hQ b d)) :=
-        IsNilpotent.log_exp (isNilpotent_quotientEnvelopingMap ℚ (Fin 3) c _)
-  let f := liftLowerCentralQuotient ℚ c hc ![x, y, z]
-  have h := congrArg f (hfree
-    (LieSubmodule.Quotient.mk (_root_.FreeLieAlgebra.of ℚ 0))
-    (LieSubmodule.Quotient.mk (_root_.FreeLieAlgebra.of ℚ 1))
-    (LieSubmodule.Quotient.mk (_root_.FreeLieAlgebra.of ℚ 2)))
-  simp only [f.map_bchOfClass c c hQ hc] at h
-  simp only [f] at h
-  rw [liftLowerCentralQuotient_mk, liftLowerCentralQuotient_mk,
-    liftLowerCentralQuotient_mk] at h
-  simpa using h
-
-/-- BCH is associative in every nilpotent rational Lie algebra. -/
-theorem bch_assoc [LieRing.IsNilpotent L] (x y z : L) :
-    bch (bch x y) z = bch x (bch y z) := by
-  obtain ⟨c, hc⟩ := IsNilpotent.nilpotent ℚ L L
-  simp only [bch_eq_bchOfClass c hc]
-  exact bchOfClass_assoc c hc x y z
 
 end Mei

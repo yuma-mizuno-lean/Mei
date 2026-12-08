@@ -34,7 +34,7 @@ open TauCeti (DirectedWallSpaces)
 
 noncomputable section
 
-open Set Mei Mei.Convex TauCeti.WallComplement BCHGroup
+open Set Mei Mei.Convex TauCeti.WallComplement TauCeti.BCHGroup
 
 namespace Mei.DirectedDiagram
 
@@ -56,21 +56,22 @@ theorem log_levelPathProduct_eq_sum_side_sub (k : ℕ)
     {x y : WallComplement (fun j : D.active k => (D.wall j).support)}
     (p : AdmissiblePLPath x y) :
     let _ := Fintype.ofFinite (D.active k)
-    log (D.levelPathProduct k p) = ∑ j : D.active k,
+    log (L := d.truncatedLie ℒ k) (D.levelPathProduct k p) = ∑ j : D.active k,
       ((if b j < h.realCharacter (D.wall j).normal x.val then 1 else 0 : ℤ) -
         (if b j < h.realCharacter (D.wall j).normal y.val then 1 else 0)) •
-          log (TauCeti.CompletedGroup.projection k (D.wall j).label) := by
+          log (L := d.truncatedLie ℒ k) (TauCeti.CompletedGroup.projection k (D.wall j).label) := by
   let K : LieSubalgebra R (d.truncatedLie ℒ k) := ⊤
   have hlog := K.log_wallPathProduct_sub_crossingSum_mem (⊥ : Submodule R (d.truncatedLie ℒ k))
     (fun a _ z _ => by simp [trivial_lie_zero])
     (fun j : D.active k => h.realCharacter (D.wall j).normal)
     (fun j => TauCeti.CompletedGroup.projection k (D.wall j).label)
     (D.activeLabels_commute k) p (fun _ _ _ _ =>
-      (K.mem_bchSubgroup _).mpr (by simp [K]))
+      (K.mem_bchSubgroupOver _).mpr (by simp [K]))
   rw [Submodule.mem_bot, sub_eq_zero] at hlog
   calc
     _ = p.wallCrossingSum (fun j : D.active k => h.realCharacter (D.wall j).normal)
-        (fun j => log (TauCeti.CompletedGroup.projection k (D.wall j).label)) := by
+        (fun j => log (L := d.truncatedLie ℒ k)
+          (TauCeti.CompletedGroup.projection k (D.wall j).label)) := by
       rw [D.levelPathProduct_eq_wallPathProduct k p (D.activeLabels_commute k)]
       exact hlog
     _ = _ := p.wallCrossingSum_eq_sum_side_sub
@@ -86,7 +87,7 @@ theorem levelConsistent_of_isLieAbelian_of_full (k : ℕ)
   choose b hb using hfull
   apply (D.levelConsistent_def k).mpr
   intro x y p q
-  apply log_injective
+  apply log.injective
   rw [D.log_levelPathProduct_eq_sum_side_sub k b hb p,
     D.log_levelPathProduct_eq_sum_side_sub k b hb q]
 

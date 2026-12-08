@@ -59,7 +59,7 @@ private noncomputable def inverseEuler : L →ₗ[R] L :=
 
 private theorem inverseEuler_of_mem {n : Γ} {x : L} (hx : x ∈ ℒ n) :
     inverseEuler ℒ d x = (algebraMap ℚ R ((d n : ℚ)⁻¹)) • x := by
-  simp only [inverseEuler, LinearMap.comp_apply, LinearEquiv.coe_coe,
+  simp only [inverseEuler, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
     DirectSum.decomposeLinearEquiv_apply, DirectSum.decompose_of_mem ℒ hx,
     ← DirectSum.lof_eq_of R, DirectSum.toModule_lof, LinearMap.smul_apply,
     Submodule.subtype_apply]

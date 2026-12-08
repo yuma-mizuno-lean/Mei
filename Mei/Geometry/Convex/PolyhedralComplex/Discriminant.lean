@@ -6,7 +6,7 @@ Authors: Codex
 module
 
 public import Mei.Geometry.Convex.PolyhedralComplex.Strata
-public import Mei.Geometry.Convex.Sweep.Exceptional
+public import TauCeti.Analysis.Convex.Sweep.Exceptional
 
 /-!
 # Singular-sweep exceptions for a polyhedral complex
@@ -40,9 +40,10 @@ variable {N V : Type*} [AddCommGroup N] [NormedAddCommGroup V] [NormedSpace ℝ 
 specified vectors. These are the singular-encounter exceptions for endpoints. -/
 def singularDiscriminant (C : FinitePolyhedralComplex h) (vectors : Finset V) :
     ExceptionalArrangement ℝ V := by
-  have := h.finiteDimensional
-  refine ExceptionalArrangement.ofSweeps (C.codimensionGE 2).cells vectors ?_
-  intro P hP _
+  classical
+  refine ExceptionalArrangement.ofSweeps ((C.codimensionGE 2).cells ×ˢ vectors) ?_
+  intro p hp _
+  have hP := (Finset.mem_product.mp hp).1
   have hd := (FinitePolyhedralComplex.mem_cells_codimensionGE.mp hP).2
   rw [← direction_affineSpan]
   omega
@@ -55,8 +56,8 @@ theorem exceptions_singularDiscriminant (C : FinitePolyhedralComplex h)
     (C.singularDiscriminant vectors).exceptions =
       ((C.codimensionGE 2).cells ×ˢ vectors).image
         (fun z => affineSpan ℝ (Set.sweep ℝ z.1 z.2)) := by
-  have := h.finiteDimensional
-  exact ExceptionalArrangement.exceptions_ofSweeps _ _ _
+  classical
+  exact ExceptionalArrangement.exceptions_ofSweeps _ _
 
 /-- A generic endpoint has every full line in a specified direction disjoint
 from the affine span of each higher-codimension cell. -/
@@ -66,8 +67,11 @@ theorem isGeneric_singularDiscriminant_iff (C : FinitePolyhedralComplex h)
     (C.singularDiscriminant vectors).IsGeneric Q ↔
       ∀ P ∈ (C.codimensionGE 2).cells, ∀ n ∈ vectors, ∀ t : ℝ,
         Q + t • n ∉ affineSpan ℝ P := by
-  have := h.finiteDimensional
-  exact ExceptionalArrangement.isGeneric_ofSweeps_iff _ _ _ Q
+  classical
+  rw [singularDiscriminant, ExceptionalArrangement.isGeneric_ofSweeps_iff]
+  refine ⟨fun h P hP n hn => h (P, n) (Finset.mem_product.mpr ⟨hP, hn⟩), ?_⟩
+  intro h p hp
+  exact h p.1 (Finset.mem_product.mp hp).1 p.2 (Finset.mem_product.mp hp).2
 
 /-- Every full line from a generic endpoint in a specified direction misses
 the entire codimension-at-least-two skeleton. -/

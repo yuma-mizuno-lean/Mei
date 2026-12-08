@@ -51,7 +51,7 @@ theorem filtrationQuotientComponent_transition {k l : ℕ} (h : k ≤ l) (n : N)
     (hn : d.degree n ≤ k) (x : F.quotient l) :
     d.filtrationQuotientComponent ℳ F hF k n hn (F.transition h x) =
       d.filtrationQuotientComponent ℳ F hF l n (hn.trans (Int.ofNat_le.mpr h)) x := by
-  simp only [filtrationQuotientComponent, LinearMap.comp_apply, LinearEquiv.coe_coe,
+  simp only [filtrationQuotientComponent, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
     ← F.quotientEquivTower_transition h x, quotientComponent_transition]
 
 /-- The degree component of an element of the filtration completion. -/
@@ -65,7 +65,7 @@ theorem filtrationCompletionComponent_eq_quotientComponent (n : N) (k : ℕ)
     d.filtrationCompletionComponent ℳ F hF n x =
       d.filtrationQuotientComponent ℳ F hF k n hn (F.projection k x) := by
   simp only [filtrationCompletionComponent, filtrationQuotientComponent, LinearMap.comp_apply,
-    LinearEquiv.coe_coe, d.completionComponent_eq_quotientComponent ℳ J
+    LinearEquiv.coe_toLinearMap, d.completionComponent_eq_quotientComponent ℳ J
       F.quotientAntitone hF n k hn, ModuleFiltration.limπ_completionEquivTowerLimit]
 
 /-- Completed components of canonical elements are their original homogeneous components. -/

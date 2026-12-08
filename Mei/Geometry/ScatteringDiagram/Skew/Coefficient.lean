@@ -72,7 +72,7 @@ theorem principalPositiveDegrees_le_coefficientMonoid :
     (D.principalPositiveDegrees d).monoid ≤ D.principalCoefficientMonoid d := by
   rintro ⟨m, n⟩ h
   exact (D.mem_principalCoefficientMonoid d _).mpr
-    ((PositiveDegrees.mem_graph_monoid d D.principalCharacter.toAddMonoidHom m n).mp h).1
+    ((PositiveDegrees.mem_swappedGraph_monoid d D.principalCharacter.toAddMonoidHom (m, n)).mp h).1
 
 local notation "Qpr" => D.principalCoefficientMonoid d
 local notation "Fpr" => TropicalVertexCoefficientAction.filtration
@@ -114,7 +114,7 @@ theorem mem_principalCoefficientFiltration_ideal_iff [Semiring R] (k : ℕ) (a :
   · intro ha p hp
     obtain ⟨n, _, hn, q, rfl⟩ := ha p hp
     have he : (D.principalPositiveDegrees d).degree n.val = d.degree n.val.2 :=
-      PositiveDegrees.graph_degree d D.principalCharacter.toAddMonoidHom n.val.1 n.val.2
+      PositiveDegrees.swappedGraph_degree d D.principalCharacter.toAddMonoidHom n.val
     simp only [AddMonoidHom.comp_apply, AddSubmonoid.subtype_apply, he] at hn
     have hq := d.degree_nonneg ((D.mem_principalCoefficientMonoid d q.val).mp q.property)
     simpa only [AddSubmonoid.coe_add, Prod.snd_add, map_add] using
@@ -125,10 +125,10 @@ theorem mem_principalCoefficientFiltration_ideal_iff [Semiring R] (k : ℕ) (a :
         ((D.mem_principalCoefficientMonoid d p.val).mp p.property)⟩
     let q : Qpr := ⟨(p.val.1 - D.principalCharacter p.val.2, 0), by simp⟩
     refine ⟨n, ?_, ?_, q, ?_⟩
-    · exact (PositiveDegrees.mem_graph_monoid d D.principalCharacter.toAddMonoidHom _ _).mpr
+    · exact (PositiveDegrees.mem_swappedGraph_monoid d D.principalCharacter.toAddMonoidHom _).mpr
         ⟨(D.mem_principalCoefficientMonoid d _).mp p.property, rfl⟩
     · simpa only [AddMonoidHom.comp_apply, AddSubmonoid.subtype_apply, n,
-        PositiveDegrees.graph_degree] using ha p hp
+        PositiveDegrees.swappedGraph_degree] using ha p hp
     · apply Subtype.ext
       simp [n, q]
 
@@ -176,10 +176,10 @@ theorem toCompletion_single_principalEmbedding_mem_first {R : Type*} [Ring R]
       (TropicalVertexCoefficientAction.filtration
         (R := R) (D.principalPositiveDegrees d) P).completionIdeal 1 := by
   have hpos : (q : Lpr) ∈ (D.principalPositiveDegrees d).monoid := by
-    rw [hq, principalEmbedding_apply, PositiveDegrees.mem_graph_monoid]
+    rw [hq, principalEmbedding_apply, PositiveDegrees.mem_swappedGraph_monoid]
     exact ⟨hn, rfl⟩
   have hdegree : (1 : ℤ) ≤ (D.principalPositiveDegrees d).degree q := by
-    rw [hq, principalEmbedding_apply, PositiveDegrees.graph_degree]
+    rw [hq, principalEmbedding_apply, PositiveDegrees.swappedGraph_degree]
     exact d.degree_pos hn hn0
   rw [AlgFiltration.toCompletion_mem_completionIdeal_iff,
     TropicalVertexCoefficientAction.filtration_ideal,
@@ -219,7 +219,7 @@ theorem principalCoefficientAction_mem_gradeBy {n : D.unfrozen} {p : Lpr}
     (R := R) (D.principalPositiveDegrees d) (AddMonoidHom.id Lpr) Qpr
   have h := SetLike.GradedBracket.bracket_mem ((D.principalGradedLieHom d).map_mem hx) ha
   simpa only [TropicalVertexCoefficientAction.lie_eq, principalCoefficientAction,
-    LieHom.comp_apply, PositiveDegrees.graphMap_apply, principalEmbedding_apply,
+    LieHom.comp_apply, PositiveDegrees.swappedGraphMap_apply, principalEmbedding_apply,
     LinearMap.toAddMonoidHom_coe, vadd_eq_add] using h
 
 namespace PrincipalCoefficientAction
@@ -252,11 +252,11 @@ scoped instance instIsFiltrationRaising :
     let := TropicalVertexCoefficientAction.instIsFiltrationRaising
       (R := R) (D.principalPositiveDegrees d) (AddMonoidHom.id Lpr) Qpr
     have hmap := d.map_degreeSubmodule_le 𝓛
-      (d.graphMap D.principalCharacter.toAddMonoidHom)
+      (d.swappedGraphMap D.principalCharacter.toAddMonoidHom)
       (tropicalVertexGrading (R := R) (D.principalPositiveDegrees d) (AddMonoidHom.id Lpr))
       (D.principalGradedLieHom d).toLieHom.toLinearMap
       (fun _ _ hx => (D.principalGradedLieHom d).map_mem hx) a
-    simp only [PositiveDegrees.graphMap_modulus] at hmap
+    simp only [PositiveDegrees.swappedGraphMap_modulus] at hmap
     exact IsFiltrationRaising.lie_mem
       (d := D.principalPositiveDegrees d)
       (ℒ := tropicalVertexGrading (R := R) (D.principalPositiveDegrees d)
@@ -350,7 +350,8 @@ theorem projection_completedBCHAction_single_of_mem_degreeFiltration
     {g : d.completedBCHGroup 𝓛} {a : ℕ}
     (hg : g ∈ TauCeti.CompletedGroup.degreeFiltration (d.groupTower 𝓛) (a + 1)) {y : 𝔤}
     (hylog : (d.degreeIdeal 𝓛 (a + 1)).mkQ y =
-      BCHGroup.log (L := d.truncatedLie 𝓛 (a + 1)) (TauCeti.CompletedGroup.projection (a + 1) g))
+      TauCeti.BCHGroup.log (L := d.truncatedLie 𝓛 (a + 1))
+        (TauCeti.CompletedGroup.projection (a + 1) g))
     (p : Qpr) :
     (Fpr).projection (a + 1) ((Fpr).completedBCHAction (R := R) e ℳ
         ((D.principalGradedLieHom d).completedMap g) ((Fpr).toCompletion (single p 1))) =
@@ -361,7 +362,7 @@ theorem projection_completedBCHAction_single_of_mem_degreeFiltration
     rw [← PositiveDegrees.degreeIdeal_toSubmodule]
     exact (LieSubmodule.mem_toSubmodule _).mpr
       ((D.principalGradedLieHom d).map_mem_degreeIdeal a (by
-        rwa [PositiveDegrees.graphMap_modulus]))
+        rwa [PositiveDegrees.swappedGraphMap_modulus]))
   have hsq : (Fpr).quotientLieAction e ℳ (a + 1) (D.principalGradedLieHom d y) ^ 2 = 0 := by
     apply LinearMap.ext
     intro q
@@ -376,8 +377,8 @@ theorem projection_completedBCHAction_single_of_mem_degreeFiltration
       hfy h₁
     rw [AlgFiltration.toSubmodule_apply, Submodule.restrictScalars_mem] at h₂
     exact (Fpr).antitone (by omega) h₂
-  have hle : (d.graphMap D.principalCharacter.toAddMonoidHom).modulus (a + 1) ≤ a + 1 :=
-    (PositiveDegrees.graphMap_modulus _ _ _).le
+  have hle : (d.swappedGraphMap D.principalCharacter.toAddMonoidHom).modulus (a + 1) ≤ a + 1 :=
+    (PositiveDegrees.swappedGraphMap_modulus _ _ _).le
   have hmap := ((D.principalGradedLieHom d).truncatedMap (a + 1) hle).log_bchGroupMap
     (TauCeti.CompletedGroup.projection (a + 1) g)
   have hmk := GradedLieHom.truncatedMap_mk (D.principalGradedLieHom d) (a + 1) hle y

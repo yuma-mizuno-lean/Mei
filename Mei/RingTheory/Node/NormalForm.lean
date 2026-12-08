@@ -215,7 +215,7 @@ theorem coeff_leftLaurentMap_neg_succ (z : NodeAlgebra R a) (n : ℕ) :
       ((coeffLinearEquiv R).toLinearMap.comp (leftLaurentMap a).toLinearMap))
     (f₂ := a ^ (n + 1) • (Finsupp.lapply (.inr n)).comp (normalFormBasis a).repr.toLinearMap)
     fun i => by
-      simp only [LinearMap.comp_apply, LinearMap.smul_apply, LinearEquiv.coe_coe,
+      simp only [LinearMap.comp_apply, LinearMap.smul_apply, LinearEquiv.coe_toLinearMap,
         Basis.repr_self]
       cases i with
       | inl m => simp; omega
@@ -237,7 +237,7 @@ theorem coeff_rightLaurentMap_neg (z : NodeAlgebra R a) (n : ℕ) :
       ((coeffLinearEquiv R).toLinearMap.comp (rightLaurentMap a).toLinearMap))
     (f₂ := a ^ n • (Finsupp.lapply (.inl n)).comp (normalFormBasis a).repr.toLinearMap)
     fun i => by
-      simp only [LinearMap.comp_apply, LinearMap.smul_apply, LinearEquiv.coe_coe,
+      simp only [LinearMap.comp_apply, LinearMap.smul_apply, LinearEquiv.coe_toLinearMap,
         Basis.repr_self]
       cases i with
       | inl m =>

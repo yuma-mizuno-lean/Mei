@@ -348,7 +348,7 @@ theorem planePoint_intersectionIndex_smallTriangle_of_gt {p q : ℝ × ℝ} (hpq
 
 /-- The triangle around `p` is transverse to the point cell at `p`. -/
 theorem isTransverse_planePoint_smallTriangle_self (p : ℝ × ℝ) :
-    (planePoint h p).IsTransverseToCarrier (Plane.smallTriangle p) where
+    (planePoint h p).IsWeaklyTransverse (Plane.smallTriangle p) where
   disjoint_intrinsicFrontier := by simp
   linearIndependent _ := by
     rw [direction_affineSpan_planePoint]
@@ -357,8 +357,8 @@ theorem isTransverse_planePoint_smallTriangle_self (p : ℝ × ℝ) :
 /-- The triangle around `p` is transverse to point cells that it misses. -/
 theorem isTransverse_planePoint_smallTriangle_of_notMem {p q : ℝ × ℝ}
     (hq : q ∉ convexHull ℝ (range (Plane.smallTriangle p))) :
-    (planePoint h q).IsTransverseToCarrier (Plane.smallTriangle p) :=
-  isTransverseToCarrier_of_disjoint _ (by simpa using hq)
+    (planePoint h q).IsWeaklyTransverse (Plane.smallTriangle p) :=
+  isWeaklyTransverse_of_disjoint _ (by simpa using hq)
 
 open Classical in
 /-- The triangle around an endpoint `(0, 0)` or `(1, 0)` of the unit segment is transverse to
@@ -366,16 +366,16 @@ both boundary facets of the segment. -/
 theorem isTransverse_smallTriangle_of_mem_boundaryFacets {p : ℝ × ℝ}
     (hp : p = (0, 0) ∨ p = (1, 0)) {τ : OrientedCell h (1 + 1)}
     (hτ : τ ∈ (unitSegment h).boundaryFacets) :
-    τ.IsTransverseToCarrier (Plane.smallTriangle p) := by
+    τ.IsWeaklyTransverse (Plane.smallTriangle p) := by
   rw [unitSegment_boundaryFacets, Finset.mem_insert, Finset.mem_singleton] at hτ
   rcases hτ with rfl | rfl <;> rcases hp with rfl | rfl
   · exact isTransverse_planePoint_smallTriangle_self _
   · refine isTransverse_planePoint_smallTriangle_of_notMem fun hq => ?_
     linarith [(Plane.fst_mem_Icc_of_mem_convexHull_smallTriangle _ hq).1]
-  · rw [isTransverseToCarrier_reverse_iff]
+  · rw [isWeaklyTransverse_reverse_iff]
     refine isTransverse_planePoint_smallTriangle_of_notMem fun hq => ?_
     linarith [(Plane.fst_mem_Icc_of_mem_convexHull_smallTriangle _ hq).2]
-  · rw [isTransverseToCarrier_reverse_iff]
+  · rw [isWeaklyTransverse_reverse_iff]
     exact isTransverse_planePoint_smallTriangle_self _
 
 end OrientedCell
@@ -423,7 +423,7 @@ around `p₀` pairs with it to give `c`. -/
 theorem intersectionPairing_eq_of_ofFinsupp_eq_coboundary_unitSegment_zero (c : E)
     {y : OrientedCell h (1 + 1) →₀ E}
     (hy : ofFinsupp (R := R) y = coboundaryOfFinsupp (Finsupp.single (unitSegment h) c))
-    (hT : ∀ τ ∈ y.support, τ.IsTransverseToCarrier (Plane.smallTriangle (0, 0))) :
+    (hT : ∀ τ ∈ y.support, τ.IsWeaklyTransverse (Plane.smallTriangle (0, 0))) :
     intersectionPairing (R := R) (Plane.smallTriangle (0, 0)) y = c := by
   rw [← intersectionPairing_coboundaryPresentation_unitSegment_zero (R := R) (h := h) c]
   exact intersectionPairing_eq_coboundaryPresentation_of_ofFinsupp_eq c hy
@@ -434,7 +434,7 @@ around `p₁` pairs with it to give `-c`. -/
 theorem intersectionPairing_eq_neg_of_ofFinsupp_eq_coboundary_unitSegment_one (c : E)
     {y : OrientedCell h (1 + 1) →₀ E}
     (hy : ofFinsupp (R := R) y = coboundaryOfFinsupp (Finsupp.single (unitSegment h) c))
-    (hT : ∀ τ ∈ y.support, τ.IsTransverseToCarrier (Plane.smallTriangle (1, 0))) :
+    (hT : ∀ τ ∈ y.support, τ.IsWeaklyTransverse (Plane.smallTriangle (1, 0))) :
     intersectionPairing (R := R) (Plane.smallTriangle (1, 0)) y = -c := by
   rw [← intersectionPairing_coboundaryPresentation_unitSegment_one (R := R) (h := h) c]
   exact intersectionPairing_eq_coboundaryPresentation_of_ofFinsupp_eq c hy

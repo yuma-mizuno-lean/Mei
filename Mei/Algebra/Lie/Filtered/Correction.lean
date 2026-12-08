@@ -48,7 +48,7 @@ theorem truncatedBCHAction_mk_eq_self_of_mem (k : ℕ) (g : d.truncatedGroup ℒ
   rw [truncatedBCHAction_apply, truncatedExpLieAction_apply]
   apply Module.End.exp_apply_of_apply_eq_zero _
     ⟨k + 1, d.truncatedLieAction_pow_eq_zero ℒ F.submodule F.antitone F.zero_eq_top k _⟩
-  obtain ⟨x, hx⟩ := (d.degreeIdeal ℒ k).surjective_mkQ (BCHGroup.log g)
+  obtain ⟨x, hx⟩ := (d.degreeIdeal ℒ k).surjective_mkQ (TauCeti.BCHGroup.log g)
   rw [← hx, LieIdeal.mkQ_apply, PositiveDegrees.truncatedLieAction_mk,
     PositiveDegrees.quotientLieAction_mk, Submodule.Quotient.mk_eq_zero]
   exact d.lie_mem_succ ℒ F.submodule x hm
@@ -62,7 +62,7 @@ def truncatedBCHCorrection (k : ℕ) (g : d.truncatedGroup ℒ (k + 1)) :
       (F.submodule (k + 1 + 1)).mkQ) (by
         intro m hm
         simp only [LinearMap.mem_ker, LinearMap.comp_apply, LinearMap.sub_apply,
-          LinearEquiv.coe_coe, LinearMap.id_apply, Submodule.mkQ_apply]
+          LinearEquiv.coe_toLinearMap, LinearMap.id_apply, Submodule.mkQ_apply]
         exact sub_eq_zero.mpr (F.truncatedBCHAction_mk_eq_self_of_mem d ℒ (k + 1) g hm))
 
 /-- On any representative the correction is the action minus that representative
@@ -73,7 +73,7 @@ theorem truncatedBCHCorrection_mk (k : ℕ) (g : d.truncatedGroup ℒ (k + 1)) (
       F.truncatedBCHAction d ℒ (k + 1) g (Submodule.Quotient.mk m) -
         Submodule.Quotient.mk m := by
   simp only [truncatedBCHCorrection, Submodule.liftQ_apply, LinearMap.comp_apply,
-    LinearMap.sub_apply, LinearEquiv.coe_coe, LinearMap.id_apply, Submodule.mkQ_apply]
+    LinearMap.sub_apply, LinearEquiv.coe_toLinearMap, LinearMap.id_apply, Submodule.mkQ_apply]
 
 /-- Every finite BCH action is the input plus a correction determined one order
 earlier. -/

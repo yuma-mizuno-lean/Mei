@@ -67,12 +67,12 @@ theorem eventually_decompose_log_combinedLabel_eq_sum_incoming (k : ℕ) (n : Γ
       ∀ hθ : θ + t • i (ρ n) ∉
         singularSupport (fun a : D.active k => (D.wall a).support),
       DirectSum.decompose (d.truncatedGrading ℒ k)
-          (BCHGroup.log (D.combinedLabel k (θ + t • i (ρ n)) v hθ)) n =
+          (TauCeti.BCHGroup.log (D.combinedLabel k (θ + t • i (ρ n)) v hθ)) n =
         ∑ a : D.active k,
           if (D.wall a).Incoming ∧ θ ∈ (D.wall a).support then
             (if 0 < h.realCharacter (D.wall a).normal v then -1 else 1 : ℤ) •
               DirectSum.decompose (d.truncatedGrading ℒ k)
-                (BCHGroup.log (L := d.truncatedLie ℒ k)
+                (TauCeti.BCHGroup.log (L := d.truncatedLie ℒ k)
                   (TauCeti.CompletedGroup.projection k (D.wall a).label)) n else 0 := by
   classical
   let := Fintype.ofFinite (D.active k)
@@ -117,7 +117,7 @@ theorem eventually_decompose_log_combinedLabel_eq_sum_incoming (k : ℕ) (n : Γ
         simpa only [(D.wall a).outgoing_iff, (D.wall a).incoming_iff, mem_recessionCone] using hin
       simp only [ht a hout hn θ hθK, hin, false_and, ite_false]
   · have hz : DirectSum.decompose (d.truncatedGrading ℒ k)
-        (BCHGroup.log (L := d.truncatedLie ℒ k)
+        (TauCeti.BCHGroup.log (L := d.truncatedLie ℒ k)
           (TauCeti.CompletedGroup.projection k (D.wall a).label)) n = 0 := by
       apply Subtype.ext
       exact H.decompose_log_projection_eq_zero_of_notMem_rayDegrees (D.wall a).label_mem k hn
@@ -133,7 +133,7 @@ theorem eventually_decompose_log_combinedLabel_eq_zero_of_outgoing (k : ℕ) (n 
       ∀ hθ : θ + t • i (ρ n) ∉
         singularSupport (fun a : D.active k => (D.wall a).support),
       DirectSum.decompose (d.truncatedGrading ℒ k)
-        (BCHGroup.log (D.combinedLabel k (θ + t • i (ρ n)) v hθ)) n = 0 := by
+        (TauCeti.BCHGroup.log (D.combinedLabel k (θ + t • i (ρ n)) v hθ)) n = 0 := by
   classical
   filter_upwards [D.eventually_decompose_log_combinedLabel_eq_sum_incoming k n
     (fun a hin hn => by
@@ -151,7 +151,7 @@ theorem eventually_decompose_log_combinedLabel_eq_zero_of_outgoing (k : ℕ) (n 
           mem_recessionCone] using hout a hn
     simp only [hin, false_and, ite_false]
   · have hz : DirectSum.decompose (d.truncatedGrading ℒ k)
-        (BCHGroup.log (L := d.truncatedLie ℒ k)
+        (TauCeti.BCHGroup.log (L := d.truncatedLie ℒ k)
           (TauCeti.CompletedGroup.projection k (D.wall a).label)) n = 0 := by
       apply Subtype.ext
       exact H.decompose_log_projection_eq_zero_of_notMem_rayDegrees (D.wall a).label_mem k hn

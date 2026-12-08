@@ -70,7 +70,10 @@ def exponentIncomingLift (i : Fin 2) (p : {p : ℤ × M | 0 ≤ p.1}) :
   ((incomingLift a i ⟨p.val.1, p.property⟩).restrictScalars R).comp
     (((curryAlgEquiv R).toLinearMap.comp (grade R p.val).subtype).codRestrict
       ((grade R[M] p.val.1).restrictScalars R)
-      (fun u => curryAlgEquiv_mem_grade p.val u.val u.property))
+      (fun u => by
+        -- Scalar restriction leaves the grade's membership and the composite's value unchanged.
+        change curryAlgEquiv R u.val ∈ grade R[M] p.val.1
+        exact curryAlgEquiv_mem_grade p.val u.val u.property))
 
 /-- A fully homogeneous lift is the normal-weight lift of its curried input. -/
 theorem exponentIncomingLift_apply (i : Fin 2) (p : {p : ℤ × M | 0 ≤ p.1})

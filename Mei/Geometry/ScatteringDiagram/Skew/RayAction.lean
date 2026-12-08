@@ -157,12 +157,12 @@ theorem principalGradedLieHom_completedMap_rayExp (q : T) (hq : q.val = D.princi
   refine (LieHom.bchGroupMap_exp _ _).trans ?_
   have hm := (D.principalGradedLieHom (R := R) d).truncatedMap_mk k
     (a := k) (by simp) (SkewLieAlgebra.rayPartialSum β hβ hn hn0 k (κ • a))
-  have hm' := congrArg BCHGroup.exp hm
+  have hm' := congrArg TauCeti.BCHGroup.exp hm
   simp only [← LieIdeal.mkQ_apply] at hm'
   refine hm'.trans ?_
   have he := (e).projection_completedBCHExp ℳ k
     (completedTropicalTangentField e ρ χ ((G).completedAeval u (X * d⁄dX a)))
-  exact (congrArg BCHGroup.exp
+  exact (congrArg TauCeti.BCHGroup.exp
     (D.principal_rayPartialSum_projection (R := R) d hn hn0 s a (X * d⁄dX a) rfl q hq u hu k)).trans
       he.symm
 
@@ -211,7 +211,7 @@ theorem completedBCHAction_completedMap_rayExp_eulerDerivInv_logOf
       ((fQ ^ (s * D.principalNormal n p.val) : (F).completionˣ) : (F).completion) *
         (F).toCompletion (single p c) := by
   have hpos : D.principalEmbedding n ∈ (e).monoid := by
-    rw [principalEmbedding_apply, PositiveDegrees.mem_graph_monoid]
+    rw [principalEmbedding_apply, PositiveDegrees.mem_swappedGraph_monoid]
     exact ⟨hn, rfl⟩
   have htan : χ (D.principalEmbedding n) = 0 := by
     simp only [AddMonoidHom.comp_apply, Int.coe_castAddHom, LinearMap.toAddMonoidHom_coe,

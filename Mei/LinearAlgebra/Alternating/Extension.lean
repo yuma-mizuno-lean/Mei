@@ -32,9 +32,9 @@ variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M] {k : ℕ}
 /-- Adjoining a functional to a conormal form gives a form conormal to the
 intersection with its kernel. -/
 theorem conormalForms_alternatizeUncurryFin_smulRight
-    (hβ : β ∈ W.conormalForms (Fin k)) (l : M →ₗ[R] R) :
+    (hβ : β ∈ W.conormalForms (Fin k) R) (l : M →ₗ[R] R) :
     AlternatingMap.alternatizeUncurryFin (l.smulRight β) ∈
-      (W ⊓ l.ker).conormalForms (Fin (k + 1)) := by
+      (W ⊓ l.ker).conormalForms (Fin (k + 1)) R := by
   classical
   rw [mem_conormalForms] at hβ ⊢
   intro v j hj
@@ -52,7 +52,7 @@ theorem conormalForms_alternatizeUncurryFin_smulRight
 /-- Contracting the extended form by a vector tangent to the original form's
 conormal subspace leaves only the term where the functional eats that vector. -/
 theorem curryLeft_alternatizeUncurryFin_smulRight_of_mem
-    (hβ : β ∈ W.conormalForms (Fin k)) (l : M →ₗ[R] R) {n : M} (hn : n ∈ W) :
+    (hβ : β ∈ W.conormalForms (Fin k) R) (l : M →ₗ[R] R) {n : M} (hn : n ∈ W) :
     (AlternatingMap.alternatizeUncurryFin (l.smulRight β)).curryLeft n = l n • β := by
   classical
   rw [mem_conormalForms] at hβ
@@ -73,7 +73,7 @@ variable {R M : Type*} [Field R] [AddCommGroup M] [Module R M] {k : ℕ}
 
 /-- The covector wedge is nonzero when its covector is nonzero on the tangent space. -/
 theorem alternatizeUncurryFin_smulRight_ne_zero {α : M [⋀^Fin k]→ₗ[R] R}
-    (hα : α ∈ W.conormalForms (Fin k)) (hα0 : α ≠ 0) (l : M →ₗ[R] R)
+    (hα : α ∈ W.conormalForms (Fin k) R) (hα0 : α ≠ 0) (l : M →ₗ[R] R)
     (hl : ∃ n ∈ W, l n ≠ 0) :
     AlternatingMap.alternatizeUncurryFin (l.smulRight α) ≠ 0 := by
   obtain ⟨n, hn, hln⟩ := hl

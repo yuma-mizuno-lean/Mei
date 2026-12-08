@@ -63,15 +63,6 @@ theorem intrinsicFrontier_prod_univ
   simp [← intrinsicClosure_sdiff_intrinsicInterior, intrinsicClosure_prod_eq,
     intrinsicInterior_prod_eq]
 
-/-- Relative interiors are monotone among sets with the same affine span. -/
-theorem intrinsicInterior_mono_of_affineSpan_eq
-    {𝕜 W A : Type*} [Ring 𝕜] [AddCommGroup W] [Module 𝕜 W]
-    [TopologicalSpace A] [AddTorsor W A] {P Q : Set A} (hPQ : P ⊆ Q)
-    (hspan : affineSpan 𝕜 P = affineSpan 𝕜 Q) :
-    intrinsicInterior 𝕜 P ⊆ intrinsicInterior 𝕜 Q := by
-  rw [intrinsicInterior, intrinsicInterior, hspan]
-  exact image_mono (interior_mono (preimage_mono hPQ))
-
 end Mei
 
 namespace Filter.EventuallyEqSet
@@ -176,39 +167,6 @@ theorem intrinsicInterior_eq_interior_of_affineSpan_eq_top {𝕜 W P : Type*}
     rw [nhdsWithin_eq_map_subtypeVal y.property]
     exact mem_interior_iff_mem_nhds.mp hy
   simpa [hs, ← mem_interior_iff_mem_nhds] using hn
-
-omit [IsTopologicalAddGroup V] [ContinuousSMul ℝ V] in
-/-- The relative boundary of a closed set is nowhere dense in its affine span. -/
-theorem isNowhereDense_preimage_intrinsicFrontier {P : Set V} (hP : IsClosed P)
-    {A : AffineSubspace ℝ V} (hA : affineSpan ℝ P = A) :
-    IsNowhereDense ((↑) ⁻¹' intrinsicFrontier ℝ P : Set A) := by
-  subst hA
-  rw [intrinsicFrontier, preimage_image_eq _ Subtype.val_injective,
-    isClosed_frontier.isNowhereDense_iff]
-  exact interior_frontier (hP.preimage continuous_subtypeVal)
-
-omit [IsTopologicalAddGroup V] [ContinuousSMul ℝ V] in
-/-- Off the relative boundary of a set, membership in the set is locally constant within
-its affine span. -/
-theorem eventually_mem_iff_of_notMem_intrinsicFrontier {P : Set V}
-    {A : AffineSubspace ℝ V} (hA : affineSpan ℝ P = A) {x : A}
-    (hx : (x : V) ∉ intrinsicFrontier ℝ P) :
-    ∀ᶠ y : A in 𝓝 x, ((y : V) ∈ P ↔ (x : V) ∈ P) := by
-  subst hA
-  have hxfr : x ∉ frontier ((↑) ⁻¹' P : Set (affineSpan ℝ P)) :=
-    fun hfr => hx ⟨x, hfr, rfl⟩
-  by_cases hxP : (x : V) ∈ P
-  · have hint : x ∈ interior ((↑) ⁻¹' P : Set (affineSpan ℝ P)) :=
-      (mem_interior_iff_notMem_frontier
-        (s := ((↑) ⁻¹' P : Set (affineSpan ℝ P))) hxP).mpr hxfr
-    filter_upwards [mem_interior_iff_mem_nhds.mp hint] with y hy
-    exact iff_of_true hy hxP
-  · have hint : x ∈ interior (((↑) ⁻¹' P : Set (affineSpan ℝ P))ᶜ) :=
-      (mem_interior_iff_notMem_frontier
-        (s := ((↑) ⁻¹' P : Set (affineSpan ℝ P))ᶜ) hxP).mpr
-        (by rwa [frontier_compl])
-    filter_upwards [mem_interior_iff_mem_nhds.mp hint] with y hy
-    exact iff_of_false hy hxP
 
 end Mei
 

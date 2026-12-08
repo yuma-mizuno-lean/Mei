@@ -129,7 +129,8 @@ same cutoff orders, retaining their primitive normals. -/
 theorem map_principalGraphWallGroup (w : SupportedRay d) (m : Lpr →+ ℤ) :
     ((D.principalWallSpaces (R := R) d).wallGroup w m).map
         (d.graphBCHGroupEquiv ℒ D.principalCharacter.toAddMonoidHom).toMonoidHom =
-      (D.principalGraphWallSpaces d).wallGroup (w.graph D.principalCharacter.toAddMonoidHom) m := by
+      (D.principalGraphWallSpaces d).wallGroup
+        (w.swappedGraph D.principalCharacter.toAddMonoidHom) m := by
   exact DirectedWallSpaces.map_graph_wallGroup _ _ _ _ w m
 
 /-- Projected labels are also carried onto their graph-graded wall group.
@@ -138,7 +139,7 @@ theorem map_projectedPrincipalGraphWallGroup (w : SupportedRay d) (m : M° →+ 
     ((D.projectedPrincipalWallSpaces (R := R) d).wallGroup w m).map
         (d.graphBCHGroupEquiv ℒ D.principalCharacter.toAddMonoidHom).toMonoidHom =
       (D.projectedPrincipalGraphWallSpaces d).wallGroup
-        (w.graph D.principalCharacter.toAddMonoidHom) m := by
+        (w.swappedGraph D.principalCharacter.toAddMonoidHom) m := by
   rw [DirectedWallSpaces.mapTangent_wallGroup, D.projectedPrincipalWallSpaces_wallGroup,
     D.map_principalGraphWallGroup]
 
@@ -148,7 +149,7 @@ theorem map_completedRaySubgroup_eq_projectedPrincipalGraphWallGroup (w : Suppor
     (d.completedRaySubgroup ℒ w).map
         (d.graphBCHGroupEquiv ℒ D.principalCharacter.toAddMonoidHom).toMonoidHom =
       (D.projectedPrincipalGraphWallSpaces (R := R) d).wallGroup
-        (w.graph D.principalCharacter.toAddMonoidHom)
+        (w.swappedGraph D.principalCharacter.toAddMonoidHom)
         (D.projectedPrincipalNormal w.generator).toAddMonoidHom := by
   rw [← D.map_projectedPrincipalGraphWallGroup,
     D.projectedPrincipalWallSpaces_wallGroup_eq_completedRaySubgroup]

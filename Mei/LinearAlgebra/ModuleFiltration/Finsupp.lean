@@ -157,7 +157,7 @@ private def fromRestrictedFamilies : F.restrictedFamilies ι →ₗ[R] (F.finsup
   intro k l h
   apply LinearMap.ext
   intro x
-  simp only [f, LinearMap.comp_apply, LinearEquiv.coe_coe]
+  simp only [f, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap]
   apply (F.finsuppQuotientEquiv ι k).injective
   apply Finsupp.ext
   intro i

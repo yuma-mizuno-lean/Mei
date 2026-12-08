@@ -21,7 +21,7 @@ existing `TauCeti.PositiveDegrees.graphBCHGroupEquiv` restricts to an equivalenc
 wall groups, with the same cutoff orders and integral normals. No saturation,
 freeness or injectivity of the spatial map is needed.
 
-We reuse `graphGrading`, `SupportedRay.graph` and the wall-preservation theorem
+We reuse `graphGrading`, `SupportedRay.swappedGraph` and the wall-preservation theorem
 `TauCeti.GradedLieHom.completedMap_mem_wallGroup`. The subgroup restriction follows the
 construction of `DirectedWallSpaces.CoordinateChange.wallGroupEquiv`.
 -/
@@ -116,18 +116,18 @@ variable {Γ M Λ R L : Type*} [AddCommGroup Γ] [AddCommGroup M] [AddCommMonoid
 at the graph lift of the supported primitive ray. -/
 theorem graphBCHGroupEquiv_mem_wallGroup_iff (w : SupportedRay d) (m : Λ →+ ℤ)
     (g : d.completedBCHGroup ℒ) :
-    d.graphBCHGroupEquiv ℒ f g ∈ (H.graph f ρ' hρ).wallGroup (w.graph f) m ↔
+    d.graphBCHGroupEquiv ℒ f g ∈ (H.graph f ρ' hρ).wallGroup (w.swappedGraph f) m ↔
       g ∈ H.wallGroup w m := by
   constructor
   · intro hg
     have h := (graphProjectionGradedLieHom ℒ f d).completedMap_mem_wallGroup
-      (H := H.graph f ρ' hρ) (H' := H) (w := w.graph f) (v := w) (m := m) (m' := m)
+      (H := H.graph f ρ' hρ) (H' := H) (w := w.swappedGraph f) (v := w) (m := m) (m' := m)
       (fun p hp => by
-        simpa only [TauCeti.PositiveDegrees.graphProjection_apply] using
-          ((w.mem_graph_rayDegrees f p.1 p.2).mp hp).1)
+        simpa only [TauCeti.PositiveDegrees.swappedGraphProjection_apply] using
+          ((w.mem_swappedGraph_rayDegrees f p).mp hp).1)
       (fun p _ x hx => by
         simpa only [graphProjectionGradedLieHom_apply,
-          TauCeti.PositiveDegrees.graphProjection_apply]
+          TauCeti.PositiveDegrees.swappedGraphProjection_apply]
           using graphGrading_le (fun n => H.wall n m) f p hx) hg
     rw [← TauCeti.PositiveDegrees.graphBCHGroupEquiv_symm_apply, MulEquiv.symm_apply_apply] at h
     exact h
@@ -141,7 +141,7 @@ theorem graphBCHGroupEquiv_mem_wallGroup_iff (w : SupportedRay d) (m : Λ →+ �
 subgroup at its lifted ray, retaining the integral normal. -/
 theorem map_graph_wallGroup (w : SupportedRay d) (m : Λ →+ ℤ) :
     (H.wallGroup w m).map (d.graphBCHGroupEquiv ℒ f : _ →* _) =
-      (H.graph f ρ' hρ).wallGroup (w.graph f) m := by
+      (H.graph f ρ' hρ).wallGroup (w.swappedGraph f) m := by
   ext g
   rw [← MulEquiv.toMonoidHom_eq_coe, Subgroup.mem_map_equiv]
   simpa only [MulEquiv.apply_symm_apply] using
@@ -150,7 +150,7 @@ theorem map_graph_wallGroup (w : SupportedRay d) (m : Λ →+ ℤ) :
 
 /-- Restrict graph regrading to an equivalence of completed wall groups. -/
 def graphWallGroupEquiv (w : SupportedRay d) (m : Λ →+ ℤ) :
-    H.wallGroup w m ≃* (H.graph f ρ' hρ).wallGroup (w.graph f) m :=
+    H.wallGroup w m ≃* (H.graph f ρ' hρ).wallGroup (w.swappedGraph f) m :=
   ((d.graphBCHGroupEquiv ℒ f).subgroupMap (H.wallGroup w m)).trans
     (MulEquiv.subgroupCongr (H.map_graph_wallGroup f ρ' hρ w m))
 
@@ -159,13 +159,13 @@ def graphWallGroupEquiv (w : SupportedRay d) (m : Λ →+ ℤ) :
 theorem coe_graphWallGroupEquiv_apply (w : SupportedRay d) (m : Λ →+ ℤ)
     (g : H.wallGroup w m) :
     (H.graphWallGroupEquiv f ρ' hρ w m g :
-      (d.graph f).completedBCHGroup (graphGrading ℒ f)) =
+      (d.swappedGraph f).completedBCHGroup (graphGrading ℒ f)) =
       d.graphBCHGroupEquiv ℒ f g := (rfl)
 
 /-- The inverse wall-group comparison is the inverse ambient graph comparison. -/
 @[simp]
 theorem coe_graphWallGroupEquiv_symm_apply (w : SupportedRay d) (m : Λ →+ ℤ)
-    (g : (H.graph f ρ' hρ).wallGroup (w.graph f) m) :
+    (g : (H.graph f ρ' hρ).wallGroup (w.swappedGraph f) m) :
     ((H.graphWallGroupEquiv f ρ' hρ w m).symm g : d.completedBCHGroup ℒ) =
       (d.graphBCHGroupEquiv ℒ f).symm g := by
   apply (d.graphBCHGroupEquiv ℒ f).injective

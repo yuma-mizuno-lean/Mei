@@ -5,7 +5,11 @@ Authors: Codex
 -/
 module
 
-public import Mei.Algebra.Lie.Free.Enveloping
+public import Mei.Algebra.Lie.Free.LowerCentral
+public import Mei.Algebra.Lie.UniversalEnveloping.Cofinality
+public import Mei.Algebra.Lie.UniversalEnveloping.GradedEmbedding
+public import TauCeti.Algebra.Lie.Free.Enveloping
+public import TauCeti.Algebra.Lie.UniversalEnveloping.PBW.Embedding
 public import Mei.Algebra.Lie.UniversalEnveloping.Dynkin.Reconstruction
 
 /-!

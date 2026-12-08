@@ -31,7 +31,7 @@ open TauCeti (IsLocallyClosedPolyhedron IsRationalNormalPolyhedron IsRationalSem
 
 open Set
 
-namespace Mei.FiniteSemilinearFamily
+namespace TauCeti.FiniteSemilinearFamily
 
 variable {N V ι : Type*} [AddCommGroup N] [NormedAddCommGroup V] [NormedSpace ℝ V]
   {i : N →+ V} {h : TauCeti.Toric.IsIntegralLattice i} [Finite ι]
@@ -43,7 +43,7 @@ variable {D} {κ : ι → Type*} {B : ∀ t, κ t → Set V}
 
 /-- A disjoint cover of every domain by chart pieces parameterizes the whole
 inclusion family: a point of a piece is sent to its endpoint and chart label. -/
-def ofDomainsChartEquiv : (Σ t, Σ j, B t j) ≃ Σ Q, (ofDomains D hD).fiber Q :=
+def ofDomainsChartEquiv : (Σ t, Σ j, B t j) ≃ Σ Q, (ofDomains D hD).Fiber Q :=
   (Mei.sigmaDisjointCoverEquiv hdisj hcover).trans
     (Equiv.sigmaCongrRight fun Q => (fiberOfDomainsEquiv D hD Q).symm)
 
@@ -56,9 +56,9 @@ theorem ofDomainsChartEquiv_apply_fst (z : Σ t, Σ j, B t j) :
 
 /-- The chart parameterization preserves the chart label. -/
 @[simp]
-theorem ofDomainsChartEquiv_apply_snd_fst (z : Σ t, Σ j, B t j) :
-    (ofDomainsChartEquiv hD hdisj hcover z).2.1 = z.1 :=
-  (fiberOfDomainsEquiv_symm_apply_fst D hD _ _).trans
+theorem ofDomainsChartEquiv_apply_snd_chart (z : Σ t, Σ j, B t j) :
+    (ofDomainsChartEquiv hD hdisj hcover z).2.chart = z.1 :=
+  (fiberOfDomainsEquiv_symm_apply_chart D hD _ _).trans
     (Mei.sigmaDisjointCoverEquiv_apply_val hdisj hcover z)
 
 variable (D)
@@ -74,12 +74,12 @@ theorem exists_ofDomains_polyhedralCharts :
         (intrinsicInterior ℝ (B t l))) ∧
       (∀ t, ⋃ j, intrinsicInterior ℝ (B t j) = D t) ∧
       ∃ e : (Σ t, Σ j : κ t, intrinsicInterior ℝ (B t j)) ≃
-          (Σ Q, (ofDomains D hD).fiber Q),
-        (∀ z, (e z).1 = z.2.2.val) ∧ ∀ z, (e z).2.1 = z.1 := by
+          (Σ Q, (ofDomains D hD).Fiber Q),
+        (∀ z, (e z).1 = z.2.2.val) ∧ ∀ z, (e z).2.chart = z.1 := by
   classical
   choose κ hκ B hB hdisj hcover using fun t => (hD t).exists_disjoint_intrinsicInteriors
   exact ⟨κ, hκ, B, hB, hdisj, hcover, ofDomainsChartEquiv hD hdisj hcover,
     ofDomainsChartEquiv_apply_fst hD hdisj hcover,
-    ofDomainsChartEquiv_apply_snd_fst hD hdisj hcover⟩
+    ofDomainsChartEquiv_apply_snd_chart hD hdisj hcover⟩
 
-end Mei.FiniteSemilinearFamily
+end TauCeti.FiniteSemilinearFamily

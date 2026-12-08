@@ -24,7 +24,7 @@ public noncomputable section
 
 open TauCeti (IsRationalSemilinear)
 
-namespace Mei
+namespace TauCeti
 
 variable {N V ι : Type*} [AddCommGroup N] [NormedAddCommGroup V] [NormedSpace ℝ V]
   {i : N →+ V} {h : TauCeti.Toric.IsIntegralLattice i}
@@ -63,10 +63,10 @@ theorem isFiniteBranch_ofDomains : (ofDomains D hD).IsFiniteBranch :=
 
 /-- A fiber of the inclusion family records the indices of domains containing
 the endpoint; there is no identification of coincident charts. -/
-def fiberOfDomainsEquiv (Q : V) : (ofDomains D hD).fiber Q ≃ {t // Q ∈ D t} where
-  toFun z := ⟨z.1, by
-    have hxQ : z.2.val.val = Q := (ofDomains_eval D hD z.1 z.2.val).symm.trans z.2.property
-    simpa only [ofDomains_domain, hxQ] using z.2.val.property⟩
+def fiberOfDomainsEquiv (Q : V) : (ofDomains D hD).Fiber Q ≃ {t // Q ∈ D t} where
+  toFun z := ⟨z.chart, by
+    have hxQ : z.point.val = Q := (ofDomains_eval D hD z.chart z.point).symm.trans z.eval_eq
+    simpa only [ofDomains_domain, hxQ] using z.point.property⟩
   invFun z := ⟨z.val, ⟨Q, z.property⟩, ofDomains_eval D hD _ _⟩
   left_inv := by
     rintro ⟨t, x, hx⟩
@@ -77,16 +77,16 @@ def fiberOfDomainsEquiv (Q : V) : (ofDomains D hD).fiber Q ≃ {t // Q ∈ D t} 
   right_inv _ := rfl
 
 @[simp]
-theorem fiberOfDomainsEquiv_apply_val (Q : V) (z : (ofDomains D hD).fiber Q) :
-    (fiberOfDomainsEquiv D hD Q z).val = z.1 := (rfl)
+theorem fiberOfDomainsEquiv_apply_val (Q : V) (z : (ofDomains D hD).Fiber Q) :
+    (fiberOfDomainsEquiv D hD Q z).val = z.chart := (rfl)
 
 @[simp]
-theorem fiberOfDomainsEquiv_symm_apply_fst (Q : V) (z : {t // Q ∈ D t}) :
-    ((fiberOfDomainsEquiv D hD Q).symm z).1 = z.val := (rfl)
+theorem fiberOfDomainsEquiv_symm_apply_chart (Q : V) (z : {t // Q ∈ D t}) :
+    ((fiberOfDomainsEquiv D hD Q).symm z).chart = z.val := (rfl)
 
-instance (Q : V) : Finite ((ofDomains D hD).fiber Q) :=
+instance (Q : V) : Finite ((ofDomains D hD).Fiber Q) :=
   Finite.of_equiv _ (fiberOfDomainsEquiv D hD Q).symm
 
 end FiniteSemilinearFamily
 
-end Mei
+end TauCeti

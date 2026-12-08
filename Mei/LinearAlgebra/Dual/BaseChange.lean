@@ -59,7 +59,7 @@ private def evalKerEquiv (v : M) :
   let q := (LinearMap.applyₗ' (R := R) (M₂ := S) S v).ker
   have hpq : p = q.comap (E).toLinearMap := by
     ext x
-    simp only [p, q, Submodule.mem_comap, LinearMap.mem_ker, LinearEquiv.coe_coe,
+    simp only [p, q, Submodule.mem_comap, LinearMap.mem_ker, LinearEquiv.coe_toLinearMap,
       LinearMap.applyₗ'_apply_apply]
     rw [eval_baseChange]
     exact (AlgebraTensorModule.rid R S S).map_eq_zero_iff.symm

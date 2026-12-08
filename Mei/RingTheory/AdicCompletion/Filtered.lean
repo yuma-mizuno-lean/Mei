@@ -81,7 +81,7 @@ def adicCompletionEquiv : AdicCompletion I A ≃ₐ[A] (Ideal.algFiltration I).c
   toFun := fromAdicCompletion I
   map_mul' := (fromAdicCompletion I).map_mul
   map_add' := (fromAdicCompletion I).map_add
-  commutes' := (fromAdicCompletion I).commutes
+  map_smul' := (fromAdicCompletion I).toLinearMap.map_smul
   invFun := toAdicCompletion I
   left_inv x := by
     apply AdicCompletion.ext_evalₐ

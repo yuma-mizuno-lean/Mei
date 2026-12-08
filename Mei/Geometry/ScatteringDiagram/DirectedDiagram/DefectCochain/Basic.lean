@@ -11,6 +11,7 @@ public import Mei.Geometry.Convex.PolyhedralComplex.Incidence
 public import TauCeti.Geometry.Convex.PolyhedralCochain.Coorientation
 public import Mei.Geometry.Convex.PolyhedralCochain.Basic
 public import Mei.Algebra.Lie.BCH.CentralExtension
+import Mathlib.Algebra.Module.LinearMap.DivisionRing
 
 /-!
 # Central crossing-defect cochains
@@ -201,7 +202,7 @@ incident chamber lifts. -/
 @[simp]
 theorem coe_defect :
     (c.defect hk b t ht : d.truncatedLie ℒ (k + 1)) =
-      BCHGroup.log ((t c.plus)⁻¹ *
+      TauCeti.BCHGroup.log ((t c.plus)⁻¹ *
         D.wallCrossingLabel ⟨σ.carrier, hσ⟩ (h.realCharacter c.normal) c.ker_normal *
         t c.minus) := LieHom.coe_logDefect _ _ _ _ _
 

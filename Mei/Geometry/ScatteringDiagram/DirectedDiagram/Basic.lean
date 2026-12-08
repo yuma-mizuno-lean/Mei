@@ -191,7 +191,7 @@ theorem levelPathProduct_reverse (k : ℕ)
     D.levelPathProduct k p.reverse = (D.levelPathProduct k p)⁻¹ := by
   unfold levelPathProduct
   exact p.wallPathProduct_reverse _ _ _
-    (fun j : D.active k => (D.wall j).direction_support.symm)
+    (fun j : D.active k => (D.wall j).direction_support.symm.le)
 
 /-- Finite-order transport lies in every subgroup containing the projected labels of the walls
 active at that order. -/

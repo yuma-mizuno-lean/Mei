@@ -11,7 +11,7 @@ import Mei.Algebra.Lie.Skew.Grouping
 import Mei.Geometry.ScatteringDiagram.Skew.Coefficient.Positive
 import Mei.LinearAlgebra.SesquilinearForm.Alternating
 import Mei.RingTheory.PowerSeries.Log
-import TauCeti.RingTheory.PowerSeries.Log
+import TauCeti.RingTheory.PowerSeries.Log.Basic
 import Mei.RingTheory.FilteredAlgebra.Completion
 
 /-!
@@ -191,7 +191,7 @@ theorem isPositive_completedBCHAction_rayExp_zsmul (φ : S →+* R) (s : ℤ) {x
           (algebraMap ℚ R ((s : ℚ) * D.sublattice.toAddSubgroup.rayIndex n) •
             negDilogNeg R))) x) :=
   have hpos : D.principalEmbedding n ∈ (e).monoid := by
-    rw [principalEmbedding_apply, PositiveDegrees.mem_graph_monoid]
+    rw [principalEmbedding_apply, PositiveDegrees.mem_swappedGraph_monoid]
     exact ⟨hn, rfl⟩
   have hmem := D.toCompletion_single_principalEmbedding_mem_first (R := R) d hn hn0 Q
     ⟨_, Fact.out (p := (D.principalPositiveDegrees d).monoid ≤ Q) hpos⟩ rfl

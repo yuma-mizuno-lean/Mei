@@ -97,7 +97,7 @@ theorem restrictScalarsEquiv_truncatedExpLieAction (k : ℕ)
   have hc : (e.conjAlgEquiv R) D = E.restrictScalars R := by
     ext b
     obtain ⟨a, rfl⟩ := e.surjective b
-    simpa only [LinearEquiv.conjAlgEquiv_apply, LinearMap.comp_apply, LinearEquiv.coe_coe,
+    simpa only [LinearEquiv.conjAlgEquiv_apply, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
       LinearEquiv.symm_apply_apply, LinearMap.restrictScalars_apply, e, D, E] using
       F.restrictScalarsEquiv_truncatedLieAction d ℒ k x a
   have he := (IsNilpotent.map_exp
@@ -105,7 +105,7 @@ theorem restrictScalarsEquiv_truncatedExpLieAction (k : ℕ)
       (F.restrictScalars R).submodule (F.restrictScalars R).antitone
       (F.restrictScalars R).zero_eq_top k x⟩ (e.conjAlgEquiv R))
   rw [hc, ← Module.End.restrictScalars_exp E] at he
-  simpa only [LinearEquiv.conjAlgEquiv_apply, LinearMap.comp_apply, LinearEquiv.coe_coe,
+  simpa only [LinearEquiv.conjAlgEquiv_apply, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
     LinearEquiv.symm_apply_apply, LinearMap.restrictScalars_apply,
     truncatedExpLieAction_apply, e, D, E] using
     LinearMap.congr_fun he (e a)
@@ -114,7 +114,7 @@ variable [LieAlgebra ℚ L] [IsScalarTower ℚ R L] [IsScalarTower ℚ S L]
 
 /-- The finite BCH actions agree after restricting both Lie and coefficient scalars. -/
 theorem restrictScalarsEquiv_truncatedBCHAction (k : ℕ)
-    (g : BCHGroup (d.truncatedLie (fun n => (ℒ n).restrictScalars R) k))
+    (g : TauCeti.BCHGroup (d.truncatedLie (fun n => (ℒ n).restrictScalars R) k))
     (a : (F.restrictScalars R).quotient k) :
     Submodule.Quotient.restrictScalarsEquiv R (F.submodule (k + 1))
         ((F.restrictScalars R).truncatedBCHAction d
@@ -123,7 +123,7 @@ theorem restrictScalarsEquiv_truncatedBCHAction (k : ℕ)
         ((d.truncatedRestrictScalarsEquiv (R := R) ℒ k).toLieHom.bchGroupMap g)
         (Submodule.Quotient.restrictScalarsEquiv R (F.submodule (k + 1)) a) := by
   simp only [truncatedBCHAction_apply, LieHom.log_bchGroupMap]
-  exact F.restrictScalarsEquiv_truncatedExpLieAction d ℒ k (BCHGroup.log g) a
+  exact F.restrictScalarsEquiv_truncatedExpLieAction d ℒ k (TauCeti.BCHGroup.log g) a
 
 /-- The coefficient completion comparison intertwines the completed BCH representations. -/
 @[simp]
@@ -214,7 +214,7 @@ variable [Algebra ℚ R] [Algebra ℚ S] [LieAlgebra ℚ L] [IsScalarTower ℚ R
 
 /-- The scalar-restriction group comparison identifies the finite BCH algebra actions. -/
 theorem truncatedBCHAction_restrictScalars (k : ℕ)
-    (g : BCHGroup (d.truncatedLie (fun n => (ℒ n).restrictScalars R) k)) :
+    (g : TauCeti.BCHGroup (d.truncatedLie (fun n => (ℒ n).restrictScalars R) k)) :
     F.truncatedBCHAction d (fun n => (ℒ n).restrictScalars R) k g =
       (F.truncatedBCHAction d ℒ k
         ((d.truncatedRestrictScalarsEquiv (R := R) ℒ k).toLieHom.bchGroupMap
@@ -222,7 +222,8 @@ theorem truncatedBCHAction_restrictScalars (k : ℕ)
   ext a
   simp only [truncatedBCHAction_apply, AlgEquiv.restrictScalars_apply,
     LieHom.log_bchGroupMap]
-  exact DFunLike.congr_fun (F.truncatedExpLieAction_restrictScalars d ℒ k (BCHGroup.log g)) a
+  exact DFunLike.congr_fun
+    (F.truncatedExpLieAction_restrictScalars d ℒ k (TauCeti.BCHGroup.log g)) a
 
 /-- Scalar restriction identifies the completed BCH actions as algebra automorphisms. -/
 @[simp]

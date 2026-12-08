@@ -5,7 +5,7 @@ Authors: Codex
 -/
 module
 
-public import TauCeti.RingTheory.PowerSeries.Geometric
+public import TauCeti.RingTheory.PowerSeries.Geometric.Basic
 public import Mathlib.RingTheory.PowerSeries.Inverse
 
 /-!

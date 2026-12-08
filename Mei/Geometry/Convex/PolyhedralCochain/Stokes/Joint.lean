@@ -139,7 +139,7 @@ theorem exists_ball_sum_incident_eq_sum_succAbove
       IsCompl (affineSpan ℝ J).direction (vectorSpan ℝ (range s.points)) →
       convexHull ℝ (range s.points) ⊆ Metric.ball q ε →
       (∀ σ ∈ f.support, ∀ j, s.points j ∉ σ.carrier) →
-      (∀ τ ∈ (coboundaryPresentation (R := R) f).support, τ.IsTransverseToCarrier s.points) ∧
+      (∀ τ ∈ (coboundaryPresentation (R := R) f).support, τ.IsWeaklyTransverse s.points) ∧
       (∑ σ ∈ f.support, ∑ τ ∈ σ.boundaryFacets with τ.carrier = J,
         (τ.orientation.evalSign (fun j : Fin 2 => s.points j.succ - s.points 0) : ℤ) • f σ) =
         ∑ m : Fin 3, (-1 : ℤ) ^ (m : ℕ) •

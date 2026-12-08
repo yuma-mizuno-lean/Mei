@@ -5,7 +5,7 @@ Authors: Codex, Claude
 -/
 module
 
-public import Mei.Geometry.Convex.PolyhedralComplex.PathSubdivision
+public import Mei.Geometry.Convex.PolyhedralComplex.CrossingWord
 public import Mei.Geometry.Convex.PolyhedralComplex.Grid
 public import Mei.Geometry.Convex.Polyhedron.Path.Realization
 import Mei.Combinatorics.Quiver.Path
@@ -328,7 +328,8 @@ theorem crossingWord_boundary_mem_normalClosure_of_sampling (C : FinitePolyhedra
   rw [← hb, ← hr, ← ht', ← hl] at hmem
   simpa only [Quiver.Path.crossingWord_comp, Quiver.Path.crossingWord_cons,
     Quiver.Hom.toPath, Quiver.Path.crossingWord_nil, mul_one,
-    Quiver.Path.crossingWord_reverse _ ν hν, C.segmentCrossingWord_reverse ν hν,
+    Quiver.Path.crossingWord_reverse _ ν (fun P => (hν P).le),
+    C.segmentCrossingWord_reverse ν (fun P => (hν P).le),
     Fin.val_zero, Fin.val_last, mul_assoc] using hmem
 
 end TauCeti.FinitePolyhedralComplex

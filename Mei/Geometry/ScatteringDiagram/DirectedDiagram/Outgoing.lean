@@ -42,7 +42,7 @@ open TauCeti (DirectedWallSpaces)
 
 noncomputable section
 
-open Set Mei Mei.Convex TauCeti.WallComplement BCHGroup
+open Set Mei Mei.Convex TauCeti.WallComplement TauCeti.BCHGroup
 
 namespace Mei.DirectedDiagram
 
@@ -59,16 +59,18 @@ variable {Γ Λ R L V ι : Type*} [AddCommGroup Γ] [AddCommGroup Λ]
 vanishes. The walls may have different degrees and geometric directions. -/
 theorem levelPathProduct_eq_one_of_outgoing {k : ℕ} (hD : D.LevelConsistent k)
     (K : LieSubalgebra R (d.truncatedLie ℒ k)) [IsLieAbelian K]
-    (hlabel : ∀ j : D.active k, log (TauCeti.CompletedGroup.projection k (D.wall j).label) ∈ K)
+    (hlabel : ∀ j : D.active k, log (L := d.truncatedLie ℒ k)
+      (TauCeti.CompletedGroup.projection k (D.wall j).label) ∈ K)
     (hout : ∀ j : D.active k, (D.wall j).Outgoing)
     {x y : WallComplement (fun j : D.active k => (D.wall j).support)}
     (p : AdmissiblePLPath x y) : D.levelPathProduct k p = 1 := by
   classical
   let ν := fun j : D.active k => h.realCharacter (D.wall j).normal
-  let a := fun j : D.active k => log (TauCeti.CompletedGroup.projection k (D.wall j).label)
+  let a := fun j : D.active k => log (L := d.truncatedLie ℒ k)
+    (TauCeti.CompletedGroup.projection k (D.wall j).label)
   have hlinear {u v : WallComplement (fun j : D.active k => (D.wall j).support)}
       (q : AdmissiblePLPath u v) :
-      log (D.levelPathProduct k q) = q.wallCrossingSum ν a := by
+      log (L := d.truncatedLie ℒ k) (D.levelPathProduct k q) = q.wallCrossingSum ν a := by
     have he := K.log_wallPathProduct_sub_crossingSum_mem
       (⊥ : Submodule R (d.truncatedLie ℒ k)) (fun b hb c hc => by
         have hz := congrArg (fun z : K => (z : d.truncatedLie ℒ k))
@@ -76,7 +78,7 @@ theorem levelPathProduct_eq_one_of_outgoing {k : ℕ} (hD : D.LevelConsistent k)
         exact (Submodule.mem_bot R).mpr hz)
       ν (fun j => TauCeti.CompletedGroup.projection k (D.wall j).label)
       (D.activeLabels_commute k) q
-      (fun _ _ j _ => (K.mem_bchSubgroup _).mpr (hlabel j.1))
+      (fun _ _ j _ => (K.mem_bchSubgroupOver _).mpr (hlabel j.1))
     rw [D.levelPathProduct_eq_wallPathProduct k q (D.activeLabels_commute k)]
     exact sub_eq_zero.mp ((Submodule.mem_bot R).mp he)
   have hsum : p.wallCrossingSum ν a = 0 := by
@@ -100,7 +102,7 @@ theorem levelPathProduct_eq_one_of_outgoing {k : ℕ} (hD : D.LevelConsistent k)
       (fun j hj => ⟨hout j, hdegree j hj⟩) hloop p
     rw [← f.map_wallCrossingSum p ν a] at he
     exact he
-  apply log_injective
+  apply log.injective
   rw [hlinear p, hsum, log_one]
 
 /-- At the first nontrivial cutoff, a consistent outgoing diagram has trivial

@@ -7,6 +7,7 @@ module
 
 public import Mei.Geometry.ScatteringDiagram.Equivalence
 public import Mei.Geometry.Convex.PolyhedralComplex.LocalCrossing
+import Mathlib.Algebra.Module.LinearMap.DivisionRing
 
 /-!
 # Recovering local labels from diagram equivalence

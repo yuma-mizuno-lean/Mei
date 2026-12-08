@@ -18,7 +18,7 @@ terms used in total-degree tensor filtrations.
 
 The underlying image is Mathlib's `Submodule.map₂` of `TensorProduct.mk`, or
 equivalently the range of `TensorProduct.mapIncl`. Multiplicativity uses Tau
-Ceti's `Submodule.map₂_tmul_mul_le`. No flatness or commutativity of the two
+Ceti's `Submodule.map₂_mk_mul_map₂_mk`. No flatness or commutativity of the two
 algebras is required.
 -/
 
@@ -121,6 +121,6 @@ theorem tensorProduct_mul_le (I I' : Ideal A) (J J' : Ideal B) :
   -- Restricting scalars identifies ideal multiplication with submodule multiplication.
   apply (Submodule.restrictScalars_le R).mp
   simp only [Submodule.restrictScalars_mul, tensorProduct_restrictScalars]
-  exact Submodule.map₂_tmul_mul_le _ _ _ _
+  exact (Submodule.map₂_mk_mul_map₂_mk _ _ _ _).le
 
 end Ideal

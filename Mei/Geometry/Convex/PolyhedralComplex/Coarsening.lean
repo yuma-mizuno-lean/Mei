@@ -99,7 +99,7 @@ theorem IsSubdivision.restrictChamber_positiveChamber (hCD : C.IsSubdivision D)
   have hQC := C.mem_cells_of_mem_walls Q.property
   obtain ⟨q, hq⟩ := (C.nonempty _ hQC).intrinsicInterior (C.isConvexPolyhedron hQC).convex
   have hqP : q ∈ intrinsicInterior ℝ (P : Set V) :=
-    Mei.intrinsicInterior_mono_of_affineSpan_eq hQP (affineSpan_eq_of_walls_subset Q P hQP) hq
+    TauCeti.intrinsicInterior_mono_of_affineSpan_eq hQP (affineSpan_eq_of_walls_subset Q P hQP) hq
   obtain ⟨v, hv⟩ := exists_normal_eq_one hμ
   have hv' : 0 < μ v := by rw [hv]; exact one_pos
   obtain ⟨t, ht, ht'⟩ := ((eventually_add_smul_mem_positiveChamber hν hq

@@ -25,7 +25,7 @@ principal exponents. This identifies the geometric and algebraic principal
 positive monoids without replacing the existing graph grading.
 
 We use `IsIntegralLattice.extend`, `IsLatticeRational.map` and
-`PositiveDegrees.graph`. The principal realization follows
+`PositiveDegrees.swappedGraph`. The principal realization follows
 Gross--Hacking--Keel--Kontsevich, *Canonical bases for cluster algebras*, §1
 and Appendix B (arXiv:1411.1394v2).
 -/

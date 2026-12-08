@@ -92,7 +92,7 @@ theorem unfrozenBasis_add_mem_positiveDegrees_monoid (i j : B.unfrozenIndex) :
 degree. -/
 theorem principalEmbedding_unfrozenBasis_mem (i : B.unfrozenIndex) :
     D.principalEmbedding (B.unfrozenBasis i) ∈ (e).monoid := by
-  rw [principalEmbedding_apply, PositiveDegrees.mem_graph_monoid]
+  rw [principalEmbedding_apply, PositiveDegrees.mem_swappedGraph_monoid]
   exact ⟨B.unfrozenBasis_mem_positiveDegrees_monoid i, by simp⟩
 
 -- The lattices are spelled out: local notations are not expanded hygienically in `variable`

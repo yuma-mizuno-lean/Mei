@@ -27,9 +27,11 @@ equivalences preserving evaluation.
 
 public section
 
+open Mei
+
 open TauCeti (IsRationalSemilinear)
 
-namespace Mei
+namespace TauCeti
 
 variable {N N' N'' V W X : Type*} [AddCommGroup N] [AddCommGroup N'] [AddCommGroup N'']
   [NormedAddCommGroup V] [AddCommGroup W] [NormedAddCommGroup X]
@@ -147,10 +149,10 @@ theorem pullback_ext (c : ι) {p q : (F.pullback φ hφ).domain c}
 
 /-- The fiber after base change is the original fiber over the image endpoint.
 Chart indices and original chart points are retained, even for coincident charts. -/
-def fiberPullbackEquiv (x : X) : (F.pullback φ hφ).fiber x ≃ F.fiber (φ x) where
-  toFun p := ⟨p.1, F.pullbackFst φ hφ p.1 p.2.val,
-    (F.eval_pullbackFst φ hφ p.1 p.2.val).trans (congrArg φ p.2.property)⟩
-  invFun p := ⟨p.1, F.pullbackLift φ hφ p.1 p.2.val x p.2.property, rfl⟩
+def fiberPullbackEquiv (x : X) : (F.pullback φ hφ).Fiber x ≃ F.Fiber (φ x) where
+  toFun p := ⟨p.chart, F.pullbackFst φ hφ p.chart p.point,
+    (F.eval_pullbackFst φ hφ p.chart p.point).trans (congrArg φ p.eval_eq)⟩
+  invFun p := ⟨p.chart, F.pullbackLift φ hφ p.chart p.point x p.eval_eq, rfl⟩
   left_inv p := by
     rcases p with ⟨c, ⟨⟨v, y⟩, hv⟩, he⟩
     cases he
@@ -158,26 +160,26 @@ def fiberPullbackEquiv (x : X) : (F.pullback φ hφ).fiber x ≃ F.fiber (φ x) 
   right_inv _ := rfl
 
 @[simp]
-theorem fiberPullbackEquiv_apply_fst (x : X) (p : (F.pullback φ hφ).fiber x) :
-    (F.fiberPullbackEquiv φ hφ x p).1 = p.1 := (rfl)
+theorem fiberPullbackEquiv_apply_chart (x : X) (p : (F.pullback φ hφ).Fiber x) :
+    (F.fiberPullbackEquiv φ hφ x p).chart = p.chart := (rfl)
 
 @[simp]
-theorem fiberPullbackEquiv_apply_snd_val_val (x : X) (p : (F.pullback φ hφ).fiber x) :
-    (F.fiberPullbackEquiv φ hφ x p).2.val.val = p.2.val.val.1 := (rfl)
+theorem fiberPullbackEquiv_apply_point_val (x : X) (p : (F.pullback φ hφ).Fiber x) :
+    (F.fiberPullbackEquiv φ hφ x p).point.val = p.point.val.1 := (rfl)
 
 @[simp]
-theorem fiberPullbackEquiv_symm_apply (x : X) (p : F.fiber (φ x)) :
+theorem fiberPullbackEquiv_symm_apply (x : X) (p : F.Fiber (φ x)) :
     (F.fiberPullbackEquiv φ hφ x).symm p =
-      ⟨p.1, F.pullbackLift φ hφ p.1 p.2.val x p.2.property, by simp⟩ := (rfl)
+      ⟨p.chart, F.pullbackLift φ hφ p.chart p.point x p.eval_eq, by simp⟩ := (rfl)
 
 /-- Base change of a family with finite fibers has finite fibers. -/
-instance (x : X) [Finite (F.fiber (φ x))] : Finite ((F.pullback φ hφ).fiber x) :=
+instance (x : X) [Finite (F.Fiber (φ x))] : Finite ((F.pullback φ hφ).Fiber x) :=
   Finite.of_equiv _ (F.fiberPullbackEquiv φ hφ x).symm
 
 /-- Base change preserves fiber cardinality without a finiteness assumption. -/
 @[simp]
 theorem nat_card_fiber_pullback (x : X) :
-    Nat.card ((F.pullback φ hφ).fiber x) = Nat.card (F.fiber (φ x)) :=
+    Nat.card ((F.pullback φ hφ).Fiber x) = Nat.card (F.Fiber (φ x)) :=
   Nat.card_congr (F.fiberPullbackEquiv φ hφ x)
 
 /-- A family of finite branches remains so after rational affine base change. -/
@@ -275,7 +277,7 @@ variable (h : TauCeti.Toric.IsIntegralLattice (Int.castAddHom ℝ))
 
 example (a : ℝ) (ha : a ∈ Set.Ioo (0 : ℝ) 1) :
     ∃ F : FiniteSemilinearFamily (h.prod h) h (Unit ⊕ Unit),
-      F.IsFiniteBranch ∧ (∀ x, Nat.card (F.fiber x) = 2) ∧
+      F.IsFiniteBranch ∧ (∀ x, Nat.card (F.Fiber x) = 2) ∧
         F.domain (.inl ()) = {p : ℝ × ℝ | p.1 = a} := by
   let F := FiniteSemilinearFamily.single (isFiniteBranchOn_id_Ioo h).isRationalPiecewiseAffine
   let φ := AffineMap.const ℝ ℝ a
@@ -285,13 +287,16 @@ example (a : ℝ) (ha : a ∈ Set.Ioo (0 : ℝ) 1) :
     simp [φ]
   have hF : F.IsFiniteBranch :=
     (FiniteSemilinearFamily.isFiniteBranch_single_iff _).mpr (isFiniteBranchOn_id_Ioo h)
-  have hcard : ∀ w ∈ Set.Ioo (0 : ℝ) 1, Nat.card (F.fiber w) = 1 := by
+  have hcard : ∀ w ∈ Set.Ioo (0 : ℝ) 1, Nat.card (F.Fiber w) = 1 := by
     intro w hw
-    let e : F.fiber w ≃ Unit :=
+    let e : F.Fiber w ≃ Unit :=
       { toFun := fun _ => ()
-        invFun := fun _ => ⟨(), ⟨w, hw⟩, rfl⟩
+        invFun := fun _ =>
+          ⟨(), ⟨w, by simpa only [F, FiniteSemilinearFamily.single_domain] using hw⟩, by
+            simp only [F, FiniteSemilinearFamily.single_eval]⟩
         left_inv := by
           rintro ⟨⟨⟩, ⟨v, hv⟩, he⟩
+          simp only [F, FiniteSemilinearFamily.single_eval] at he
           cases he
           rfl
         right_inv := fun _ => rfl }
@@ -301,13 +306,14 @@ example (a : ℝ) (ha : a ∈ Set.Ioo (0 : ℝ) 1) :
     fun x => ?_, ?_⟩
   · have := hF.finite_fiber (φ x)
     rw [FiniteSemilinearFamily.nat_card_fiber_pullback,
-      FiniteSemilinearFamily.nat_card_fiber_sum, hcard (φ x) ha]
+      FiniteSemilinearFamily.natCard_fiber_sum, hcard (φ x) ha]
   · ext p
     simp only [FiniteSemilinearFamily.mem_pullback_domain,
       FiniteSemilinearFamily.sum_domain_inl, FiniteSemilinearFamily.sum_eval_inl,
+      F, FiniteSemilinearFamily.single_domain, FiniteSemilinearFamily.single_eval,
       Set.mem_ofPred_eq]
     exact ⟨fun ⟨_, he⟩ => he, fun he => ⟨he ▸ ha, he⟩⟩
 
 end Checks
 
-end Mei
+end TauCeti

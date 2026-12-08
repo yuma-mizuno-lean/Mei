@@ -45,7 +45,7 @@ open TauCeti (DirectedWallSpaces)
 
 noncomputable section
 
-open Set Mei Mei.Convex TauCeti.WallComplement BCHGroup
+open Set Mei Mei.Convex TauCeti.WallComplement TauCeti.BCHGroup
 
 namespace Mei.DirectedDiagram
 
@@ -92,7 +92,7 @@ theorem exists_joint_meridian_loopObstruction_eq_boundaryPairing
       convexHull ℝ (range s.points) ∩
         ((D.adaptedComplex (k + 1)).codimensionGE 2).support = {q} ∧
       (∀ τ ∈ (PolyhedralCochain.coboundaryPresentation (R := R) f).support,
-        τ.IsTransverseToCarrier s.points) ∧
+        τ.IsWeaklyTransverse s.points) ∧
       D.loopObstruction hk ((D.adaptedPathPrefunctor (k + 1)).mapPath p) =
         OrientedCell.intersectionPairing (R := R) s.points
           (PolyhedralCochain.coboundaryPresentation (R := R) f) := by

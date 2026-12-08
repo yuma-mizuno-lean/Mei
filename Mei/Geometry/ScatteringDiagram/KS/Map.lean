@@ -58,13 +58,13 @@ def map (D : KSComplex s d ℒ C k)
   evaluation_eq_zero := D.evaluation_eq_zero
   label P := (f.truncatedMap k (by simp)).bchGroupMap (D.label P)
   label_mem P := by
-    rw [LieSubalgebra.mem_bchSubgroup, LieHom.log_bchGroupMap]
+    rw [LieSubalgebra.mem_bchSubgroupOver, LieHom.log_bchGroupMap]
     apply map_orthogonalLieSubalgebra_le (d.truncatedGrading ℒ k)
       (d.truncatedGrading ℳ k) (f.truncatedMap k (by simp))
       (fun n x hx => by simpa using f.truncatedMap_mem k (by simp) hx)
       (s.evaluation '' (P : Set V))
-    exact ⟨BCHGroup.log (D.label P),
-      (LieSubalgebra.mem_bchSubgroup _ _).mp (D.label_mem P), rfl⟩
+    exact ⟨TauCeti.BCHGroup.log (D.label P),
+      (LieSubalgebra.mem_bchSubgroupOver _ _).mp (D.label_mem P), rfl⟩
 
 /-- Coefficient change retains coorienting degrees. -/
 @[simp]

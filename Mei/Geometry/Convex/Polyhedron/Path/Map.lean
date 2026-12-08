@@ -58,11 +58,11 @@ def wallComplementMap (e : V ≃ᴬ[ℝ] V') (r : ι ≃ ι')
           ((affineSpan ℝ (W j)).direction).map e.toAffineEquiv.linear.toLinearMap := by
         rw [hW]
         simpa only [AffineEquiv.linear_toAffineMap,
-          AffineEquiv.coe_coe, ContinuousAffineEquiv.coe_coe] using
+          AffineEquiv.coe_toAffineMap, ContinuousAffineEquiv.coe_coe] using
           e.toAffineEquiv.toAffineMap.direction_affineSpan_image (W j)
       have hv : e.toAffineEquiv.linear (y.val - x.val) = e y.val - e x.val := by
-        simpa only [AffineEquiv.linear_toAffineMap, AffineEquiv.coe_coe,
-          ContinuousAffineEquiv.coe_coe, LinearEquiv.coe_coe, vsub_eq_sub] using
+        simpa only [AffineEquiv.linear_toAffineMap, AffineEquiv.coe_toAffineMap,
+          ContinuousAffineEquiv.coe_coe, LinearEquiv.coe_toLinearMap, vsub_eq_sub] using
           e.toAffineEquiv.toAffineMap.linear_apply_vsub y.val x.val
       rw [hdir, ← hv]
       intro hm

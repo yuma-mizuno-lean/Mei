@@ -25,7 +25,7 @@ public section
 
 namespace Mei
 
-open TauCeti LieModule BCHGroup
+open TauCeti LieModule TauCeti.BCHGroup
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
@@ -34,7 +34,7 @@ variable (R : Type*) [CommRing R] [Algebra ℚ R]
 /-- BCH on the Heisenberg Lie algebra has exactly the half-commutator correction. -/
 @[simp]
 theorem bch_heisenberg (x y : heisenberg R) :
-    bch x y = x + y + (1 / 2 : ℚ) • ⁅x, y⁆ := by
+    TauCeti.bch x y = x + y + (1 / 2 : ℚ) • ⁅x, y⁆ := by
   have hc : lowerCentralSeries ℚ (heisenberg R) (heisenberg R) 2 = ⊥ := by
     apply SetLike.coe_injective
     rw [coe_lowerCentralSeries_eq_int ℚ,

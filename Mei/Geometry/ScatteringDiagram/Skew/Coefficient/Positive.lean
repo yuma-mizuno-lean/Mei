@@ -94,14 +94,25 @@ theorem isPositive_principalCoefficientCompletion_natPolynomial_iff {A : Type*}
       ∀ (n : ι →₀ ℕ) (m : M) (a : A →₀ ℕ), ∃ c : ℕ,
         ((MvPowerSeries.coeff n (D.principalCoefficientCompletionEquiv d e he x)).coeff m).coeff
           a = c := by
-  rw [principalCoefficientCompletionEquiv_apply,
-    ← AlgFiltration.isPositive_completionEquiv_iff _
-      (Ideal.algFiltration (MvPolynomial.idealOfVars ι (MvPolynomial A ℚ)[M]))
-      (D.principalCoefficientPolynomialEquiv d e)
-      (by simpa only [Ideal.algFiltration_ideal] using
-        D.comap_idealOfVars_pow_principalCoefficientPolynomialEquiv (R := MvPolynomial A ℚ) d e he)
-      (D.principalCoefficientPolynomialEquiv_mem_rangeS_iff d e _),
+  let G := Ideal.algFiltration (MvPolynomial.idealOfVars ι (MvPolynomial A ℚ)[M])
+  let E := D.principalCoefficientPolynomialEquiv (R := MvPolynomial A ℚ) d e
+  have hE k : (G.ideal k).comap E.toAlgHom =
+      (TropicalVertexCoefficientAction.filtration (R := MvPolynomial A ℚ)
+        (D.principalPositiveDegrees d) Q).ideal k := by
+    simpa only [G, E, Ideal.algFiltration_ideal] using
+      D.comap_idealOfVars_pow_principalCoefficientPolynomialEquiv
+        (R := MvPolynomial A ℚ) d e he k
+  let φ : MvPolynomial A ℕ →+* MvPolynomial A ℚ := MvPolynomial.map (Nat.castRingHom ℚ)
+  have hp := AlgFiltration.isPositive_completionEquiv_iff
+    (R := MvPolynomial A ℚ)
+    (A := AddMonoidAlgebra (MvPolynomial A ℚ) Q)
+    (B := MvPolynomial ι (AddMonoidAlgebra (MvPolynomial A ℚ) M))
+    (P := (mapRingHom Q φ).rangeS)
+    (P' := (MvPolynomial.map (σ := ι) (mapRingHom M φ)).rangeS)
+    _ G E hE (D.principalCoefficientPolynomialEquiv_mem_rangeS_iff d e φ) x
+  rw [principalCoefficientCompletionEquiv_apply, ← hp,
     AlgFiltration.isPositive_principalCompletion_natPolynomial_iff]
+
 
 omit he in
 variable {D} in

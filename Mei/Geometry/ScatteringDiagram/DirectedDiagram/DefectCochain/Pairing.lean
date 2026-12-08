@@ -75,11 +75,11 @@ theorem eventually_exists_intersectionPairing_eq_log_defect
         x.val = q - a • v ∧ y.val = q + a • v ∧
         x.val ∈ interior ((cross Q).minus : Set V) ∧
         y.val ∈ interior ((cross Q).plus : Set V) ∧
-        (∀ P, (σ P).IsTransverseToCarrier ![x.val, y.val]) ∧
+        (∀ P, (σ P).IsWeaklyTransverse ![x.val, y.val]) ∧
         ((OrientedCell.intersectionPairing (R := R) ![x.val, y.val]
           (∑ P, Finsupp.single (σ P) ((cross P).defect hk b t ht)) :
             (d.truncationMap ℒ (Nat.le_succ k)).ker) : d.truncatedLie ℒ (k + 1)) =
-          BCHGroup.log ((t (cross Q).plus)⁻¹ *
+          TauCeti.BCHGroup.log ((t (cross Q).plus)⁻¹ *
             D.levelPathProduct (k + 1) e.toPath * t (cross Q).minus) := by
   classical
   obtain ⟨ε, hε, hpair⟩ := PolyhedralCochain.exists_ball_intersectionPairing_eq

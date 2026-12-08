@@ -22,7 +22,7 @@ two crossing walls and their commutator wall.
 
 public section
 
-namespace Mei.BCHGroup
+namespace TauCeti.BCHGroup
 
 variable {L : Type*} [LieRing L] [LieAlgebra ℚ L] [LieRing.IsNilpotent L]
 
@@ -39,4 +39,4 @@ theorem exp_mul_exp_mul_exp_neg_of_lie_lie_eq_zero {x y : L} (h : ⁅x, ⁅x, y�
   rw [exp_neg, ← exp_expAd x y hx.exists_pow_apply_eq_zero,
     TauCeti.expAd_apply_of_lie_lie_eq_zero hx.exists_pow_apply_eq_zero h]
 
-end Mei.BCHGroup
+end TauCeti.BCHGroup

@@ -29,7 +29,7 @@ abelian-ray presentations of scattering diagrams of Gross–Hacking–Keel–Kon
 
 The commensurability argument uses `LinearMap.exists_pos_smul_eq_of_ker_le_ker` and
 `KSSpace.normal_eq_zero_iff`; ray uniqueness is `SupportedRay.eq_of_mem_rayDegrees`, and
-commutation is `BCHGroup.commute_of_lie_log_eq_zero`.
+commutation is `TauCeti.BCHGroup.commute_of_lie_log_eq_zero`.
 -/
 
 public section
@@ -121,14 +121,15 @@ theorem commute_of_mem_bchSubgroup [Module.Free ℤ N] [IsPositiveGrading d ℒ]
     [Algebra ℚ R] [LieAlgebra ℚ L] [IsScalarTower ℚ R L] [LieRing.IsNilpotent L]
     {σ : Set V} {n : N} (hn : n ∈ d.monoid) (hn0 : n ≠ 0)
     (hσ : ∀ θ ∈ σ, s.evaluation θ n = 0)
-    (hker : LinearMap.ker (s.normal n) ≤ vectorSpan ℝ σ) {g g' : BCHGroup L}
-    (hg : g ∈ (orthogonalLieSubalgebra ℒ (s.evaluation '' σ)).bchSubgroup)
-    (hg' : g' ∈ (orthogonalLieSubalgebra ℒ (s.evaluation '' σ)).bchSubgroup) :
+    (hker : LinearMap.ker (s.normal n) ≤ vectorSpan ℝ σ) {g g' : TauCeti.BCHGroup L}
+    (hg : g ∈ (orthogonalLieSubalgebra ℒ (s.evaluation '' σ)).bchSubgroupOver)
+    (hg' : g' ∈ (orthogonalLieSubalgebra ℒ (s.evaluation '' σ)).bchSubgroupOver) :
     Commute g g' := by
   obtain ⟨w, hw⟩ := d.exists_supportedRay hn hn0
   rw [s.orthogonalLieSubalgebra_eq_rayLieSubalgebra ℒ hw hσ hker,
-    LieSubalgebra.mem_bchSubgroup] at hg hg'
-  exact BCHGroup.commute_of_lie_log_eq_zero g g' (lie_eq_zero_of_mem_rayLieSubalgebra ℒ hg hg')
+    LieSubalgebra.mem_bchSubgroupOver] at hg hg'
+  exact TauCeti.BCHGroup.commute_of_lie_log_eq_zero g g'
+    (lie_eq_zero_of_mem_rayLieSubalgebra ℒ hg hg')
 
 end KSSpace
 
@@ -166,14 +167,14 @@ theorem orthogonalLieSubalgebra_eq_rayLieSubalgebra [Module.Free ℤ N]
 theorem bchSubgroup_orthogonalLieSubalgebra_eq [Module.Free ℤ N] (P : C.walls)
     {w : SupportedRay d} (hw : D.degree P ∈ w.rayDegrees) :
     (orthogonalLieSubalgebra (d.truncatedGrading ℒ k) (s.evaluation '' (P : Set
-      V))).bchSubgroup =
-      (TauCeti.rayLieSubalgebra (d.truncatedGrading ℒ k) w).bchSubgroup := by
+      V))).bchSubgroupOver =
+      (TauCeti.rayLieSubalgebra (d.truncatedGrading ℒ k) w).bchSubgroupOver := by
   rw [D.orthogonalLieSubalgebra_eq_rayLieSubalgebra _ P hw]
 
 /-- Every wall label lies in the finite supported-ray group of its coorienting degree. -/
 theorem label_mem_bchSubgroup_rayLieSubalgebra [Module.Free ℤ N] (P : C.walls)
     {w : SupportedRay d} (hw : D.degree P ∈ w.rayDegrees) :
-    D.label P ∈ (TauCeti.rayLieSubalgebra (d.truncatedGrading ℒ k) w).bchSubgroup :=
+    D.label P ∈ (TauCeti.rayLieSubalgebra (d.truncatedGrading ℒ k) w).bchSubgroupOver :=
   D.bchSubgroup_orthogonalLieSubalgebra_eq P hw ▸ D.label_mem P
 
 /-- Equal nonidentity wall labels have coorientations with the same sign on
@@ -197,9 +198,9 @@ theorem normal_pos_iff_of_label_eq [Module.Free ℤ N]
 theorem commute_of_mem_bchSubgroup [Module.Free ℤ N] [IsAbelianRays d ℒ]
     (D : KSComplex s d ℒ C k) (P : C.walls) {g g' : d.truncatedGroup ℒ k}
     (hg : g ∈ (orthogonalLieSubalgebra (d.truncatedGrading ℒ k)
-      (s.evaluation '' (P : Set V))).bchSubgroup)
+      (s.evaluation '' (P : Set V))).bchSubgroupOver)
     (hg' : g' ∈ (orthogonalLieSubalgebra (d.truncatedGrading ℒ k)
-      (s.evaluation '' (P : Set V))).bchSubgroup) :
+      (s.evaluation '' (P : Set V))).bchSubgroupOver) :
     Commute g g' :=
   s.commute_of_mem_bchSubgroup (d.truncatedGrading ℒ k) (D.degree_mem P) (D.degree_ne_zero P)
     (D.evaluation_eq_zero P) (by rw [D.ker_normal P, direction_affineSpan]) hg hg'
@@ -221,8 +222,8 @@ theorem commute_label_of_affineSpan_eq [Module.Free ℤ N] [IsAbelianRays d ℒ]
     (by rw [D.ker_normal P, D.ker_normal P', hPP'])
   have hg := D.label_mem_bchSubgroup_rayLieSubalgebra P hw
   have hg' := D.label_mem_bchSubgroup_rayLieSubalgebra P' hw'
-  rw [LieSubalgebra.mem_bchSubgroup] at hg hg'
-  exact BCHGroup.commute_of_lie_log_eq_zero _ _
+  rw [LieSubalgebra.mem_bchSubgroupOver] at hg hg'
+  exact TauCeti.BCHGroup.commute_of_lie_log_eq_zero _ _
     (lie_eq_zero_of_mem_rayLieSubalgebra (d.truncatedGrading ℒ k) hg hg')
 
 end KSComplex

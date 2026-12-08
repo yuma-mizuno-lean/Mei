@@ -47,7 +47,7 @@ open TauCeti (DirectedWallSpaces)
 
 noncomputable section
 
-open Set Mei Mei.Convex BCHGroup
+open Set Mei Mei.Convex TauCeti.BCHGroup
 
 namespace Mei.DirectedDiagram
 
@@ -83,7 +83,8 @@ theorem exists_joint_sweep_correction_family {k : ℕ}
         letI := Fintype.ofFinite (D.adaptedComplex (k + 1)).joints
         let c := fun a : D.JointCorrectionIndex x p =>
           (DirectSum.decompose (d.truncatedGrading ℒ (k + 1))
-            (log (D.levelPathProduct (k + 1) (p a.1))) a.2.val : d.truncatedLie ℒ (k + 1))
+            (log (L := d.truncatedLie ℒ (k + 1))
+              (D.levelPathProduct (k + 1) (p a.1))) a.2.val : d.truncatedLie ℒ (k + 1))
         ∃ (htrans : ∀ a : D.JointCorrectionIndex x p,
             i (ρ a.2.val) ∉ (affineSpan ℝ (σ a.1).carrier).direction)
           (E : DirectedDiagram (d := d) h H (D.JointCorrectionIndex x p)),
@@ -94,16 +95,18 @@ theorem exists_joint_sweep_correction_family {k : ℕ}
                 (fun _ : Fin 1 => v)) ∧
             a.2.val ∈ (E.wall a).ray.rayDegrees ∧
             (∃ b ∈ ℒ a.2.val, (E.wall a).label = d.expToCompletion ℒ (-b)) ∧
-            (E.wall a).Outgoing ∧ log (projection (k + 1) (E.wall a).label) = -c a ∧
+            (E.wall a).Outgoing ∧ log (L := d.truncatedLie ℒ (k + 1))
+              (projection (k + 1) (E.wall a).label) = -c a ∧
             ∀ l : ℕ, a ∈ E.active l ↔ k + 1 ≤ l) ∧
           (PolyhedralCochain.coboundary
               (D.jointObstructionCochain σ x p hσ hk) = 0 →
             PolyhedralCochain.coboundaryOfFinsupp (R := R)
               (∑ a : D.JointCorrectionIndex x p,
                 Finsupp.single ((σ a.1).sweep (ρ a.2.val) (htrans a))
-                  (log (projection (k + 1) (E.wall a).label))) =
+                  (log (L := d.truncatedLie ℒ (k + 1)) (projection (k + 1) (E.wall a).label))) =
               ∑ J : (D.adaptedComplex (k + 1)).joints,
-                PolyhedralCochain.mk (σ J) (log (D.levelPathProduct (k + 1) (p J)))) := by
+                PolyhedralCochain.mk (σ J) (log (L := d.truncatedLie ℒ (k + 1))
+                  (D.levelPathProduct (k + 1) (p J)))) := by
   classical
   choose r hr hlocal using fun J : (D.adaptedComplex (k + 1)).joints =>
     P.exists_pos_joint_loop_obstruction J.property (hq J)
@@ -112,7 +115,8 @@ theorem exists_joint_sweep_correction_family {k : ℕ}
   let := Fintype.ofFinite (D.adaptedComplex (k + 1)).joints
   let c := fun a : D.JointCorrectionIndex x p =>
     (DirectSum.decompose (d.truncatedGrading ℒ (k + 1))
-      (log (D.levelPathProduct (k + 1) (p a.1))) a.2.val : d.truncatedLie ℒ (k + 1))
+      (log (L := d.truncatedLie ℒ (k + 1))
+        (D.levelPathProduct (k + 1) (p a.1))) a.2.val : d.truncatedLie ℒ (k + 1))
   -- Only nonzero components occur, and consistency fixes their common birth order.
   have hc (a : D.JointCorrectionIndex x p) : c a ≠ 0 :=
     fun hz => (DFinsupp.mem_support_toFun _ _).mp a.2.property (Subtype.ext hz)
@@ -131,7 +135,7 @@ theorem exists_joint_sweep_correction_family {k : ℕ}
           ((σ a.1).sweep (ρ a.2.val) (htrans a)).orientation.evalSign (fun _ : Fin 1 => v)) ∧
         a.2.val ∈ W.ray.rayDegrees ∧
         (∃ b ∈ ℒ a.2.val, W.label = d.expToCompletion ℒ (-b)) ∧ W.Outgoing ∧
-        log (projection (k + 1) W.label) = -c a ∧
+        log (L := d.truncatedLie ℒ (k + 1)) (projection (k + 1) W.label) = -c a ∧
         ∀ l : ℕ, projection l W.label = 1 ↔
           c a = 0 ∨ (l : ℤ) < d.degree a.2.val := by
     obtain ⟨m, _, hmker, hmem⟩ :=
@@ -140,7 +144,7 @@ theorem exists_joint_sweep_correction_family {k : ℕ}
     have hpiece : d.truncatedGrading ℒ (k + 1) a.2.val ≠ ⊥ := by
       intro he
       have hm := (DirectSum.decompose (d.truncatedGrading ℒ (k + 1))
-        (log (D.levelPathProduct (k + 1) (p a.1))) a.2.val).property
+        (log (L := d.truncatedLie ℒ (k + 1)) (D.levelPathProduct (k + 1) (p a.1))) a.2.val).property
       exact hc a (by simpa only [he, Submodule.mem_bot] using hm)
     exact DirectedWall.exists_cooriented_sweep (σ a.1)
       (d.mem_cutoff.mp (d.mem_cutoff_of_truncatedGrading_ne_bot ℒ hpiece).1).1
@@ -159,7 +163,8 @@ theorem exists_joint_sweep_correction_family {k : ℕ}
     have hcomponent (n : Γ) : PolyhedralCochain.coboundaryOfFinsupp (R := R)
         (∑ J : (D.adaptedComplex (k + 1)).joints, Finsupp.single (σ J)
           (DirectSum.decompose (d.truncatedGrading ℒ (k + 1))
-            (log (D.levelPathProduct (k + 1) (p J))) n : d.truncatedLie ℒ (k + 1))) = 0 := by
+            (log (L := d.truncatedLie ℒ (k + 1))
+              (D.levelPathProduct (k + 1) (p J))) n : d.truncatedLie ℒ (k + 1))) = 0 := by
       let f := (d.truncatedGrading ℒ (k + 1) n).subtype ∘ₗ
         DirectSum.component R Γ (d.truncatedGrading ℒ (k + 1) ·) n ∘ₗ
         (DirectSum.decomposeLinearEquiv (d.truncatedGrading ℒ (k + 1))).toLinearMap ∘ₗ
@@ -167,8 +172,9 @@ theorem exists_joint_sweep_correction_family {k : ℕ}
       have hf (J : (D.adaptedComplex (k + 1)).joints) :
           f (D.loopObstruction hk (p J)) =
             (DirectSum.decompose (d.truncatedGrading ℒ (k + 1))
-              (log (D.levelPathProduct (k + 1) (p J))) n : d.truncatedLie ℒ (k + 1)) := by
-        simp only [f, LinearMap.comp_apply, LinearEquiv.coe_coe,
+              (log (L := d.truncatedLie ℒ (k + 1))
+                (D.levelPathProduct (k + 1) (p J))) n : d.truncatedLie ℒ (k + 1)) := by
+        simp only [f, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
           DirectSum.decomposeLinearEquiv_apply, ← DirectSum.apply_eq_component,
           Submodule.subtype_apply, D.coe_loopObstruction]
       have hm := congrArg (PolyhedralCochain.map f) hclosed
@@ -182,13 +188,14 @@ theorem exists_joint_sweep_correction_family {k : ℕ}
           Finsupp.single (σ a.1) (c a)) =
         ∑ J : (D.adaptedComplex (k + 1)).joints, Finsupp.single (σ J)
           (DirectSum.decompose (d.truncatedGrading ℒ (k + 1))
-            (log (D.levelPathProduct (k + 1) (p J))) n : d.truncatedLie ℒ (k + 1)) := by
+            (log (L := d.truncatedLie ℒ (k + 1))
+              (D.levelPathProduct (k + 1) (p J))) n : d.truncatedLie ℒ (k + 1)) := by
       rw [Finset.sum_filter, Fintype.sum_sigma]
       apply Finset.sum_congr rfl
       intro J _
       dsimp only [c]
       let f := DirectSum.decompose (d.truncatedGrading ℒ (k + 1))
-        (log (D.levelPathProduct (k + 1) (p J)))
+        (log (L := d.truncatedLie ℒ (k + 1)) (D.levelPathProduct (k + 1) (p J)))
       rw [Finset.sum_coe_sort f.support (fun m =>
         if m = n then Finsupp.single (σ J) (f m : d.truncatedLie ℒ (k + 1)) else 0)]
       by_cases hn : n ∈ f.support
@@ -204,7 +211,8 @@ theorem exists_joint_sweep_correction_family {k : ℕ}
     -- Sum the actual homogeneous components back to each original loop logarithm.
     have hsource : (∑ a : D.JointCorrectionIndex x p, PolyhedralCochain.mk (R := R) (σ a.1) (c a)) =
         ∑ J : (D.adaptedComplex (k + 1)).joints,
-          PolyhedralCochain.mk (σ J) (log (D.levelPathProduct (k + 1) (p J))) := by
+          PolyhedralCochain.mk (σ J) (log (L := d.truncatedLie ℒ (k + 1))
+            (D.levelPathProduct (k + 1) (p J))) := by
       rw [Fintype.sum_sigma]
       apply Finset.sum_congr rfl
       intro J _
@@ -212,11 +220,11 @@ theorem exists_joint_sweep_correction_family {k : ℕ}
       rw [← map_sum]
       congr 1
       let f := DirectSum.decompose (d.truncatedGrading ℒ (k + 1))
-        (log (D.levelPathProduct (k + 1) (p J)))
+        (log (L := d.truncatedLie ℒ (k + 1)) (D.levelPathProduct (k + 1) (p J)))
       exact (Finset.sum_coe_sort f.support
         (fun n => (f n : d.truncatedLie ℒ (k + 1)))).trans
           (DirectSum.sum_support_decompose (d.truncatedGrading ℒ (k + 1))
-            (log (D.levelPathProduct (k + 1) (p J))))
+            (log (L := d.truncatedLie ℒ (k + 1)) (D.levelPathProduct (k + 1) (p J))))
     simp only [ofFinite_wall, hlog, Finsupp.single_neg]
     rw [Finset.sum_neg_distrib, map_neg, hboundary, neg_neg, hsource]
 

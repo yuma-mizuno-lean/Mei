@@ -237,7 +237,7 @@ theorem shearEquiv_symm_apply_ray (r : ℤ)
   have he := congrArg (fun β => β.ray s)
     ((shearEquiv (t := t) (c := c) (n := n) (b := b) (Q := Q) r).apply_symm_apply γ)
   simp only [shearEquiv_apply, ray_shear, FiniteAffineRay.map_apply] at he
-  simp only [LinearMap.coe_toAffineMap, LinearEquiv.coe_coe, LinearEquiv.skewProd_apply,
+  simp only [LinearMap.coe_toAffineMap, LinearEquiv.coe_toLinearMap, LinearEquiv.skewProd_apply,
     LinearEquiv.refl_apply, LinearMap.smul_apply, LinearMap.id_coe, id_eq, smul_eq_mul] at he
   have hf := congrArg Prod.fst he
   have hs := congrArg Prod.snd he

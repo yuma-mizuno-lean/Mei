@@ -55,7 +55,7 @@ theorem exists_common_subdivision {ι : Type*} [Finite ι] (σ : ι → Oriented
   apply (σ a).isOrientedSubdivision_subdivisionPieces_of_cover
   intro x hx
   obtain ⟨Q, hQ, hxQ, hsub⟩ :=
-    FinitePolyhedralComplex.exists_mem_ambientSubdivision_cells_subset P a
+    FinitePolyhedralComplex.exists_mem_cells_ambientSubdivision_subset P a
       (by rwa [hP a])
   exact ⟨Q, hQ, by rwa [hP a] at hsub, hxQ⟩
 

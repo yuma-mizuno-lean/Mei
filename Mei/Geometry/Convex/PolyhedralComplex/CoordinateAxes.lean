@@ -137,7 +137,7 @@ theorem exists_subset_axisRow_eq_zero_of_mem_coordinateAxes_walls {P : Set (ℝ 
   have hd := (coordinateAxes h).finrank_direction_add_one_of_mem_walls hP
   have hPC := (coordinateAxes h).mem_cells_of_mem_walls hP
   rw [coordinateAxes_eq_ofArrangement] at hPC
-  obtain ⟨σ, hσ, rfl⟩ := mem_ofArrangement_cells.mp hPC
+  obtain ⟨σ, hσ, rfl⟩ := mem_cells_ofArrangement.mp hPC
   have hspan : affineSpan ℝ
       (closure (signCell (fun j => (axisRow j).toContinuousAffineMap) σ)) ≠ ⊤ :=
     AffineSubspace.ne_top_of_finrank_direction_add_one_eq _ hd
@@ -217,7 +217,7 @@ theorem fst_nonneg_or_fst_nonpos_of_mem_coordinateAxes_walls {P : Set (ℝ × �
     (hP : P ∈ (coordinateAxes h).walls) : (∀ v ∈ P, 0 ≤ v.1) ∨ ∀ v ∈ P, v.1 ≤ 0 := by
   have hPC := (coordinateAxes h).mem_cells_of_mem_walls hP
   rw [coordinateAxes_eq_ofArrangement] at hPC
-  obtain ⟨σ, hσ, rfl⟩ := mem_ofArrangement_cells.mp hPC
+  obtain ⟨σ, hσ, rfl⟩ := mem_cells_ofArrangement.mp hPC
   rw [closure_signCell hσ]
   have hrow (v : ℝ × ℝ) (hv : v ∈ weakSignCell (fun j => (axisRow j).toContinuousAffineMap) σ) :=
     TauCeti.Convex.mem_weakSignCell.mp hv false
@@ -237,7 +237,7 @@ theorem support_codimensionAtLeast_two_coordinateAxes_subset :
       rw [Module.finrank_prod, Module.finrank_self] at hdim
       omega)
   rw [coordinateAxes_eq_ofArrangement] at hQC
-  obtain ⟨σ, hσ, rfl⟩ := mem_ofArrangement_cells.mp hQC
+  obtain ⟨σ, hσ, rfl⟩ := mem_cells_ofArrangement.mp hQC
   -- Cells of a linear arrangement contain the origin.
   have h0 : (0 : ℝ × ℝ) ∈
       closure (signCell (fun j => (axisRow j).toContinuousAffineMap) σ) := by

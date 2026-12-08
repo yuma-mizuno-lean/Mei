@@ -333,7 +333,7 @@ theorem principalField_mem_tropicalVertexLieAlgebra (d : PositiveDegrees D.unfro
   · simp [hn0]
   · apply single_mem_tropicalVertexLieAlgebra
     · rw [principalEmbedding_apply]
-      exact (d.mem_graph_monoid D.principalCharacter.toAddMonoidHom _ _).mpr ⟨hn, rfl⟩
+      exact (d.mem_swappedGraph_monoid D.principalCharacter.toAddMonoidHom _).mpr ⟨hn, rfl⟩
     · exact fun h => hn0 (D.principalEmbedding_injective (h.trans (map_zero _).symm))
     · simpa only [principalEmbedding_apply, AddMonoidHom.id_apply, form_self, map_zero] using
         D.principalEvaluation_principalEmbedding (R := R) n n

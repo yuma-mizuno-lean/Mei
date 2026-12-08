@@ -136,7 +136,7 @@ theorem pathProduct_prefix
 @[simp]
 theorem pathProduct_reverse (p : AdmissiblePLPath x y) :
     D.pathProduct p.reverse = (D.pathProduct p)⁻¹ := by
-  simp [pathProduct, p.crossingWord_reverse D.normal D.ker_normal]
+  simp [pathProduct, p.crossingWord_reverse D.normal (fun P => (D.ker_normal P).le)]
 
 /-- The product on a single segment, in decreasing crossing-time order. -/
 theorem pathProduct_toPath (e : x ⟶ y) :
@@ -213,7 +213,7 @@ theorem pathProduct_toPath_eq_of_crossings_eq_singleton (e : x ⟶ y) {P : C.wal
     D.pathProduct e.toPath =
       if 0 < D.normal P (y.val - x.val) then (D.label P)⁻¹ else D.label P := by
   have hl : C.orderedCrossings e = [(P, t)] :=
-    ((C.orderedCrossings_eq_iff e _).mpr ⟨List.pairwise_singleton _ _, by simp [he]⟩).symm
+    (C.orderedCrossings_eq_iff e _).mpr ⟨List.pairwise_singleton _ _, by simp [he]⟩
   simp [pathProduct_toPath, hl]
 
 /-- Change every wall label by a group homomorphism. -/

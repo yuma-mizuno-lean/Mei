@@ -77,7 +77,7 @@ theorem projection_completedInnerMap (k : ℕ) (x : d.filtrationCompletedLie ℒ
           (d.degreeIdeal_antitone ℒ) k x) := by
   simp only [completedInnerMap, LinearMap.comp_apply, projection_moduleCompletionEquiv,
     Mei.ModuleFiltration.projection_completionMap, id_eq, truncatedInnerMap,
-    LinearEquiv.coe_coe, Mei.LieIdeal.completionProjection_apply]
+    LinearEquiv.coe_toLinearMap, Mei.LieIdeal.completionProjection_apply]
   rfl
 
 /-- The completed extension agrees with the original coefficient map on Lie elements. -/

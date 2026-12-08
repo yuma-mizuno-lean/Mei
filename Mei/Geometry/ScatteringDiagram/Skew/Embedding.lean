@@ -116,7 +116,7 @@ private theorem coe_principalPositiveLieHom_apply (x : 𝔤) :
 /-- The principal embedding of the positive skew Lie algebra into the tropical
 vertex Lie algebra. Its degree map is graph inclusion, with identity cutoff modulus. -/
 def principalGradedLieHom :
-    GradedLieHom (d.graphMap D.principalCharacter.toAddMonoidHom) ℒ ℳ where
+    GradedLieHom (d.swappedGraphMap D.principalCharacter.toAddMonoidHom) ℒ ℳ where
   toLieHom := D.principalPositiveLieHom d
   map_mem {n x} hx := by
     obtain ⟨c, hc⟩ := (SkewLieAlgebra.mem_grade_iff β hβ n x.val).mp

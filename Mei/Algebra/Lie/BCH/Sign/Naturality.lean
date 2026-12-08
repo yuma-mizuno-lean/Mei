@@ -59,21 +59,21 @@ using any source cutoff at least as large as its prescribed modulus. -/
 theorem truncatedMap_mem_signSubgroup {a k : ℕ} (h : T.modulus k ≤ a)
     {s : SignType} {g : d.truncatedGroup ℒ a}
     (hg : g ∈ (signSubalgebra (d.truncatedGrading ℒ a)
-      (φ.comp T.toAddMonoidHom) s).bchSubgroup) :
+      (φ.comp T.toAddMonoidHom) s).bchSubgroupOver) :
     (f.truncatedMap k h).bchGroupMap g ∈
-      (signSubalgebra (e.truncatedGrading ℳ k) φ s).bchSubgroup := by
+      (signSubalgebra (e.truncatedGrading ℳ k) φ s).bchSubgroupOver := by
   classical
-  rw [LieSubalgebra.mem_bchSubgroup] at hg ⊢
+  rw [LieSubalgebra.mem_bchSubgroupOver] at hg ⊢
   rw [LieHom.log_bchGroupMap]
   have hc := (mem_signSubalgebra_iff (d.truncatedGrading ℒ a)
     (φ.comp T.toAddMonoidHom)).mp hg
-  rw [← DirectSum.sum_support_decompose (d.truncatedGrading ℒ a) (BCHGroup.log g), map_sum]
+  rw [← DirectSum.sum_support_decompose (d.truncatedGrading ℒ a) (TauCeti.BCHGroup.log g), map_sum]
   rw [← LieSubalgebra.mem_toSubmodule]
   apply Submodule.sum_mem
   intro n _
   by_cases hn : SignType.sign (φ (T n)) = s
   · have hy := f.truncatedMap_mem k h
-      (DirectSum.decompose (d.truncatedGrading ℒ a) (BCHGroup.log g) n).property
+      (DirectSum.decompose (d.truncatedGrading ℒ a) (TauCeti.BCHGroup.log g) n).property
     simpa only [hn] using le_signSubalgebra (e.truncatedGrading ℳ k) φ (T n) hy
   · rw [hc n (by simpa only [AddMonoidHom.comp_apply] using hn), map_zero]
     exact Submodule.zero_mem _

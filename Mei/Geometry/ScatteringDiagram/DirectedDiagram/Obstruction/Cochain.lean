@@ -56,7 +56,7 @@ open TauCeti (DirectedWallSpaces)
 
 noncomputable section
 
-open Set Mei Mei.Convex BCHGroup
+open Set Mei Mei.Convex TauCeti.BCHGroup
 
 namespace Mei.DirectedDiagram
 
@@ -104,14 +104,15 @@ theorem jointObstructionCochain_eq_iff (hσ : ∀ J, (σ J).carrier = (J : Set V
     D.jointObstructionCochain σ x γ hσ hk = A ↔
       let _ := Fintype.ofFinite (D.adaptedComplex (k + 1)).joints
       (∑ J, PolyhedralCochain.mk (σ J)
-        (log (D.levelPathProduct (k + 1) (γ J)))) =
+        (log (L := d.truncatedLie ℒ (k + 1)) (D.levelPathProduct (k + 1) (γ J)))) =
           PolyhedralCochain.map (d.truncationMap ℒ (Nat.le_succ k)).ker.subtype A := by
   classical
   let := Fintype.ofFinite (D.adaptedComplex (k + 1)).joints
   dsimp only
   have hm : PolyhedralCochain.map (d.truncationMap ℒ (Nat.le_succ k)).ker.subtype
       (D.jointObstructionCochain σ x γ hσ hk) =
-        ∑ J, PolyhedralCochain.mk (σ J) (log (D.levelPathProduct (k + 1) (γ J))) := by
+        ∑ J, PolyhedralCochain.mk (σ J) (log (L := d.truncatedLie ℒ (k + 1))
+          (D.levelPathProduct (k + 1) (γ J))) := by
     simp only [jointObstructionCochain_def, map_sum, PolyhedralCochain.map_mk,
       Submodule.subtype_apply, coe_loopObstruction]
   rw [← hm]
@@ -242,9 +243,10 @@ theorem exists_jointObstructionCochain (hk : D.LevelConsistent k)
       have hz := (hlocal J (x J) (γ J) hvertices_ball n (by exact_mod_cast hn)).1
         (by simpa only [hσ J] using ht)
       have hz' : DirectSum.decompose (d.truncatedGrading ℒ (k + 1))
-          (log (D.levelPathProduct (k + 1) (γ J))) n = 0 := Subtype.ext hz
+          (log (L := d.truncatedLie ℒ (k + 1))
+            (D.levelPathProduct (k + 1) (γ J))) n = 0 := Subtype.ext hz
       simp only [LinearMap.comp_apply, Submodule.subtype_apply, coe_loopObstruction,
-        LinearEquiv.coe_coe]
+        LinearEquiv.coe_toLinearMap]
       rw [← DirectSum.apply_eq_component (R := R),
         DirectSum.decomposeLinearEquiv_apply, hz', map_zero]
       exact Submodule.zero_mem _

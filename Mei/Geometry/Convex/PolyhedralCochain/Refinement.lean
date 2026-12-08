@@ -26,7 +26,7 @@ Unbounded supports and lineality are allowed.
 The proof uses `OrientedCell.subdivisionPieces` and
 `FinitePolyhedralComplex.subset_of_mem_intrinsicInterior` to identify a cell
 containing a relative interior point. Uniqueness follows from
-`Mei.intrinsicInterior_mono_of_affineSpan_eq` and the original subdivision's
+`TauCeti.intrinsicInterior_mono_of_affineSpan_eq` and the original subdivision's
 disjoint relative interiors. The boundary comparison uses
 `OrientedCell.exists_common_subdivision` and
 `OrientedCell.cellCoboundary_eq_sum_cellCoboundary_subdivisionPieces`.
@@ -71,8 +71,8 @@ theorem pairwiseDisjoint_subdivisionPieces (hQ : IsOrientedSubdivision σ Q)
   have hspanυ : affineSpan ℝ η.carrier = affineSpan ℝ υ.carrier :=
     hspanτ.trans ((hQ.affineSpan_eq hτ).trans (hQ.affineSpan_eq hυ).symm)
   exact Set.disjoint_left.mp (hQ.pairwiseDisjoint hτ hυ hne)
-    (Mei.intrinsicInterior_mono_of_affineSpan_eq hητ hspanτ hx)
-    (Mei.intrinsicInterior_mono_of_affineSpan_eq hηυ hspanυ hx)
+    (TauCeti.intrinsicInterior_mono_of_affineSpan_eq hητ hspanτ hx)
+    (TauCeti.intrinsicInterior_mono_of_affineSpan_eq hηυ hspanυ hx)
 
 open Classical in
 /-- If one complex subdivides all the pieces of an oriented subdivision, its

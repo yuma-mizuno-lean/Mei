@@ -69,7 +69,7 @@ private theorem segmentCrossingWord_eq_zpow_of_local_wall
   by_cases hcross : ∃ t, (P, t) ∈ WallComplement.crossings x y
   · obtain ⟨t, ht⟩ := hcross
     have hl : C.orderedCrossings e = [(P, t)] := by
-      apply ((C.orderedCrossings_eq_iff e _).mpr ⟨by simp, ?_⟩).symm
+      apply (C.orderedCrossings_eq_iff e _).mpr ⟨by simp, ?_⟩
       intro ⟨Q, s⟩
       constructor
       · rintro he
@@ -91,7 +91,8 @@ private theorem segmentCrossingWord_eq_zpow_of_local_wall
       have hQP := hidx ht
       subst Q
       exact hcross ⟨t, ht⟩
-    rw [C.segmentCrossingWord_eq_one ν e hempty]
+    rw [C.segmentCrossingWord_eq_one_of_crossings_eq_empty ν
+      e hempty]
     have hside := not_not.mp (mt hc.mpr hcross)
     simp only [hside, sub_self, zpow_zero]
 end TauCeti.FinitePolyhedralComplex
@@ -193,7 +194,8 @@ theorem exists_ball_crossingWord_eq (C : FinitePolyhedralComplex h)
           exact hmem ((convex_ball θ r).segment_subset (hp' y p.end_mem_vertices)
             (hp z ((Quiver.Path.mem_vertices_cons p e).mpr (Or.inr rfl)))
             (lineMap_mem_segment ℝ _ _ htI)) P htP
-        rw [Quiver.Path.crossingWord_cons, C.segmentCrossingWord_eq_one ν e he, ih hp', mul_one]
+        rw [Quiver.Path.crossingWord_cons, C.segmentCrossingWord_eq_one_of_crossings_eq_empty ν
+      e he, ih hp', mul_one]
     exact ⟨r, hr, fun _ _ p q hp hq => (hword p hp).trans (hword q hq).symm⟩
 
 /-- Every point off singular support has a ball in which every admissible loop has trivial

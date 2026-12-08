@@ -86,7 +86,7 @@ theorem operatorExtendedCoefficientField_apply (k : ℕ) (hB : B.LevelConsistent
       d.quotientCoefficientMap 𝒪 ℳ p (ev a) (hev a) k
         (extendedCoefficientField d 𝒪 p ℒ W h h' P B k hB x) := by
   simp only [operatorExtendedCoefficientField, LinearMap.comp_apply,
-    LinearEquiv.coe_coe, GradedOperators.evalLieModuleHom_toLinearMap]
+    LinearEquiv.coe_toLinearMap, GradedOperators.evalLieModuleHom_toLinearMap]
   exact GradedOperators.quotientEquiv_apply d ℳ p k _
     ((TrivialLieModule.equiv R L H).symm a)
 
@@ -100,7 +100,7 @@ theorem operatorExtendedCoefficientField_eq_transport (k : ℕ) (hB : B.LevelCon
           (operatorExtendedCoefficientField d ℳ p ℒ W h h' P B k hB x) := by
   ext a
   simp only [operatorExtendedCoefficientField, LinearMap.comp_apply,
-    LinearEquiv.coe_coe]
+    LinearEquiv.coe_toLinearMap]
   rw [extendedCoefficientField_eq_transport d 𝒪 p ℒ W h h' P B k hB x y,
     GradedOperators.quotientEquiv_truncatedBCHAction]
 

@@ -49,7 +49,7 @@ private theorem signFactor_mem_of_refinement (ε : SignType)
     (g : d.truncatedGroup ℒ k) (s : SignType) :
     ((signFactorizationEquiv ℒ θ d k).symm g s : d.truncatedGroup ℒ k) ∈
       (signSubalgebra (d.truncatedGrading ℒ k) φ
-        (if s = .zero then ε else s)).bchSubgroup := by
+        (if s = .zero then ε else s)).bchSubgroupOver := by
   apply LieSubalgebra.bchSubgroup_le_bchSubgroup.mpr
     (signSubalgebra_le_of_sign_imp _ _ _ _ _ ?_)
     ((signFactorizationEquiv ℒ θ d k).symm g s).property
@@ -76,7 +76,7 @@ theorem signFactorizationEquiv_symm_of_pos_refinement
       | .neg => ((signFactorizationEquiv ℒ θ d k).symm g .neg : d.truncatedGroup ℒ k) := by
   let a := (signFactorizationEquiv ℒ θ d k).symm g
   have hm := d.signFactor_mem_of_refinement ℒ θ φ k .pos h g
-  let b : ∀ s, (signSubalgebra (d.truncatedGrading ℒ k) φ s).bchSubgroup
+  let b : ∀ s, (signSubalgebra (d.truncatedGrading ℒ k) φ s).bchSubgroupOver
     | .pos => ⟨(a .pos : d.truncatedGroup ℒ k) * a .zero,
         Subgroup.mul_mem _ (by simpa using hm .pos) (by simpa using hm .zero)⟩
     | .zero => 1
@@ -102,7 +102,7 @@ theorem signFactorizationEquiv_symm_of_neg_refinement
           ((signFactorizationEquiv ℒ θ d k).symm g .neg : d.truncatedGroup ℒ k) := by
   let a := (signFactorizationEquiv ℒ θ d k).symm g
   have hm := d.signFactor_mem_of_refinement ℒ θ φ k .neg h g
-  let b : ∀ s, (signSubalgebra (d.truncatedGrading ℒ k) φ s).bchSubgroup
+  let b : ∀ s, (signSubalgebra (d.truncatedGrading ℒ k) φ s).bchSubgroupOver
     | .pos => ⟨a .pos, by simpa using hm .pos⟩
     | .zero => 1
     | .neg => ⟨(a .zero : d.truncatedGroup ℒ k) * a .neg,

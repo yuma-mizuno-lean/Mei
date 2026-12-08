@@ -67,7 +67,7 @@ local notation "weight" => fun r => m (ρ (p + r))
 have a unique common lift, linear in any incoming parameter module. No
 nonvanishing or one-sided support hypothesis on the incoming map is required. -/
 theorem existsUnique_shiftedBCH_terminalGraphLift
-    (hg : BCHGroup.log g ∈ H.truncatedRayLieSubalgebra w m k)
+    (hg : TauCeti.BCHGroup.log g ∈ H.truncatedRayLieSubalgebra w m k)
     (α : E →ₗ[R] (F).quotient k) :
     ∃! l : E →ₗ[R] (F).quotient k,
       (GradedCorrespondence.graph 𝓝 𝓝 θ).left.comp l =
@@ -82,7 +82,7 @@ theorem existsUnique_shiftedBCH_terminalGraphLift
 negative-side value lies in `Pneg` and whose positive-side value lies in `Ppos`.
 Transport positivity is required only on the corresponding normal-sign branches. -/
 theorem existsUnique_shiftedBCH_terminalGraphLift_mem_addSubmonoid
-    (hg : BCHGroup.log g ∈ H.truncatedRayLieSubalgebra w m k)
+    (hg : TauCeti.BCHGroup.log g ∈ H.truncatedRayLieSubalgebra w m k)
     (Pos : Γ → AddSubmonoid ((F).quotient k))
     (Pneg Ppos : AddSubmonoid ((F).quotient k))
     (hLcross : ∀ r (a : 𝓝 r), 0 < weight r →
@@ -108,7 +108,8 @@ theorem existsUnique_shiftedBCH_terminalGraphLift_mem_addSubmonoid
       simpa only [GradedCorrespondence.graph_left, LinearMap.comp_apply, LinearMap.id_apply]
         using LinearMap.congr_fun hl.1 x
     have hright : θ (l x) = GradedCorrespondence.terminalGraphRight 𝓝 θ weight (α x) := by
-      simpa only [GradedCorrespondence.graph_right, LinearMap.comp_apply, LinearEquiv.coe_coe]
+      simpa only [GradedCorrespondence.graph_right, LinearMap.comp_apply,
+        LinearEquiv.coe_toLinearMap]
         using LinearMap.congr_fun hl.2 x
     constructor
     · rw [hleft]

@@ -49,7 +49,7 @@ instance instGradedBracketGraphGrading [SetLike.GradedBracket ℒ ℒ] :
 variable (d : PositiveDegrees N)
 
 /-- Identity on the Lie algebra is graded along graph inclusion. -/
-def graphGradedLieHom : GradedLieHom (d.graphMap f) ℒ (graphGrading ℒ f) where
+def graphGradedLieHom : GradedLieHom (d.swappedGraphMap f) ℒ (graphGrading ℒ f) where
   toLieHom := LieHom.id
   map_mem hx := by simpa using hx
 
@@ -62,7 +62,7 @@ theorem graphGradedLieHom_toLieHom :
 
 /-- Identity on the Lie algebra is graded along projection from the graph. -/
 def graphProjectionGradedLieHom :
-    GradedLieHom (d.graphProjection f) (graphGrading ℒ f) ℒ where
+    GradedLieHom (d.swappedGraphProjection f) (graphGrading ℒ f) ℒ where
   toLieHom := LieHom.id
   map_mem hx := by simpa using graphGrading_le ℒ f _ hx
 
@@ -86,7 +86,7 @@ variable [GradedLieAlgebra ℒ] [IsPositiveGrading d ℒ]
 nilpotent truncations, at the same cutoff order. -/
 @[simp]
 theorem degreeIdeal_graphGrading (k : ℕ) :
-    (d.graph f).degreeIdeal (graphGrading ℒ f) k = d.degreeIdeal ℒ k := by
+    (d.swappedGraph f).degreeIdeal (graphGrading ℒ f) k = d.degreeIdeal ℒ k := by
   apply LieSubmodule.toSubmodule_injective
   simp
 

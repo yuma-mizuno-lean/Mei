@@ -321,8 +321,9 @@ theorem tropicalSubalgebra_isHomogeneous [DecidableEq Γ] (d : PositiveDegrees �
   rw [mem_tropicalSubalgebra_iff] at hx ⊢
   have he := TauCeti.DirectSum.map_decompose_restrict (grade ρ)
     (tropicalVertexGrading (R := R) d ρ) (tropicalVertexLieAlgebra d ρ).incl.toLinearMap
-    (by intros; simp only [tropicalVertexGrading_def, Submodule.mem_comap,
-      LieHom.coe_toLinearMap]) n x
+    (fun i y hy => by
+      rw [tropicalVertexGrading_def, Submodule.mem_comap] at hy
+      exact hy) n x
   simp only [LieHom.coe_toLinearMap, LieSubalgebra.coe_incl] at he
   rw [← mem_characterSubalgebra_iff, he, decompose_grade,
     single_mem_characterSubalgebra_iff]

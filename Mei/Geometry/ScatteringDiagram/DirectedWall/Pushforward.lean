@@ -194,7 +194,7 @@ theorem isRationalLinearMap_symm :
     AddMonoidHom.ext fun _ => by simp
   simp only [LinearMap.comp_apply, LinearMap.smul_apply, smul_eq_mul, Rat.cast_mul,
     Rat.cast_inv, ContinuousAffineEquiv.toContinuousAffineMap_toAffineMap,
-    AffineEquiv.linear_toAffineMap, LinearEquiv.coe_coe, hm, hv]
+    AffineEquiv.linear_toAffineMap, LinearEquiv.coe_toLinearMap, hm, hv]
   field_simp
 
 /-- Rational-normal polyhedra have rational-normal images. -/
@@ -222,10 +222,10 @@ theorem direction_affineSpan_image {S : Set V} {m : Λ →+ ℤ}
   rw [hd, hS, Submodule.map_equiv_eq_comap_symm]
   ext v
   have hv := LinearMap.congr_fun he (P.spatialMap.toAffineEquiv.linear.symm v)
-  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.apply_symm_apply,
+  simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.apply_symm_apply,
     LinearMap.smul_apply, smul_eq_mul] at hv
   have hr' : (r : ℝ) ≠ 0 := by exact_mod_cast hr.ne'
-  simp only [Submodule.mem_comap, LinearMap.mem_ker, LinearEquiv.coe_coe]
+  simp only [Submodule.mem_comap, LinearMap.mem_ker, LinearEquiv.coe_toLinearMap]
   rw [hv]
   simp [hr']
 
@@ -255,7 +255,7 @@ def comp (Q : Pushforward d' d'' h' h'' H' H'') (P : Pushforward d d' h h' H H')
     obtain ⟨s, hs, hQ⟩ := Q.exists_realCharacter_normalMap_apply (P.normalMap m)
     refine ⟨s * r, mul_pos hs hr, ?_⟩
     ext v
-    simp only [Function.comp_apply, LinearMap.comp_apply, LinearEquiv.coe_coe,
+    simp only [Function.comp_apply, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
       ContinuousAffineEquiv.linear_trans_apply, LinearMap.smul_apply, smul_eq_mul, Rat.cast_mul,
       hQ, hP]
     ring

@@ -26,7 +26,7 @@ open TauCeti (IsLocallyClosedPolyhedron)
 
 open Set
 
-namespace Mei.FiniteSemilinearFamily.Examples
+namespace TauCeti.FiniteSemilinearFamily.Examples
 
 variable (h : TauCeti.Toric.IsIntegralLattice (Int.castAddHom ℝ))
 
@@ -90,8 +90,8 @@ theorem foldFamily_domain (c : Unit) : (foldFamily h).domain c = univ := by
 
 @[simp]
 theorem foldFamily_eval (c : Unit) (x : (foldFamily h).domain c) :
-    (foldFamily h).eval c x = |x.val| := by
-  simp [foldFamily]
+    (foldFamily h).eval c x = |x.val| :=
+  single_eval (isRationalPiecewiseAffine_abs h) c x
 
 /-- Multiplication by `σ` maps the level set of the sign function at `σ` bijectively onto the
 level set at `σ * σ`. -/
@@ -148,14 +148,14 @@ theorem foldStratification_stratum (σ : SignType) : (foldStratification h).stra
 
 /-- Over a positive point the folding family has two points: one in each half-line. -/
 theorem nat_card_fiber_foldFamily_of_pos {w : ℝ} (hw : 0 < w) :
-    Nat.card ((foldFamily h).fiber w) = 2 := by
+    Nat.card ((foldFamily h).Fiber w) = 2 := by
   rw [(foldStratification h).nat_card_fiber (b := 1) (by simpa [sign_eq_one_iff] using hw),
     Nat.card_eq_fintype_card]
   simp only [foldStratification_stratum]
   decide
 
 /-- Over zero the folding family has one point. -/
-theorem nat_card_fiber_foldFamily_zero : Nat.card ((foldFamily h).fiber 0) = 1 := by
+theorem nat_card_fiber_foldFamily_zero : Nat.card ((foldFamily h).Fiber 0) = 1 := by
   rw [(foldStratification h).nat_card_fiber (b := 0) (by simp),
     Nat.card_eq_fintype_card]
   simp only [foldStratification_stratum]
@@ -163,10 +163,10 @@ theorem nat_card_fiber_foldFamily_zero : Nat.card ((foldFamily h).fiber 0) = 1 :
 
 /-- Over a negative point the folding family is empty. -/
 theorem nat_card_fiber_foldFamily_of_neg {w : ℝ} (hw : w < 0) :
-    Nat.card ((foldFamily h).fiber w) = 0 := by
+    Nat.card ((foldFamily h).Fiber w) = 0 := by
   rw [(foldStratification h).nat_card_fiber (b := -1) (by simpa [sign_eq_neg_one_iff] using hw),
     Nat.card_eq_fintype_card]
   simp only [foldStratification_stratum]
   decide
 
-end Mei.FiniteSemilinearFamily.Examples
+end TauCeti.FiniteSemilinearFamily.Examples

@@ -211,7 +211,7 @@ theorem upperTruncatedExponentChamber_algebraMap (r : S[ℤ]) :
 Laurent coefficient algebra, including the truncated smoothing parameter. -/
 def upperTruncatedExponentChamberₐ :
     TruncatedExponentChamber K k i ≃ₐ[S[ℤ]] TruncatedExponentChamber K k i :=
-  AlgEquiv.ofRingEquiv (f := (upperTruncatedExponentChamber K k i).toRingEquiv)
+  AlgEquiv.ofCommutes (upperTruncatedExponentChamber K k i).toRingEquiv
     (upperTruncatedExponentChamber_algebraMap K k i)
 
 /-- The Laurent-linear upper change has the same underlying chamber map. -/

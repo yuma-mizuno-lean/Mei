@@ -130,7 +130,7 @@ theorem principalEmbedding_pentagonDegree_mem (i₁ i₂ : B.unfrozenIndex)
     (j : B.unfrozenIndex ⊕ Unit) :
     D.principalEmbedding (B.pentagonDegree i₁ i₂ j) ∈
       (D.principalPositiveDegrees B.unfrozenBasis.positiveDegrees).monoid := by
-  rw [principalEmbedding_apply, PositiveDegrees.mem_graph_monoid]
+  rw [principalEmbedding_apply, PositiveDegrees.mem_swappedGraph_monoid]
   exact ⟨B.pentagonDegree_mem_positiveDegrees_monoid i₁ i₂ j, by simp⟩
 
 /-- The principal exponent `r(n)` of the degree `n` of the wall indexed by `j`, as an element of
@@ -346,7 +346,7 @@ local notation "𝓗" => D.principalGraphWallSpaces (R := R) 𝒅
 /-- The principal image of the ray label of `-Li₂(-a_{i₁} a_{i₂} T)` at `e_{i₁} + e_{i₂}`, as a
 wall label on the principal graph ray through `r(e_{i₁} + e_{i₂})` with the principal normal of
 `e_{i₁} + e_{i₂}`. For `a = 1` it is the dilogarithm element `Ψ[e_{i₁} + e_{i₂}]`. -/
-def addLabel : (𝓗).wallGroup (hA.addRay.graph D.principalCharacter.toAddMonoidHom)
+def addLabel : (𝓗).wallGroup (hA.addRay.swappedGraph D.principalCharacter.toAddMonoidHom)
     (D.principalNormal (B.unfrozenBasis i₁ + B.unfrozenBasis i₂)).toAddMonoidHom :=
   ⟨(𝒅).graphBCHGroupEquiv ℒ D.principalCharacter.toAddMonoidHom
     (SkewLieAlgebra.rayExp (D.coefficientForm R) (D.isAlt_coefficientForm R)
@@ -376,10 +376,10 @@ def outgoingWall : DirectedWall (V := V) (d := e) h 𝓗 :=
     (D.principalNormal (B.unfrozenBasis i₁ + B.unfrozenBasis i₂)).toAddMonoidHom
     (fun hz => hA.add_ne_zero ((D.principalNormal_eq_zero_iff _).mp
       (LinearMap.toAddMonoidHom_injective hz))) 0
-    (hA.addRay.graph D.principalCharacter.toAddMonoidHom)
+    (hA.addRay.swappedGraph D.principalCharacter.toAddMonoidHom)
     (by
       apply Int.cast_injective (α := ℚ)
-      simp only [SupportedRay.graph_generator, addRay_generator, AddMonoidHom.id_apply,
+      simp only [SupportedRay.swappedGraph_generator, addRay_generator, AddMonoidHom.id_apply,
         LinearMap.toAddMonoidHom_coe]
       rw [← D.principalEmbedding_apply, D.cast_principalNormal_principalEmbedding, D.form_self,
         mul_zero, Int.cast_zero])
@@ -396,7 +396,7 @@ theorem outgoingWall_normal : (hA.outgoingWall h a).normal =
 /-- The outgoing wall lies on the principal ray through `r(e_{i₁} + e_{i₂})`. -/
 @[simp]
 theorem outgoingWall_ray : (hA.outgoingWall h a).ray =
-    hA.addRay.graph D.principalCharacter.toAddMonoidHom := by
+    hA.addRay.swappedGraph D.principalCharacter.toAddMonoidHom := by
   simp [outgoingWall]
 
 /-- The support of the outgoing wall is the half-hyperplane `{ν₁₂ = 0, ν₁ ≥ 0}`. -/

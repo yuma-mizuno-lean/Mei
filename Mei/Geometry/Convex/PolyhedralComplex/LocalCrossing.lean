@@ -57,7 +57,7 @@ theorem eventually_orderedCrossings_eq_singleton (hθP : θ ∈ (P : Set V))
           (P, t) ∈ WallComplement.crossings x y → C.orderedCrossings e = [(P, t)] := by
   classical
   filter_upwards [C.eventually_lineMap_notMem_other_walls hθP hθ] with q hq x y e hx hy t ht
-  apply ((C.orderedCrossings_eq_iff e [(P, t)]).mpr ⟨by simp, ?_⟩).symm
+  apply (C.orderedCrossings_eq_iff e [(P, t)]).mpr ⟨by simp, ?_⟩
   intro a
   constructor
   · intro ha
@@ -99,7 +99,7 @@ theorem eventually_exists_orderedCrossings_eq_singleton (hθP : θ ∈ (P : Set 
     with a ha
   obtain ⟨x, y, e, hx, hy, hcross⟩ := ha
   refine ⟨x, y, e, by simpa using hx, by simpa [sub_eq_add_neg] using hy, ?_⟩
-  apply ((C.orderedCrossings_eq_iff e [(P, (1 / 2 : ℝ))]).mpr ⟨by simp, ?_⟩).symm
+  apply (C.orderedCrossings_eq_iff e [(P, (1 / 2 : ℝ))]).mpr ⟨by simp, ?_⟩
   intro ⟨Q, t⟩
   simp only [List.mem_singleton, Prod.mk.injEq, hcross, hQ]
 end TauCeti.FinitePolyhedralComplex

@@ -49,7 +49,7 @@ private def actionEnd : completedGroup G →* Module.End R F.completion where
     (by
       intro k l h
       ext x
-      simp only [LinearMap.comp_apply, LinearEquiv.coe_coe]
+      simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap]
       rw [hρ h, TauCeti.CompletedGroup.map_projection, F.transition_projection h])
   map_one' := by
     apply LinearMap.ext

@@ -60,9 +60,8 @@ private theorem euler_word (l : List (Σ n, ℒ n)) :
 theorem euler_homogeneous {n : Γ} {a : U} (ha : a ∈ 𝒰 n) :
     (Y : Module.End R U) a = φ n • a := by
   rw [TauCeti.UniversalEnvelopingAlgebra.homogeneousSubmodule_def] at ha
-  induction ha using Submodule.span_induction with
-  | mem a ha =>
-    obtain ⟨l, hl, rfl⟩ := ha
+  induction ha using TauCeti.GradedAlgebra.wordSpan_induction with
+  | word l hl =>
     simpa only [hl] using euler_word ℒ φ l
   | zero => simp
   | add a b _ _ ha hb => simp only [map_add, ha, hb, smul_add]

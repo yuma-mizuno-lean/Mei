@@ -33,6 +33,8 @@ class*, §3.2 (arXiv:1601.07081v4).
 
 public noncomputable section
 
+open TauCeti (FiniteSemilinearFamily)
+
 open TauCeti (IsRationalSemilinear)
 
 open CategoryTheory Limits Set

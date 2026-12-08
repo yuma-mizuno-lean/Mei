@@ -114,7 +114,7 @@ theorem projection_completedTropicalTangentFieldToSubalgebra (k : ℕ)
     (G).projection k (completedTropicalTangentFieldToSubalgebra d ρ U m u) =
       (d.degreeIdeal ℳ k).mkQ (tropicalTangentFieldToSubalgebra d ρ U m v) := by
   simp only [completedTropicalTangentFieldToSubalgebra, LinearMap.comp_apply,
-    LinearEquiv.coe_coe, ModuleFiltration.projection_completionMap, id_eq]
+    LinearEquiv.coe_toLinearMap, ModuleFiltration.projection_completionMap, id_eq]
   rw [AlgFiltration.projection_moduleCompletionEquiv_symm_of_mk _ _ _ _ hv.symm,
     Submodule.mapQ_apply]
   rfl
@@ -127,7 +127,7 @@ theorem completedTropicalTangentFieldToSubalgebra_toCompletion
       Mei.LieIdeal.toCompletion (d.degreeIdeal ℳ) (d.degreeIdeal_antitone ℳ)
         (tropicalTangentFieldToSubalgebra d ρ U m u) := by
   simp only [completedTropicalTangentFieldToSubalgebra, LinearMap.comp_apply,
-    LinearEquiv.coe_coe, AlgFiltration.moduleCompletionEquiv_symm_toCompletion,
+    LinearEquiv.coe_toLinearMap, AlgFiltration.moduleCompletionEquiv_symm_toCompletion,
     ModuleFiltration.completionMap_of]
   apply (G).completion_ext
   intro k

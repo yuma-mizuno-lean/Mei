@@ -264,10 +264,11 @@ theorem projection_coefficientCompletedMap (k : ℕ) (g : d.completedBCHGroup �
     LieHom.bchGroupMap_exp]
   -- The projection has a categorical tower-object type. Re-elaborate the RHS
   -- with the concrete quotient before rewriting it as an exponential.
-  change BCHGroup.exp _ =
+  change TauCeti.BCHGroup.exp _ =
     (coefficientTruncatedMap β hβ γ hγ φ hφ d k).bchGroupMap
-      (TauCeti.CompletedGroup.projection k g : BCHGroup (d.truncatedLie ℒR k))
-  rw [← BCHGroup.exp_log (TauCeti.CompletedGroup.projection k g : BCHGroup (d.truncatedLie ℒR k)),
+      (TauCeti.CompletedGroup.projection k g : TauCeti.BCHGroup (d.truncatedLie ℒR k))
+  rw [← TauCeti.BCHGroup.exp_log (L := d.truncatedLie ℒR k)
+    (TauCeti.CompletedGroup.projection k g),
     LieHom.bchGroupMap_exp]
   congr 1
   simp [coefficientTruncatedMap]
@@ -304,13 +305,12 @@ theorem coefficientCompletedMap_comp {T : Type u} [CommRing T] [Algebra ℚ T]
   apply TauCeti.CompletedGroup.ext
   intro k
   simp only [MonoidHom.comp_apply, projection_coefficientCompletedMap]
-  -- Re-express the categorical projection as its concrete BCH quotient.
-  generalize (TauCeti.CompletedGroup.projection k g : BCHGroup (d.truncatedLie ℒR k)) = x
-  rw [← BCHGroup.exp_log x]
-  simp only [LieHom.bchGroupMap_exp]
-  congr 1
-  exact DFunLike.congr_fun
-    (coefficientTruncatedMap_comp β hβ γ hγ φ hφ d δ hδ ψ hψ k) (BCHGroup.log x)
+  -- The carrier of the k-th group tower object is the concrete BCH quotient.
+  change @Eq (TauCeti.BCHGroup (d.truncatedLie (positiveGrading δ hδ d) k)) _ _
+  let x : TauCeti.BCHGroup (d.truncatedLie ℒR k) := TauCeti.CompletedGroup.projection k g
+  have h := DFunLike.congr_fun (congrArg LieHom.bchGroupMap
+    (coefficientTruncatedMap_comp β hβ γ hγ φ hφ d δ hδ ψ hψ k)) x
+  simpa only [LieHom.bchGroupMap_comp, MonoidHom.comp_apply] using h
 
 variable {d} {n : Γ} (hn : n ∈ d.monoid) (hn0 : n ≠ 0)
 
@@ -343,6 +343,6 @@ theorem coefficientCompletedMap_rayExp_eulerDerivInv_logOf (f : PowerSeries R)
         (algebraMap ℚ S c) • PowerSeries.map φ.toRingHom a := by
     ext j
     simp
-  rw [hs, PowerSeries.map_eulerDerivInv, PowerSeries.map_logOf φ.toRingHom f hf]
+  rw [hs, PowerSeries.map_eulerDerivInv, PowerSeries.map_logOf φ.toRingHom hf]
 
 end Mei.SkewLieAlgebra

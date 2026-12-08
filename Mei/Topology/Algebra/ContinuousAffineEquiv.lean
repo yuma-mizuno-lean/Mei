@@ -61,7 +61,7 @@ theorem comp_symm_contLinear_linear (f : V →L[k] W) (e : V ≃ᴬ[k] V') (x : 
   simp only [ContinuousLinearMap.comp_apply, ContinuousAffineMap.coe_contLinear,
     ContinuousAffineEquiv.toContinuousAffineMap_toAffineMap,
     AffineEquiv.linear_toAffineMap, ContinuousAffineEquiv.toAffineEquiv_symm,
-    AffineEquiv.linear_symm, LinearEquiv.coe_coe, LinearEquiv.symm_apply_apply]
+    AffineEquiv.linear_symm, LinearEquiv.coe_toLinearMap, LinearEquiv.symm_apply_apply]
 
 /-- The transported normal pairs with a transported point as the original normal
 pairs with the point, shifted by the pairing with the preimage of the origin. -/

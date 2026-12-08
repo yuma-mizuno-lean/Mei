@@ -206,7 +206,7 @@ normal degree. The coefficient grading is any inherited quotient grading, and
 the input may be an arbitrary homogeneous quotient class. -/
 theorem normal_eq_of_decompose_truncatedBCHAction_ne_zero
     {w : SupportedRay d} {m : Λ →+ ℤ} {k : ℕ} {g : d.truncatedGroup ℒ k}
-    (hg : BCHGroup.log g ∈ H.truncatedRayLieSubalgebra w m k)
+    (hg : TauCeti.BCHGroup.log g ∈ H.truncatedRayLieSubalgebra w m k)
     (𝓝 : Γ → Submodule R (F.quotient k)) [DirectSum.Decomposition 𝓝]
     (h𝓝 : ∀ n, 𝓝 n = (𝒜 n).map (F.submodule (k + 1)).mkQ)
     {p q : Γ} {a : F.quotient k} (ha : a ∈ 𝓝 p)

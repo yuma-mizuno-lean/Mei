@@ -6,7 +6,7 @@ Authors: Claude Code
 module
 
 public import Mei.Algebra.PositiveDegrees.Basic
-public import TauCeti.Algebra.Module.Primitive
+public import TauCeti.Algebra.Module.Primitive.Basic
 public import Mathlib.LinearAlgebra.Dual.Lemmas
 public import Mathlib.Basic.Real.Basic
 

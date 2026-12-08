@@ -6,6 +6,7 @@ Authors: Codex
 module
 
 public import Mei.Geometry.Convex.PolyhedralComplex.Strata
+public import TauCeti.Geometry.Convex.PolyhedralComplex.AmbientSubdivision
 public import Mei.Geometry.Convex.Polyhedron.SignCell.Face
 public import TauCeti.Analysis.Convex.Polyhedron.SignCell.Rational
 public import Mei.Geometry.Convex.Polyhedron.Rational
@@ -55,150 +56,6 @@ open Set Mei.Convex Filter Topology
 
 variable {N V ι : Type*} [AddCommGroup N] [NormedAddCommGroup V] [NormedSpace ℝ V]
   {i : N →+ V} {h : TauCeti.Toric.IsIntegralLattice i} [Finite ι]
-
-/-- The finite complex of closures of the realized sign cells of a rational-normal
-affine arrangement. Its support is the entire ambient space. -/
-noncomputable def ofArrangement (g : ι → (V →ᴬ[ℝ] ℝ))
-    (hg : ∀ j, TauCeti.Toric.IsRationalFunctional h (g j).toAffineMap.linear) :
-    FinitePolyhedralComplex h where
-  cells := (finite_realizedSignCellClosures g).toFinset
-  nonempty P hP := nonempty_of_mem_realizedSignCellClosures (by simpa using hP)
-  rational P hP := isRationalNormalPolyhedron_of_mem_realizedSignCellClosures hg
-    (by simpa using hP)
-  face_closed P hP F hF := by
-    obtain ⟨hne, hexposed⟩ := isPolyhedralFace_iff.mp hF
-    have hPF := hexposed.isExtreme.mem_realizedSignCellClosures (by simpa using hP)
-      (hexposed.convex (isConvexPolyhedron_of_mem_realizedSignCellClosures
-        (by simpa using hP)).convex) hne
-    simpa using hPF
-  inter_face P hP Q hQ _ := by
-    have hP' : P ∈ realizedSignCellClosures g := by simpa using hP
-    have hQ' : Q ∈ realizedSignCellClosures g := by simpa using hQ
-    exact (isExtreme_inter_of_mem_realizedSignCellClosures hP' hQ').isExposed_of_isConvexPolyhedron
-      (isConvexPolyhedron_of_mem_realizedSignCellClosures hP')
-      ((isConvexPolyhedron_of_mem_realizedSignCellClosures hP').convex.inter
-        (isConvexPolyhedron_of_mem_realizedSignCellClosures hQ').convex)
-
-/-- The cells are exactly the actual closures of nonempty strict sign cells. -/
-@[simp]
-theorem mem_ofArrangement_cells {g : ι → (V →ᴬ[ℝ] ℝ)}
-    {hg : ∀ j, TauCeti.Toric.IsRationalFunctional h (g j).toAffineMap.linear} {P : Set V} :
-    P ∈ (ofArrangement g hg).cells ↔
-      ∃ σ, (signCell g σ).Nonempty ∧ P = closure (signCell g σ) := by
-  simp [ofArrangement]
-
-/-- A finite affine arrangement subdivides all of the ambient space. -/
-@[simp]
-theorem support_ofArrangement (g : ι → (V →ᴬ[ℝ] ℝ))
-    (hg : ∀ j, TauCeti.Toric.IsRationalFunctional h (g j).toAffineMap.linear) :
-    (ofArrangement g hg).support = Set.univ := by
-  ext x
-  simp only [mem_support, mem_ofArrangement_cells]
-  simpa only [Set.mem_sUnion, mem_realizedSignCellClosures]
-    using Set.ext_iff.mp (sUnion_realizedSignCellClosures g) x
-
-/-- The ambient subdivision obtained from every defining row of a finite family
-of presented rational-normal polyhedra. The family may be empty. -/
-noncomputable def ambientSubdivision (P : ι → RationalAffinePolyhedron h) :
-    FinitePolyhedralComplex h :=
-  ofArrangement (fun j : Σ a, Fin (P a).numConstraints => (P j.1).inequality j.2)
-    (fun j => (P j.1).rational_linear j.2)
-
-/-- Ambient subdivision cells are closures of realized sign cells of the combined
-family of all the input inequalities. -/
-@[simp]
-theorem mem_ambientSubdivision_cells {P : ι → RationalAffinePolyhedron h} {Q : Set V} :
-    Q ∈ (ambientSubdivision P).cells ↔
-      ∃ σ, (signCell (fun j : Σ a, Fin (P a).numConstraints =>
-        (P j.1).inequality j.2) σ).Nonempty ∧
-        Q = closure (signCell (fun j : Σ a, Fin (P a).numConstraints =>
-          (P j.1).inequality j.2) σ) := by
-  exact mem_ofArrangement_cells
-
-/-- The ambient subdivision covers the entire ambient space, even for empty or
-inconsistent input presentations. -/
-@[simp]
-theorem support_ambientSubdivision (P : ι → RationalAffinePolyhedron h) :
-    (ambientSubdivision P).support = Set.univ :=
-  support_ofArrangement _ _
-
-/-- Each point of an input polyhedron lies in a subdivision cell entirely
-contained in that polyhedron. -/
-theorem exists_mem_ambientSubdivision_cells_subset
-    (P : ι → RationalAffinePolyhedron h) (a : ι) {x : V} (hx : x ∈ (P a).carrier) :
-    ∃ Q ∈ (ambientSubdivision P).cells, x ∈ Q ∧ Q ⊆ (P a).carrier := by
-  let g := fun j : Σ a, Fin (P a).numConstraints => (P j.1).inequality j.2
-  let σ := fun j => SignType.sign (g j x)
-  have hsign : x ∈ signCell g σ := mem_signCell_sign g x
-  refine ⟨closure (signCell g σ),
-    mem_ambientSubdivision_cells.mpr ⟨σ, ⟨x, hsign⟩, rfl⟩, subset_closure hsign, ?_⟩
-  apply closure_minimal ?_ (P a).isClosed
-  intro y hy
-  apply RationalAffinePolyhedron.mem_carrier.mpr
-  intro j
-  apply sign_nonpos_iff.mp
-  rw [TauCeti.Convex.mem_signCell.mp hy ⟨a, j⟩]
-  exact sign_nonpos_iff.mpr (RationalAffinePolyhedron.mem_carrier.mp hx j)
-
-/-- Every input carrier is exactly the union of subdivision cells contained in it. -/
-theorem carrier_eq_iUnion_ambientSubdivision_cells
-    (P : ι → RationalAffinePolyhedron h) (a : ι) :
-    (P a).carrier = ⋃ (Q : Set V) (_ : Q ∈ (ambientSubdivision P).cells)
-      (_ : Q ⊆ (P a).carrier), Q := by
-  ext x
-  simp only [Set.mem_iUnion]
-  constructor
-  · intro hx
-    obtain ⟨Q, hQ, hxQ, hsub⟩ := exists_mem_ambientSubdivision_cells_subset P a hx
-    exact ⟨Q, hQ, hsub, hxQ⟩
-  · rintro ⟨Q, _, hsub, hxQ⟩
-    exact hsub hxQ
-
-/-- Restricting the rows of an arrangement coarsens its complex. The row map
-need not be injective: repeated inequalities do not change the conclusion. -/
-theorem ofArrangement_isSubdivision_comp {κ : Type*} [Finite κ]
-    (g : ι → (V →ᴬ[ℝ] ℝ))
-    (hg : ∀ j, TauCeti.Toric.IsRationalFunctional h (g j).toAffineMap.linear) (f : κ → ι) :
-    (ofArrangement g hg).IsSubdivision
-      (ofArrangement (g ∘ f) (fun j => hg (f j))) := by
-  apply isSubdivision_iff.mpr
-  refine ⟨?_, by simp⟩
-  apply isWeakRefinement_iff.mpr
-  intro P hP
-  obtain ⟨σ, ⟨x, hx⟩, rfl⟩ := mem_ofArrangement_cells.mp hP
-  have hsub : signCell g σ ⊆ signCell (g ∘ f) (σ ∘ f) :=
-    fun y hy => TauCeti.Convex.mem_signCell.mpr (fun j => TauCeti.Convex.mem_signCell.mp hy (f j))
-  exact ⟨closure (signCell (g ∘ f) (σ ∘ f)),
-    mem_ofArrangement_cells.mpr ⟨σ ∘ f, ⟨x, hsub hx⟩, rfl⟩, closure_mono hsub⟩
-
-/-- Restricting a finite input family coarsens its ambient subdivision. Repetitions
-in the original or restricted family are allowed. -/
-theorem ambientSubdivision_isSubdivision_comp {κ : Type*} [Finite κ]
-    (P : ι → RationalAffinePolyhedron h) (f : κ → ι) :
-    (ambientSubdivision P).IsSubdivision (ambientSubdivision (P ∘ f)) :=
-  ofArrangement_isSubdivision_comp
-    (fun j : Σ a, Fin (P a).numConstraints => (P j.1).inequality j.2)
-    (fun j => (P j.1).rational_linear j.2)
-    (fun j : Σ a, Fin (P (f a)).numConstraints => ⟨f j.1, j.2⟩)
-
-/-- Each row hyperplane is a union of cells of the arrangement. -/
-theorem zeroLocus_eq_iUnion_ofArrangement_cells (g : ι → (V →ᴬ[ℝ] ℝ))
-    (hg : ∀ j, TauCeti.Toric.IsRationalFunctional h (g j).toAffineMap.linear) (j : ι) :
-    {x | g j x = 0} = ⋃ (P : Set V) (_ : P ∈ (ofArrangement g hg).cells)
-      (_ : P ⊆ {x | g j x = 0}), P := by
-  ext x
-  simp only [Set.mem_ofPred_eq, Set.mem_iUnion]
-  constructor
-  · intro hx
-    let σ := fun a => SignType.sign (g a x)
-    have hσ : x ∈ signCell g σ := mem_signCell_sign g x
-    refine ⟨closure (signCell g σ),
-      mem_ofArrangement_cells.mpr ⟨σ, ⟨x, hσ⟩, rfl⟩, ?_, subset_closure hσ⟩
-    rw [closure_signCell ⟨x, hσ⟩]
-    intro y hy
-    exact (TauCeti.Convex.mem_weakSignCell.mp hy j).1 (by simp [σ, hx])
-  · rintro ⟨P, _, hP, hxP⟩
-    exact hP hxP
 
 /-- A row hyperplane with nonzero linear part is covered by walls: each of its points lies
 on a codimension-one cell contained in that hyperplane. -/
@@ -292,7 +149,7 @@ theorem exists_mem_ofArrangement_walls_subset_zeroLocus (g : ι → (V →ᴬ[�
       rw [vsub_eq_sub, add_sub_cancel_left] at hmem
       exact (Submodule.smul_mem_iff _ hc0).mp hmem
   refine ⟨closure (signCell g τ), (mem_cellsOfCodimension).mpr
-    ⟨mem_ofArrangement_cells.mpr ⟨τ, hτne, rfl⟩, ?_⟩, hxP, ?_⟩
+    ⟨mem_cells_ofArrangement.mpr ⟨τ, hτne, rfl⟩, ?_⟩, hxP, ?_⟩
   · rw [hdir]
     exact Module.Dual.finrank_ker_add_one_of_ne_zero hj
   · intro y hy
@@ -305,7 +162,7 @@ theorem exists_subset_zeroLocus_of_mem_ofArrangement_walls (g : ι → (V →ᴬ
     (hg : ∀ j, TauCeti.Toric.IsRationalFunctional h (g j).toAffineMap.linear) {P : Set V}
     (hP : P ∈ (ofArrangement g hg).walls) : ∃ j, P ⊆ {x | g j x = 0} := by
   have hd := (ofArrangement g hg).finrank_direction_add_one_of_mem_walls hP
-  obtain ⟨σ, hσ, rfl⟩ := mem_ofArrangement_cells.mp ((ofArrangement g hg).mem_cells_of_mem_walls hP)
+  obtain ⟨σ, hσ, rfl⟩ := mem_cells_ofArrangement.mp ((ofArrangement g hg).mem_cells_of_mem_walls hP)
   obtain ⟨j, hj⟩ := exists_zero_sign_of_affineSpan_ne_top hσ
     (AffineSubspace.ne_top_of_finrank_direction_add_one_eq _ hd)
   refine ⟨j, fun x hx => ?_⟩
@@ -318,7 +175,7 @@ theorem isConical_ofArrangement (g : ι → (V →L[ℝ] ℝ))
     (ofArrangement (fun j => (g j).toContinuousAffineMap) hg).IsConical := by
   apply isConical_iff.mpr
   intro P hP
-  obtain ⟨σ, hσ, rfl⟩ := mem_ofArrangement_cells.mp hP
+  obtain ⟨σ, hσ, rfl⟩ := mem_cells_ofArrangement.mp hP
   rw [closure_signCell hσ]
   exact ⟨weakSignCellCone g σ, coe_weakSignCellCone g σ⟩
 
@@ -336,7 +193,7 @@ theorem isConical_ambientSubdivision (P : ι → RationalAffinePolyhedron h)
     simpa [g, hP] using ((P j.1).inequality j.2 : V →ᵃ[ℝ] ℝ).linear_apply_vsub x 0
   have heq : ambientSubdivision P = ofArrangement (fun j => (g j).toContinuousAffineMap) hg := by
     ext Q
-    simp only [mem_ambientSubdivision_cells, mem_ofArrangement_cells, hrow]
+    simp only [mem_cells_ambientSubdivision, mem_cells_ofArrangement, hrow]
   rw [heq]
   exact isConical_ofArrangement g hg
 
@@ -347,7 +204,7 @@ theorem subset_carrier_of_mem_intrinsicInterior_ambientSubdivision
     (hQ : Q ∈ (ambientSubdivision P).cells) (a : ι) {x : V}
     (hxQ : x ∈ intrinsicInterior ℝ Q) (hxP : x ∈ (P a).carrier) :
     Q ⊆ (P a).carrier := by
-  obtain ⟨σ, hσ, rfl⟩ := mem_ambientSubdivision_cells.mp hQ
+  obtain ⟨σ, hσ, rfl⟩ := mem_cells_ambientSubdivision.mp hQ
   rw [intrinsicInterior_closure_signCell] at hxQ
   apply closure_minimal ?_ (P a).isClosed
   intro y hy
@@ -375,7 +232,7 @@ private theorem subset_carrier_of_affineSpan_eq_ambientSubdivision
     exact (AffineMap.eqOn_affineSpan he hyspan).le
   · have hlt := lt_of_le_of_ne
       (RationalAffinePolyhedron.mem_carrier.mp (intrinsicInterior_subset hxP) m) hm
-    obtain ⟨τ, hτ, heq⟩ := mem_ambientSubdivision_cells.mp hQ
+    obtain ⟨τ, hτ, heq⟩ := mem_cells_ambientSubdivision.mp hQ
     have hxw := TauCeti.Convex.mem_weakSignCell.mp (by rwa [heq, closure_signCell hτ] at hxQ)
     have hyw := TauCeti.Convex.mem_weakSignCell.mp (by rwa [heq, closure_signCell hτ] at hy)
     cases hs : τ ⟨a, m⟩ with
@@ -414,8 +271,12 @@ private theorem exists_mem_ambientSubdivision_walls_subset_of_mem_intrinsicInter
   have hspan : affineSpan ℝ Q = affineSpan ℝ (P a).carrier :=
     (AffineSubspace.eq_iff_direction_eq_of_mem (subset_affineSpan ℝ Q hxQ)
       (subset_affineSpan ℝ _ hxP)).mpr (hdirQ.trans hdirP.symm)
-  exact ⟨Q, hQ, hxQ, subset_carrier_of_affineSpan_eq_ambientSubdivision P a
-    ((ambientSubdivision P).mem_cells_of_mem_walls hQ) hxQ hx hspan⟩
+  have hQdim := (mem_cellsOfCodimension.mp hQ).2
+  have hQcell : Q ∈ (ambientSubdivision P).cells := by
+    exact mem_cells_ambientSubdivision.mpr (mem_cells_ofArrangement.mp
+      ((ofArrangement g _).mem_cells_of_mem_walls hQ))
+  exact ⟨Q, mem_cellsOfCodimension.mpr ⟨hQcell, hQdim⟩, hxQ,
+    subset_carrier_of_affineSpan_eq_ambientSubdivision P a hQcell hxQ hx hspan⟩
 
 /-- A codimension-one input is covered by walls contained in that input,
 including its boundary points. Redundant and constant inequalities are allowed. -/

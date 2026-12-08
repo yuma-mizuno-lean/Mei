@@ -230,7 +230,7 @@ private theorem tangentFieldQuotient_mk (k : ℕ) (v : R[T]) :
     tangentFieldQuotient d ρ m k (Ideal.Quotient.mk _ v) =
       Submodule.Quotient.mk (tropicalTangentField d ρ m v) := by
   rw [tangentFieldQuotient, LinearMap.comp_apply, ← Ideal.Quotient.mk_eq_mk,
-    LinearEquiv.coe_coe, Submodule.Quotient.restrictScalarsEquiv_symm_mk,
+    LinearEquiv.coe_toLinearMap, Submodule.Quotient.restrictScalarsEquiv_symm_mk,
     Submodule.liftQ_apply, LinearMap.comp_apply, Submodule.mkQ_apply]
 
 /-- The completed tangent field `u ∂_m` of a completed tangent coefficient `u`, as an
@@ -429,7 +429,8 @@ theorem completedBCHAction_completedBCHExp_completedTropicalTangentField (u : (G
     rw [← h0, ← (G).factor_projection (Nat.zero_le k), ← hv]
     rfl
   rw [AlgFiltration.projection_completedBCHAction, PositiveDegrees.projection_completedBCHExp,
-    BCHGroup.log_exp, completionProjection_completedTropicalTangentField d ρ m k u v hv.symm]
+    TauCeti.BCHGroup.log_exp,
+    completionProjection_completedTropicalTangentField d ρ m k u v hv.symm]
   rw [AlgFiltration.projection_toCompletion, map_mul, AlgFiltration.projection_completedExp,
     AlgFiltration.projection_toCompletion]
   rw [LieIdeal.mkQ_apply, AlgFiltration.truncatedExpLieAction_mk,

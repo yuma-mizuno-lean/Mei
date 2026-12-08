@@ -31,7 +31,7 @@ open TauCeti (WallComplement AdmissiblePLPath)
 
 noncomputable section
 
-open Mei TauCeti.WallComplement BCHGroup
+open TauCeti.WallComplement TauCeti.BCHGroup
 
 namespace LieSubalgebra
 
@@ -44,19 +44,19 @@ variable {V ι R L : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [Finite �
 any submodule containing the brackets of the Lie subalgebra of crossed labels. -/
 theorem log_wallPathProduct_sub_crossingSum_mem (K : LieSubalgebra R L) (J : Submodule R L)
     (hJ : ∀ a ∈ K, ∀ b ∈ K, ⁅a, b⁆ ∈ J)
-    (ν : ι → V →ₗ[ℝ] ℝ) (label : ι → BCHGroup L)
+    (ν : ι → V →ₗ[ℝ] ℝ) (label : ι → TauCeti.BCHGroup L)
     (comm : ∀ a b, affineSpan ℝ (W a) = affineSpan ℝ (W b) →
       Commute (label a) (label b)) (p : AdmissiblePLPath x y)
-    (hp : ∀ S ∈ p.signedCrossingEvents ν, ∀ a ∈ S, label a.1 ∈ K.bchSubgroup) :
+    (hp : ∀ S ∈ p.signedCrossingEvents ν, ∀ a ∈ S, label a.1 ∈ K.bchSubgroupOver) :
     log (p.wallPathProduct ν label comm) -
       p.wallCrossingSum ν (fun j => log (label j)) ∈ J := by
   let l := ((p.signedCrossingEvents ν).reverse.flatMap Finset.toList).map
     (fun a => label a.1 ^ a.2)
-  have hl : ∀ g ∈ l, g ∈ K.bchSubgroup := by
+  have hl : ∀ g ∈ l, g ∈ K.bchSubgroupOver := by
     intro g hg
     obtain ⟨a, ha, rfl⟩ := List.mem_map.mp hg
     obtain ⟨S, hS, ha⟩ := List.mem_flatMap.mp ha
-    exact K.bchSubgroup.zpow_mem
+    exact K.bchSubgroupOver.zpow_mem
       (hp S (List.mem_reverse.mp hS) a (Finset.mem_toList.mp ha)) _
   rw [Quiver.Path.wallPathProduct_eq_prod_flatMap, Quiver.Path.wallCrossingSum_eq_sum_flatMap]
   simpa only [l, List.map_map, Function.comp_def, log_zpow] using

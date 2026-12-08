@@ -154,7 +154,7 @@ variable {R M : Type*} [Field R] [AddCommGroup M] [Module R M] {n : ℕ}
 are opposite, weighted by the barycentric coordinates at the omitted vertices.
 The endpoints need only belong to the affine spans of the indicated faces. -/
 theorem mul_map_faceEdgeFrame_eq_neg (f : M [⋀^Fin n]→ₗ[R] R)
-    {W : Submodule R M} (hf : f ∈ W.conormalForms (Fin n))
+    {W : Submodule R M} (hf : f ∈ W.conormalForms (Fin n) R)
     (v : Fin (n + 2) → M) {b c : Fin (n + 2) → R}
     (hb : ∑ j, b j = 1) (hc : ∑ j, c j = 1) (l m : Fin (n + 2))
     (hp : ∑ j, b j • v j ∈ affineSpan R (range (v ∘ m.succAbove)))

@@ -6,7 +6,7 @@ Authors: Codex
 module
 
 public import Mei.Geometry.ScatteringDiagram.Finite
-public import Mei.Geometry.Convex.PolyhedralComplex.WallDeletion
+public import Mei.Geometry.Convex.PolyhedralComplex.CrossingWord
 
 /-!
 # Restricting finite wall diagrams
@@ -19,7 +19,7 @@ their vertices and affine segments. In particular, consistency of the restricted
 diagram implies consistency of the original diagram.
 
 Restriction respects successive wall inclusions and relabelling. The comparison
-uses `Quiver.Path.crossingWord_restrict` and Mathlib's universal property
+uses `Quiver.Path.crossingWord_restrictPrefunctor` and Mathlib's universal property
 `FreeGroup.lift_unique`; no perturbation of the path is required.
 -/
 
@@ -104,7 +104,7 @@ theorem pathProduct_restrict
   rw [pathProduct_def, pathProduct_def]
   have hnormal : (D.restrict hW).normal =
       fun P => D.normal ⟨P.val, hW P.property⟩ := funext (D.restrict_normal hW)
-  rw [hnormal, Quiver.Path.crossingWord_restrict]
+  rw [hnormal, Quiver.Path.crossingWord_restrictPrefunctor]
   exact D.lift_label_wallDeletion hW hlabel _
 
 /-- A consistent restriction retaining all nonidentity labels makes the original

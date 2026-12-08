@@ -237,7 +237,7 @@ private def orderRingEquiv :
 `K[t]/(t^(k+1))`, in either chamber and over every commutative coefficient ring. -/
 def truncatedExponentChamberEquiv :
     ExponentOrderQuotient K k i ≃ₐ[K] TruncatedExponentChamber K k i :=
-  AlgEquiv.ofRingEquiv (f := orderRingEquiv K k i) (by
+  AlgEquiv.ofCommutes (orderRingEquiv K k i) (by
     intro r
     have h := forward_scalarBack K k i (AdjoinRoot.of _ r)
     simp only [scalarBack, AdjoinRoot.lift_of] at h
@@ -302,7 +302,7 @@ theorem truncatedExponentChamberEquiv_symm_scalar_mk (p : Polynomial K) :
         (π (single smoothingDegree 1)) := by
   apply (truncatedExponentChamberEquiv K k i).symm_apply_eq.mpr
   simpa only [scalarBack, AdjoinRoot.lift_mk, truncatedExponentChamberEquiv,
-    AlgEquiv.ofRingEquiv_apply, orderRingEquiv, RingEquiv.ofRingHom_apply] using
+    AlgEquiv.ofCommutes_apply, orderRingEquiv, RingEquiv.ofRingHom_apply] using
     (forward_scalarBack K k i (AdjoinRoot.mk _ p)).symm
 
 /-- The inverse identifies the truncated scalar parameter with the smoothing
