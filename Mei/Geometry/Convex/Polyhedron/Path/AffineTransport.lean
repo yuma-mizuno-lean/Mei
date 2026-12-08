@@ -184,19 +184,3 @@ theorem wallPathProduct_wallComplementMap {G K : Type*} [Group G] [Group K]
       e.segmentPathProduct_wallComplementMap r hW ν ν' hν label label' comm comm' f hlabel a]
 
 end Quiver.Path
-
-namespace Quiver.Path
-
-variable {V ι G : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [Finite ι] [Group G]
-  {W : ι → Set V} {x y : WallComplement W}
-
-/-- Positive rescaling of the coorientations does not change a wall product. -/
-@[simp]
-theorem wallPathProduct_smul_normal (p : AdmissiblePLPath x y) (ν : ι → V →ₗ[ℝ] ℝ)
-    (r : ι → ℝ) (hr : ∀ j, 0 < r j) (label : ι → G)
-    (comm : ∀ i j, affineSpan ℝ (W i) = affineSpan ℝ (W j) → Commute (label i) (label j)) :
-    p.wallPathProduct (fun j => r j • ν j) label comm = p.wallPathProduct ν label comm := by
-  rw [wallPathProduct_eq_prod_signedCrossingEvents,
-    wallPathProduct_eq_prod_signedCrossingEvents, signedCrossingEvents_smul ν r hr]
-
-end Quiver.Path

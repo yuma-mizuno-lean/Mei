@@ -100,20 +100,10 @@ theorem latticeHom_latticeLift (σ : Multiplicative (AddAut N)) :
 theorem latticeHom_surjective : Function.Surjective (latticeHom h) :=
   fun σ => ⟨latticeLift h σ, latticeHom_latticeLift h σ⟩
 
-/-- The underlying affine equivalence is translation by the given real vector. -/
-@[simp] theorem constVAddHom_toAffineEquiv (v : Multiplicative V) :
-    (constVAddHom h v).toAffineEquiv = AffineEquiv.constVAdd ℝ V v.toAdd := by
-  rw [constVAddHom_apply, constVAdd_toAffineEquiv]
-
-/-- A real translation has the identity integral linear part. -/
-@[simp] theorem constVAddHom_latticeEquiv (v : Multiplicative V) :
-    (constVAddHom h v).latticeEquiv = AddEquiv.refl N := by
-  rw [constVAddHom_apply, constVAdd_latticeEquiv]
-
 /-- Translations act trivially on the integral tangent lattice. -/
 theorem latticeHom_constVAddHom (v : Multiplicative V) :
     latticeHom h (constVAddHom h v) = 1 := by
-  rw [latticeHom_apply, constVAddHom_latticeEquiv]
+  rw [latticeHom_apply, constVAddHom_apply, constVAdd_latticeEquiv]
   rfl
 
 /-- Every integral affine symmetry is its canonical zero-translation lattice lift

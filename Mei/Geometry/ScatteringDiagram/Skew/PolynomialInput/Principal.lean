@@ -366,7 +366,6 @@ theorem principalLift_letter (α : I.Letter) :
 
 /-- The letter of `p_{i,s}` lifts to principal degree `s`, the coordinate sum in the basis
 `(ε_i)` of `N'_uf`. -/
-@[simp]
 theorem degree_principalLift_letter (α : I.Letter) :
     (I.principalDatum.principalPositiveDegrees
         I.principalBasis.unfrozenBasis.positiveDegrees).degree
@@ -378,7 +377,6 @@ theorem degree_principalLift_letter (α : I.Letter) :
 
 /-- The lift of every letter is an allowed principal degree.
 See `principalLift_letter_ne_zero` for nonzeroness. -/
-@[simp]
 theorem principalLift_letter_mem (α : I.Letter) :
     I.principalLift (PositiveDegrees.letter I.letterExponent α) ∈
       (I.principalDatum.principalPositiveDegrees
