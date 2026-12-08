@@ -17,10 +17,10 @@ permissions:
 
 jobs:
   publish:
-    uses: yuma-mizuno-lean/TauCetiTools/.github/workflows/retry-ci-status.yml@b7fd61a4d069d6e5c83e82fec1dfad625e5edd23
+    uses: yuma-mizuno-lean/TauCetiTools/.github/workflows/retry-ci-status.yml@55c5688c7da05d823ce92fd1e0782ba50c0da0a3
     with:
       tools_repository: yuma-mizuno-lean/TauCetiTools
-      tools_ref: b7fd61a4d069d6e5c83e82fec1dfad625e5edd23
+      tools_ref: 55c5688c7da05d823ce92fd1e0782ba50c0da0a3
       project_ref: ${{ github.workflow_sha }}
     secrets:
       CI_READ_APP_ID: ${{ secrets.CI_READ_APP_ID }}
