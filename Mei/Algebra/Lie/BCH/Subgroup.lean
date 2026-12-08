@@ -7,6 +7,7 @@ module
 
 public import Mei.Algebra.Lie.BCH.Group
 public import Mei.Algebra.Lie.Nilpotent
+public import Mei.Algebra.Lie.RestrictScalars
 public import Mathlib.GroupTheory.QuotientGroup.Basic
 
 /-!
@@ -31,7 +32,7 @@ public section
 
 noncomputable section
 
-open Mei TauCeti.BCHGroup
+open TauCeti.BCHGroup
 
 variable {R L L' : Type*} [CommRing R] [Algebra ℚ R]
   [LieRing L] [LieAlgebra R L] [LieAlgebra ℚ L] [IsScalarTower ℚ R L]
@@ -41,14 +42,11 @@ variable {R L L' : Type*} [CommRing R] [Algebra ℚ R]
 
 namespace LieSubalgebra
 
-/-- The same Lie subalgebra viewed over the rational scalars. -/
-private def overRat (K : LieSubalgebra R L) : LieSubalgebra ℚ L :=
-  ⟨K.toSubmodule.restrictScalars ℚ, K.lie_mem⟩
-
 /-- Lie subalgebras are closed under the BCH operation. -/
 theorem bch_mem (K : LieSubalgebra R L) {x y : L} (hx : x ∈ K) (hy : y ∈ K) :
-    TauCeti.bch x y ∈ K :=
-  TauCeti.bch_mem (K := K.overRat) hx hy
+    TauCeti.bch x y ∈ K := by
+  rw [← K.mem_restrictScalars ℚ]
+  exact TauCeti.bch_mem ((K.mem_restrictScalars ℚ).mpr hx) ((K.mem_restrictScalars ℚ).mpr hy)
 
 /-- Modulo any submodule containing all brackets of a Lie subalgebra, BCH on that subalgebra
 is addition. -/
@@ -81,13 +79,13 @@ theorem bch_sub_add_mem (K : LieSubalgebra R L) (J : Submodule R L)
 
 /-- The subgroup consisting of exponentials of elements of a Lie subalgebra. -/
 def bchSubgroupOver (K : LieSubalgebra R L) : Subgroup (TauCeti.BCHGroup L) :=
-  K.overRat.bchSubgroup
+  (K.restrictScalars ℚ).bchSubgroup
 
 /-- Membership in the exponential subgroup is tested by logarithm. -/
 @[simp]
 theorem mem_bchSubgroupOver (K : LieSubalgebra R L) (g : TauCeti.BCHGroup L) :
-    g ∈ K.bchSubgroupOver ↔ log g ∈ K :=
-  LieSubalgebra.mem_bchSubgroup (K := K.overRat)
+    g ∈ K.bchSubgroupOver ↔ log g ∈ K := by
+  rw [bchSubgroupOver, mem_bchSubgroup, mem_restrictScalars]
 
 /-- Modulo any submodule containing all brackets of a Lie subalgebra, the logarithm of a
 product in its exponential subgroup is the sum of the logarithms of the factors. -/
@@ -203,6 +201,7 @@ theorem bchQuotientEquivOver_mk (I : LieIdeal R L) (g : TauCeti.BCHGroup L) :
     I.bchQuotientEquivOver (QuotientGroup.mk g) = I.mkQ.bchGroupMap g := by
   rw [← exp_log g, bchQuotientEquivOver, MulEquiv.trans_apply, MulEquiv.trans_apply,
     QuotientGroup.quotientMulEquivOfEq_mk]
+  -- The quotient class of an exponential is the coercion used by the rational comparison.
   change mapEquiv _ (LieIdeal.bchQuotientEquiv (I.restrictScalars ℚ)
     (exp (log g) : TauCeti.BCHGroup L)) = _
   rw [LieIdeal.bchQuotientEquiv_mk, mapEquiv_apply, map_exp, I.mkQ.bchGroupMap_exp,

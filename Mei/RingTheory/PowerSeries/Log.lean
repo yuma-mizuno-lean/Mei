@@ -11,13 +11,9 @@ public import TauCeti.RingTheory.PowerSeries.Log.Basic
 /-!
 # Linear coefficient of a formal logarithm
 
-The formal logarithm of a constant-one series commutes with coefficient maps
-between rational algebras. This allows logarithmic wall labels to specialize
-with their wall functions. We use Mathlib's `PowerSeries.map_subst` and `map_log`.
-Rescaling the variable also commutes with the formal logarithm of a constant-one series, by
-Mathlib's `PowerSeries.rescale_eq_subst` and `PowerSeries.subst_comp_subst_apply`.
-The linear coefficient of a constant-one series agrees with that of its logarithm,
-by the logarithmic derivative identity `PowerSeries.logDeriv_mul`.
+A constant-one power series and its formal logarithm have the same linear coefficient.
+The logarithmic derivative identity gives this equality, which allows the first-order
+coefficient to be read directly from the original series.
 -/
 
 public section

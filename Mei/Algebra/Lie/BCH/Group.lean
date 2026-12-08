@@ -5,7 +5,6 @@ Authors: Codex
 -/
 module
 
-public import Mei.Algebra.Lie.BCH.Associativity
 public import TauCeti.Algebra.Lie.BCHGroup
 public import Mathlib.Data.Finset.NoncommProd
 
@@ -68,7 +67,7 @@ variable {R L L' L'' : Type*} [CommRing R] [Algebra ℚ R]
   [LieRing.IsNilpotent L'']
 
 /-- A Lie homomorphism induces a homomorphism of algebraic BCH groups. -/
-@[expose] def bchGroupMap (f : L →ₗ⁅R⁆ L') : TauCeti.BCHGroup L →* TauCeti.BCHGroup L' :=
+def bchGroupMap (f : L →ₗ⁅R⁆ L') : TauCeti.BCHGroup L →* TauCeti.BCHGroup L' :=
   map (f.restrictScalars ℚ)
 
 /-- The induced group homomorphism agrees with the Lie homomorphism in exponential
@@ -140,7 +139,7 @@ variable {R L L' : Type*} [CommRing R] [Algebra ℚ R]
   [LieRing.IsNilpotent L']
 
 /-- A Lie equivalence induces an equivalence of BCH groups. -/
-@[expose] def bchGroupEquiv (e : L ≃ₗ⁅R⁆ L') : TauCeti.BCHGroup L ≃* TauCeti.BCHGroup L' :=
+def bchGroupEquiv (e : L ≃ₗ⁅R⁆ L') : TauCeti.BCHGroup L ≃* TauCeti.BCHGroup L' :=
   mapEquiv { e.toLinearEquiv.restrictScalars ℚ with map_lie' := fun {x y} => e.map_lie x y }
 
 /-- The induced equivalence has the group homomorphism induced by the Lie map. -/
@@ -148,8 +147,11 @@ variable {R L L' : Type*} [CommRing R] [Algebra ℚ R]
 theorem coe_bchGroupEquiv (e : L ≃ₗ⁅R⁆ L') :
     (e.bchGroupEquiv : TauCeti.BCHGroup L →* TauCeti.BCHGroup L') = e.toLieHom.bchGroupMap := by
   ext g
-  change mapEquiv _ g = map _ g
-  rw [mapEquiv_apply, ← log.injective.eq_iff, log_map, log_map, LieHom.restrictScalars_apply]
+  -- Coercing the equivalence to a monoid hom preserves its function definitionally.
+  change e.bchGroupEquiv g = e.toLieHom.bchGroupMap g
+  rw [bchGroupEquiv, LieHom.bchGroupMap, mapEquiv_apply,
+    ← log.injective.eq_iff, log_map, log_map, LieHom.restrictScalars_apply]
+  -- Both restricted maps have the underlying linear equivalence of e.
   change e.toLinearEquiv.restrictScalars ℚ (log g) = e (log g)
   exact LinearEquiv.restrictScalars_apply _ _ _
 

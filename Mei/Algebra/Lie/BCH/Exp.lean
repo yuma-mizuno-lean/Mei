@@ -5,6 +5,7 @@ Authors: Codex
 -/
 module
 
+public import Mei.Algebra.Lie.BCH.Associativity
 public import Mei.Algebra.Lie.BCH.Group
 public import TauCeti.RingTheory.Nilpotent.Log
 

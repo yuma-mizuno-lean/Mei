@@ -35,7 +35,7 @@ noncomputable section
 
 namespace LieHom
 
-open Mei TauCeti.BCHGroup
+open TauCeti.BCHGroup
 
 variable {R L L' : Type*} [CommRing R] [Algebra ℚ R]
   [LieRing L] [LieAlgebra R L] [LieAlgebra ℚ L] [IsScalarTower ℚ R L]

@@ -31,7 +31,7 @@ open TauCeti (WallComplement AdmissiblePLPath)
 
 noncomputable section
 
-open Mei TauCeti.WallComplement TauCeti.BCHGroup
+open TauCeti.WallComplement TauCeti.BCHGroup
 
 namespace LieSubalgebra
 

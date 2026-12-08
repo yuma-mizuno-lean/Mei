@@ -10,18 +10,15 @@ public import Mei.Algebra.Lie.UniversalEnveloping.PrimitiveBCH
 public import TauCeti.Algebra.Lie.Free.BCH
 
 /-!
-# Universal finite BCH elements
+# Primitive representatives of finite BCH logarithms
 
-For every nilpotency class, the logarithm of the product of two generator exponentials
-belongs to the canonical image of the free nilpotent Lie algebra. The primitive identity
-is interpreted in the total tensor quotient, and the image criterion reconstructs an
-actual Lie element. Injectivity of the quotient enveloping map gives uniqueness.
+In the augmentation quotient, the logarithm of the product of two exponentials belongs to
+the image of the truncated free Lie algebra. The primitive identity in the tensor quotient
+gives existence and the canonical Lie inclusion gives uniqueness when the free Lie algebra
+is free as a module. These statements allow an arbitrary generating type over a commutative
+rational algebra.
 
-The construction uses the equality of word-degree ideals and augmentation powers,
-transporting exponential and logarithm through the resulting quotient equivalence.
-It defines the universal finite BCH element; group operations and their laws are separate.
-The explicit formula through degree three uses
-`Ideal.log_exp_mul_exp_of_pow_four_eq_bot` in the finite augmentation quotient.
+The universal elements and low-degree formulas are provided by `TauCeti.Algebra.Lie.Free.BCH`.
 -/
 
 public section
