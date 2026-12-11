@@ -414,7 +414,7 @@ theorem completedTropicalTangentInclusion_completedAeval (u : (G).completionIdea
 coefficient `u` of positive order multiplies a monomial `r z^p` by `exp(m(ρ p) u)`. -/
 theorem completedBCHAction_completedBCHExp_completedTropicalTangentField (u : (G).completion)
     (hu : u ∈ (G).completionIdeal 1) (p : Q) (r : R) :
-    (F).completedBCHAction d ℒ (d.completedBCHExp ℒ (completedTropicalTangentField d ρ m u))
+    (F).completedBCHActionR d ℒ (d.completedBCHExp ℒ (completedTropicalTangentField d ρ m u))
         ((F).toCompletion (single p r)) =
       (F).completedExp ⟨m (ρ p) • completedTropicalTangentInclusion d ρ m Q u,
           Submodule.smul_of_tower_mem _ _
@@ -428,7 +428,7 @@ theorem completedBCHAction_completedBCHExp_completedTropicalTangentField (u : (G
   have hv1 : Ideal.Quotient.mk ((G).ideal (0 + 1)) v = 0 := by
     rw [← h0, ← (G).factor_projection (Nat.zero_le k), ← hv]
     rfl
-  rw [AlgFiltration.projection_completedBCHAction, PositiveDegrees.projection_completedBCHExp,
+  rw [AlgFiltration.projection_completedBCHActionR, PositiveDegrees.projection_completedBCHExp,
     TauCeti.BCHGroup.log_exp,
     completionProjection_completedTropicalTangentField d ρ m k u v hv.symm]
   rw [AlgFiltration.projection_toCompletion, map_mul, AlgFiltration.projection_completedExp,
@@ -473,7 +473,7 @@ function `f` congruent to one, the label `exp(log(f) ∂_n)` multiplies a monomi
 `f^{n(ρ p)}`, the power being taken in units. -/
 theorem completedBCHAction_completedBCHExp_completedTropicalTangentField_completedLog
     {f : (G).completion} (hf : f - 1 ∈ (G).completionIdeal 1) (p : Q) (r : R) :
-    (F).completedBCHAction d ℒ (d.completedBCHExp ℒ
+    (F).completedBCHActionR d ℒ (d.completedBCHExp ℒ
         (completedTropicalTangentField d ρ χ ((G).completedLog ⟨f, hf⟩)))
         ((F).toCompletion (single p r)) =
       ((isUnit_completedTropicalTangentInclusion d ρ χ Q hf).unit ^ n (ρ p) : (F).completionˣ) *

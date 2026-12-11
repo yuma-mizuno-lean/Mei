@@ -86,9 +86,9 @@ theorem completedBCHAction_initialSubalgebraLabel (Q : AddSubmonoid
     (Module.Dual ℤ N × (I.Letter → ℤ))) [Fact ((d).monoid ≤ Q)]
     (i : B.unfrozenIndex) (z : ℤ)
     (a : (TropicalVertexCoefficientAction.filtration (R := R) d Q).completion) :
-    (TropicalVertexCoefficientAction.filtration (R := R) d Q).completedBCHAction
+    (TropicalVertexCoefficientAction.filtration (R := R) d Q).completedBCHActionR
         d ℳ (I.initialSubalgebraLabel i ^ z) a =
-      (TropicalVertexCoefficientAction.filtration (R := R) d Q).completedBCHAction
+      (TropicalVertexCoefficientAction.filtration (R := R) d Q).completedBCHActionR
         d ℒ (I.initialLabel i ^ z) a := by
   have he := completedBCHAction_tropicalSubalgebraInclusion d ρ U Q
     (I.initialSubalgebraLabel (R := R) i ^ z) a
@@ -97,7 +97,7 @@ theorem completedBCHAction_initialSubalgebraLabel (Q : AddSubmonoid
     (map_zpow _ _ _).trans
       (congrArg (fun g => g ^ z) (I.completedMap_initialSubalgebraLabel (R := R) i))
   exact he.trans (congrArg (fun g =>
-    (TropicalVertexCoefficientAction.filtration (R := R) d Q).completedBCHAction
+    (TropicalVertexCoefficientAction.filtration (R := R) d Q).completedBCHActionR
       d ℒ g a) hg)
 
 end Label
@@ -148,15 +148,15 @@ principal polynomial substitution, on arbitrary completed coefficient inputs. -/
 theorem principalCoefficientCompletionMap_completedBCHAction_initialLabel
     (i : B.unfrozenIndex) (z : ℤ) (a : (F).completion) :
     I.principalCoefficientCompletionMap
-        ((F).completedBCHAction d ℒ (I.initialLabel i ^ z) a) =
-      (G).completedBCHAction (R := R) e ℳ'
+        ((F).completedBCHActionR d ℒ (I.initialLabel i ^ z) a) =
+      (G).completedBCHActionR (R := R) e ℳ'
         ((I.principalCoefficientGradedLieHom R).completedMap
           (I.initialSubalgebraLabel i) ^ z)
         (I.principalCoefficientCompletionMap a) := by
   have he := I.principalCoefficientCompletionMap_completedBCHAction R
     (I.initialSubalgebraLabel (R := R) i ^ z) a
   have hs := I.completedBCHAction_initialSubalgebraLabel I.coefficientMonoid i z a
-  have ht := congrArg (fun g => (G).completedBCHAction (R := R) e ℳ' g
+  have ht := congrArg (fun g => (G).completedBCHActionR (R := R) e ℳ' g
     (I.principalCoefficientCompletionMap a))
     ((I.principalCoefficientGradedLieHom R).completedMap.map_zpow
       (I.initialSubalgebraLabel i) z)

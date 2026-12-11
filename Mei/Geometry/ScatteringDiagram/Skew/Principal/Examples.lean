@@ -160,7 +160,7 @@ def frozenCoefficient (i : frozenBasis.unfrozenIndex) (s : Fin 2) :
 
 local notation "F" A => TropicalVertexCoefficientAction.filtration (R := A)
   (frozenDatum.principalPositiveDegrees 𝒅) Qpr
-local notation "σ" A => MonoidHom.comp (AlgFiltration.completedBCHAction (F A)
+local notation "σ" A => MonoidHom.comp (AlgFiltration.completedBCHActionR (F A)
   (frozenDatum.principalPositiveDegrees 𝒅)
   (tropicalVertexGrading (R := A) (frozenDatum.principalPositiveDegrees 𝒅) (AddMonoidHom.id Lpr)))
   (GradedLieHom.completedMap (frozenDatum.principalGraphGradedLieHom (R := A) 𝒅))
@@ -255,7 +255,7 @@ instance : Module.Free ℤ Lpr := by
   have := Module.Free.of_basis unimodularRankTwoAdaptedBasis.unfrozenBasis
   infer_instance
 
-local notation "σ" A => MonoidHom.comp (AlgFiltration.completedBCHAction
+local notation "σ" A => MonoidHom.comp (AlgFiltration.completedBCHActionR
   (TropicalVertexCoefficientAction.filtration (R := A)
     (unimodularRankTwo.principalPositiveDegrees 𝒅) Qpr)
   (unimodularRankTwo.principalPositiveDegrees 𝒅)
@@ -433,7 +433,7 @@ instance : Module.Free ℤ Lpr := by
 
 local notation "F" => TropicalVertexCoefficientAction.filtration (R := 𝒜)
   (isolatedDatum.principalPositiveDegrees 𝒅) Qpr
-local notation "σ" => MonoidHom.comp (AlgFiltration.completedBCHAction F
+local notation "σ" => MonoidHom.comp (AlgFiltration.completedBCHActionR F
   (isolatedDatum.principalPositiveDegrees 𝒅)
   (tropicalVertexGrading (R := 𝒜) (isolatedDatum.principalPositiveDegrees 𝒅)
     (AddMonoidHom.id Lpr)))

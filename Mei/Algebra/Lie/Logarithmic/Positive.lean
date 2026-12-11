@@ -178,8 +178,8 @@ label on the specialized coefficient. -/
 theorem coefficientMonoidPositiveSpecialization_completedBCHAction
     (g : d.completedBCHGroup ℒ) (a : (F).completion) :
     (coefficientMonoidPositiveSpecialization d Q φ χ f hf P P' hP).completionMap
-        ((F).completedBCHAction (R := ℚ) d ℒ g a) =
-      (G).completedBCHAction (R := ℚ) d ℳ
+        ((F).completedBCHActionR (R := ℚ) d ℒ g a) =
+      (G).completedBCHActionR (R := ℚ) d ℳ
         ((coefficientMonoidGradedLieHom ρ φ Q χ d Fact.out).completedMap g)
         ((coefficientMonoidPositiveSpecialization d Q φ χ f hf P P' hP).completionMap a) := by
   simp only [coe_completionMap_coefficientMonoidPositiveSpecialization]
@@ -189,8 +189,8 @@ theorem coefficientMonoidPositiveSpecialization_completedBCHAction
 label carries the specialized coefficient to an element positive for `P'`. -/
 theorem isPositive_completedBCHAction_coefficientMonoidGradedLieHom
     {g : d.completedBCHGroup ℒ} {a : (F).completion}
-    (h : (F).IsPositive P ((F).completedBCHAction (R := ℚ) d ℒ g a)) :
-    (G).IsPositive P' ((G).completedBCHAction (R := ℚ) d ℳ
+    (h : (F).IsPositive P ((F).completedBCHActionR (R := ℚ) d ℒ g a)) :
+    (G).IsPositive P' ((G).completedBCHActionR (R := ℚ) d ℳ
       ((coefficientMonoidGradedLieHom ρ φ Q χ d Fact.out).completedMap g)
       ((coefficientMonoidPositiveSpecialization d Q φ χ f hf P P' hP).completionMap a)) := by
   rw [← coefficientMonoidPositiveSpecialization_completedBCHAction]
@@ -342,8 +342,8 @@ theorem coefficientPositiveSpecialization_completedBCHAction (hP : ∀ a ∈ P, 
       p.characterMap m (ρ' (p.degreeMap q)) = m.val (ρ q))
     (g : d.completedBCHGroup ℒ) (a : (F).completion) :
     (p.coefficientPositiveSpecialization φ χ hT f hf P P' hP).completionMap
-        ((F).completedBCHAction (R := ℚ) d ℒ g a) =
-      (G).completedBCHAction (R := ℚ) e ℳ
+        ((F).completedBCHActionR (R := ℚ) d ℒ g a) =
+      (G).completedBCHActionR (R := ℚ) e ℳ
         ((p.coefficientGradedLieHom φ χ Fact.out hφ).completedMap g)
         ((p.coefficientPositiveSpecialization φ χ hT f hf P P' hP).completionMap a) := by
   simp only [coe_completionMap_coefficientPositiveSpecialization]
@@ -356,8 +356,8 @@ theorem isPositive_completedBCHAction_coefficientGradedLieHom (hP : ∀ a ∈ P,
     (heval : ∀ (m : V) {q : Γ}, q ∈ Q →
       p.characterMap m (ρ' (p.degreeMap q)) = m.val (ρ q))
     {g : d.completedBCHGroup ℒ} {a : (F).completion}
-    (h : (F).IsPositive P ((F).completedBCHAction (R := ℚ) d ℒ g a)) :
-    (G).IsPositive P' ((G).completedBCHAction (R := ℚ) e ℳ
+    (h : (F).IsPositive P ((F).completedBCHActionR (R := ℚ) d ℒ g a)) :
+    (G).IsPositive P' ((G).completedBCHActionR (R := ℚ) e ℳ
       ((p.coefficientGradedLieHom φ χ Fact.out hφ).completedMap g)
       ((p.coefficientPositiveSpecialization φ χ hT f hf P P' hP).completionMap a)) := by
   rw [← p.coefficientPositiveSpecialization_completedBCHAction φ χ hφ hT f hf hP heval]

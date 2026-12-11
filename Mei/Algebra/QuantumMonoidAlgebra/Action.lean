@@ -267,7 +267,7 @@ theorem truncatedExpLieAction_apply (k : ℕ) (x : d.truncatedLie ℒ k)
 exponential of its coefficient logarithm. The inverse factor uses the inverse label. -/
 @[simp]
 theorem completedBCHAction_apply (g : d.completedBCHGroup ℒ) (a : (𝓕).completion) :
-    (𝓕).completedBCHAction d ℒ g a =
+    (𝓕).completedBCHActionR d ℒ g a =
       (𝓕).completedExp (completedCoefficientLog q β d g) * a *
         (𝓕).completedExp (completedCoefficientLog q β d g⁻¹) := by
   refine ((𝓕).completedBCHAction_eq_inner d ℒ j hj (lie_eq q β d) g a).trans ?_

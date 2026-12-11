@@ -303,7 +303,7 @@ theorem coe_completedInitialFunction (j : ι) :
 /-- **Wall-function formula.** The unsplit label of the line `j` acts on `z^p` by
 multiplication by `f_j^{⟨ν_j, π(p)⟩}`. Negative pairings use inverse unit powers. -/
 theorem completedBCHAction_initialLabel (j : ι) (p : Q) (r : R) :
-    (G).completedBCHAction d ℒ (I.initialLabel c j) ((G).toCompletion (single p r)) =
+    (G).completedBCHActionR d ℒ (I.initialLabel c j) ((G).toCompletion (single p r)) =
       (I.completedInitialFunction c Q j ^ I.wallNormal j p.val : (G).completionˣ) *
         (G).toCompletion (single p r) := by
   exact completedBCHAction_completedBCHExp_completedTropicalTangentField_completedLog

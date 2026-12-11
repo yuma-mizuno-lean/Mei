@@ -172,8 +172,8 @@ quantum inner actions. Both the label and coefficient may be arbitrary completed
 elements; no injectivity, alternatingness or nondegeneracy hypothesis is needed. -/
 theorem mapPositiveCompletion_completedBCHAction (g : d.completedBCHGroup ℒ)
     (a : (F).completion) :
-    Φ ((F).completedBCHAction d ℒ g a) =
-      (G).completedBCHAction e ℳ (Ψ g) (Φ a) := by
+    Φ ((F).completedBCHActionR d ℒ g a) =
+      (G).completedBCHActionR e ℳ (Ψ g) (Φ a) := by
   let u := (F).completedExp (completedCoefficientLog q β d g)
   let v := (F).completedExp (completedCoefficientLog q β d g⁻¹)
   calc

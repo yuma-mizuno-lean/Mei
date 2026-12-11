@@ -201,7 +201,7 @@ theorem exists_isPositiveWallRepresentative_scat [Module.Free ℤ L] :
     ∃ (κ : Type) (E : DirectedDiagram (d := d) h H (I.IncomingIndex ⊕ κ)),
       DirectedDiagram.IsOutgoingCompletion (I.incomingDiagram h c).wall E ∧
       E.toClass = (I.incomingDiagram h c).Scat (I.incomingDiagram_full h c) ∧
-      E.IsPositiveWallRepresentative ((F).completedBCHAction d ℒ) (mapRingHom Q φ).rangeS
+      E.IsPositiveWallRepresentative ((F).completedBCHActionR d ℒ) (mapRingHom Q φ).rangeS
         I.projection :=
   -- The monomials `z^{-n₂}` and `z^{n₁}` are invertible, with `ν₁(-n₂) = ν₂(n₁) = 1` and
   -- `ν₂(-n₂) = 0`.

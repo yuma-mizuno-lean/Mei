@@ -608,7 +608,7 @@ variable (Q : AddSubmonoid (Module.Dual ℤ D.sublattice × D.unfrozen))
   [Fact ((D.principalPositiveDegrees B.unfrozenBasis.positiveDegrees).monoid ≤ Q)]
 
 local notation "F" => TropicalVertexCoefficientAction.filtration (R := R) e Q
-local notation "σ" => MonoidHom.comp (AlgFiltration.completedBCHAction (F) e
+local notation "σ" => MonoidHom.comp (AlgFiltration.completedBCHActionR (F) e
   (tropicalVertexGrading (R := R) e (AddMonoidHom.id Lpr)))
   (GradedLieHom.completedMap (D.principalGraphGradedLieHom (R := R) 𝒅))
 

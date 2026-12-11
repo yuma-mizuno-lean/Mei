@@ -219,7 +219,7 @@ theorem completedBCHAction_graphBCHGroupEquiv_rayExp_rescale_negDilogNeg {n : D.
     (hκ : D.sublattice.toAddSubgroup.rayIndex (n : N) = 1) (b : R) (q : Q)
     (hq : q.val = D.principalEmbedding n) (u : (F).completionˣ)
     (hu : (u : (F).completion) = 1 + (F).toCompletion (single q b)) (p : Q) (c : R) :
-    (F).completedBCHAction (R := R)
+    (F).completedBCHActionR (R := R)
         (L := tropicalVertexLieAlgebra (R := R) e
           (AddMonoidHom.id (Module.Dual ℤ D.sublattice × D.unfrozen))) e
         (tropicalVertexGrading (R := R) e
@@ -242,7 +242,7 @@ theorem completedBCHAction_graphBCHGroupEquiv_rayExp_rescale_negDilogNeg {n : D.
   simp only [MonoidHom.comp_apply, MulEquiv.coe_toMonoidHom] at hmap
   -- The label is transported by `congrArg`: rewriting it in goals containing the completed
   -- coefficient algebra times out.
-  refine (congrArg (fun z => (F).completedBCHAction (R := R) e
+  refine (congrArg (fun z => (F).completedBCHActionR (R := R) e
     (tropicalVertexGrading (R := R) e
       (AddMonoidHom.id (Module.Dual ℤ D.sublattice × D.unfrozen))) z
     ((F).toCompletion (single p c))) hmap.symm).trans ?_
@@ -256,7 +256,7 @@ theorem completedBCHAction_graphBCHGroupEquiv_rayExp_rescale_negDilogNeg {n : D.
       hq⟩
   have huQ : uQ.val = (F).toCompletion (single q 1) := rfl
   have hfu := AlgFiltration.completedAeval_one_add_C_mul_X_of_val_eq_toCompletion_single huQ b
-  refine (congrArg (fun z => (F).completedBCHAction (R := R) e
+  refine (congrArg (fun z => (F).completedBCHActionR (R := R) e
     (tropicalVertexGrading (R := R) e
       (AddMonoidHom.id (Module.Dual ℤ D.sublattice × D.unfrozen)))
     ((D.principalGradedLieHom B.unfrozenBasis.positiveDegrees).completedMap z)
@@ -275,7 +275,7 @@ variable [NormedAddCommGroup V] [NormedSpace ℝ V]
   (π : Module.Dual ℤ D.sublattice × D.unfrozen →+ M)
 
 local notation "𝓗" => D.principalGraphWallSpaces (R := R) 𝒅
-local notation "σ" => MonoidHom.comp (AlgFiltration.completedBCHAction (F) e ℳ)
+local notation "σ" => MonoidHom.comp (AlgFiltration.completedBCHActionR (F) e ℳ)
   (GradedLieHom.completedMap (D.principalGraphGradedLieHom (R := R) 𝒅))
 
 /-- The grouping of the adapted polynomial input in which every input wall is its own function

@@ -460,7 +460,7 @@ is `1 + c₁ c₂ z^{n₁ + n₂}`. -/
 theorem isPositive_discrete_outgoingWall :
     (FunctionWallGrouping.discrete (ofFinite fun _ : Unit => hD.outgoingWall)
       (fun _ => by rw [ofFinite_wall]; exact hD.isPrimitive_outgoingWall_normal) π).IsPositive
-      ((F).completedBCHAction d ℒ) (mapRingHom Q φ).rangeS := by
+      ((F).completedBCHActionR d ℒ) (mapRingHom Q φ).rangeS := by
   refine (FunctionWallGrouping.isPositive_iff _ _ _).mpr fun u => ?_
   obtain ⟨p, hp, hunit⟩ := hD.exists_outgoingWall_normal_eq_one_isUnit Q hQ
   refine ⟨binomialUnit d Q hD.add_mem_monoid hD.add_ne_zero (c₁ * c₂),
@@ -479,8 +479,8 @@ positive wall representative for the image of `S[Q]`: the groups of `G` and the 
 the wall function `1 + c₁ c₂ z^{n₁ + n₂}`, form a positive grouping. -/
 theorem isPositiveWallRepresentative_pentagonDiagram_of_isPositive {κ' : Type*}
     {G : D.FunctionWallGrouping π κ'}
-    (hG : G.IsPositive ((F).completedBCHAction d ℒ) (mapRingHom Q φ).rangeS) :
-    hD.pentagonDiagram.IsPositiveWallRepresentative ((F).completedBCHAction d ℒ)
+    (hG : G.IsPositive ((F).completedBCHActionR d ℒ) (mapRingHom Q φ).rangeS) :
+    hD.pentagonDiagram.IsPositiveWallRepresentative ((F).completedBCHActionR d ℒ)
       (mapRingHom Q φ).rangeS π :=
   (hG.append
     (hD.isPositive_discrete_outgoingWall Q π φ hc hQ)).isPositiveWallRepresentative
@@ -514,7 +514,7 @@ the image of a semiring map `φ : S →+* R`: its wall functions are `1 + c₁ z
 theorem isPositive_discrete_of_forall_eq_or_eq (hD' : ∀ j, j = j₁ ∨ j = j₂) :
     (FunctionWallGrouping.discrete D
       (fun x => hD.isPrimitive_normal_of_eq_or_eq (hD' x.1)) π).IsPositive
-      ((F).completedBCHAction d ℒ) (mapRingHom Q φ).rangeS := by
+      ((F).completedBCHActionR d ℒ) (mapRingHom Q φ).rangeS := by
   refine (FunctionWallGrouping.isPositive_iff _ _ _).mpr fun x => ?_
   obtain ⟨p, hp, hunit⟩ := hD.exists_normal_eq_one_isUnit Q hQ₁ hQ₂ (hD' x.1)
   by_cases hfst : x = hD.fstIndex
@@ -544,7 +544,7 @@ pentagon diagram is a positive wall representative for the image of `S[Q]`, with
 functions `1 + c₁ z^{n₁}`, `1 + c₂ z^{n₂}`, `1 + c₁ c₂ z^{n₁ + n₂}` and `1` on the remaining
 walls. -/
 theorem isPositiveWallRepresentative_pentagonDiagram (hD' : ∀ j, j = j₁ ∨ j = j₂) :
-    hD.pentagonDiagram.IsPositiveWallRepresentative ((F).completedBCHAction d ℒ)
+    hD.pentagonDiagram.IsPositiveWallRepresentative ((F).completedBCHActionR d ℒ)
       (mapRingHom Q φ).rangeS π :=
   hD.isPositiveWallRepresentative_pentagonDiagram_of_isPositive Q π φ (mul_mem hc₁ hc₂)
     (exists_add_apply_eq_one_of_apply_eq Q hQ₁')
@@ -694,11 +694,11 @@ diagram, which is a positive wall representative for the image of `S[Q]`: the gr
 the outgoing wall, with the wall function `1 + c₁ c₂ z^{n₁ + n₂}`, form a positive grouping. -/
 theorem exists_isPositiveWallRepresentative_scat_of_isPositive {κ' : Type*}
     {G : D.FunctionWallGrouping π κ'}
-    (hG : G.IsPositive ((F).completedBCHAction d ℒ) (mapRingHom Q φ).rangeS) :
+    (hG : G.IsPositive ((F).completedBCHActionR d ℒ) (mapRingHom Q φ).rangeS) :
     ∃ (κ : Type) (E : DirectedDiagram (d := d) h H
         ((Σ j, {w : SupportedRay d // μ j (ρ w.generator) = 0}) ⊕ κ)),
       IsOutgoingCompletion D.wall E ∧ E.toClass = D.Scat hD.full ∧
-      E.IsPositiveWallRepresentative ((F).completedBCHAction d ℒ) (mapRingHom Q φ).rangeS π :=
+      E.IsPositiveWallRepresentative ((F).completedBCHActionR d ℒ) (mapRingHom Q φ).rangeS π :=
   let : HasUniqueDiv Γ := .of_isTorsionFree ℤ Γ
   ⟨Unit, hD.pentagonDiagram, hD.isOutgoingCompletion_pentagonDiagram,
     hD.scat_eq_toClass_pentagonDiagram.symm,
@@ -721,7 +721,7 @@ theorem exists_isPositiveWallRepresentative_scat (hD' : ∀ j, j = j₁ ∨ j = 
     ∃ (κ : Type) (E : DirectedDiagram (d := d) h H
         ((Σ j, {w : SupportedRay d // μ j (ρ w.generator) = 0}) ⊕ κ)),
       IsOutgoingCompletion D.wall E ∧ E.toClass = D.Scat hD.full ∧
-      E.IsPositiveWallRepresentative ((F).completedBCHAction d ℒ) (mapRingHom Q φ).rangeS π :=
+      E.IsPositiveWallRepresentative ((F).completedBCHActionR d ℒ) (mapRingHom Q φ).rangeS π :=
   let : HasUniqueDiv Γ := .of_isTorsionFree ℤ Γ
   hD.exists_isPositiveWallRepresentative_scat_of_isPositive Q π φ (mul_mem hc₁ hc₂)
     (exists_add_apply_eq_one_of_apply_eq Q hQ₁')

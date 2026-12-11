@@ -289,7 +289,7 @@ theorem zeroFormPlane_exists_isPositiveWallRepresentative :
         E.IsPositiveWallRepresentative
           ((TropicalVertexCoefficientAction.filtration (R := ℚ)
             (PositiveDegrees.finiteAlphabet (zeroFormPlaneInput ℓ).letterExponent)
-            (zeroFormPlaneInput ℓ).coefficientMonoid).completedBCHAction _
+            (zeroFormPlaneInput ℓ).coefficientMonoid).completedBCHActionR _
               (tropicalVertexGrading (R := ℚ) _ (AddMonoidHom.id _)))
           (AddMonoidAlgebra.mapRingHom (zeroFormPlaneInput ℓ).coefficientMonoid
             (Nat.castRingHom ℚ)).rangeS
@@ -385,7 +385,7 @@ theorem unimodular_exists_isPositiveWallRepresentative :
         E.IsPositiveWallRepresentative
           ((TropicalVertexCoefficientAction.filtration (R := ℚ)
             (PositiveDegrees.finiteAlphabet unimodularBLMPolynomialInput.letterExponent)
-            unimodularBLMPolynomialInput.coefficientMonoid).completedBCHAction _
+            unimodularBLMPolynomialInput.coefficientMonoid).completedBCHActionR _
               (tropicalVertexGrading (R := ℚ) _ (AddMonoidHom.id _)))
           (AddMonoidAlgebra.mapRingHom unimodularBLMPolynomialInput.coefficientMonoid
             (Nat.castRingHom ℚ)).rangeS
@@ -462,7 +462,7 @@ theorem isolatedExtension_exists_isPositiveWallRepresentative :
         E.IsPositiveWallRepresentative
           ((TropicalVertexCoefficientAction.filtration (R := ℚ)
             (PositiveDegrees.finiteAlphabet isolatedExtension.letterExponent)
-            isolatedExtension.coefficientMonoid).completedBCHAction _
+            isolatedExtension.coefficientMonoid).completedBCHActionR _
               (tropicalVertexGrading (R := ℚ) _ (AddMonoidHom.id _)))
           (AddMonoidAlgebra.mapRingHom isolatedExtension.coefficientMonoid
             (Nat.castRingHom ℚ)).rangeS

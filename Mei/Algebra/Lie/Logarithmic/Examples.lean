@@ -275,7 +275,7 @@ completed coefficient algebra of `ℕ e₁`, since `e₂*` vanishes on `ℕ e₁
 @[simp]
 theorem completedBCHAction_binomialLabel_axis (c : ℚ) (p : axisDegrees.monoid) :
     (TropicalVertexCoefficientAction.filtration (R := ℚ) axisDegrees
-        axisDegrees.monoid).completedBCHAction axisDegrees
+        axisDegrees.monoid).completedBCHActionR axisDegrees
       (tropicalVertexGrading (R := ℚ) axisDegrees (AddMonoidHom.id (Fin 2 → ℤ)))
       (binomialLabel axisDegrees (AddMonoidHom.id (Fin 2 → ℤ)) μ₂
         single_zero_mem_axisDegrees (by simp) (by simp) c)

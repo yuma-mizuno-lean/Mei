@@ -11,7 +11,8 @@ public import Mei.Algebra.Lie.Filtered.Faithful
 public import Mei.Algebra.Lie.UniversalEnveloping.BCH.Basic
 public import Mei.Algebra.Lie.BCH.Coordinates
 public import Mei.LinearAlgebra.ModuleFiltration.GroupAction
-public import TauCeti.RingTheory.FilteredAlgebra.Action.Algebra
+public import TauCeti.Algebra.Lie.Filtered.BCH
+public import TauCeti.Algebra.Lie.Graded.CompletedBCHGroup.RestrictScalars
 
 /-!
 # Completed BCH actions on filtered coefficients
@@ -206,123 +207,90 @@ theorem truncatedExpLieAction_restrictScalarsEquiv (k : ℕ) (x : d.truncatedLie
       (F.toSubmodule_zero R) k x)
     (F.isNilpotent_quotientLieAction d ℒ k x) hc) a
 
-/-- The finite BCH group acts on each coefficient quotient by algebra automorphisms. -/
-noncomputable def truncatedBCHAction (k : ℕ) :
-    TauCeti.BCHGroup (d.truncatedLie ℒ k) →*
-      ((A ⧸ F.ideal (k + 1)) ≃ₐ[R] (A ⧸ F.ideal (k + 1))) where
-  toFun g := F.truncatedExpLieAction d ℒ k (TauCeti.BCHGroup.log g)
-  map_one' := by
-    apply AlgEquiv.ext
-    intro a
-    simp
-  map_mul' g h := by
-    apply AlgEquiv.ext
-    intro a
-    let e : (F.toModuleFiltration R).quotient k ≃ₗ[R] A ⧸ F.ideal (k + 1) :=
-      Submodule.Quotient.restrictScalarsEquiv R (F.ideal (k + 1))
-    obtain ⟨a, rfl⟩ := e.surjective a
-    have he := congrArg (fun f : (F.toModuleFiltration R).quotient k ≃ₗ[R]
-        (F.toModuleFiltration R).quotient k => e (f a))
-      (((F.toModuleFiltration R).truncatedBCHAction d ℒ k).map_mul g h)
-    simp only [mul_apply_eq_comp, ModuleFiltration.truncatedBCHAction_apply, e] at he
-    simp only [AlgEquiv.mul_apply, e]
-    exact (F.truncatedExpLieAction_restrictScalarsEquiv d ℒ k _ a).trans (he.trans
-      ((F.truncatedExpLieAction_restrictScalarsEquiv d ℒ k _ _).symm.trans
-        (congrArg (F.truncatedExpLieAction d ℒ k (TauCeti.BCHGroup.log g))
-          (F.truncatedExpLieAction_restrictScalarsEquiv d ℒ k _ a).symm)))
+/-- The finite algebra action in the original coefficient-ring BCH coordinates. -/
+noncomputable def truncatedBCHActionR (k : ℕ) :
+    BCHGroup (d.truncatedLie ℒ k) →*
+      ((A ⧸ F.ideal (k + 1)) ≃ₐ[R] (A ⧸ F.ideal (k + 1))) :=
+  (F.truncatedBCHAction d ℒ k).comp
+    (d.truncatedBCHRestrictScalarsEquiv (R := ℚ) ℒ k).symm.toMonoidHom
 
-/-- The finite algebra action is the already constructed truncated exponential. -/
+/-- The finite algebra action is the truncated exponential of the original logarithm. -/
 @[simp]
-theorem truncatedBCHAction_apply (k : ℕ) (g : TauCeti.BCHGroup (d.truncatedLie ℒ k))
+theorem truncatedBCHActionR_apply (k : ℕ) (g : BCHGroup (d.truncatedLie ℒ k))
     (a : A ⧸ F.ideal (k + 1)) :
-    F.truncatedBCHAction d ℒ k g a =
-      F.truncatedExpLieAction d ℒ k (TauCeti.BCHGroup.log g) a := (rfl)
+    F.truncatedBCHActionR d ℒ k g a =
+      F.truncatedExpLieAction d ℒ k (BCHGroup.log g) a := by
+  simp only [truncatedBCHActionR, MonoidHom.comp_apply, MulEquiv.coe_toMonoidHom,
+    truncatedBCHAction_apply, d.log_truncatedBCHRestrictScalarsEquiv_symm,
+    LieEquiv.apply_symm_apply]
 
 /-- Coefficient truncation intertwines the finite BCH algebra actions. -/
-theorem factor_truncatedBCHAction {k l : ℕ} (h : k ≤ l)
+theorem factor_truncatedBCHActionR {k l : ℕ} (h : k ≤ l)
     (g : TauCeti.BCHGroup (d.truncatedLie ℒ l)) (a : A ⧸ F.ideal (l + 1)) :
     Ideal.Quotient.factor (F.antitone (Nat.add_le_add_right h 1))
-        (F.truncatedBCHAction d ℒ l g a) =
-      F.truncatedBCHAction d ℒ k ((d.truncationMap ℒ h).bchGroupMap g)
+        (F.truncatedBCHActionR d ℒ l g a) =
+      F.truncatedBCHActionR d ℒ k ((d.truncationMap ℒ h).bchGroupMap g)
         (Ideal.Quotient.factor (F.antitone (Nat.add_le_add_right h 1)) a) := by
-  rw [truncatedBCHAction_apply, truncatedBCHAction_apply, LieHom.log_bchGroupMap]
+  rw [truncatedBCHActionR_apply, truncatedBCHActionR_apply, LieHom.log_bchGroupMap]
   exact F.factor_truncatedExpLieAction d ℒ h (TauCeti.BCHGroup.log g) a
 
-private theorem truncatedBCHAction_compatible {k l : ℕ} (h : k ≤ l)
-    (g : (d.bchTower ℒ).obj (Opposite.op l)) (a : A ⧸ F.ideal (l + 1)) :
-    Ideal.Quotient.factor (F.antitone (Nat.add_le_add_right h 1))
-        (F.truncatedBCHAction d ℒ l g a) =
-      F.truncatedBCHAction d ℒ k ((d.bchTower ℒ).map (CategoryTheory.homOfLE h).op g)
-        (Ideal.Quotient.factor (F.antitone (Nat.add_le_add_right h 1)) a) := by
-  exact (F.factor_truncatedBCHAction d ℒ h g a).trans
-    (congrArg (fun z => F.truncatedBCHAction d ℒ k z _) (d.bchTower_map_apply ℒ h g).symm)
-
-/-- Integrate a filtration-raising derivation action to the completed BCH group. -/
-noncomputable def completedBCHAction :
+/-- The completed algebra action in the original coefficient-ring BCH coordinates. -/
+noncomputable def completedBCHActionR :
     d.completedBCHGroup ℒ →* (F.completion ≃ₐ[R] F.completion) :=
-  F.completedAlgebraAction (F.truncatedBCHAction d ℒ)
-    (F.truncatedBCHAction_compatible d ℒ)
+  (F.completedBCHAction d ℒ).comp
+    (d.completedBCHRestrictScalarsEquiv (R := ℚ) ℒ).symm.toMonoidHom
 
 /-- The completed algebra action is computed by exponential operators at each finite order. -/
 @[simp]
-theorem projection_completedBCHAction (g : d.completedBCHGroup ℒ)
+theorem projection_completedBCHActionR (g : d.completedBCHGroup ℒ)
     (a : F.completion) (k : ℕ) :
-    F.projection k (F.completedBCHAction d ℒ g a) =
-      F.truncatedExpLieAction d ℒ k (TauCeti.BCHGroup.log (TauCeti.CompletedGroup.projection k g))
+    F.projection k (F.completedBCHActionR d ℒ g a) =
+      F.truncatedExpLieAction d ℒ k (BCHGroup.log (CompletedGroup.projection k g))
         (F.projection k a) := by
-  exact F.projection_completedAlgebraAction _ (F.truncatedBCHAction_compatible d ℒ) g a k
+  simp only [completedBCHActionR, MonoidHom.comp_apply, MulEquiv.coe_toMonoidHom,
+    projection_completedBCHAction, d.projection_completedBCHRestrictScalarsEquiv_symm]
+  exact F.truncatedBCHActionR_apply d ℒ k (CompletedGroup.projection k g) (F.projection k a)
 
 /-- The finite-order projection law uniquely determines the completed algebra action. -/
-theorem completedBCHAction_unique
+theorem completedBCHActionR_unique
     (σ : d.completedBCHGroup ℒ →* (F.completion ≃ₐ[R] F.completion))
     (hσ : ∀ g a k, F.projection k (σ g a) =
-      F.truncatedExpLieAction d ℒ k (TauCeti.BCHGroup.log (TauCeti.CompletedGroup.projection k g))
-        (F.projection k a)) : σ = F.completedBCHAction d ℒ := by
-  exact F.completedAlgebraAction_unique _ (F.truncatedBCHAction_compatible d ℒ) σ hσ
+      F.truncatedExpLieAction d ℒ k (BCHGroup.log (CompletedGroup.projection k g))
+        (F.projection k a)) : σ = F.completedBCHActionR d ℒ := by
+  ext g a : 2
+  apply F.completion_ext
+  intro k
+  exact (hσ g a k).trans (F.projection_completedBCHActionR d ℒ g a k).symm
 
 /-- Completed algebra actions agreeing on the canonical image of `A` agree. At each finite order,
 every completed element has the same projection as some canonical element. -/
 theorem completedBCHAction_eq_of_forall_toCompletion {g h : d.completedBCHGroup ℒ}
-    (hgh : ∀ a : A, F.completedBCHAction d ℒ g (F.toCompletion a) =
-      F.completedBCHAction d ℒ h (F.toCompletion a)) :
-    F.completedBCHAction d ℒ g = F.completedBCHAction d ℒ h := by
+    (hgh : ∀ a : A, F.completedBCHActionR d ℒ g (F.toCompletion a) =
+      F.completedBCHActionR d ℒ h (F.toCompletion a)) :
+    F.completedBCHActionR d ℒ g = F.completedBCHActionR d ℒ h := by
   apply AlgEquiv.ext
   intro z
   apply F.completion_ext
   intro k
   obtain ⟨a, ha⟩ := Ideal.Quotient.mk_surjective (F.projection k z)
   have hk := congrArg (F.projection k) (hgh a)
-  simp only [projection_completedBCHAction, projection_toCompletion] at hk ⊢
+  simp only [projection_completedBCHActionR, projection_toCompletion] at hk ⊢
   rw [← ha]
   exact hk
 
 /-- Filtration detection makes the completed action by algebra automorphisms faithful. -/
-theorem completedBCHAction_injective
+theorem completedBCHActionR_injective
     [Mei.IsFiltrationDetected d ℒ (F.toModuleFiltration R)] :
-    Function.Injective (F.completedBCHAction d ℒ) := by
-  intro g h hgh
-  obtain ⟨x, rfl⟩ := (d.completedBCHExp ℒ).surjective g
-  obtain ⟨y, rfl⟩ := (d.completedBCHExp ℒ).surjective h
-  congr 1
-  apply (F.toModuleFiltration R).eq_of_exp_truncatedLieAction_eq d ℒ x y
-  intro k
-  apply LinearMap.ext
-  intro a
-  obtain ⟨m, rfl⟩ := ((F.toModuleFiltration R).submodule (k + 1)).mkQ_surjective a
-  apply (Submodule.Quotient.restrictScalarsEquiv R (F.ideal (k + 1))).injective
-  have he := congrArg (fun e => F.projection k (e (F.toCompletion m))) hgh
-  rw [Submodule.mkQ_apply,
-    ← ModuleFiltration.truncatedExpLieAction_apply (F := F.toModuleFiltration R),
-    ← ModuleFiltration.truncatedExpLieAction_apply (F := F.toModuleFiltration R),
-    ← truncatedExpLieAction_restrictScalarsEquiv, ← truncatedExpLieAction_restrictScalarsEquiv,
-    restrictScalarsEquiv_toModuleFiltration_mk]
-  simpa only [projection_completedBCHAction, PositiveDegrees.projection_completedBCHExp,
-    TauCeti.BCHGroup.log_exp, projection_toCompletion] using he
+    Function.Injective (F.completedBCHActionR d ℒ) := by
+  let : IsFiltrationDetected d ℒ (F.toSubmodule R) :=
+    ⟨Mei.IsFiltrationDetected.exists_lie_not_mem (F := F.toModuleFiltration R)⟩
+  exact (F.completedBCHAction_injective d ℒ).comp
+    (d.completedBCHRestrictScalarsEquiv (R := ℚ) ℒ).symm.injective
 
 /-- On original Lie elements, the completed group action is the existing exponential action. -/
 @[simp]
 theorem completedBCHAction_exp (x : L) :
-    F.completedBCHAction d ℒ (d.expToCompletion ℒ x) = F.expAction d ℒ x := by
+    F.completedBCHActionR d ℒ (d.expToCompletion ℒ x) = F.expAction d ℒ x := by
   apply AlgEquiv.ext
   intro a
   apply F.completion_ext

@@ -81,9 +81,9 @@ zero-form datum on the completed principal coefficients `R[M°][[t]]` is faithfu
 theorem zeroForm_principal_completedBCHAction_injective (d : PositiveDegrees zeroForm.unfrozen) :
     Function.Injective
       ((TropicalVertexCoefficientAction.filtration (R := R) (zeroForm.principalPositiveDegrees d)
-        (zeroForm.principalCoefficientMonoid d)).completedBCHAction d
+        (zeroForm.principalCoefficientMonoid d)).completedBCHActionR d
         (SkewLieAlgebra.positiveGrading _ (zeroForm.isAlt_coefficientForm R) d)) :=
-  AlgFiltration.completedBCHAction_injective _ _ _
+  AlgFiltration.completedBCHActionR_injective _ _ _
 
 end ZeroForm
 

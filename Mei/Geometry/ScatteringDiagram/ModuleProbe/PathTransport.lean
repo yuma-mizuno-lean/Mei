@@ -145,7 +145,8 @@ private theorem exists_pos_forall_exists_levelPathProduct_eq (k : ℕ) :
     ((chargeZeroGradedLieHom d ℳ p ℒ).truncatedMap (a := k) k (by simp)).bchGroupMap
     (hIc.convex.linear_preimage ζ) q hq ?_⟩
   rintro a ⟨u, huI, hu⟩
-  rw [← (chargeZeroGradedLieHom d ℳ p ℒ).projection_completedMap_of_le_bchGroupMap k (a := k) (by simp)]
+  rw [← (chargeZeroGradedLieHom d ℳ p ℒ).projection_completedMap_of_le_bchGroupMap
+    k (a := k) (by simp)]
   congr 1
   refine completedMap_chargeZeroGradedLieHom_label_of_normal_mem_range d ℳ p ℒ H h h'
     (D.wall a) ?_

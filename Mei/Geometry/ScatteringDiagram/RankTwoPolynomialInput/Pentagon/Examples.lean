@@ -146,7 +146,7 @@ theorem exists_isPositiveWallRepresentative_axesInput :
         (axesInput.incomingDiagram_full h MvPolynomial.X) ∧
       E.IsPositiveWallRepresentative
         ((TropicalVertexCoefficientAction.filtration (R := MvPolynomial axesInput.Variable ℚ) ℕ²
-          (⊤ : AddSubmonoid (ℤ × ℤ))).completedBCHAction ℕ²
+          (⊤ : AddSubmonoid (ℤ × ℤ))).completedBCHActionR ℕ²
           (tropicalVertexGrading (R := MvPolynomial axesInput.Variable ℚ) ℕ²
             (AddMonoidHom.id (ℤ × ℤ))))
         (AddMonoidAlgebra.mapRingHom (⊤ : AddSubmonoid (ℤ × ℤ))

@@ -213,43 +213,43 @@ theorem truncatedExpLieAction_restrictScalars (k : ℕ)
 variable [Algebra ℚ R] [Algebra ℚ S] [LieAlgebra ℚ L] [IsScalarTower ℚ R L] [IsScalarTower ℚ S L]
 
 /-- The scalar-restriction group comparison identifies the finite BCH algebra actions. -/
-theorem truncatedBCHAction_restrictScalars (k : ℕ)
+theorem truncatedBCHActionR_restrictScalars (k : ℕ)
     (g : TauCeti.BCHGroup (d.truncatedLie (fun n => (ℒ n).restrictScalars R) k)) :
-    F.truncatedBCHAction d (fun n => (ℒ n).restrictScalars R) k g =
-      (F.truncatedBCHAction d ℒ k
+    F.truncatedBCHActionR d (fun n => (ℒ n).restrictScalars R) k g =
+      (F.truncatedBCHActionR d ℒ k
         ((d.truncatedRestrictScalarsEquiv (R := R) ℒ k).toLieHom.bchGroupMap
           g)).restrictScalars R := by
   ext a
-  simp only [truncatedBCHAction_apply, AlgEquiv.restrictScalars_apply,
+  simp only [truncatedBCHActionR_apply, AlgEquiv.restrictScalars_apply,
     LieHom.log_bchGroupMap]
   exact DFunLike.congr_fun
     (F.truncatedExpLieAction_restrictScalars d ℒ k (TauCeti.BCHGroup.log g)) a
 
 /-- Scalar restriction identifies the completed BCH actions as algebra automorphisms. -/
 @[simp]
-theorem completedBCHAction_restrictScalars
+theorem completedBCHActionR_restrictScalars
     (g : d.completedBCHGroup (fun n => (ℒ n).restrictScalars R)) :
-    F.completedBCHAction d (fun n => (ℒ n).restrictScalars R) g =
-      (F.completedBCHAction d ℒ
+    F.completedBCHActionR d (fun n => (ℒ n).restrictScalars R) g =
+      (F.completedBCHActionR d ℒ
         (d.completedBCHRestrictScalarsEquiv (R := R) ℒ g)).restrictScalars R := by
   apply AlgEquiv.ext
   intro a
   apply F.completion_ext
   intro k
-  simp only [projection_completedBCHAction, AlgEquiv.restrictScalars_apply,
+  simp only [projection_completedBCHActionR, AlgEquiv.restrictScalars_apply,
     PositiveDegrees.projection_completedBCHRestrictScalarsEquiv_bchGroupMap]
-  have h := DFunLike.congr_fun (F.truncatedBCHAction_restrictScalars d ℒ k
+  have h := DFunLike.congr_fun (F.truncatedBCHActionR_restrictScalars d ℒ k
     (TauCeti.CompletedGroup.projection k g)) (F.projection k a)
-  rw [F.truncatedBCHAction_apply d (fun n => (ℒ n).restrictScalars R) k
+  rw [F.truncatedBCHActionR_apply d (fun n => (ℒ n).restrictScalars R) k
     (TauCeti.CompletedGroup.projection k g) (F.projection k a)] at h
-  rw [AlgEquiv.restrictScalars_apply, F.truncatedBCHAction_apply d ℒ] at h
+  rw [AlgEquiv.restrictScalars_apply, F.truncatedBCHActionR_apply d ℒ] at h
   exact h
 
 /-- Scalar restriction identifies the completed BCH actions elementwise. -/
 theorem completedBCHAction_restrictScalars_apply
     (g : d.completedBCHGroup (fun n => (ℒ n).restrictScalars R)) (a : F.completion) :
-    F.completedBCHAction d (fun n => (ℒ n).restrictScalars R) g a =
-      F.completedBCHAction d ℒ (d.completedBCHRestrictScalarsEquiv (R := R) ℒ g) a := by
-  rw [completedBCHAction_restrictScalars, AlgEquiv.restrictScalars_apply]
+    F.completedBCHActionR d (fun n => (ℒ n).restrictScalars R) g a =
+      F.completedBCHActionR d ℒ (d.completedBCHRestrictScalarsEquiv (R := R) ℒ g) a := by
+  rw [completedBCHActionR_restrictScalars, AlgEquiv.restrictScalars_apply]
 
 end TauCeti.AlgFiltration

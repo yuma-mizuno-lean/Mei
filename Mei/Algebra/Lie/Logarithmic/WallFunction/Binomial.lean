@@ -148,7 +148,7 @@ local notation "ℒ" => tropicalVertexGrading (R := R) d ρ
 monomial `r z^p` of `R[Q]` by `(1 + c z^n)^{μ(ρ p)}`, the power being taken in units. -/
 theorem completedBCHAction_binomialLabel {n : Γ} (hn : n ∈ d.monoid) (hn0 : n ≠ 0)
     (hμ : μ (ρ n) = 0) (c : R) (p : Q) (r : R) :
-    (F).completedBCHAction d ℒ (binomialLabel d ρ μ hn hn0 hμ c) ((F).toCompletion (single p r)) =
+    (F).completedBCHActionR d ℒ (binomialLabel d ρ μ hn hn0 hμ c) ((F).toCompletion (single p r)) =
       ((binomialUnit d Q hn hn0 c ^ μ (ρ p) : (F).completionˣ) : (F).completion) *
         (F).toCompletion (single p r) := by
   rw [binomialLabel_def,
