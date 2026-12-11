@@ -27,8 +27,8 @@ Taking a ray factor commutes with degree-preserving coefficient maps, even when
 the coefficient map kills some or all of its logarithmic coefficients.
 
 The finite support argument uses `TauCeti.GradedLieHom.map_mem_rayLieSubalgebra` and
-`TauCeti.PositiveDegrees.map_rayLieSubalgebra_mkQ`. Completion uses
-`TauCeti.GradedLieHom.projection_completedMap` and `LieHom.log_bchGroupMap`.
+`TauCeti.PositiveDegrees.map_mkQ_rayLieSubalgebra`. Completion uses
+`TauCeti.GradedLieHom.projection_completedMap_bchGroupMap` and `LieHom.log_bchGroupMap`.
 The restriction argument follows the wall-group construction in
 `Mei.Geometry.ScatteringDiagram.WallSpace.Hom`, with all homogeneous pieces
 on the ray in place of normal-dependent wall spaces.
@@ -69,7 +69,7 @@ theorem completedMap_mem_completedRaySubgroup (f : GradedLieHom T ℒ ℳ)
     f.completedMap g ∈ e.completedRaySubgroup ℳ v := by
   apply (e.mem_completedRaySubgroup ℳ v _).mpr
   intro k
-  rw [projection_completedMap]
+  rw [projection_completedMap_bchGroupMap]
   have hlog := (f.truncatedMap k le_rfl).log_bchGroupMap
     (TauCeti.CompletedGroup.projection (T.modulus k) g)
   exact hlog.symm ▸ f.truncatedMap_mem_rayLieSubalgebra hdegree le_rfl
@@ -132,7 +132,7 @@ theorem completedMap_eq_self_of_mem_completedRaySubgroup
     f.completedMap g = g := by
   apply TauCeti.CompletedGroup.ext
   intro k
-  rw [f.projection_completedMap_of_le k (a := k) (by simp)]
+  rw [f.projection_completedMap_of_le_bchGroupMap k (a := k) (by simp)]
   -- Read the tower projection as an element of the concrete finite BCH group.
   let y : d.truncatedGroup ℒ k := TauCeti.CompletedGroup.projection k g
   apply TauCeti.BCHGroup.log.injective

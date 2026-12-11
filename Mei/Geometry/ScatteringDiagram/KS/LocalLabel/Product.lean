@@ -31,6 +31,7 @@ Hall algebras and stability conditions*, Definition 2.3 and §§2–3
 (arXiv:1603.00416v4).
 -/
 
+open TauCeti (KSSpace)
 open TauCeti (singularSupport)
 
 public noncomputable section
@@ -105,7 +106,7 @@ theorem mem_image_homogeneousPresentation_wallIndices (k : ℕ) (θ : V)
     simpa only [IndexedWallPresentation.mem_wallIndices, Set.singleton_subset_iff,
       homogeneousPresentation_wall] using hmem
 
-variable [IsAbelianRays d ℒ]
+variable [TauCeti.IsAbelianRays d ℒ]
   (θ : V) (hθ : ∀ k, θ ∉ singularSupport (fun P : (C k).walls => (P : Set V)))
 
 include hθ
@@ -162,7 +163,7 @@ theorem projection_germLabel_eq_noncommProd_homogeneousWall (k : ℕ) :
   simpa only [homogeneousPresentation_wall] using congrArg (TauCeti.CompletedGroup.projection k)
     (D.homogeneousWall_label_eq_germLabel a θ hθ (hmem a ha))
 
-omit [IsAbelianRays d ℒ] in
+omit [TauCeti.IsAbelianRays d ℒ] in
 /-- At a regular point, a germ is invisible at order `k` exactly when there are
 no active homogeneous walls through the point. Different homogeneous degrees
 cannot cancel in their combined local label. This does not require abelian rays. -/

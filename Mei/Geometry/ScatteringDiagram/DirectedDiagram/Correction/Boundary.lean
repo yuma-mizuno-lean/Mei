@@ -7,7 +7,8 @@ module
 
 public import Mei.Geometry.ScatteringDiagram.DirectedDiagram.Correction.Family
 public import Mei.Geometry.Convex.PolyhedralCochain.Sweep.Family
-public import Mei.Geometry.Convex.PolyhedralCochain.Differential
+public import TauCeti.Geometry.Convex.PolyhedralCochain.Coboundary
+public import Mei.Geometry.Convex.PolyhedralCochain.SquareZero
 public import Mei.Geometry.ScatteringDiagram.DirectedDiagram.Obstruction.Cochain
 
 /-!
@@ -180,8 +181,8 @@ theorem exists_joint_sweep_correction_family {k : ℕ}
       have hm := congrArg (PolyhedralCochain.map f) hclosed
       rw [PolyhedralCochain.map_coboundary, D.jointObstructionCochain_def, map_sum] at hm
       simp only [PolyhedralCochain.map_mk, hf, map_zero] at hm
-      simpa only [← PolyhedralCochain.coboundary_ofFinsupp, map_sum,
-        PolyhedralCochain.ofFinsupp_single] using hm
+      simpa only [map_sum, PolyhedralCochain.coboundaryOfFinsupp_single,
+        PolyhedralCochain.coboundary_mk] using hm
     -- Discarding zero components does not alter any homogeneous source presentation.
     have hfiber (n : Γ) :
         (∑ a ∈ Finset.univ.filter (fun a : D.JointCorrectionIndex x p => a.2.val = n),

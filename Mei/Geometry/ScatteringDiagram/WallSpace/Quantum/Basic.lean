@@ -33,7 +33,7 @@ public section
 
 open TauCeti (PositiveDegrees)
 
-open TauCeti (DirectedWallSpaces wallBracketNormal)
+open TauCeti (DirectedWallSpaces bracketCharacter)
 
 noncomputable section
 
@@ -96,16 +96,16 @@ private theorem contracted_normal_ker {n n' : Γ} {m m' : Γ →+ ℤ}
     (hβ : β.IsAlt)
     (hk : m.ker = (β n).toAddMonoidHom.ker)
     (hk' : m'.ker = (β n').toAddMonoidHom.ker) (hn : β n n' ≠ 0) :
-    (wallBracketNormal (AddMonoidHom.id Γ) n n' m m').ker =
+    (bracketCharacter (AddMonoidHom.id Γ) n n' m m').ker =
       (β (n + n')).toAddMonoidHom.ker := by
   obtain ⟨a, b, ha, hb, hab⟩ := m.exists_ne_zero_zsmul_eq_of_ker_eq _ hk
   obtain ⟨c, d, hc, hd, hcd⟩ := m'.exists_ne_zero_zsmul_eq_of_ker_eq _ hk'
   have habv (v : Γ) : a * m v = b * β n v := DFunLike.congr_fun hab v
   have hcdv (v : Γ) : c * m' v = d * β n' v := DFunLike.congr_fun hcd v
   have hs (v : Γ) :
-      (a * c) * wallBracketNormal (AddMonoidHom.id Γ) n n' m m' v =
+      (a * c) * bracketCharacter (AddMonoidHom.id Γ) n n' m m' v =
         (b * d * β n n') * β (n + n') v := by
-    simp only [TauCeti.wallBracketNormal_apply, map_add, LinearMap.add_apply]
+    simp only [TauCeti.bracketCharacter_apply, map_add, LinearMap.add_apply]
     calc
       a * c * (m n' * m' v - m' n * m v) =
           (a * m n') * (c * m' v) - (c * m' n) * (a * m v) := by ring
@@ -169,7 +169,7 @@ def ambientWallSpaces (hβ : β.IsAlt) :
     by_cases hn : β n n' = 0
     · simp [lie_smul, smul_lie, lie_monomial q β hβ, hn]
     · have hker := contracted_normal_ker β hβ hk hk' hn
-      have hnormal : wallBracketNormal (AddMonoidHom.id Γ) n n' m m' ≠ 0 := by
+      have hnormal : bracketCharacter (AddMonoidHom.id Γ) n n' m m' ≠ 0 := by
         intro hz
         have ht : n ∈ (β (n + n')).toAddMonoidHom.ker := by
           rw [← hker, hz]; simp

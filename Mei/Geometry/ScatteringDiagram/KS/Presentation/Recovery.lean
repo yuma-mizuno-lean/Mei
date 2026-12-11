@@ -32,6 +32,7 @@ Bridgeland's finite-complex description in *Scattering diagrams, Hall algebras
 and stability conditions*, Definition 2.3 (arXiv:1603.00416v4).
 -/
 
+open TauCeti (KSSpace)
 open TauCeti (singularSupport)
 
 public noncomputable section
@@ -51,7 +52,7 @@ variable {N V R L : Type*} [AddCommGroup N]
   {i : (N →+ ℤ) →+ V} {h : TauCeti.Toric.IsIntegralLattice i}
   {s : KSSpace h} {d : PositiveDegrees N} {ℒ : N → Submodule R L}
   [GradedLieAlgebra ℒ] [IsPositiveGrading d ℒ] [Module.Free ℤ N]
-  [IsAbelianRays d ℒ]
+  [TauCeti.IsAbelianRays d ℒ]
   {C E : ℕ → FinitePolyhedralComplex h} (D : CompletedDiagram s d ℒ C)
 
 /-- Conversion of the homogeneous presentation recovers the entire completed

@@ -195,8 +195,9 @@ theorem diagram_pushforward_equivalent :
       i).trans ?_
     refine (congrArg _ (familyLog_ofHyperplaneRayFactors _ _ _ _ _ _ _ _ i)).trans ?_
     refine (LieHom.log_bchGroupMap _ _).symm.trans ?_
-    refine (congrArg TauCeti.BCHGroup.log ((P.lieHom.projection_completedMap k _).symm.trans
-      (congrArg _ (I.completedMap_label t ν hν P hP hPT c i)))).trans ?_
+    refine (congrArg TauCeti.BCHGroup.log
+      ((P.lieHom.projection_completedMap_bchGroupMap k _).symm.trans
+        (congrArg _ (I.completedMap_label t ν hν P hP hPT c i)))).trans ?_
     exact (familyLog_ofHyperplaneRayFactors _ _ _ _ _ _ _ k i).symm
 
 include hP hPν hPA in

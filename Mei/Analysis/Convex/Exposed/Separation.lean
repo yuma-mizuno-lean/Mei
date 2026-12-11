@@ -6,7 +6,7 @@ Authors: Codex
 module
 
 public import Mei.Analysis.Convex.Exposed
-public import Mei.Analysis.Convex.Separation
+public import TauCeti.Analysis.Convex.Separation
 
 /-!
 # Opposite exposing functionals at a common facet

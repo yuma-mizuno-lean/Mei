@@ -144,23 +144,6 @@ end OrderedRing
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
-/-- Subtracting a multiple of a height constant on the base preserves all
-comparisons of functional values there, and therefore preserves its maximizers. -/
-theorem toExposed_sub_smul_of_eq (l f : V →L[ℝ] ℝ) (P : Set V) (a c : ℝ)
-    (hfP : ∀ x ∈ P, f x = c) :
-    (l - a • f).toExposed P = l.toExposed P := by
-  ext x
-  constructor
-  · rintro ⟨hx, hmax⟩
-    refine ⟨hx, fun y hy => ?_⟩
-    have hm := hmax y hy
-    simpa only [sub_apply, smul_apply, smul_eq_mul, hfP x hx, hfP y hy,
-      sub_le_sub_iff_right] using hm
-  · rintro ⟨hx, hmax⟩
-    refine ⟨hx, fun y hy => ?_⟩
-    simpa only [sub_apply, smul_apply, smul_eq_mul, hfP x hx, hfP y hy,
-      sub_le_sub_iff_right] using hmax y hy
-
 end ContinuousLinearMap
 
 namespace ContinuousLinearMap
@@ -172,7 +155,7 @@ variable {K V : Type*} [Ring K] [PartialOrder K]
   {P : Set V}
 
 /-- A maximizer identifies all other maximizers by equality of functional values. -/
-theorem mem_toExposed_iff_of_mem (l : V →L[K] K) {y : V} (hy : y ∈ l.toExposed P)
+theorem mem_toExposed_iff_of_mem_addCommMonoid (l : V →L[K] K) {y : V} (hy : y ∈ l.toExposed P)
     {x : V} : x ∈ l.toExposed P ↔ x ∈ P ∧ l x = l y := by
   constructor
   · intro hx
@@ -328,52 +311,10 @@ namespace IsExposed
 variable {V : Type*} [AddCommGroup V] [Module ℝ V] [TopologicalSpace V]
   {P F : Set V}
 
-/-- A nonempty exposed subset with the same affine-direction dimension as its
-base is the whole base. This also holds for a nonconvex base, and only its
-affine direction needs to be finite-dimensional. -/
-theorem eq_of_finrank_vectorSpan_eq [FiniteDimensional ℝ (vectorSpan ℝ P)]
-    (hF : IsExposed ℝ P F) (hne : F.Nonempty)
-    (hdim : Module.finrank ℝ (vectorSpan ℝ F) = Module.finrank ℝ (vectorSpan ℝ P)) :
-    F = P := by
-  obtain ⟨l, hl⟩ := hF hne
-  have hdir := Submodule.eq_of_le_of_finrank_eq (vectorSpan_mono ℝ hF.subset) hdim
-  have hker : vectorSpan ℝ F ≤ LinearMap.ker l.toLinearMap := by
-    rw [hl]
-    exact l.vectorSpan_toExposed_le_ker P
-  apply Set.Subset.antisymm hF.subset
-  intro x hx
-  obtain ⟨z, hz⟩ := hne
-  have hxz := vsub_mem_vectorSpan ℝ hx (hF.subset hz)
-  rw [← hdir] at hxz
-  have hlxz := hker hxz
-  have he : l x = l z := sub_eq_zero.mp (by simpa only [LinearMap.mem_ker,
-    ContinuousLinearMap.coe_coe, vsub_eq_sub, map_sub] using hlxz)
-  have hz' := hl ▸ hz
-  rw [hl]
-  exact ⟨hx, fun y hy => by simpa only [he] using hz'.2 y hy⟩
-
-/-- An exposed facet is maximal among proper exposed subsets of its parent. -/
-theorem eq_of_subset_of_finrank_add_one {G : Set V} (hF : IsExposed ℝ P F)
-    (hne : F.Nonempty)
-    (hdim : Module.finrank ℝ (vectorSpan ℝ F) + 1 = Module.finrank ℝ (vectorSpan ℝ P))
-    (hG : IsExposed ℝ P G) (hFG : F ⊆ G) (hproper : G ≠ P) : F = G := by
-  have : FiniteDimensional ℝ (vectorSpan ℝ P) :=
-    FiniteDimensional.of_finrank_pos (by omega)
-  have : FiniteDimensional ℝ (vectorSpan ℝ G) :=
-    Submodule.finiteDimensional_of_le (vectorSpan_mono ℝ hG.subset)
-  have hle := Submodule.finrank_mono (vectorSpan_mono ℝ hG.subset)
-  have hlt : Module.finrank ℝ (vectorSpan ℝ G) < Module.finrank ℝ (vectorSpan ℝ P) := by
-    have hneG : G.Nonempty := hne.mono hFG
-    have hneq : Module.finrank ℝ (vectorSpan ℝ G) ≠ Module.finrank ℝ (vectorSpan ℝ P) :=
-      fun he => hproper (hG.eq_of_finrank_vectorSpan_eq hneG he)
-    omega
-  have hlow := Submodule.finrank_mono (vectorSpan_mono ℝ hFG)
-  exact (hF.mono hG.subset hFG).eq_of_finrank_vectorSpan_eq hne (by omega)
-
 /-- Distinct equal-dimensional exposed subsets containing a common nonempty
 facet meet exactly in that facet. The ambient set need not be convex or
 polyhedral, and its affine direction may be infinite-dimensional. -/
-theorem inter_eq_of_common_facet {G Q : Set V}
+theorem inter_eq_of_common_facet_of_finrank {G Q : Set V}
     (hF : IsExposed ℝ P F) (hG : IsExposed ℝ P G)
     (hQ : IsExposed ℝ F Q) (hne : Q.Nonempty) (hQG : Q ⊆ G) (hFG : F ≠ G)
     (hFGd : Module.finrank ℝ (vectorSpan ℝ F) =

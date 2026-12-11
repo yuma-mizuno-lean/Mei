@@ -164,7 +164,7 @@ corresponding grouping of `D` under the scalar-restriction comparison. -/
 theorem completedBCHRestrictScalarsEquiv_label (g : κ) :
     d.completedBCHRestrictScalarsEquiv (R := K) ℒ (G'.label g) = G'.ofRestrictScalars.label g := by
   refine (G'.ofRestrictScalars.eq_label_iff g _).mpr fun k => ?_
-  rw [PositiveDegrees.projection_completedBCHRestrictScalarsEquiv, projection_label,
+  rw [PositiveDegrees.projection_completedBCHRestrictScalarsEquiv_bchGroupMap, projection_label,
     ← LieEquiv.coe_bchGroupEquiv, MonoidHom.coe_ofClass,
     bchGroupEquiv_groupLabel_restrictScalars]
 

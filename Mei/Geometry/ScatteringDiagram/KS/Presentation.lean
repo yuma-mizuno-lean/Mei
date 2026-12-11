@@ -9,7 +9,7 @@ public import Mei.Geometry.ScatteringDiagram.KS.IndexedWall
 public import Mei.Geometry.ScatteringDiagram.KS.Completion
 public import Mei.Geometry.Convex.PolyhedralComplex.AmbientSubdivision
 public import Mei.Geometry.Convex.PolyhedralComplex.Subcomplex
-public import Mei.Geometry.Convex.Polyhedron.Path.Coarsening
+public import TauCeti.Geometry.ScatteringDiagram.Path.WallCover
 public import Mei.Geometry.Convex.Polyhedron.Path.Comparison
 
 /-!
@@ -39,6 +39,8 @@ The construction uses `FinitePolyhedralComplex.ambientSubdivision`,
 -/
 
 public section
+
+open TauCeti (KSSpace)
 
 open TauCeti (FinitePolyhedralComplex)
 
@@ -248,7 +250,7 @@ theorem wallRay_eq [Module.Free ℤ N] {k : ℕ} (Q : (D.levelComplex k).walls) 
   D.ray_eq_of_subset Q.property
     (D.exists_subset_support_of_mem_levelComplex_walls Q.property).choose_spec hj
 
-variable [Module.Free ℤ N] [IsAbelianRays d ℒ]
+variable [Module.Free ℤ N] [TauCeti.IsAbelianRays d ℒ]
 
 /-- The projected labels of the active indexed walls containing a wall commute. -/
 theorem wallIndices_pairwise_commute {k : ℕ} {Q : Set V} (hQ : Q ∈ (D.levelComplex k).walls) :
@@ -339,7 +341,7 @@ private theorem signedCrossingEvent_eq_map_wallIndices {k : ℕ}
     (hint : AffineMap.lineMap x.val y.val t ∈ intrinsicInterior ℝ (Q : Set V)) :
     signedCrossingEvent (fun j : D.active k => s.normal (D.wall j).ray.generator) x y t =
       (D.wallIndices k Q).map ⟨fun j => (j,
-        if 0 < s.normal ((D.toKSComplex k).degree Q) (y.val - x.val) then -1 else 1),
+        crossingExponent (s.normal ((D.toKSComplex k).degree Q) (y.val - x.val))),
         Prod.mk_left_injective _⟩ := by
   have hQc := (D.levelComplex k).mem_cells_of_mem_walls Q.property
   ext ⟨j, s'⟩
@@ -348,11 +350,12 @@ private theorem signedCrossingEvent_eq_map_wallIndices {k : ℕ}
   · rintro ⟨⟨-, hzj⟩, rfl⟩
     have hsub := (D.mem_support_iff_of_mem_intrinsicInterior k hQc hint j).mp hzj
     refine ⟨j, D.mem_wallIndices.mpr hsub, ?_⟩
-    simp only [Function.Embedding.coeFn_mk, D.normal_pos_iff Q hsub]
+    simp only [Function.Embedding.coeFn_mk, crossingExponent, D.normal_pos_iff Q hsub]
   · rintro ⟨j', hj', he⟩
     obtain ⟨rfl, rfl⟩ := Prod.mk.inj he
     have hsub := D.mem_wallIndices.mp hj'
-    exact ⟨⟨ht, hsub (intrinsicInterior_subset hint)⟩, by simp only [D.normal_pos_iff Q hsub]⟩
+    exact ⟨⟨ht, hsub (intrinsicInterior_subset hint)⟩, by
+      simp only [crossingExponent, D.normal_pos_iff Q hsub]⟩
 
 /-- At each time, the simultaneous crossing product of the order-`k` KS complex is that of the
 active indexed walls along a segment with the same endpoints. -/
@@ -373,7 +376,7 @@ private theorem crossingEventProduct_toKSComplex (k : ℕ)
   · -- The segment crosses a single wall `Q`, and the indexed walls containing it.
     obtain ⟨Q, hzQ⟩ := hQ
     have hint := (e.down.crossing_mem_intrinsicInterior ht hzQ).2
-    set σ : ℤ := if 0 < s.normal ((D.toKSComplex k).degree Q) (y.val - x.val) then -1 else 1
+    set σ : ℤ := crossingExponent (s.normal ((D.toKSComplex k).degree Q) (y.val - x.val))
       with hσ
     have hKS := (D.levelComplex k).signedCrossingEvent_eq_singleton
       (D.toKSComplex k).toFiniteWallDiagram.normal e ((mem_crossings _ _ _ _).mpr ⟨ht, hzQ⟩)
@@ -388,7 +391,7 @@ private theorem crossingEventProduct_toKSComplex (k : ℕ)
     simp only [Function.Embedding.coeFn_mk, KSComplex.toFiniteWallDiagram_label,
       toKSComplex_label, ← hσ]
     -- The common sign is `±1`; inversion distributes over the commuting labels.
-    rcases (show σ = -1 ∨ σ = 1 by rw [hσ]; split_ifs <;> simp) with hs | hs
+    rcases (show σ = -1 ∨ σ = 1 by rw [hσ, crossingExponent]; split_ifs <;> simp) with hs | hs
     · simp only [hs, zpow_neg, zpow_one]
       exact (zpow_neg_one _).trans
         (Finset.noncommProd_inv (G := d.truncatedGroup ℒ k) _ _ _).symm

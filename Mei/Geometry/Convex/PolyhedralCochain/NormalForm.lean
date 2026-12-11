@@ -5,6 +5,7 @@ Authors: Codex
 -/
 module
 
+public import TauCeti.Geometry.Convex.PolyhedralCochain.Pairing.Separation
 public import Mei.Geometry.Convex.PolyhedralCochain.Separation
 
 /-!
@@ -107,91 +108,18 @@ variable {R E : Type*} [Ring R] [AddCommGroup E] [Module R E]
 
 include hσ hf
 
-/-- On a fixed complex the signed coefficient is the coefficient of the chosen
-orientation minus that of its reverse. These coefficients give a canonical
-presentation of the cochain. -/
-theorem ofFinsupp_eq_sum_sub_reverse :
-    ofFinsupp (R := R) f = ∑ Q, mk (σ Q) (f (σ Q) - f (σ Q).reverse) := by
-  conv_lhs => rw [eq_sum_single_add_single_reverse C σ hσ f hf]
-  simp only [map_sum, map_add, ofFinsupp_single, mk_reverse, sub_eq_add_neg, map_neg]
-
 omit [Fintype (C.cellsOfCodimension k)] in
 /-- A presentation on a fixed complex represents zero exactly when its two
 oriented coefficients agree on every cell. -/
 theorem ofFinsupp_eq_zero_iff_eq_reverse :
     ofFinsupp (R := R) f = 0 ↔ ∀ Q, f (σ Q) = f (σ Q).reverse := by
   let := Fintype.ofFinite (C.cellsOfCodimension k)
-  rw [ofFinsupp_eq_sum_sub_reverse C σ hσ f hf, sum_mk_eq_zero_iff C σ hσ]
-  simp only [sub_eq_zero]
+  have he : (C.cellsOfCodimension k).attach = (Finset.univ : Finset (C.cellsOfCodimension k)) := by
+    ext q
+    simp
+  rw [ofFinsupp_eq_sum_sub_reverse C σ hσ f hf, he]
+  exact (sum_mk_eq_zero_iff (R := R) C σ hσ
+    (fun Q => f (σ Q) - f (σ Q).reverse)).trans (forall_congr' fun _ => sub_eq_zero)
 
-/-- The same signed coefficients compute every intersection pairing, including
-for tests that are not transverse. -/
-theorem intersectionPairing_eq_sum_sub_reverse (v : Fin (k + 1) → V) :
-    OrientedCell.intersectionPairing (R := R) v f =
-      ∑ Q, (σ Q).intersectionIndex v • (f (σ Q) - f (σ Q).reverse) := by
-  conv_lhs => rw [eq_sum_single_add_single_reverse C σ hσ f hf]
-  simp only [map_sum, map_add, OrientedCell.intersectionPairing_single,
-    OrientedCell.intersectionIndex_reverse, neg_smul, sub_eq_add_neg, smul_add, smul_neg]
-
-omit [Fintype (C.cellsOfCodimension k)] hσ in
-/-- Transverse tests detect zero for any presentation on a finite complex,
-including presentations containing both orientations of the same cell. It
-suffices to test simplices lying in balls of any prescribed positive radius. -/
-theorem ofFinsupp_eq_zero_iff_intersectionPairing_eq_zero {ε : ℝ} (hε : 0 < ε) :
-    ofFinsupp (R := R) f = 0 ↔
-      ∀ (p : V) (v : Fin (k + 1) → V),
-        convexHull ℝ (range v) ⊆ Metric.ball p ε →
-        (∀ τ ∈ f.support, τ.IsWeaklyTransverse v) →
-        OrientedCell.intersectionPairing (R := R) v f = 0 := by
-  classical
-  let := Fintype.ofFinite (C.cellsOfCodimension k)
-  have := h.finiteDimensional
-  constructor
-  · intro hz p v _ hv
-    simpa only [map_zero] using
-      intersectionPairing_eq_of_ofFinsupp_eq
-        (hz.trans (map_zero _).symm) hv
-        (by simp : ∀ τ ∈ (0 : OrientedCell h k →₀ E).support, τ.IsWeaklyTransverse v)
-  · intro htest
-    -- Choose auxiliary orientations of the normal quotients.
-    have hex (Q : C.cellsOfCodimension k) :
-        ∃ τ : OrientedCell h k, τ.carrier = (Q : Set V) := by
-      obtain ⟨hQC, hdim⟩ := mem_cellsOfCodimension.mp Q.property
-      exact (C.rational Q hQC).exists_orientedCell (C.nonempty Q hQC) hdim
-    choose σ hσ using hex
-    -- An isolating test recovers each signed coefficient of this presentation.
-    rw [ofFinsupp_eq_zero_iff_eq_reverse C σ hσ f hf]
-    intro Q
-    have hQC := (mem_cellsOfCodimension.mp Q.property).1
-    obtain ⟨p, hp⟩ := (C.nonempty Q hQC).intrinsicInterior
-      (C.isConvexPolyhedron hQC).convex
-    obtain ⟨s, htrans, hball, hmeet, _, hother⟩ := (σ Q).exists_isolating_transverse_test C
-      (hσ Q ▸ hQC) (hσ Q ▸ hp) hε
-    have hdisj (P : C.cellsOfCodimension k) (hne : P ≠ Q) :
-        Disjoint (convexHull ℝ (range s.points)) (σ P).carrier := by
-      rw [hσ P]
-      exact hother P P.property (by rw [hσ Q]; exact Subtype.coe_ne_coe.mpr hne)
-    have hall : ∀ τ ∈ f.support, τ.IsWeaklyTransverse s.points := by
-      intro τ hτ
-      let P : C.cellsOfCodimension k := ⟨τ.carrier,
-        mem_cellsOfCodimension.mpr ⟨hf τ hτ, τ.finrank_direction_add⟩⟩
-      by_cases hPQ : P = Q
-      · have hc : τ.carrier = (σ Q).carrier :=
-          (congrArg Subtype.val hPQ).trans (hσ Q).symm
-        rcases τ.eq_or_eq_reverse_of_carrier_eq (σ Q) hc with he | he
-        · exact he ▸ htrans
-        · rw [he, OrientedCell.isWeaklyTransverse_reverse_iff]
-          exact htrans
-      · apply τ.isWeaklyTransverse_of_disjoint
-        simpa only [hσ P] using hdisj P hPQ
-    have hz := htest p s.points hball hall
-    rw [intersectionPairing_eq_sum_sub_reverse C σ hσ f hf,
-      Finset.sum_eq_single Q (fun P _ hPQ => by
-        rw [OrientedCell.intersectionIndex_of_disjoint (hdisj P hPQ), zero_smul])
-        (by simp)] at hz
-    rcases htrans.intersectionIndex_eq_one_or_neg_one
-      (hmeet ▸ singleton_nonempty p) with hi | hi
-    · simpa only [hi, one_smul, sub_eq_zero] using hz
-    · simpa only [hi, neg_smul, one_smul, neg_eq_zero, sub_eq_zero] using hz
 
 end TauCeti.PolyhedralCochain

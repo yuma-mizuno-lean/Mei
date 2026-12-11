@@ -33,7 +33,7 @@ public section
 
 open TauCeti (PositiveDegrees)
 
-open TauCeti (DirectedWallSpaces wallBracketNormal)
+open TauCeti (DirectedWallSpaces bracketCharacter)
 
 noncomputable section
 
@@ -82,7 +82,7 @@ theorem wallSubmodule_le_grade (n : Γ) (m : Λ →+ ℤ) :
 /-- Contracting integral normals gives the character of the formal bracket. -/
 theorem single_intCast_bracket_single (n n' : Γ) (m m' : Λ →+ ℤ) :
     ⁅single ρ n ((Int.castAddHom R).comp m), single ρ n' ((Int.castAddHom R).comp m')⁆ =
-      single ρ (n + n') ((Int.castAddHom R).comp (wallBracketNormal ρ n n' m m')) := by
+      single ρ (n + n') ((Int.castAddHom R).comp (bracketCharacter ρ n n' m m')) := by
   rw [single_bracket_single]
   congr 1
   ext v
@@ -93,7 +93,7 @@ contracted normal, also when this normal vanishes. -/
 theorem lie_mem_wallSubmodule {n n' : Γ} {m m' : Λ →+ ℤ}
     {x y : LogarithmicVectorField R Γ Λ ρ}
     (hx : x ∈ wallSubmodule ρ n m) (hy : y ∈ wallSubmodule ρ n' m') :
-    ⁅x, y⁆ ∈ wallSubmodule ρ (n + n') (wallBracketNormal ρ n n' m m') := by
+    ⁅x, y⁆ ∈ wallSubmodule ρ (n + n') (bracketCharacter ρ n n' m m') := by
   by_cases hm : m (ρ n) = 0
   swap
   · rw [wallSubmodule_of_nontangent ρ n m hm, Submodule.mem_bot] at hx
@@ -104,7 +104,7 @@ theorem lie_mem_wallSubmodule {n n' : Γ} {m m' : Λ →+ ℤ}
     simp [hy]
   obtain ⟨r, rfl⟩ := (mem_wallSubmodule_iff ρ n m hm x).mp hx
   obtain ⟨s, rfl⟩ := (mem_wallSubmodule_iff ρ n' m' hm' y).mp hy
-  have ht : wallBracketNormal ρ n n' m m' (ρ (n + n')) = 0 := by
+  have ht : bracketCharacter ρ n n' m m' (ρ (n + n')) = 0 := by
     simp [hm, hm', mul_comm]
   rw [wallSubmodule_of_tangent ρ _ _ ht, smul_lie, lie_smul,
     single_intCast_bracket_single]

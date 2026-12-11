@@ -26,6 +26,8 @@ Tom Bridgeland, *Scattering diagrams, Hall algebras and stability conditions*, Â
 
 public section
 
+open TauCeti (KSSpace)
+
 open TauCeti (FinitePolyhedralComplex)
 
 open TauCeti (PositiveDegrees IsPositiveGrading)
@@ -69,4 +71,3 @@ theorem existsUnique_equivalent_reconstruct (hD : D.Consistent) :
 end CompletedDiagram
 
 end Mei
-

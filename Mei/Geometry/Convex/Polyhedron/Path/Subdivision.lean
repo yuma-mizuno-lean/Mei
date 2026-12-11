@@ -77,7 +77,8 @@ theorem signedCrossingEvent_subdivide_left (ν : ι → V →ₗ[ℝ] ℝ)
   ext ⟨j, r⟩
   simp only [mem_signedCrossingEvent, mem_crossings_subdivide_left hz ht,
     hs, and_true, hz, AffineMap.lineMap_apply_module', add_sub_cancel_right,
-    map_smul, smul_eq_mul, mul_pos_iff_of_pos_left ht.1]
+    map_smul, smul_eq_mul, crossingExponent,
+    mul_pos_iff_of_pos_left ht.1]
 
 /-- Rescaling an initial piece gives exactly the original crossing times before
 its allowed endpoint. -/
@@ -122,7 +123,7 @@ theorem segmentCrossingEvents_subdivide (ν : ι → V →ₗ[ℝ] ℝ)
       exact AffineMap.right_vsub_lineMap x.val y.val t
     ext ⟨j, r⟩
     simp only [mem_signedCrossingEvent, mem_crossings_subdivide_right hz ⟨ht.1.le, ht.2⟩,
-      hs'.1.le, and_true, hv, map_smul, smul_eq_mul,
+      hs'.1.le, and_true, hv, map_smul, smul_eq_mul, crossingExponent,
       mul_pos_iff_of_pos_left (sub_pos.mpr ht.2)]
   simp only [segmentCrossingEvents_def, orderedCrossingTimes_subdivide e e₁ e₂ ht hz,
     List.map_append, List.map_map]

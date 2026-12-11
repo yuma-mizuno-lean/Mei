@@ -37,30 +37,6 @@ open Mei
 variable {N V : Type*} [AddCommGroup N] [NormedAddCommGroup V] [NormedSpace ℝ V]
   {i : N →+ V} {h : TauCeti.Toric.IsIntegralLattice i} {k : ℕ}
 
-/-- The signed boundary facets cover precisely the relative frontier of the
-cell, including all their own lower-dimensional faces. -/
-theorem intrinsicFrontier_eq_biUnion_boundaryFacets (σ : OrientedCell h k) :
-    intrinsicFrontier ℝ σ.carrier = ⋃ τ ∈ σ.boundaryFacets, τ.carrier := by
-  have := h.finiteDimensional
-  have hpoly : TauCeti.IsConvexPolyhedron σ.carrier := σ.rational.isConvexPolyhedron
-  apply Set.Subset.antisymm
-  · intro x hx
-    obtain ⟨F, hF, hxF, hFd⟩ := hpoly.exists_facet_of_mem_intrinsicFrontier hx
-    have hFn : F.Nonempty := ⟨x, hxF⟩
-    refine Set.mem_iUnion₂.mpr ⟨σ.boundaryFacet hF hFn hFd,
-      σ.boundaryFacet_mem_boundaryFacets hF hFn hFd, ?_⟩
-    rw [boundaryFacet_carrier]
-    exact hxF
-  · intro x hx
-    obtain ⟨τ, hτ, hxτ⟩ := Set.mem_iUnion₂.mp hx
-    obtain ⟨F, hF, hFn, hFd, rfl⟩ := (σ.mem_boundaryFacets τ).mp hτ
-    rw [boundaryFacet_carrier] at hxτ
-    rw [← intrinsicClosure_sdiff_intrinsicInterior]
-    refine ⟨subset_intrinsicClosure (hF.subset hxτ), fun hxint => ?_⟩
-    have he := hF.eq_of_mem_intrinsicInterior hxτ hxint
-    rw [he] at hFd
-    omega
-
 /-- Near a relative interior point of a facet, all other signed boundary
 facets of the parent are absent. The radius is independent of any transverse test. -/
 theorem exists_ball_disjoint_other_boundaryFacets (σ : OrientedCell h k)

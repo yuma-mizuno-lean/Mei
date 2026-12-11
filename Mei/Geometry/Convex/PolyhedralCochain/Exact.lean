@@ -56,15 +56,4 @@ theorem exists_outgoing_primitive (C : PolyhedralCochain R h E (k + 1))
   · rw [map_neg, map_neg, hd, neg_neg]
   · simpa only [Finsupp.support_neg] using hout
 
-/-- A positive-codimension cochain is closed exactly when it is a coboundary.
-Coefficients may have torsion, and the cells may be unbounded or have lineality. -/
-theorem coboundary_eq_zero_iff_exists_coboundary (C : PolyhedralCochain R h E (k + 1)) :
-    coboundary C = 0 ↔ ∃ B : PolyhedralCochain R h E k, coboundary B = C := by
-  constructor
-  · intro hC
-    obtain ⟨_, g, hg, _⟩ := exists_outgoing_primitive C hC
-    exact ⟨ofFinsupp g, hg⟩
-  · rintro ⟨B, rfl⟩
-    exact coboundary_coboundary B
-
 end TauCeti.PolyhedralCochain

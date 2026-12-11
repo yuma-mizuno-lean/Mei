@@ -20,7 +20,8 @@ with this oriented normal preserves all homogeneous wall spaces, because their
 integral kernels agree. Thus homogeneous coefficients can be used with the
 coorientation induced by the oriented sweep, without changing the coefficient.
 
-This combines `OrientedCell.exists_ker_realCharacter_eq_direction_and_sign_eq_evalSign`, the
+This combines the primitive normal from
+`OrientedCell.exists_isPrimitive_ker_realCharacter_eq_direction_and_sign_eq_evalSign`, the
 contraction orientation of `OrientedCell.sweep`, and
 `DirectedWallSpaces.wall_eq_of_ker_eq`. It supplies the sign compatibility
 between polyhedral sweeps and directed wall labels in the geometric correction
@@ -55,8 +56,9 @@ theorem exists_cooriented_normal (σ : OrientedCell h 1) (m₀ : Λ →+ ℤ)
       (∀ v : V, SignType.sign (h.realCharacter m v) =
         σ.orientation.evalSign (fun _ : Fin 1 => v)) ∧
       ∀ n : Γ, H.wall n m = H.wall n m₀ := by
-  obtain ⟨m, hm, hdir, hsign⟩ := σ.exists_ker_realCharacter_eq_direction_and_sign_eq_evalSign
-  refine ⟨m, hm, hdir, hsign, fun n => H.wall_eq_of_ker_eq n ?_⟩
+  obtain ⟨m, hm, hdir, hsign⟩ :=
+    σ.exists_isPrimitive_ker_realCharacter_eq_direction_and_sign_eq_evalSign
+  refine ⟨m, hm.ne_zero, hdir, hsign, fun n => H.wall_eq_of_ker_eq n ?_⟩
   ext v
   have he := SetLike.ext_iff.mp (hdir.trans h₀.symm) (i v)
   simpa only [LinearMap.mem_ker, h.realCharacter_apply, Int.cast_eq_zero,

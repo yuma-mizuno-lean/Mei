@@ -217,7 +217,7 @@ theorem projection_probeWall_label_eq_one_iff (a : ℳ p) (k : ℕ) :
       a = 0 ∨ k = 0 := by
   have hx := (moduleGradingEquiv d ℳ p ℒ p (initialCoefficient d ℳ p a)).property
   rw [coe_moduleGradingEquiv] at hx
-  have he := (positiveDegrees d p).projection_expToCompletion_eq_one_iff
+  have he := (positiveDegrees d p).projection_expToCompletion_eq_one_iff_of_mem
     (grading d ℳ p ℒ) hx k
   have hz : moduleInclusion d ℳ p ℒ
       ((moduleCoefficientsEquiv d ℳ p).symm (initialCoefficient d ℳ p a).val) = 0 ↔

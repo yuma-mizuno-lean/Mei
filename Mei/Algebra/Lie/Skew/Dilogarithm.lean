@@ -116,7 +116,7 @@ theorem inv_prod_filter_mul_mem_and_logComponent {r : ℕ} (m : Fin r → Γ)
     (i : Fin r) {a : ℕ} (hia : d.degree (m i) = (a + 1 : ℕ)) (hik : a + 1 ≤ k) :
     (((List.finRange r).filter fun j => d.degree (m j) < d.degree (m i)).map fun j =>
         SkewLieAlgebra.rayExp β hβ (hm j) (hm0 j) (c j • negDilogNeg R)).prod⁻¹ * g ∈
-      TauCeti.CompletedGroup.degreeFiltration (d.groupTower ℒ) (a + 1) ∧
+      TauCeti.CompletedGroup.degreeFiltration (d.bchTower ℒ) (a + 1) ∧
     ((d.logComponent ℒ ((((List.finRange r).filter fun j => d.degree (m j) < d.degree (m i)).map
         fun j => SkewLieAlgebra.rayExp β hβ (hm j) (hm0 j) (c j • negDilogNeg R)).prod⁻¹ * g)
           (m i) : 𝔤) : SkewLieAlgebra β hβ) = SkewLieAlgebra.single β hβ (m i) (c i) := by
@@ -130,11 +130,11 @@ theorem inv_prod_filter_mul_mem_and_logComponent {r : ℕ} (m : Fin r → Γ)
   -- `g C⁻¹` vanishes at order `k`; the factors of degree at least `deg mᵢ` lie in the
   -- filtration above order `a`, and their coefficients in degrees at most `a + 1` add up.
   have hgC : g * ((List.finRange r).map Ψ).prod⁻¹ ∈
-      TauCeti.CompletedGroup.degreeFiltration (d.groupTower ℒ) (k + 1) := by
+      TauCeti.CompletedGroup.degreeFiltration (d.bchTower ℒ) (k + 1) := by
     rw [TauCeti.CompletedGroup.degreeFiltration_succ, MonoidHom.mem_ker, map_mul, map_inv, hk,
       mul_inv_cancel]
   have hx : ∀ j ∈ List.finRange r, ¬p j →
-      Ψ j ∈ TauCeti.CompletedGroup.degreeFiltration (d.groupTower ℒ) (a + 1) := fun j _ hj => by
+      Ψ j ∈ TauCeti.CompletedGroup.degreeFiltration (d.bchTower ℒ) (a + 1) := fun j _ hj => by
     rw [hΨ]
     exact SkewLieAlgebra.rayExp_mem_degreeFiltration β hβ (hm j) (hm0 j) _
       (by simp only [p, not_lt] at hj; omega)
@@ -143,7 +143,7 @@ theorem inv_prod_filter_mul_mem_and_logComponent {r : ℕ} (m : Fin r → Γ)
   rw [← hw] at hwC hcomp
   -- Write `w⁻¹ g` as a conjugate of `g C⁻¹` times `w⁻¹ C`.
   have hconj : w⁻¹ * (g * ((List.finRange r).map Ψ).prod⁻¹) * w⁻¹⁻¹ ∈
-      TauCeti.CompletedGroup.degreeFiltration (d.groupTower ℒ) (a + 1 + 1) :=
+      TauCeti.CompletedGroup.degreeFiltration (d.bchTower ℒ) (a + 1 + 1) :=
     (TauCeti.CompletedGroup.degreeFiltration_normal _ _).conj_mem _
       (TauCeti.CompletedGroup.degreeFiltration_antitone _ (by omega) hgC) _
   have hdecomp : w⁻¹ * g = (w⁻¹ * (g * ((List.finRange r).map Ψ).prod⁻¹) * w⁻¹⁻¹) *

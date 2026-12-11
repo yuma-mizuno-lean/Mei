@@ -62,7 +62,8 @@ private theorem wallCrossingSum_loop_eq_zero_of_eq_coboundary
   have hpoly (τ : OrientedCell h 1) : TauCeti.IsConvexPolyhedron τ.carrier :=
     τ.rational.isConvexPolyhedron
   have hker (j : ι) : (ν j).ker = (affineSpan ℝ (σ j).carrier).direction := by
-    obtain ⟨m, _, hm, hs⟩ := (σ j).exists_ker_realCharacter_eq_direction_and_sign_eq_evalSign
+    obtain ⟨m, _, hm, hs⟩ :=
+      (σ j).exists_isPrimitive_ker_realCharacter_eq_direction_and_sign_eq_evalSign
     ext v
     rw [← hm, LinearMap.mem_ker, LinearMap.mem_ker,
       ← sign_eq_zero_iff, hν j v, ← hs v, sign_eq_zero_iff]
@@ -117,8 +118,7 @@ private theorem wallCrossingSum_loop_eq_zero_of_eq_coboundary
     have hg : PolyhedralCochain.ofFinsupp (R := R) g₀ =
         PolyhedralCochain.ofFinsupp g := by
       simpa only [g₀, g, map_sum, PolyhedralCochain.ofFinsupp_single,
-        PolyhedralCochain.ofFinsupp_coboundaryPresentation,
-        ← PolyhedralCochain.coboundary_ofFinsupp] using hf.symm
+        PolyhedralCochain.coboundary_ofFinsupp] using hf.symm
     have hg₀ (υ) (hυ : υ ∈ g₀.support) : ∃ j, υ = σ j := by
       obtain ⟨j, _, hj⟩ := Finsupp.mem_support_finsetSum υ hυ
       exact ⟨j, ((Finsupp.mem_support_single _ _ _).mp hj).1⟩
@@ -172,7 +172,8 @@ theorem wallCrossingSum_loop_eq_zero_of_coboundary_eq_zero
     p.wallCrossingSum ν c = 0 := by
   classical
   -- Fill in unused normals to apply the geometric perturbation argument.
-  choose m _ _ hm using fun j => (σ j).exists_ker_realCharacter_eq_direction_and_sign_eq_evalSign
+  choose m _ _ hm using fun j =>
+    (σ j).exists_isPrimitive_ker_realCharacter_eq_direction_and_sign_eq_evalSign
   let μ : ι → V →ₗ[ℝ] ℝ := fun j => if c j = 0 then h.realCharacter (m j) else ν j
   have hμ : ∀ j v, SignType.sign (μ j v) =
       (σ j).orientation.evalSign (fun _ : Fin 1 => v) := by

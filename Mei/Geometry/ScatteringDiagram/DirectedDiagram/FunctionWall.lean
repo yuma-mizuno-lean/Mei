@@ -206,13 +206,14 @@ theorem map_groupLabel (g : κ) {k l : ℕ} (hkl : k ≤ l) :
     G.groupLabel_eq_noncommProd g k s hs fun j hj hg => hl j (D.active_mono hkl hj) hg]
   refine (Finset.map_noncommProd s _ _ _).trans (Finset.noncommProd_congr rfl ?_ _)
   intro j _
-  exact TauCeti.CompletedGroup.map_projection k l hkl (D.wall j).label
+  exact d.bchGroupMap_projection ℒ hkl (D.wall j).label
 
 /-- The completed label of the group `g`: the convergent product of the commuting labels
 of its walls, whose order-`k` projection is the group label. -/
 def label (g : κ) : d.completedBCHGroup ℒ :=
   ⟨fun k => G.groupLabel g k,
-    (TauCeti.mem_completedGroup_iff _ _).mpr fun _ _ hkl => G.map_groupLabel g hkl⟩
+    (TauCeti.mem_completedGroup_iff _ _).mpr fun _ _ hkl =>
+      (d.bchTower_map_apply ℒ hkl _).trans (G.map_groupLabel g hkl)⟩
 
 /-- The finite-order projections of the completed group label are the group labels. -/
 @[simp]

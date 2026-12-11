@@ -245,7 +245,7 @@ theorem logComponent_rayExp_eq_zero_of_forall_ne (f : R⟦X⟧) {m : Γ}
 /-- A ray label lies in the degree filtration above every order below the degree of `n`:
 its logarithmic coefficients vanish in all smaller degrees. -/
 theorem rayExp_mem_degreeFiltration (f : R⟦X⟧) {a : ℕ} (ha : (a : ℤ) < d.degree n) :
-    rayExp β hβ hn hn0 f ∈ TauCeti.CompletedGroup.degreeFiltration (d.groupTower ℒ) (a + 1) := by
+    rayExp β hβ hn hn0 f ∈ TauCeti.CompletedGroup.degreeFiltration (d.bchTower ℒ) (a + 1) := by
   refine d.mem_degreeFiltration_succ_iff.mpr fun m hm => ?_
   refine logComponent_rayExp_eq_zero_of_forall_ne β hβ hn hn0 f fun j hj => ?_
   have h := d.degree_pos hn hn0
@@ -268,7 +268,7 @@ theorem rayExp_mem_completedRaySubgroup {w : SupportedRay d} (hw : n ∈ w.rayDe
     (f : R⟦X⟧) : rayExp β hβ hn hn0 f ∈ d.completedRaySubgroup ℒ w := by
   rw [PositiveDegrees.mem_completedRaySubgroup]
   intro k
-  rw [← log_projection_rayExp, ← PositiveDegrees.map_rayLieSubalgebra_mkQ]
+  rw [← log_projection_rayExp, ← PositiveDegrees.map_mkQ_rayLieSubalgebra]
   refine ⟨_, ?_, rfl⟩
   rw [rayPartialSum_apply]
   exact Submodule.sum_mem (TauCeti.rayLieSubalgebra ℒ w).toSubmodule fun j _ =>

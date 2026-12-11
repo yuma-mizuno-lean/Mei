@@ -138,7 +138,7 @@ theorem completionRestrictScalarsEquiv_completedBCHAction
   apply F.completion_ext
   intro k
   simp only [projection_completionRestrictScalarsEquiv, projection_completedBCHAction,
-    PositiveDegrees.projection_completedBCHRestrictScalarsEquiv]
+    PositiveDegrees.projection_completedBCHRestrictScalarsEquiv_bchGroupMap]
   exact F.restrictScalarsEquiv_truncatedBCHAction d ℒ k
     (TauCeti.CompletedGroup.projection k g) ((F.restrictScalars R).projection k a)
 
@@ -237,7 +237,7 @@ theorem completedBCHAction_restrictScalars
   apply F.completion_ext
   intro k
   simp only [projection_completedBCHAction, AlgEquiv.restrictScalars_apply,
-    PositiveDegrees.projection_completedBCHRestrictScalarsEquiv]
+    PositiveDegrees.projection_completedBCHRestrictScalarsEquiv_bchGroupMap]
   have h := DFunLike.congr_fun (F.truncatedBCHAction_restrictScalars d ℒ k
     (TauCeti.CompletedGroup.projection k g)) (F.projection k a)
   rw [F.truncatedBCHAction_apply d (fun n => (ℒ n).restrictScalars R) k

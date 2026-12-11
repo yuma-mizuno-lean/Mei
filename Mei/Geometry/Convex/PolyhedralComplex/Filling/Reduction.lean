@@ -30,6 +30,8 @@ lineality, repeated vertices and degenerate triangles missing all joints.
 
 public section
 
+open TauCeti.WallComplement
+
 open TauCeti (FinitePolyhedralComplex)
 
 open TauCeti (WallComplement AdmissiblePLPath)
@@ -107,7 +109,7 @@ theorem crossingWord_mem_normalClosure_transverse_triangles
     {z | (u.val.val, z) ∈ admissiblePairs W ∧ (z, u.val.val) ∈ admissiblePairs W}
   have hS : IsOpen S := hU.inter (isOpen_iInter_of_finite fun u =>
     isOpen_setOf_admissiblePairs W (fun P => (hpoly P).isClosed) u.val.val u.val.val)
-  obtain ⟨z₀, hz₀, hspokes⟩ := WallComplement.exists_mem_open_admissible_spokes
+  obtain ⟨z₀, hz₀, hspokes⟩ := WallComplement.exists_mem_open_admissible_spokes_to
     W hpoly hdim (fun u : A => u.val) hU ⟨x.val, hp x p.start_mem_vertices⟩
   have hSne : S.Nonempty := by
     refine ⟨z₀.val, hz₀, mem_iInter.mpr fun u => ?_⟩

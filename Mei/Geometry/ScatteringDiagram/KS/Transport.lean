@@ -38,6 +38,8 @@ consistent diagram with a reconstruction.
 
 public section
 
+open TauCeti (KSSpace)
+
 open TauCeti (FinitePolyhedralComplex)
 
 open TauCeti.CompletedGroup (projection)

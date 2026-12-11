@@ -26,7 +26,7 @@ crossing leaves its contribution unchanged.
 
 The geometric choices are constructed using
 `FinitePolyhedralComplex.exists_transverse_wall_chambers`,
-`OrientedCell.exists_ker_realCharacter_eq_direction_and_sign_eq_evalSign` and
+`OrientedCell.exists_isPrimitive_ker_realCharacter_eq_direction_and_sign_eq_evalSign` and
 `DirectedDiagram.eventually_exists_levelPathProduct_eq_wallCrossingLabel`.
 Kernel membership uses the finite chamber-lift projection formula; its logarithm
 is `LieHom.logDefect`. The obstruction construction follows Mandel,
@@ -104,7 +104,8 @@ variable {D} {l : ℕ} {σ : OrientedCell h 1}
 consistency, chamber lifts or crossing-defect equations are required. -/
 instance : Nonempty (D.AdaptedWallCrossing σ hσ) := by
   have := h.finiteDimensional
-  obtain ⟨m, -, hmker, hmsign⟩ := σ.exists_ker_realCharacter_eq_direction_and_sign_eq_evalSign
+  obtain ⟨m, -, hmker, hmsign⟩ :=
+    σ.exists_isPrimitive_ker_realCharacter_eq_direction_and_sign_eq_evalSign
   have hmreal : h.realCharacter m ≠ 0 := by
     intro he
     have hd := σ.finrank_direction_add

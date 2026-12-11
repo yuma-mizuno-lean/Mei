@@ -217,7 +217,7 @@ over the coefficients `c_m X_m` of degree `deg n`, and the monomials `z^{p + r(m
 distinct. -/
 theorem algebraMap_inv_rayIndex_mul_mem_rangeS_of_isPositive [Module.Free ℤ D.sublattice]
     (φ : S →+* R) {g : d.completedBCHGroup 𝓛}
-    (hg : g ∈ TauCeti.CompletedGroup.degreeFiltration (d.groupTower 𝓛) (d.degree n).toNat)
+    (hg : g ∈ TauCeti.CompletedGroup.degreeFiltration (d.bchTower 𝓛) (d.degree n).toNat)
     (h : ∀ x : (Fpr).completion, (Fpr).IsPositive (mapRingHom Qpr φ).rangeS x →
       (Fpr).IsPositive (mapRingHom Qpr φ).rangeS
         ((Fpr).completedBCHAction (R := R) e ℳ ((D.principalGradedLieHom d).completedMap g) x))

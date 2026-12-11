@@ -19,14 +19,14 @@ arbitrarily small vertex perturbations making every edge admissible.
 This supplies relative general position for the edges of a polygonal mesh:
 its boundary vertices can be fixed while its interior vertices move. No
 embedding or distinctness assumption is imposed on the vertex positions.
-The construction iterates `WallComplement.exists_mem_open_admissible_spokes`.
+The construction iterates `WallComplement.exists_mem_open_admissible_spokes_to`.
 -/
 
 public section
 
 open TauCeti (WallComplement singularSupport singularSupport_subset_iUnion)
 
-open Set
+open Set TauCeti.WallComplement
 
 namespace Mei.Convex
 
@@ -37,6 +37,7 @@ variable {V ι A : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
 include hpoly hdim
 
+omit [FiniteDimensional ℝ V] in
 open Classical in
 /-- Choose the vertices indexed by `T` in prescribed open sets, retaining all
 other positions. Every segment involving a newly chosen vertex and any vertex
@@ -65,7 +66,7 @@ theorem exists_mem_open_admissible_vertices
       (fun b hb => hne b (Finset.mem_insert_of_mem hb))
     let p : (R ∪ T : Finset A) → WallComplement W :=
       fun b => ⟨y b, hyallowed b b.property⟩
-    obtain ⟨z, hzU, hz⟩ := WallComplement.exists_mem_open_admissible_spokes W hpoly hdim p
+    obtain ⟨z, hzU, hz⟩ := WallComplement.exists_mem_open_admissible_spokes_to W hpoly hdim p
       (hU a (Finset.mem_insert_self a T)) (hne a (Finset.mem_insert_self a T))
     refine ⟨Function.update y a z.val, ?_, ?_, ?_, ?_⟩
     · intro b hb
@@ -107,6 +108,7 @@ theorem exists_mem_open_admissible_vertices
           have hf : b ∈ T ∨ c ∈ T := by simpa [hba, hca] using hfree
           simpa [hba, hca] using hypairs b hb' c hc' hf
 
+omit [FiniteDimensional ℝ V] in
 open Classical in
 /-- Perturb the vertices of any finite directed graph, fixing a prescribed
 subset and retaining its edges. Original free vertices may lie on walls.

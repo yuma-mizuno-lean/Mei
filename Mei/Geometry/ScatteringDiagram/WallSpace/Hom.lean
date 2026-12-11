@@ -85,7 +85,7 @@ theorem completedMap_mem_wallGroup (f : GradedLieHom T ℒ ℳ)
     f.completedMap g ∈ H'.wallGroup v m' := by
   apply (H'.mem_wallGroup v m' _).mpr
   intro k
-  rw [projection_completedMap]
+  rw [projection_completedMap_bchGroupMap]
   have hlog := (f.truncatedMap k le_rfl).log_bchGroupMap
     (TauCeti.CompletedGroup.projection (T.modulus k) g)
   exact hlog.symm ▸ f.truncatedMap_mem_truncatedRayLieSubalgebra hdegree hwall le_rfl

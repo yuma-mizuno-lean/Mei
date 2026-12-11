@@ -117,7 +117,7 @@ theorem eventually_segmentCrossingEvents_eq
   rw [Function.comp_apply, hf _ ht]
   ext ⟨i, s⟩
   simp only [mem_signedCrossingEvent, hτ]
-  exact and_congr_right fun hi => by simp only [hsign i ⟨t, hi⟩]
+  exact and_congr_right fun hi => by simp only [crossingExponent, hsign i ⟨t, hi⟩]
 
 end TauCeti.WallComplement
 

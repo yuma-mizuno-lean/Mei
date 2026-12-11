@@ -31,7 +31,7 @@ public section
 
 open TauCeti (WallComplement)
 
-open Set
+open Set TauCeti.WallComplement
 
 namespace Mei.Convex
 

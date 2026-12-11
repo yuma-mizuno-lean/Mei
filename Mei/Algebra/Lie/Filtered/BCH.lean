@@ -105,11 +105,19 @@ theorem transition_truncatedBCHAction {k l : ℕ} (h : k ≤ l)
   simp only [truncatedBCHAction_apply, LieHom.log_bchGroupMap,
     transition_truncatedExpLieAction]
 
+private theorem truncatedBCHAction_compatible {k l : ℕ} (h : k ≤ l)
+    (g : (d.bchTower ℒ).obj (Opposite.op l)) (a : F.quotient l) :
+    F.transition h (F.truncatedBCHAction d ℒ l g a) =
+      F.truncatedBCHAction d ℒ k ((d.bchTower ℒ).map (CategoryTheory.homOfLE h).op g)
+        (F.transition h a) := by
+  exact (F.transition_truncatedBCHAction d ℒ h g a).trans
+    (congrArg (fun z => F.truncatedBCHAction d ℒ k z _) (d.bchTower_map_apply ℒ h g).symm)
+
 /-- The completed BCH group acts linearly on the completion of a filtered Lie module. -/
 noncomputable def completedBCHAction :
     d.completedBCHGroup ℒ →* (F.completion ≃ₗ[R] F.completion) :=
   F.completedAction (F.truncatedBCHAction d ℒ)
-    (fun {_ _} h g a => F.transition_truncatedBCHAction d ℒ h g a)
+    (F.truncatedBCHAction_compatible d ℒ)
 
 /-- Each component depends only on the group and coefficient components at that order. -/
 @[simp]
@@ -117,7 +125,7 @@ theorem projection_completedBCHAction (g : d.completedBCHGroup ℒ)
     (a : F.completion) (k : ℕ) :
     F.projection k (F.completedBCHAction d ℒ g a) =
       F.truncatedBCHAction d ℒ k (TauCeti.CompletedGroup.projection k g) (F.projection k a) := by
-  exact F.projection_completedAction _ _ g a k
+  exact F.projection_completedAction _ (F.truncatedBCHAction_compatible d ℒ) g a k
 
 /-- The integrated action agrees with the existing exponential operator in Lie coordinates. -/
 @[simp]
@@ -135,8 +143,8 @@ theorem completedBCHAction_unique
     (σ : d.completedBCHGroup ℒ →* (F.completion ≃ₗ[R] F.completion))
     (hσ : ∀ g a k, F.projection k (σ g a) =
       F.truncatedBCHAction d ℒ k (TauCeti.CompletedGroup.projection k g) (F.projection k a)) :
-    σ = F.completedBCHAction d ℒ :=
-  F.completedAction_unique _ _ σ hσ
+    σ = F.completedBCHAction d ℒ := by
+  exact F.completedAction_unique _ (F.truncatedBCHAction_compatible d ℒ) σ hσ
 
 /-- A filtration-detected Lie action integrates to a faithful completed BCH representation. -/
 theorem completedBCHAction_injective [IsFiltrationDetected d ℒ F] :
@@ -240,11 +248,20 @@ theorem factor_truncatedBCHAction {k l : ℕ} (h : k ≤ l)
   rw [truncatedBCHAction_apply, truncatedBCHAction_apply, LieHom.log_bchGroupMap]
   exact F.factor_truncatedExpLieAction d ℒ h (TauCeti.BCHGroup.log g) a
 
+private theorem truncatedBCHAction_compatible {k l : ℕ} (h : k ≤ l)
+    (g : (d.bchTower ℒ).obj (Opposite.op l)) (a : A ⧸ F.ideal (l + 1)) :
+    Ideal.Quotient.factor (F.antitone (Nat.add_le_add_right h 1))
+        (F.truncatedBCHAction d ℒ l g a) =
+      F.truncatedBCHAction d ℒ k ((d.bchTower ℒ).map (CategoryTheory.homOfLE h).op g)
+        (Ideal.Quotient.factor (F.antitone (Nat.add_le_add_right h 1)) a) := by
+  exact (F.factor_truncatedBCHAction d ℒ h g a).trans
+    (congrArg (fun z => F.truncatedBCHAction d ℒ k z _) (d.bchTower_map_apply ℒ h g).symm)
+
 /-- Integrate a filtration-raising derivation action to the completed BCH group. -/
 noncomputable def completedBCHAction :
     d.completedBCHGroup ℒ →* (F.completion ≃ₐ[R] F.completion) :=
   F.completedAlgebraAction (F.truncatedBCHAction d ℒ)
-    (fun {_ _} h g a => F.factor_truncatedBCHAction d ℒ h g a)
+    (F.truncatedBCHAction_compatible d ℒ)
 
 /-- The completed algebra action is computed by exponential operators at each finite order. -/
 @[simp]
@@ -253,15 +270,15 @@ theorem projection_completedBCHAction (g : d.completedBCHGroup ℒ)
     F.projection k (F.completedBCHAction d ℒ g a) =
       F.truncatedExpLieAction d ℒ k (TauCeti.BCHGroup.log (TauCeti.CompletedGroup.projection k g))
         (F.projection k a) := by
-  exact F.projection_completedAlgebraAction _ _ g a k
+  exact F.projection_completedAlgebraAction _ (F.truncatedBCHAction_compatible d ℒ) g a k
 
 /-- The finite-order projection law uniquely determines the completed algebra action. -/
 theorem completedBCHAction_unique
     (σ : d.completedBCHGroup ℒ →* (F.completion ≃ₐ[R] F.completion))
     (hσ : ∀ g a k, F.projection k (σ g a) =
       F.truncatedExpLieAction d ℒ k (TauCeti.BCHGroup.log (TauCeti.CompletedGroup.projection k g))
-        (F.projection k a)) : σ = F.completedBCHAction d ℒ :=
-  F.completedAlgebraAction_unique _ _ σ hσ
+        (F.projection k a)) : σ = F.completedBCHAction d ℒ := by
+  exact F.completedAlgebraAction_unique _ (F.truncatedBCHAction_compatible d ℒ) σ hσ
 
 /-- Completed algebra actions agreeing on the canonical image of `A` agree. At each finite order,
 every completed element has the same projection as some canonical element. -/
@@ -281,7 +298,7 @@ theorem completedBCHAction_eq_of_forall_toCompletion {g h : d.completedBCHGroup 
 
 /-- Filtration detection makes the completed action by algebra automorphisms faithful. -/
 theorem completedBCHAction_injective
-    [IsFiltrationDetected d ℒ (F.toModuleFiltration R)] :
+    [Mei.IsFiltrationDetected d ℒ (F.toModuleFiltration R)] :
     Function.Injective (F.completedBCHAction d ℒ) := by
   intro g h hgh
   obtain ⟨x, rfl⟩ := (d.completedBCHExp ℒ).surjective g

@@ -553,7 +553,7 @@ provided the list `l` avoids the hyperplane walls and `B A = A (∏_{j ∈ l} C�
 theorem eventually_fanTransport_eq {θ : V} (hθ : ∀ j : D.active k, θ ∉ (D.wall j).support) :
     ∀ᶠ φ in 𝓝 θ, 𝒯 φ = 𝒯 θ := by
   let := h.finiteDimensional
-  have key {X : (d.groupTower ℒ).obj (Opposite.op k)} {f : V →ₗ[ℝ] ℝ}
+  have key {X : (d.bchTower ℒ).obj (Opposite.op k)} {f : V →ₗ[ℝ] ℝ}
       (hX : X = 1 ∨ f θ ≠ 0) :
       ∀ᶠ φ in 𝓝 θ, (if 0 < f φ then X else 1) = if 0 < f θ then X else 1 := by
     rcases hX with rfl | hX

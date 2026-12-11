@@ -5,6 +5,7 @@ Authors: Codex
 -/
 module
 
+public import TauCeti.Geometry.Convex.PolyhedralCochain.Subdivision.Incidence
 public import Mei.Geometry.Convex.PolyhedralCochain.Cancellation
 public import Mei.Geometry.Convex.PolyhedralComplex.Strata
 
@@ -49,18 +50,6 @@ variable {N V : Type*} [AddCommGroup N] [NormedAddCommGroup V] [NormedSpace ℝ 
 
 namespace OrientedCell
 
-/-- Every signed boundary facet of a cell of a complex is a cell of that
-complex of codimension one higher. -/
-theorem mem_cellsOfCodimension_of_mem_boundaryFacets (σ : OrientedCell h k)
-    (C : FinitePolyhedralComplex h) (hσ : σ.carrier ∈ C.cells)
-    {τ : OrientedCell h (k + 1)} (hτ : τ ∈ σ.boundaryFacets) :
-    τ.carrier ∈ C.cellsOfCodimension (k + 1) := by
-  obtain ⟨F, hF, hne, hdim, rfl⟩ := (σ.mem_boundaryFacets τ).mp hτ
-  apply mem_cellsOfCodimension.mpr
-  refine ⟨?_, (σ.boundaryFacet hF hne hdim).finrank_direction_add⟩
-  rw [boundaryFacet_carrier]
-  exact C.face_closed _ hσ _ (isPolyhedralFace_iff.mpr ⟨hne, hF⟩)
-
 end OrientedCell
 
 namespace PolyhedralCochain
@@ -89,39 +78,6 @@ variable {N V : Type*} [AddCommGroup N] [NormedAddCommGroup V] [NormedSpace ℝ 
   {i : N →+ V} {h : TauCeti.Toric.IsIntegralLattice i} {k : ℕ}
 
 namespace FinitePolyhedralComplex
-
-/-- A common geometric facet of two distinct, equally oriented cells of a
-complex has opposite signed orientations in their boundary families. -/
-theorem eq_reverse_of_mem_boundaryFacets (C : FinitePolyhedralComplex h)
-    {σ τ : OrientedCell h k} (hσ : σ.carrier ∈ C.cells) (hτ : τ.carrier ∈ C.cells)
-    (hne : σ.carrier ≠ τ.carrier)
-    (hspan : affineSpan ℝ σ.carrier = affineSpan ℝ τ.carrier)
-    (ho : σ.orientation = τ.orientation)
-    {υ ω : OrientedCell h (k + 1)} (hυ : υ ∈ σ.boundaryFacets)
-    (hω : ω ∈ τ.boundaryFacets) (hc : υ.carrier = ω.carrier) : υ = ω.reverse := by
-  obtain ⟨F, hF, hFne, hFdim, rfl⟩ := (σ.mem_boundaryFacets υ).mp hυ
-  obtain ⟨G, hG, hGne, hGdim, rfl⟩ := (τ.mem_boundaryFacets ω).mp hω
-  simp only [OrientedCell.boundaryFacet_carrier] at hc
-  subst G
-  have hcell : F ∈ C.cells := C.face_closed σ.carrier hσ F (isPolyhedralFace_iff.mpr ⟨hFne, hF⟩)
-  have hinter : σ.carrier ∩ τ.carrier = F :=
-    C.inter_eq_of_common_facet hcell hσ hτ hF.subset hG.subset hne
-      (by rw [direction_affineSpan, direction_affineSpan]; exact hFdim.symm)
-      (by rw [direction_affineSpan, direction_affineSpan]; exact hGdim.symm)
-  exact σ.boundaryFacet_eq_reverse_of_common_facet τ hF hG hFne hFdim hspan ho hinter
-
-/-- A signed facet belongs to at most one equally oriented cell of a complex
-in a fixed affine span. A second parent would induce the opposite sign. -/
-theorem eq_of_common_boundaryFacet (C : FinitePolyhedralComplex h)
-    {σ τ : OrientedCell h k} (hσ : σ.carrier ∈ C.cells) (hτ : τ.carrier ∈ C.cells)
-    (hspan : affineSpan ℝ σ.carrier = affineSpan ℝ τ.carrier)
-    (ho : σ.orientation = τ.orientation)
-    {υ : OrientedCell h (k + 1)} (hυσ : υ ∈ σ.boundaryFacets)
-    (hυτ : υ ∈ τ.boundaryFacets) : σ = τ := by
-  by_cases hc : σ.carrier = τ.carrier
-  · exact OrientedCell.ext hc ho
-  · exact (υ.reverse_ne_self
-      (C.eq_reverse_of_mem_boundaryFacets hσ hτ hc hspan ho hυσ hυτ rfl).symm).elim
 
 open Classical in
 /-- The common signed facet cancels from the sum of the boundaries of two
@@ -157,30 +113,6 @@ theorem eq_of_mem_boundaryFacets (C : FinitePolyhedralComplex h)
   · exact OrientedCell.ext hc ho
   · exact (υ.reverse_ne_self
       (C.eq_reverse_of_mem_boundaryFacets hσ hτ hc hspan ho hυσ hυτ rfl).symm).elim
-
-/-- A geometric facet contained in a distinct equally oriented cell of the same
-affine span occurs there with the opposite boundary orientation. -/
-theorem reverse_mem_boundaryFacets_of_subset (C : FinitePolyhedralComplex h)
-    {σ τ : OrientedCell h k} (hσ : σ.carrier ∈ C.cells) (hτ : τ.carrier ∈ C.cells)
-    (hne : σ.carrier ≠ τ.carrier)
-    (hspan : affineSpan ℝ σ.carrier = affineSpan ℝ τ.carrier)
-    (ho : σ.orientation = τ.orientation)
-    {υ : OrientedCell h (k + 1)} (hυ : υ ∈ σ.boundaryFacets)
-    (hsub : υ.carrier ⊆ τ.carrier) : υ.reverse ∈ τ.boundaryFacets := by
-  have := h.finiteDimensional
-  obtain ⟨F, hF, hFne, hFdim, rfl⟩ := (σ.mem_boundaryFacets υ).mp hυ
-  rw [OrientedCell.boundaryFacet_carrier] at hsub
-  have hFC := C.face_closed σ.carrier hσ F (isPolyhedralFace_iff.mpr ⟨hFne, hF⟩)
-  have hG := (isPolyhedralFace_iff.mp (C.isPolyhedralFace_of_subset hFC hτ hsub)).2
-  have hdim : finrank ℝ (vectorSpan ℝ F) + 1 =
-      finrank ℝ (vectorSpan ℝ τ.carrier) := by
-    rw [← direction_affineSpan ℝ τ.carrier, ← hspan, direction_affineSpan]
-    exact hFdim
-  have he := C.eq_reverse_of_mem_boundaryFacets hσ hτ hne hspan ho
-    (σ.boundaryFacet_mem_boundaryFacets hF hFne hFdim)
-    (τ.boundaryFacet_mem_boundaryFacets hG hFne hdim) (by simp)
-  rw [he, OrientedCell.reverse_reverse]
-  exact τ.boundaryFacet_mem_boundaryFacets hG hFne hdim
 
 end FinitePolyhedralComplex
 

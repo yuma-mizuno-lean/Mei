@@ -69,7 +69,7 @@ theorem baseChangeGroupTower_map_hom {k l : ℕᵒᵖ} (f : k ⟶ l) :
 /-- Extending the finite quotients gives a tower isomorphic to the degree tower
 of the extended graded Lie algebra. -/
 def baseChangeGroupTowerIso :
-    d.groupTower (fun n => (ℒ n).baseChange S) ≅ d.baseChangeGroupTower S ℒ :=
+    d.bchTower (fun n => (ℒ n).baseChange S) ≅ d.baseChangeGroupTower S ℒ :=
   NatIso.ofComponents (fun k =>
     { hom := GrpCat.ofHom (d.truncatedBaseChangeEquiv (S := S) ℒ k.unop).toLieHom.bchGroupMap
       inv := GrpCat.ofHom (d.truncatedBaseChangeEquiv (S := S) ℒ
@@ -103,10 +103,11 @@ def baseChangeGroupTowerIso :
     apply GrpCat.hom_ext
     -- Categorical composition hides the concrete BCH quotient and tensor maps.
     change (d.truncatedBaseChangeEquiv (S := S) ℒ l.unop).toLieHom.bchGroupMap.comp
-        (d.truncationMap (fun n => (ℒ n).baseChange S) (leOfHom f.unop)).bchGroupMap =
+        (TauCeti.BCHGroup.truncationMap d (fun n => (ℒ n).baseChange S) (leOfHom f.unop)) =
       (LieHom.baseChange S (d.truncationMap ℒ (leOfHom f.unop))).bchGroupMap.comp
         (d.truncatedBaseChangeEquiv (S := S) ℒ k.unop).toLieHom.bchGroupMap
-    simp only [← LieHom.bchGroupMap_comp]
+    simp only [TauCeti.BCHGroup.truncationMap_eq_map, ← LieHom.bchGroupMap_eq_map,
+      ← LieHom.bchGroupMap_comp]
     congr 1
     apply LieHom.ext
     intro x
@@ -129,12 +130,12 @@ theorem baseChangeGroupTowerIso_inv_app (k : ℕᵒᵖ) :
 -- rather than relying on definitional equality when rewriting completion maps.
 private def baseChangeTowerMap :
     (OrderHom.id : ℕ →o ℕ).toFunctor.op ⋙
-      d.groupTower (fun n => (ℒ n).baseChange S) ⟶ d.baseChangeGroupTower S ℒ :=
+      d.bchTower (fun n => (ℒ n).baseChange S) ⟶ d.baseChangeGroupTower S ℒ :=
   eqToHom (by rfl) ≫ (d.baseChangeGroupTowerIso S ℒ).hom
 
 private def baseChangeTowerInv :
     (OrderHom.id : ℕ →o ℕ).toFunctor.op ⋙ d.baseChangeGroupTower S ℒ ⟶
-      d.groupTower (fun n => (ℒ n).baseChange S) :=
+      d.bchTower (fun n => (ℒ n).baseChange S) :=
   eqToHom (by rfl) ≫ (d.baseChangeGroupTowerIso S ℒ).inv
 
 /-- Completed scalar extension: extend each finite Lie quotient, then take the
@@ -150,7 +151,7 @@ def completedBCHBaseChangeEquiv :
     (fun k => ⟨k, le_rfl, le_rfl, by
       have he := NatTrans.congr_app (d.baseChangeGroupTowerIso S ℒ).hom_inv_id (op k)
       simp only [NatTrans.comp_app, NatTrans.id_app] at he
-      exact (congrArg (fun f => (d.groupTower (fun n => (ℒ n).baseChange S)).map
+      exact (congrArg (fun f => (d.bchTower (fun n => (ℒ n).baseChange S)).map
         (homOfLE (le_refl k)).op ≫ f) he).trans (Category.comp_id _)⟩)
     (fun k => ⟨k, le_rfl, le_rfl, by
       have he := NatTrans.congr_app (d.baseChangeGroupTowerIso S ℒ).inv_hom_id (op k)
@@ -188,7 +189,7 @@ theorem completedBCHBaseChangeEquiv_mem_degreeFiltration (a : ℕ)
     d.completedBCHBaseChangeEquiv S ℒ x ∈
         TauCeti.CompletedGroup.degreeFiltration (d.baseChangeGroupTower S ℒ) a ↔
       x ∈ TauCeti.CompletedGroup.degreeFiltration
-        (d.groupTower (fun n => (ℒ n).baseChange S)) a := by
+        (d.bchTower (fun n => (ℒ n).baseChange S)) a := by
   cases a with
   | zero => simp
   | succ k =>

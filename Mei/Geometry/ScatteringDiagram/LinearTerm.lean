@@ -61,6 +61,6 @@ theorem map_sum_log_signedCrossingEvents_loop_eq_zero (p : AdmissiblePLPath x x)
     f (((p.signedCrossingEvents ν).map
       (fun S => ∑ a ∈ S, TauCeti.BCHGroup.log (label a.1 ^ a.2))).sum) = 0 := by
   rw [sum_log_signedCrossingEvents, AddMonoidHom.map_wallCrossingSum]
-  exact wallCrossingSum_loop_eq_zero p ν b _ hW
+  exact p.wallCrossingSum_loop_eq_zero ν _ fun j hj => ⟨b j, hW j hj⟩
 
 end Quiver.Path

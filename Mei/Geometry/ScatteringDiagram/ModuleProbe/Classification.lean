@@ -108,7 +108,7 @@ theorem projection_label_eq_one_iff (k : ℕ) :
       LinearEquiv.map_eq_zero_iff]
     exact ⟨fun h => Subtype.ext h, fun h => congrArg Subtype.val h⟩
   rw [label_eq_expToCompletion_wallCoefficient d ℳ p ℒ H h h' W q hq hw,
-    (positiveDegrees d p).projection_expToCompletion_eq_one_iff (grading d ℳ p ℒ) hx k,
+    (positiveDegrees d p).projection_expToCompletion_eq_one_iff_of_mem (grading d ℳ p ℒ) hx k,
     hz, positiveDegrees_degree]
   simp only [a, map_sub, mul_one]
   have hd : d.degree q + (1 - d.degree p) = d.degree q - d.degree p + 1 := by ring

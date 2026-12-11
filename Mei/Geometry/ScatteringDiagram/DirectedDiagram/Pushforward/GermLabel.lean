@@ -193,7 +193,7 @@ theorem combinedLabel_pushforward (k : ℕ) {a : ℕ} (ha : P.degreeMap.modulus 
   (`pos_realCharacter_pushforward_normal_iff`). -/
   let e := D.activePushforwardEmbedding P k ha
   -- The truncated BCH map of the pushforward, between the objects of the two group towers.
-  let F : (d.groupTower ℒ).obj (Opposite.op a) →* (d'.groupTower ℳ).obj (Opposite.op k) :=
+  let F : (d.bchTower ℒ).obj (Opposite.op a) →* (d'.bchTower ℳ).obj (Opposite.op k) :=
     (P.lieHom.truncatedMap k ha).bchGroupMap
   have hproj (b : D.active a) : F (TauCeti.CompletedGroup.projection a (D.wall b).label) =
       TauCeti.CompletedGroup.projection k ((D.pushforward P).wall b).label :=
@@ -220,7 +220,7 @@ theorem germLabel_pushforward {θ : V} (v : V) (hθ : D.IsRegular θ) :
         (hθ.pushforward P) =
       P.lieHom.completedMap (D.germLabel θ v hθ) :=
   TauCeti.CompletedGroup.ext fun k => by
-    rw [projection_germLabel, P.lieHom.projection_completedMap, projection_germLabel,
+    rw [projection_germLabel, P.lieHom.projection_completedMap_bchGroupMap, projection_germLabel,
       ← combinedLabel_pushforward]
 
 variable {D} {E : DirectedDiagram (d := d') h' H' κ}

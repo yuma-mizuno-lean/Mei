@@ -94,7 +94,7 @@ variable {R L : Type*} [CommRing R] [Algebra ℚ R] [LieRing L] [LieAlgebra R L]
 /-- For a positive grading on `⟨2, 3⟩` with abelian rays, completed labels supported on the
 positive multiples of `2` commute with completed labels supported on the positive multiples
 of `3`. -/
-theorem commute_of_logComponent_eq_zero_twoThreeDegrees [IsAbelianRays twoThreeDegrees ℒ]
+theorem commute_of_logComponent_eq_zero_twoThreeDegrees [TauCeti.IsAbelianRays twoThreeDegrees ℒ]
     {g g' : twoThreeDegrees.completedBCHGroup ℒ}
     (hg : ∀ n, (∀ j : ℕ, (j + 1) • (2 : ℤ) ≠ n) → twoThreeDegrees.logComponent ℒ g n = 0)
     (hg' : ∀ n, (∀ j : ℕ, (j + 1) • (3 : ℤ) ≠ n) → twoThreeDegrees.logComponent ℒ g' n = 0) :

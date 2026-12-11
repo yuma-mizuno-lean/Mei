@@ -45,8 +45,10 @@ theorem Convex.isPathConnected_diff_of_subset_iUnion {K : Set V} (hK : Convex �
     omega
   obtain ⟨z, hzK, hz⟩ := AffineSubspace.exists_mem_open_genericLocus S hS' isOpen_interior hne
   refine isPathConnected_iff.mpr ⟨⟨z, interior_subset hzK, hnotMem hz⟩, fun x hx y hy => ?_⟩
-  obtain ⟨z, hzK, -, hz⟩ := AffineSubspace.exists_mem_open_two_lineMaps_avoid_set S hS
-    (Empty.elim : Empty → AffineSubspace ℝ V) (fun i => i.elim) hE hx.2 hy.2 isOpen_interior hne
+  obtain ⟨z, hzK, -, hz⟩ := AffineSubspace.exists_mem_open_lineMaps_avoid_set S hS
+    (Empty.elim : Empty → AffineSubspace ℝ V) (fun i => i.elim) hE
+    (![x, y] : Fin 2 → V) (by intro a; fin_cases a <;> first | exact hx.2 | exact hy.2)
+    isOpen_interior hne
   have hjoin {p : V} (hp : p ∈ K) (hline : ∀ t : ℝ, AffineMap.lineMap p z t ∉ E) :
       JoinedIn (K \ E) p z := by
     refine JoinedIn.of_segment_subset fun q hq =>
@@ -54,7 +56,7 @@ theorem Convex.isPathConnected_diff_of_subset_iUnion {K : Set V} (hK : Convex �
     rw [segment_eq_image_lineMap] at hq
     obtain ⟨t, -, rfl⟩ := hq
     exact hline t
-  exact (hjoin hx.1 fun t => (hz t).1).trans (hjoin hy.1 fun t => (hz t).2).symm
+  exact (hjoin hx.1 fun t => hz 0 t).trans (hjoin hy.1 fun t => hz 1 t).symm
 
 variable {S : Set V}
 

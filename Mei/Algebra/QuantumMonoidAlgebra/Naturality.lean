@@ -131,9 +131,9 @@ theorem mapPositiveCompletion_completedCoefficientLog (g : d.completedBCHGroup â
   intro k
   simp only [projection_mapPositiveCompletion, projection_completedCoefficientLog,
     MonoidHom.comp_apply, MulEquiv.coe_toMonoidHom,
-    PositiveDegrees.projection_completedBCHRestrictScalarsEquiv,
-    GradedLieHom.projection_completedMap,
-    PositiveDegrees.projection_completedBCHRestrictScalarsEquiv_symm,
+    PositiveDegrees.projection_completedBCHRestrictScalarsEquiv_bchGroupMap,
+    GradedLieHom.projection_completedMap_bchGroupMap,
+    PositiveDegrees.projection_completedBCHRestrictScalarsEquiv_symm_exp,
     LieHom.log_bchGroupMap, TauCeti.BCHGroup.log_exp]
   exact quotientMap_truncatedCoefficientInclusion d e T Ï†.toRatAlgHom h k _
 

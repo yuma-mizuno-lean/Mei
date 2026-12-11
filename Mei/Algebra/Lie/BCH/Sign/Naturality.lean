@@ -85,7 +85,7 @@ theorem completedMap_mem_signSubgroup {s : SignType} {g : d.completedBCHGroup �
     f.completedMap g ∈ completedSignSubgroup ℳ φ e s := by
   rw [mem_completedSignSubgroup] at hg ⊢
   intro k
-  rw [projection_completedMap]
+  rw [projection_completedMap_bchGroupMap]
   exact f.truncatedMap_mem_signSubgroup φ le_rfl (hg (T.modulus k))
 
 /-- Regrading commutes with extraction of completed positive, zero and negative

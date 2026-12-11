@@ -123,7 +123,7 @@ theorem eq_zero_of_truncatedLieAction_eq_zero (x : d.filtrationCompletedLie ℒ)
         rw [← d.degreeIdeal_toSubmodule ℒ k] at h
         exact h)
     exact hk (by simpa only [map_zero] using hlow.symm.trans hz)
-  obtain ⟨b, m, hm, hdet⟩ := IsFiltrationDetected.exists_lie_not_mem (F := F) hy_not
+  obtain ⟨b, m, hm, hdet⟩ := Mei.IsFiltrationDetected.exists_lie_not_mem (F := F) hy_not
   -- Keep one extra Lie degree: the ambiguity in the lift then acts in the
   -- very filtration term excluded by the detection test.
   obtain ⟨z, hz⟩ := (d.degreeIdeal ℒ (b + k + 1)).surjective_mkQ (π (b + k + 1) x)
@@ -203,7 +203,7 @@ variable {A : Type*} [Ring A] [Algebra R A] [Algebra ℚ A]
   (F : AlgFiltration A) (d : PositiveDegrees N) (ℒ : N → Submodule R L)
   [DecidableEq N] [DirectSum.Decomposition ℒ] [IsPositiveGrading d ℒ]
   [IsFiltrationRaising d ℒ (F.toSubmodule R)] [IsDerivationAction L A]
-  [IsFiltrationDetected d ℒ (F.toModuleFiltration R)]
+  [Mei.IsFiltrationDetected d ℒ (F.toModuleFiltration R)]
 
 /-- Filtration detection makes the exponential action of the original Lie algebra
 on the completed coefficient algebra injective. No separatedness of the coefficient
@@ -230,7 +230,7 @@ theorem expAction_injective : Function.Injective (F.expAction d ℒ) := by
     intro k
     have hmem : x - y ∈ d.degreeSubmodule ℒ k := by
       by_contra hx
-      obtain ⟨b, a, ha, hdet⟩ := IsFiltrationDetected.exists_lie_not_mem
+      obtain ⟨b, a, ha, hdet⟩ := Mei.IsFiltrationDetected.exists_lie_not_mem
         (F := F.toModuleFiltration R) hx
       have hz : F.quotientLieAction d ℒ (b + k + 1) (x - y) = 0 := by
         simp only [map_sub, hcoeff, sub_self]

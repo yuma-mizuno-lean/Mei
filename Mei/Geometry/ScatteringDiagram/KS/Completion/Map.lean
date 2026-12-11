@@ -26,6 +26,8 @@ and the compatible-family construction of `CompletedDiagram`.
 
 public section
 
+open TauCeti (KSSpace)
+
 open TauCeti (FinitePolyhedralComplex)
 
 open TauCeti (PositiveDegrees PositiveDegreeMap IsPositiveGrading GradedLieHom)
@@ -121,7 +123,7 @@ theorem pathProduct_mapDiagram (D : CompletedDiagram s d ℒ C)
     (D.mapDiagram f).pathProduct p = f.completedMap (D.pathProduct p) := by
   apply TauCeti.CompletedGroup.ext
   intro k
-  rw [f.projection_completedMap_of_le k (a := k) (by simp)]
+  rw [f.projection_completedMap_of_le_bchGroupMap k (a := k) (by simp)]
   simp only [projection_pathProduct, mapDiagram_diagram, KSComplex.pathProduct_map]
   -- The tower projections use the concrete BCH group operations.
   rfl

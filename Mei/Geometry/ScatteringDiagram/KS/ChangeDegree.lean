@@ -19,11 +19,13 @@ acts on classes without choosing a common sequence of complexes for the two filt
 The comparison respects identity, inverses and composition and commutes with coefficient
 maps. Its finite projections use the actual cutoff modulus of the group comparison.
 The construction combines `PositiveDegrees.reconstructionEquiv` with
-`PositiveDegrees.changeDegreeEquiv`; no finiteness assumption on generators of the
+`PositiveDegrees.changeDegreeEquivOver`; no finiteness assumption on generators of the
 positive monoid is needed.
 -/
 
 public section
+
+open TauCeti (KSSpace)
 
 open TauCeti (PositiveDegrees PositiveDegreeMap IsPositiveGrading GradedLieHom)
 
@@ -45,62 +47,62 @@ variable {N V R : Type*} {L L' : Type u} [AddCommGroup N]
 
 /-- Change degree on consistent diagram classes by classifying, changing the completed
 group filtration, and reconstructing. This does not change arbitrary inconsistent diagrams. -/
-def changeDegreeEquiv (hP : d.monoid = e.monoid) :
+def changeDegreeEquivOver (hP : d.monoid = e.monoid) :
     Class (s := KSSpace.continuousDual h) (d := d) (ℒ := ℒ) ≃
       Class (s := KSSpace.continuousDual h) (d := e) (ℒ := ℒ) :=
   (d.reconstructionEquiv h ℒ).trans
-    ((d.changeDegreeEquiv e ℒ hP).toEquiv.trans (e.reconstructionEquiv h ℒ).symm)
+    ((d.changeDegreeEquivOver e ℒ hP).toEquiv.trans (e.reconstructionEquiv h ℒ).symm)
 
 /-- The class comparison has the changed completed chamber transport. -/
 @[simp]
 theorem chamberTransport_changeDegreeEquiv (hP : d.monoid = e.monoid)
     (x : Class (s := KSSpace.continuousDual h) (d := d) (ℒ := ℒ)) :
-    (changeDegreeEquiv h d e ℒ hP x).chamberTransport =
-      d.changeDegreeEquiv e ℒ hP x.chamberTransport := by
+    (changeDegreeEquivOver h d e ℒ hP x).chamberTransport =
+      d.changeDegreeEquivOver e ℒ hP x.chamberTransport := by
   rw [← e.reconstructionEquiv_apply h ℒ]
-  simp only [changeDegreeEquiv, Equiv.trans_apply, Equiv.apply_symm_apply,
+  simp only [changeDegreeEquivOver, Equiv.trans_apply, Equiv.apply_symm_apply,
     PositiveDegrees.reconstructionEquiv_apply, MulEquiv.toEquiv_eq_coe, MulEquiv.coe_toEquiv]
 
 /-- Changing to the same degree function leaves the diagram class unchanged. -/
 @[simp]
-theorem changeDegreeEquiv_refl :
-    changeDegreeEquiv h d d ℒ rfl = Equiv.refl _ := by
+theorem changeDegreeEquivOver_refl :
+    changeDegreeEquivOver h d d ℒ rfl = Equiv.refl _ := by
   ext x
   apply chamberTransport_injective
   simp
 
 /-- Reversing the change of degree gives the inverse comparison on classes. -/
 @[simp]
-theorem changeDegreeEquiv_symm (hP : d.monoid = e.monoid) :
-    (changeDegreeEquiv h d e ℒ hP).symm = changeDegreeEquiv h e d ℒ hP.symm := by
+theorem changeDegreeEquivOver_symm (hP : d.monoid = e.monoid) :
+    (changeDegreeEquivOver h d e ℒ hP).symm = changeDegreeEquivOver h e d ℒ hP.symm := by
   apply Equiv.symm_eq_iff_trans_eq_refl.mpr
   ext x
   apply chamberTransport_injective
   simp only [Equiv.trans_apply, chamberTransport_changeDegreeEquiv]
-  rw [← PositiveDegrees.changeDegreeEquiv_symm]
-  exact (d.changeDegreeEquiv e ℒ hP).symm_apply_apply _
+  rw [← PositiveDegrees.changeDegreeEquivOver_symm]
+  exact (d.changeDegreeEquivOver e ℒ hP).symm_apply_apply _
 
 /-- Successive degree changes equal the direct comparison, independently of the
 intermediate cutoff modulus. -/
 @[simp]
-theorem changeDegreeEquiv_trans (hde : d.monoid = e.monoid) (hep : e.monoid = p.monoid) :
-    (changeDegreeEquiv h d e ℒ hde).trans (changeDegreeEquiv h e p ℒ hep) =
-      changeDegreeEquiv h d p ℒ (hde.trans hep) := by
+theorem changeDegreeEquivOver_trans (hde : d.monoid = e.monoid) (hep : e.monoid = p.monoid) :
+    (changeDegreeEquivOver h d e ℒ hde).trans (changeDegreeEquivOver h e p ℒ hep) =
+      changeDegreeEquivOver h d p ℒ (hde.trans hep) := by
   ext x
   apply chamberTransport_injective
   simpa only [Equiv.trans_apply, chamberTransport_changeDegreeEquiv, MulEquiv.trans_apply] using
     congrArg (fun f : d.completedBCHGroup ℒ ≃* p.completedBCHGroup ℒ => f x.chamberTransport)
-      (d.changeDegreeEquiv_trans e p ℒ hde hep)
+      (d.changeDegreeEquivOver_trans e p ℒ hde hep)
 
 /-- Changing degree carries the class of a reconstruction to the reconstruction of
 the changed group element. -/
 @[simp]
 theorem changeDegreeEquiv_reconstructionEquiv_symm (hP : d.monoid = e.monoid)
     (g : d.completedBCHGroup ℒ) :
-    changeDegreeEquiv h d e ℒ hP ((d.reconstructionEquiv h ℒ).symm g) =
-      (e.reconstructionEquiv h ℒ).symm (d.changeDegreeEquiv e ℒ hP g) := by
+    changeDegreeEquivOver h d e ℒ hP ((d.reconstructionEquiv h ℒ).symm g) =
+      (e.reconstructionEquiv h ℒ).symm (d.changeDegreeEquivOver e ℒ hP g) := by
   exact congrArg (e.reconstructionEquiv h ℒ).symm
-    (congrArg (d.changeDegreeEquiv e ℒ hP) ((d.reconstructionEquiv h ℒ).apply_symm_apply g))
+    (congrArg (d.changeDegreeEquivOver e ℒ hP) ((d.reconstructionEquiv h ℒ).apply_symm_apply g))
 
 variable {ℳ : N → Submodule R L'} [GradedLieAlgebra ℳ]
   [IsPositiveGrading d ℳ] [IsPositiveGrading e ℳ]
@@ -112,10 +114,10 @@ theorem changeDegreeEquiv_map (hP : d.monoid = e.monoid)
     (g : GradedLieHom (PositiveDegreeMap.id e) ℒ ℳ)
     (hfg : f.toLieHom = g.toLieHom)
     (x : Class (s := KSSpace.continuousDual h) (d := d) (ℒ := ℒ)) :
-    changeDegreeEquiv h d e ℳ hP (map f x) =
-      map g (changeDegreeEquiv h d e ℒ hP x) := by
+    changeDegreeEquivOver h d e ℳ hP (map f x) =
+      map g (changeDegreeEquivOver h d e ℒ hP x) := by
   apply chamberTransport_injective
   simp only [chamberTransport_changeDegreeEquiv, chamberTransport_map]
-  exact GradedLieHom.changeDegreeEquiv_naturality hP hP f g hfg x.chamberTransport
+  exact GradedLieHom.changeDegreeEquivOver_naturality hP hP f g hfg x.chamberTransport
 
 end Mei.ConsistentDiagram.Class

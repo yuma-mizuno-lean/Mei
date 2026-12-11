@@ -131,7 +131,7 @@ theorem completionMap_completedBCHAction_of_gradedLieHom
         (qψ (F.projection a z)) :=
     (G.projection_completedBCHAction e ℒ' (φ.completedMap g) _ k).trans
       (congrArg₂ (fun g z => G.truncatedBCHAction e ℒ' k g z)
-        (φ.projection_completedMap_of_le k hLie g)
+        (φ.projection_completedMap_of_le_bchGroupMap k hLie g)
         (F.projection_completionMap_of_le G ψ μ hμ hψ k a hCoeff z))
   exact hl.trans ((F.mapQ_truncatedBCHAction_of_gradedLieHom G φ ψ hequiv k hLie hψa
     gk (F.projection a z)).trans hr.symm)
@@ -211,7 +211,7 @@ theorem mapCompletionₐ_completedBCHAction_of_gradedLieHom
       (congrArg qψ (F.projection_completedBCHAction d ℒ g z a))
   have hg : TauCeti.BCHGroup.log (TauCeti.CompletedGroup.projection k (φ.completedMap g)) =
       φ.truncatedMap k hLie (TauCeti.BCHGroup.log (TauCeti.CompletedGroup.projection a g)) :=
-    (congrArg TauCeti.BCHGroup.log (φ.projection_completedMap_of_le k hLie g)).trans
+    (congrArg TauCeti.BCHGroup.log (φ.projection_completedMap_of_le_bchGroupMap k hLie g)).trans
       ((φ.truncatedMap k hLie).log_bchGroupMap _)
   have hr : G.projection k
       (G.completedBCHAction e ℒ' (φ.completedMap g)

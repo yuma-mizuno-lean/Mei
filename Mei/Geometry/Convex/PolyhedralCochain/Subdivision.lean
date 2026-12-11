@@ -5,6 +5,7 @@ Authors: Codex
 -/
 module
 
+public import TauCeti.Geometry.Convex.PolyhedralCochain.Sweep.Cochain
 public import TauCeti.Geometry.Convex.PolyhedralCochain.Sweep.Basic
 public import Mei.Geometry.Convex.PolyhedralCochain.Basic
 public import TauCeti.Analysis.Convex.Sweep.Topology
@@ -69,33 +70,14 @@ theorem sweep_injective (hQ : IsOrientedSubdivision σ Q) (n : N)
   exact OrientedCell.ext hcarrier
     ((hQ.orientation_eq τ.val τ.property).trans (hQ.orientation_eq υ.val υ.property).symm)
 
-/-- Sweeping an oriented subdivision gives an oriented subdivision of the sweep. -/
-theorem sweep (hQ : IsOrientedSubdivision σ Q) (n : N)
+/-- The oriented swept subdivision indexed by the image of the original pieces. -/
+theorem sweep_sweepPieces (hQ : IsOrientedSubdivision σ Q) (n : N)
     (hn : i n ∉ (affineSpan ℝ σ.carrier).direction) :
     IsOrientedSubdivision (σ.sweep n hn) (hQ.sweepPieces n hn) := by
   classical
-  refine ⟨?_, ?_, ?_⟩
-  · simp only [mem_sweepPieces, iUnion_exists, iUnion_iUnion_eq', sweep_carrier]
-    rw [← Set.sweep_iUnion]
-    simpa only [iUnion_subtype] using
-      congrArg (fun P => Set.sweep ℝ P (i n)) hQ.biUnion_carrier
-  · intro τ hτ υ hυ hne
-    obtain ⟨q, rfl⟩ := (mem_sweepPieces hQ n hn τ).mp hτ
-    obtain ⟨r, rfl⟩ := (mem_sweepPieces hQ n hn υ).mp hυ
-    dsimp only [Function.onFun]
-    rw [sweep_carrier, sweep_carrier]
-    apply Set.disjoint_intrinsicInterior_sweep
-      (fun hm => hn (by
-        rw [direction_affineSpan]
-        exact vectorSpan_mono ℝ
-          (union_subset (hQ.carrier_subset q.property) (hQ.carrier_subset r.property)) hm))
-    exact hQ.pairwiseDisjoint q.property r.property (fun he => hne (by cases Subtype.ext he; rfl))
-  · intro τ hτ
-    obtain ⟨q, rfl⟩ := (mem_sweepPieces hQ n hn τ).mp hτ
-    simp only [sweep_orientation]
-    have hd := hQ.direction_eq q.property
-    have ho := hQ.orientation_eq q.val q.property
-    congr 1
+  convert hQ.sweep n hn using 1
+  ext τ
+  simp only [mem_sweepPieces, Finset.mem_map, Finset.mem_attach, true_and, sweepEmbedding_apply]
 
 end TauCeti.OrientedCell.IsOrientedSubdivision
 
@@ -114,7 +96,7 @@ theorem mk_sweep_eq_sum_of_isOrientedSubdivision
     mk (R := R) (σ.sweep n hn) c =
       ∑ τ : Q, mk (τ.val.sweep n (by rwa [hQ.direction_eq τ.property])) c := by
   classical
-  rw [mk_eq_sum_of_isOrientedSubdivision (hQ.sweep n hn)]
+  rw [mk_eq_sum_of_isOrientedSubdivision (hQ.sweep_sweepPieces n hn)]
   simp only [OrientedCell.IsOrientedSubdivision.sweepPieces]
   rw [Finset.sum_image (fun a _ b _ he => hQ.sweep_injective n hn he)]
   simp

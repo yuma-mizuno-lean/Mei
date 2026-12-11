@@ -32,6 +32,7 @@ Gross–Hacking–Keel–Kontsevich, *Canonical bases for cluster algebras*, §1
 
 public noncomputable section
 
+open TauCeti (KSSpace)
 open TauCeti (FinitePolyhedralComplex)
 
 open TauCeti (PositiveDegrees PositiveDegreeMap IsPositiveGrading GradedLieHom)
@@ -67,7 +68,7 @@ theorem homogeneousWall_mapDiagram (a : HomogeneousWallIndex d C) :
   · rw [IndexedWall.map_label, D.homogeneousWall_label,
       f.completedMap_homogeneousFactor]
     exact (D.mapDiagram f).homogeneousWall_label_eq a _ (by
-      rw [f.projection_completedMap_of_le _ (a := (d.degree a.1.val).toNat) (by simp),
+      rw [f.projection_completedMap_of_le_bchGroupMap _ (a := (d.degree a.1.val).toNat) (by simp),
         KSComplex.projection_indexedWall_label, mapDiagram_diagram, KSComplex.map_label])
 
 /-- Extracting the homogeneous presentation and changing coefficients commute
@@ -84,7 +85,7 @@ theorem homogeneousPresentation_mapDiagram :
 completed path-product equivalence. Coefficient maps may kill arbitrary labels,
 so the auxiliary subdivisions of the converted diagrams may differ. -/
 theorem toCompletedDiagram_homogeneousPresentation_mapDiagram_equivalent
-    [IsAbelianRays d ℒ] [IsAbelianRays d ℳ] :
+    [TauCeti.IsAbelianRays d ℒ] [TauCeti.IsAbelianRays d ℳ] :
     (D.mapDiagram f).homogeneousPresentation.toCompletedDiagram.Equivalent
       (D.homogeneousPresentation.toCompletedDiagram.mapDiagram f) := by
   rw [homogeneousPresentation_mapDiagram]

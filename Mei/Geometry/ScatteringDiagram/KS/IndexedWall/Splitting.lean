@@ -29,6 +29,7 @@ homogeneous splitting of abelian-ray labels in Gross–Hacking–Keel–Kontsevi
 
 public noncomputable section
 
+open TauCeti (KSSpace)
 open TauCeti (PositiveDegrees PositiveDegreeMap IsPositiveGrading GradedLieHom)
 
 open Set Mei.Convex
@@ -124,7 +125,7 @@ theorem mem_active_homogeneousPresentation (k : ℕ) (a : D.HomogeneousIndex) :
       d.degree a.2.val ≤ k ∧ d.logComponent ℒ (D.wall a.1).label a.2.val ≠ 0 := by
   rw [mem_active, homogeneousPresentation_wall, IndexedWall.homogeneousFactor_label,
     PositiveDegrees.homogeneousFactor_def, ne_eq,
-    d.projection_expToCompletion_eq_one_iff ℒ (d.logComponent ℒ _ _).property]
+    d.projection_expToCompletion_eq_one_iff_of_mem ℒ (d.logComponent ℒ _ _).property]
   simp only [not_or, not_lt, Submodule.coe_eq_zero, and_comm]
 
 /-- Every active split wall comes from an active original wall. -/
@@ -175,7 +176,7 @@ theorem mem_active_iff_exists_homogeneous (k : ℕ) (j : ι) :
   · rintro ⟨n, hn⟩
     exact D.active_homogeneousPresentation_parent hn
 
-variable [IsAbelianRays d ℒ]
+variable [TauCeti.IsAbelianRays d ℒ]
 
 /-- Multiplying exactly the active homogeneous factors over an original index
 recovers its projected label. No zero coefficient or invisible degree contributes. -/
@@ -208,7 +209,7 @@ theorem projection_eq_noncommProd_homogeneousPresentation (k : ℕ) (j : ι) :
   simp only [homogeneousPresentation_wall, IndexedWall.homogeneousFactor_label]
   exact he.trans (Finset.noncommProd_map _ e _ _)
 
-omit [IsAbelianRays d ℒ] in
+omit [TauCeti.IsAbelianRays d ℒ] in
 /-- Homogeneous splitting preserves the union of active supports at every order. -/
 theorem iUnion_active_support_homogeneousPresentation (k : ℕ) :
     (⋃ a : D.homogeneousPresentation.active k,

@@ -33,7 +33,7 @@ public section
 
 open TauCeti (PositiveDegrees IsPositiveGrading)
 
-open TauCeti (DirectedWallSpaces wallBracketNormal)
+open TauCeti (DirectedWallSpaces bracketCharacter)
 
 noncomputable section
 
@@ -72,9 +72,9 @@ def principalWallSpaces : DirectedWallSpaces D.principalEmbedding.toAddMonoidHom
     intro n n' m m' x y hx hy
     refine ⟨SetLike.GradedBracket.bracket_mem hx.1 hy.1, ?_⟩
     have ht := (H).bracket_mem hx.2 hy.2
-    have he : wallBracketNormal (AddMonoidHom.id Lpr)
+    have he : bracketCharacter (AddMonoidHom.id Lpr)
         (D.principalEmbedding n) (D.principalEmbedding n') m m' =
-        wallBracketNormal D.principalEmbedding.toAddMonoidHom n n' m m' := by
+        bracketCharacter D.principalEmbedding.toAddMonoidHom n n' m m' := by
       ext v
       simp
     apply Submodule.mem_comap.mpr

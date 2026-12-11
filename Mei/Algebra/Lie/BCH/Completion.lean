@@ -7,7 +7,7 @@ module
 
 public import Mei.Algebra.Lie.BCH.Group
 public import Mei.Algebra.Lie.Graded.PositiveDegreeHom
-public import TauCeti.GroupTheory.CompletedGroup.OrderedProduct
+public import TauCeti.Algebra.Lie.Graded.CompletedBCHGroup
 
 /-!
 # Completed BCH groups and graded homomorphisms
@@ -59,92 +59,43 @@ variable {N R L : Type*} [AddCommMonoid N] [CommRing R] [Algebra ℚ R]
 abbrev _root_.TauCeti.PositiveDegrees.truncatedGroup (k : ℕ) :=
   TauCeti.BCHGroup (d.truncatedLie ℒ k)
 
-/-- The tower of BCH groups of finite degree truncations. -/
--- Objects must compute so that projections have their concrete BCH quotient types.
-@[expose]
-def _root_.TauCeti.PositiveDegrees.groupTower : ℕᵒᵖ ⥤ GrpCat where
-  obj k := GrpCat.of (d.truncatedGroup ℒ k.unop)
-  map f := GrpCat.ofHom (d.truncationMap ℒ (leOfHom f.unop)).bchGroupMap
-  map_id k := by
-    apply GrpCat.hom_ext
-    simp
-  map_comp f g := by
-    apply GrpCat.hom_ext
-    simpa only [GrpCat.hom_comp, GrpCat.hom_ofHom, ← LieHom.bchGroupMap_comp] using
-      congrArg (fun h => h.bchGroupMap)
-        (d.truncationMap_comp ℒ (leOfHom g.unop) (leOfHom f.unop)).symm
-
 /-- The identity in a categorical tower object is the identity of the concrete
 BCH quotient at the same cutoff. -/
 theorem _root_.TauCeti.PositiveDegrees.groupTower_obj_one (k : ℕ) :
-    (1 : (d.groupTower ℒ).obj (op k)) = (1 : d.truncatedGroup ℒ k) := (rfl)
+    (1 : (d.bchTower ℒ).obj (op k)) = (1 : d.truncatedGroup ℒ k) := (rfl)
 
 /-- Tower transitions are induced by the Lie quotient transitions. -/
 @[simp]
 theorem _root_.TauCeti.PositiveDegrees.groupTower_map_hom {k l : ℕᵒᵖ} (f : k ⟶ l) :
-    ((d.groupTower ℒ).map f).hom =
-      (d.truncationMap ℒ (leOfHom f.unop)).bchGroupMap := (rfl)
-
-/-- Every transition in the BCH tower is surjective. -/
-theorem _root_.TauCeti.PositiveDegrees.groupTower_map_surjective {k l : ℕᵒᵖ} (f : k ⟶ l) :
-    Function.Surjective ((d.groupTower ℒ).map f) :=
-  LieHom.bchGroupMap_surjective (d.truncationMap_surjective ℒ (leOfHom f.unop))
-
-/-- The group of compatible BCH elements in all finite degree truncations. -/
-abbrev _root_.TauCeti.PositiveDegrees.completedBCHGroup := completedGroup (d.groupTower ℒ)
-
-/-- The exponential of a Lie element in the degree-completed BCH group. The Lie
-algebra itself need not be nilpotent: exponentiation takes place in each quotient. -/
-def _root_.TauCeti.PositiveDegrees.expToCompletion (x : L) : d.completedBCHGroup ℒ :=
-  ⟨fun k => TauCeti.BCHGroup.exp ((d.degreeIdeal ℒ k).mkQ x),
-    (TauCeti.mem_completedGroup_iff _ _).mpr (by
-      intro k l h
-      -- The categorical tower arrow conceals the concrete BCH quotient groups.
-      change (d.truncationMap ℒ h).bchGroupMap
-        (TauCeti.BCHGroup.exp ((d.degreeIdeal ℒ l).mkQ x)) =
-          TauCeti.BCHGroup.exp ((d.degreeIdeal ℒ k).mkQ x)
-      rw [LieHom.bchGroupMap_exp]
-      congr 1
-      exact d.truncationMap_mk ℒ h x)⟩
-
-/-- The completed exponential projects to the exponential of the quotient class. -/
-@[simp]
-theorem _root_.TauCeti.PositiveDegrees.projection_expToCompletion (k : ℕ) (x : L) :
-    TauCeti.CompletedGroup.projection k (d.expToCompletion ℒ x) =
-      TauCeti.BCHGroup.exp ((d.degreeIdeal ℒ k).mkQ x) := by
-  rw [TauCeti.CompletedGroup.projection_apply]
+    ((d.bchTower ℒ).map f).hom =
+      (d.truncationMap ℒ (leOfHom f.unop)).bchGroupMap := by
+  simp only [bchTower_map, TauCeti.BCHGroup.truncationMap_eq_map,
+    LieHom.bchGroupMap_eq_map]
   rfl
 
-/-- A homogeneous completed exponential is invisible exactly when its coefficient
-vanishes or its degree lies above the cutoff. -/
-theorem _root_.TauCeti.PositiveDegrees.projection_expToCompletion_eq_one_iff
+/-- A tower arrow acts by the BCH homomorphism of its Lie truncation. -/
+theorem _root_.TauCeti.PositiveDegrees.bchTower_map_apply {k l : ℕ} (h : k ≤ l)
+    (g : d.truncatedGroup ℒ l) :
+    (d.bchTower ℒ).map (homOfLE h).op g = (d.truncationMap ℒ h).bchGroupMap g :=
+  DFunLike.congr_fun (d.groupTower_map_hom ℒ (homOfLE h).op) g
+
+/-- Quotient projection from a larger cutoff computes the lower BCH coordinate. -/
+theorem _root_.TauCeti.PositiveDegrees.bchGroupMap_projection {k l : ℕ} (h : k ≤ l)
+    (x : d.completedBCHGroup ℒ) :
+    (d.truncationMap ℒ h).bchGroupMap (TauCeti.CompletedGroup.projection l x) =
+      TauCeti.CompletedGroup.projection k x := by
+  simpa only [TauCeti.BCHGroup.truncationMap_eq_map, LieHom.bchGroupMap_eq_map] using
+    TauCeti.BCHGroup.truncationMap_projection d ℒ h x
+
+/-- For a homogeneous element, the finite exponential is invisible precisely when its
+coefficient is zero or its degree is above the cutoff. -/
+theorem _root_.TauCeti.PositiveDegrees.projection_expToCompletion_eq_one_iff_of_mem
     {n : N} {x : L} (hx : x ∈ ℒ n) (k : ℕ) :
     TauCeti.CompletedGroup.projection k (d.expToCompletion ℒ x) = 1 ↔
       x = 0 ∨ (k : ℤ) < d.degree n := by
-  have hquot : TauCeti.BCHGroup.exp ((d.degreeIdeal ℒ k).mkQ x) =
-      (1 : d.truncatedGroup ℒ k) ↔ x = 0 ∨ (k : ℤ) < d.degree n := by
-    rw [← ((TauCeti.BCHGroup.log (L := d.truncatedLie ℒ k)).injective).eq_iff,
-      TauCeti.BCHGroup.log_exp, TauCeti.BCHGroup.log_one, (d.degreeIdeal ℒ k).mkQ_eq_zero]
-    simpa only [← LieSubmodule.mem_toSubmodule, degreeIdeal_toSubmodule] using
-      (d.mem_degreeSubmodule_of_mem_iff ℒ (k := k) hx)
-  -- The tower projection and the concrete BCH quotient have the same identity.
-  exact (d.projection_expToCompletion ℒ k x).symm ▸ hquot
-
-@[simp]
-theorem _root_.TauCeti.PositiveDegrees.expToCompletion_zero : d.expToCompletion ℒ 0 = 1 := by
-  apply TauCeti.CompletedGroup.ext
-  intro k
-  rw [map_one, projection_expToCompletion, map_zero, TauCeti.BCHGroup.exp_zero]
-  rfl
-
-@[simp]
-theorem _root_.TauCeti.PositiveDegrees.expToCompletion_neg (x : L) :
-    d.expToCompletion ℒ (-x) = (d.expToCompletion ℒ x)⁻¹ := by
-  apply TauCeti.CompletedGroup.ext
-  intro k
-  rw [map_inv, projection_expToCompletion, projection_expToCompletion,
-    map_neg, TauCeti.BCHGroup.exp_neg]
-  rfl
+  by_cases h : x = 0
+  · simp [h]
+  · simpa only [h, false_or] using d.projection_expToCompletion_eq_one_iff ℒ (k := k) hx h
 
 /-- Lie elements with zero bracket have commuting completed exponentials. -/
 theorem _root_.TauCeti.PositiveDegrees.commute_expToCompletion_of_lie_eq_zero
@@ -165,6 +116,7 @@ def _root_.TauCeti.PositiveDegrees.bchToCompletion : TauCeti.BCHGroup L →* d.c
   TauCeti.CompletedGroup.lift (fun k => (d.degreeIdeal ℒ k).mkQ.bchGroupMap) (by
     intro k l h
     -- The lift uses categorical tower objects; state its law on the concrete BCH groups.
+    rw [d.groupTower_map_hom]
     change (d.truncationMap ℒ h).bchGroupMap.comp
       (d.degreeIdeal ℒ l).mkQ.bchGroupMap = (d.degreeIdeal ℒ k).mkQ.bchGroupMap
     rw [← LieHom.bchGroupMap_comp]
@@ -214,7 +166,8 @@ theorem _root_.TauCeti.PositiveDegrees.bchToCompletion_bijective
         (d.degreeIdeal ℒ a).mkQ.bchGroupMap y = TauCeti.CompletedGroup.projection a g := by
       have he : (d.truncationMap ℒ ha).bchGroupMap
           (TauCeti.CompletedGroup.projection (max k l) g) = TauCeti.CompletedGroup.projection a g :=
-        TauCeti.CompletedGroup.map_projection a (max k l) ha g
+        by simpa only [TauCeti.BCHGroup.truncationMap_eq_map, LieHom.bchGroupMap_eq_map] using
+          TauCeti.BCHGroup.truncationMap_projection d ℒ ha g
       have hsquare : (d.truncationMap ℒ ha).comp
           (d.degreeIdeal ℒ (max k l)).mkQ = (d.degreeIdeal ℒ a).mkQ := by
         ext z
@@ -273,16 +226,16 @@ variable {N M P R : Type*} {L L' L'' : Type u}
 monotone cutoff at least as large as its modulus. -/
 def groupTowerMap (f : GradedLieHom T ℒ ℳ) (μ : ℕ →o ℕ)
     (hT : ∀ k, T.modulus k ≤ μ k) :
-    μ.toFunctor.op ⋙ d.groupTower ℒ ⟶ e.groupTower ℳ where
+    μ.toFunctor.op ⋙ d.bchTower ℒ ⟶ e.bchTower ℳ where
   app k := GrpCat.ofHom (f.truncatedMap k.unop (hT k.unop)).bchGroupMap
   naturality {k l} h := by
     apply GrpCat.hom_ext
-    -- Expose the concrete quotient groups hidden by the functor object wrappers.
     change (f.truncatedMap l.unop (hT l.unop)).bchGroupMap.comp
-        (d.truncationMap ℒ (μ.monotone (leOfHom h.unop))).bchGroupMap =
-      (e.truncationMap ℳ (leOfHom h.unop)).bchGroupMap.comp
+        (BCHGroup.truncationMap d ℒ (μ.monotone (leOfHom h.unop))) =
+      (BCHGroup.truncationMap e ℳ (leOfHom h.unop)).comp
         (f.truncatedMap k.unop (hT k.unop)).bchGroupMap
-    simp only [← LieHom.bchGroupMap_comp]
+    simp only [BCHGroup.truncationMap_eq_map, ← LieHom.bchGroupMap_eq_map,
+      ← LieHom.bchGroupMap_comp]
     exact congrArg (fun h => h.bchGroupMap)
       (f.truncationMap_comp_truncatedMap_of_le (μ.monotone (leOfHom h.unop))
         (leOfHom h.unop) (hT l.unop) (hT k.unop)).symm
@@ -294,126 +247,37 @@ theorem groupTowerMap_app_hom (f : GradedLieHom T ℒ ℳ) (μ : ℕ →o ℕ)
     ((f.groupTowerMap μ hT).app k).hom =
       (f.truncatedMap k.unop (hT k.unop)).bchGroupMap := (rfl)
 
-/-- The completed group homomorphism induced by a graded Lie homomorphism. -/
-def completedMap (f : GradedLieHom T ℒ ℳ) :
-    d.completedBCHGroup ℒ →* e.completedBCHGroup ℳ :=
-  TauCeti.CompletedGroup.map ⟨T.modulus, T.monotone_modulus⟩
-    (f.groupTowerMap ⟨T.modulus, T.monotone_modulus⟩ (fun _ => le_rfl))
-
-/-- Projection computes the completed map using exactly the prescribed source cutoff. -/
-@[simp]
-theorem projection_completedMap (f : GradedLieHom T ℒ ℳ) (k : ℕ)
+/-- The projected completed map written using the BCH map of an \`R\`-linear Lie homomorphism. -/
+theorem projection_completedMap_bchGroupMap (f : GradedLieHom T ℒ ℳ) (k : ℕ)
     (x : d.completedBCHGroup ℒ) :
     TauCeti.CompletedGroup.projection k (f.completedMap x) =
       (f.truncatedMap k le_rfl).bchGroupMap
         (TauCeti.CompletedGroup.projection (T.modulus k) x) := by
-  rw [completedMap, TauCeti.CompletedGroup.projection_map]
-  rfl
+  simpa only [LieHom.bchGroupMap_eq_map] using f.projection_completedMap k x
 
-/-- A larger source cutoff also computes the projection of a completed map. -/
-theorem projection_completedMap_of_le (f : GradedLieHom T ℒ ℳ) (k : ℕ)
+/-- At a larger source cutoff, use the BCH map of the corresponding \`R\`-linear Lie map. -/
+theorem projection_completedMap_of_le_bchGroupMap (f : GradedLieHom T ℒ ℳ) (k : ℕ)
     {a : ℕ} (ha : T.modulus k ≤ a) (x : d.completedBCHGroup ℒ) :
     TauCeti.CompletedGroup.projection k (f.completedMap x) =
       (f.truncatedMap k ha).bchGroupMap (TauCeti.CompletedGroup.projection a x) := by
-  rw [projection_completedMap]
-  have hp : (d.truncationMap ℒ ha).bchGroupMap (TauCeti.CompletedGroup.projection a x) =
-      TauCeti.CompletedGroup.projection (T.modulus k) x :=
-    TauCeti.CompletedGroup.map_projection (T.modulus k) a ha x
-  let y : d.truncatedGroup ℒ a := TauCeti.CompletedGroup.projection a x
-  have hf := DFunLike.congr_fun (congrArg LieHom.bchGroupMap
-    (f.truncatedMap_comp_truncationMap (k := k) le_rfl ha)) y
-  simp only [LieHom.bchGroupMap_comp, MonoidHom.comp_apply] at hf
-  exact (congrArg (f.truncatedMap k le_rfl).bchGroupMap hp.symm).trans hf
-
-/-- A graded completed map carries the exponential of an original Lie element
-to the exponential of its image. -/
-@[simp]
-theorem completedMap_expToCompletion (f : GradedLieHom T ℒ ℳ) (x : L) :
-    f.completedMap (d.expToCompletion ℒ x) = e.expToCompletion ℳ (f x) := by
-  apply TauCeti.CompletedGroup.ext
-  intro k
-  rw [projection_completedMap, PositiveDegrees.projection_expToCompletion,
-    PositiveDegrees.projection_expToCompletion, LieHom.bchGroupMap_exp]
-  congr 1
-  exact f.truncatedMap_mk k le_rfl x
+  simpa only [LieHom.bchGroupMap_eq_map] using f.projection_completedMap_of_le ha x
 
 /-- The finite projection formula uniquely characterizes the completed homomorphism. -/
 theorem completedMap_unique (f : GradedLieHom T ℒ ℳ)
     (g : d.completedBCHGroup ℒ →* e.completedBCHGroup ℳ)
     (hg : ∀ k, (TauCeti.CompletedGroup.projection k).comp g =
       (f.truncatedMap k le_rfl).bchGroupMap.comp
-        (TauCeti.CompletedGroup.projection (T.modulus k))) : g = f.completedMap :=
-  TauCeti.CompletedGroup.map_unique ⟨T.modulus, T.monotone_modulus⟩
-    (f.groupTowerMap ⟨T.modulus, T.monotone_modulus⟩ (fun _ => le_rfl)) g hg
-
-/-- The completed map of the identity graded homomorphism is the identity. -/
-@[simp]
-theorem completedMap_id :
-    (id (d := d) ℒ).completedMap = MonoidHom.id (d.completedBCHGroup ℒ) := by
-  rw [completedMap]
-  apply TauCeti.CompletedGroup.map_eq_id
-  intro k
-  refine ⟨max ((PositiveDegreeMap.id d).modulus k) k,
-    le_max_left _ _, le_max_right _ _, ?_⟩
-  apply GrpCat.hom_ext
-  -- The categorical arrows conceal the concrete quotient groups.
-  change ((id (d := d) ℒ).truncatedMap k le_rfl).bchGroupMap.comp
-      (d.truncationMap ℒ (le_max_left _ _)).bchGroupMap =
-    (d.truncationMap ℒ (le_max_right _ _)).bchGroupMap
-  rw [← LieHom.bchGroupMap_comp, truncatedMap_comp_truncationMap]
-  congr 1
-  apply (d.degreeIdeal ℒ _).lieHom_qext
-  intro a
-  simp [LieIdeal.mkQ_apply]
-
-/-- Completed maps respect composition, with successive source moduli composed. -/
-@[simp]
-theorem completedMap_comp (g : GradedLieHom U ℳ ℋ) (f : GradedLieHom T ℒ ℳ) :
-    (g.comp f).completedMap = g.completedMap.comp f.completedMap := by
-  rw [completedMap, completedMap, completedMap, ← TauCeti.CompletedGroup.map_comp]
-  apply TauCeti.CompletedGroup.map_eq
-  intro k
-  refine ⟨max ((U.comp T).modulus k) (T.modulus (U.modulus k)),
-    le_max_left _ _, le_max_right _ _, ?_⟩
-  apply GrpCat.hom_ext
-  -- Re-elaborate the functor and whiskering wrappers at their concrete quotient types.
-  change ((g.comp f).truncatedMap k le_rfl).bchGroupMap.comp
-      (d.truncationMap ℒ (le_max_left _ _)).bchGroupMap =
-    (g.truncatedMap k le_rfl).bchGroupMap.comp
-      ((f.truncatedMap (U.modulus k) le_rfl).bchGroupMap.comp
-        (d.truncationMap ℒ (le_max_right _ _)).bchGroupMap)
-  simp only [← LieHom.bchGroupMap_comp, truncatedMap_comp_truncationMap,
-    ← truncatedMap_comp]
-
-/-- The original cutoff modulus also bounds the filtration shift on completed groups. -/
-theorem completedMap_mem_degreeFiltration (f : GradedLieHom T ℒ ℳ) (k : ℕ)
-    {x : d.completedBCHGroup ℒ}
-    (hx : x ∈ TauCeti.CompletedGroup.degreeFiltration (d.groupTower ℒ) (T.modulus k + 1)) :
-    f.completedMap x ∈ TauCeti.CompletedGroup.degreeFiltration (e.groupTower ℳ) (k + 1) :=
-  TauCeti.CompletedGroup.map_mem_degreeFiltration ⟨T.modulus, T.monotone_modulus⟩
-    (f.groupTowerMap ⟨T.modulus, T.monotone_modulus⟩ (fun _ => le_rfl)) k hx
+        (TauCeti.CompletedGroup.projection (T.modulus k))) : g = f.completedMap := by
+  ext x : 1
+  refine TauCeti.CompletedGroup.ext fun k => ?_
+  exact (DFunLike.congr_fun (hg k) x).trans (f.projection_completedMap_bchGroupMap k x).symm
 
 /-- Graded homomorphisms with the same underlying Lie map induce the same completed
 homomorphism, even when their degree maps or cutoff moduli differ. -/
 theorem completedMap_eq_of_toLieHom_eq {T' : PositiveDegreeMap d e}
     (f : GradedLieHom T ℒ ℳ) (g : GradedLieHom T' ℒ ℳ)
-    (hfg : f.toLieHom = g.toLieHom) : f.completedMap = g.completedMap := by
-  rw [completedMap, completedMap]
-  apply TauCeti.CompletedGroup.map_eq
-  intro k
-  refine ⟨max (T.modulus k) (T'.modulus k), le_max_left _ _, le_max_right _ _, ?_⟩
-  apply GrpCat.hom_ext
-  -- Re-elaborate the categorical arrows as homomorphisms of concrete BCH quotients.
-  change (f.truncatedMap k le_rfl).bchGroupMap.comp
-      (d.truncationMap ℒ (le_max_left _ _)).bchGroupMap =
-    (g.truncatedMap k le_rfl).bchGroupMap.comp
-      (d.truncationMap ℒ (le_max_right _ _)).bchGroupMap
-  simp only [← LieHom.bchGroupMap_comp, truncatedMap_comp_truncationMap]
-  congr 1
-  apply (d.degreeIdeal ℒ (max (T.modulus k) (T'.modulus k))).lieHom_qext
-  intro a
-  simpa only [LieIdeal.mkQ_apply, truncatedMap_mk, coe_toLieHom] using
-    congrArg (fun h : L →ₗ⁅R⁆ L' => (e.degreeIdeal ℳ k).mkQ (h a)) hfg
+    (hfg : f.toLieHom = g.toLieHom) : f.completedMap = g.completedMap :=
+  f.completedMap_congr g (DFunLike.congr_fun hfg)
 
 /-- Completed maps respect composition at the fixed identity degree map. -/
 @[simp]
@@ -428,33 +292,17 @@ theorem completedMap_compId {ℳ : N → Submodule R L'} {ℋ : N → Submodule 
 
 variable {ι : Type*}
 
-/-- A graded completed map preserves finite support at every order. -/
-theorem hasFiniteSupport_completedMap (f : GradedLieHom T ℒ ℳ)
-    {x : ι → d.completedBCHGroup ℒ} (hx : TauCeti.CompletedGroup.HasFiniteSupport x) :
-    TauCeti.CompletedGroup.HasFiniteSupport (fun i => f.completedMap (x i)) := by
-  simpa only [completedMap] using
-    hx.map ⟨T.modulus, T.monotone_modulus⟩
-      (f.groupTowerMap ⟨T.modulus, T.monotone_modulus⟩ (fun _ => le_rfl))
-
 /-- A completed coefficient map can only remove projected nonidentity labels,
 using any source cutoff large enough for the target order. -/
 theorem mulSupport_projection_completedMap_subset (f : GradedLieHom T ℒ ℳ)
     (c : ι → d.completedBCHGroup ℒ) (k : ℕ) {a : ℕ} (ha : T.modulus k ≤ a) :
     Function.mulSupport (fun j => TauCeti.CompletedGroup.projection k (f.completedMap (c j))) ⊆
       Function.mulSupport (fun j => TauCeti.CompletedGroup.projection a (c j)) := by
-  simp only [f.projection_completedMap_of_le k ha]
+  simp only [f.projection_completedMap_of_le_bchGroupMap k ha]
   -- Identify categorical tower identities with the concrete BCH quotient identities.
   convert Function.mulSupport_comp_subset (f.truncatedMap k ha).bchGroupMap.map_one
     (fun j => TauCeti.CompletedGroup.projection a (c j)) using 1 <;> rfl
 
-/-- Graded maps preserve convergent ordered products, with the smallest index leftmost. -/
-@[simp]
-theorem completedMap_orderedProd [LinearOrder ι] (f : GradedLieHom T ℒ ℳ)
-    (x : ι → d.completedBCHGroup ℒ) (hx : TauCeti.CompletedGroup.HasFiniteSupport x) :
-    f.completedMap (TauCeti.CompletedGroup.orderedProd x hx) =
-      TauCeti.CompletedGroup.orderedProd (fun i => f.completedMap (x i))
-        (f.hasFiniteSupport_completedMap hx) :=
-  TauCeti.CompletedGroup.map_orderedProd ⟨T.modulus, T.monotone_modulus⟩
-    (f.groupTowerMap ⟨T.modulus, T.monotone_modulus⟩ (fun _ => le_rfl)) x hx
+attribute [simp] completedMap_comp completedMap_orderedProd
 
 end TauCeti.GradedLieHom

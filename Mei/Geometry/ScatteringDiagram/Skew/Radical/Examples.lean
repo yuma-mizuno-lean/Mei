@@ -52,6 +52,8 @@ for cluster algebras*, §1 and Appendix B (arXiv:1411.1394v2).
 
 public section
 
+open TauCeti (KSSpace)
+
 open TauCeti (AlgFiltration)
 
 open TauCeti (PositiveDegrees SupportedRay)
@@ -405,7 +407,7 @@ theorem radicalLabel_ne_one [Nontrivial R] : radicalLabel R ≠ 1 := by
   intro h
   have hp := congrArg (TauCeti.CompletedGroup.projection 2) h
   rw [map_one, radicalLabel_def] at hp
-  rcases (PositiveDegrees.projection_expToCompletion_eq_one_iff _ _
+  rcases (PositiveDegrees.projection_expToCompletion_eq_one_iff_of_mem _ _
     (radicalGenerator_mem R) 2).mp hp with hp | hp
   · have hv := congrArg Subtype.val hp
     simp [radicalGenerator] at hv

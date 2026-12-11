@@ -20,7 +20,7 @@ of the original polygon; no perturbation of its edges or endpoints is needed.
 The filled triangles may meet joints, and may be degenerate. Reducing each
 triangle further to small joint meridians is a separate geometric step.
 
-The construction uses `WallComplement.exists_mem_open_admissible_spokes` and
+The construction uses `WallComplement.exists_mem_open_admissible_spokes_to` and
 `Quiver.Path.mul_weight_mul_inv_mem_of_isChain`. Mathlib's opposite group keeps
 the first crossing rightmost while consecutive spoke factors cancel. The final
 conjugation accounts for the original loop's basepoint. No commutativity of
@@ -123,7 +123,7 @@ theorem crossingWord_mem_normalClosure_triangles (p : AdmissiblePLPath x x)
   classical
   have := h.finiteDimensional
   let A := p.vertices.toFinset
-  obtain ⟨z, hzU, hz⟩ := WallComplement.exists_mem_open_admissible_spokes
+  obtain ⟨z, hzU, hz⟩ := WallComplement.exists_mem_open_admissible_spokes_to
     (fun P : C.walls => (P : Set V))
     (fun P => C.isConvexPolyhedron (C.mem_cells_of_mem_walls P.property))
     (fun P => C.finrank_direction_add_one_of_mem_walls P.property)

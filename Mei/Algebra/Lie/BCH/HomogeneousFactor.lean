@@ -102,7 +102,7 @@ theorem projection_homogeneousFactor_ne_one_iff (g : d.completedBCHGroup ℒ) (n
     projection k (d.homogeneousFactor ℒ g n) ≠ 1 ↔
       d.degree n ≤ k ∧ d.logComponent ℒ g n ≠ 0 := by
   rw [homogeneousFactor_def, ne_eq,
-    d.projection_expToCompletion_eq_one_iff ℒ (d.logComponent ℒ g n).property]
+    d.projection_expToCompletion_eq_one_iff_of_mem ℒ (d.logComponent ℒ g n).property]
   simp only [not_or, not_lt, Submodule.coe_eq_zero, and_comm]
 
 /-- The coefficients of a completed exponential are the coefficients of its coordinate. -/
@@ -362,7 +362,7 @@ variable {ℒ}
 /-- A completed label lies in the degree filtration above order `a` exactly when its
 logarithmic coefficients vanish in every degree at most `a`. -/
 theorem mem_degreeFiltration_succ_iff {g : d.completedBCHGroup ℒ} {a : ℕ} :
-    g ∈ TauCeti.CompletedGroup.degreeFiltration (d.groupTower ℒ) (a + 1) ↔
+    g ∈ TauCeti.CompletedGroup.degreeFiltration (d.bchTower ℒ) (a + 1) ↔
       ∀ n, d.degree n ≤ a → d.logComponent ℒ g n = 0 := by
   rw [TauCeti.CompletedGroup.degreeFiltration_succ, MonoidHom.mem_ker]
   constructor
@@ -385,8 +385,8 @@ theorem mem_degreeFiltration_succ_iff {g : d.completedBCHGroup ℒ} {a : ℕ} :
 /-- Logarithmic coefficients add for labels above orders `a` and `b`, in every degree
 at most `a + b + 1`: there the two labels commute, and their logarithms add. -/
 theorem logComponent_mul_of_mem_degreeFiltration {g h : d.completedBCHGroup ℒ} {a b : ℕ}
-    (hg : g ∈ TauCeti.CompletedGroup.degreeFiltration (d.groupTower ℒ) (a + 1))
-    (hh : h ∈ TauCeti.CompletedGroup.degreeFiltration (d.groupTower ℒ) (b + 1))
+    (hg : g ∈ TauCeti.CompletedGroup.degreeFiltration (d.bchTower ℒ) (a + 1))
+    (hh : h ∈ TauCeti.CompletedGroup.degreeFiltration (d.bchTower ℒ) (b + 1))
     {n : N} (hn : d.degree n ≤ a + b + 1) :
     d.logComponent ℒ (g * h) n = d.logComponent ℒ g n + d.logComponent ℒ h n := by
   obtain ⟨x, hx⟩ := (d.degreeIdeal ℒ (a + b + 1)).surjective_mkQ
@@ -424,13 +424,13 @@ theorem logComponent_mul_of_mem_degreeFiltration {g h : d.completedBCHGroup ℒ}
 order `a`, in every degree at most `a + 1`. -/
 theorem logComponent_conj_of_mem_degreeFiltration (u : d.completedBCHGroup ℒ)
     {g : d.completedBCHGroup ℒ} {a : ℕ}
-    (hg : g ∈ TauCeti.CompletedGroup.degreeFiltration (d.groupTower ℒ) (a + 1))
+    (hg : g ∈ TauCeti.CompletedGroup.degreeFiltration (d.bchTower ℒ) (a + 1))
     {n : N} (hn : d.degree n ≤ a + 1) :
     d.logComponent ℒ (u * g * u⁻¹) n = d.logComponent ℒ g n := by
-  have hc : ⁅u, g⁆ ∈ TauCeti.CompletedGroup.degreeFiltration (d.groupTower ℒ) (a + 1 + 1) :=
+  have hc : ⁅u, g⁆ ∈ TauCeti.CompletedGroup.degreeFiltration (d.bchTower ℒ) (a + 1 + 1) :=
     d.commutator_top_degreeFiltration_le ℒ (a + 1)
       (Subgroup.commutator_mem_commutator (Subgroup.mem_top u) hg)
-  have hc' : ⁅u, g⁆ ∈ TauCeti.CompletedGroup.degreeFiltration (d.groupTower ℒ) (a + 1) :=
+  have hc' : ⁅u, g⁆ ∈ TauCeti.CompletedGroup.degreeFiltration (d.bchTower ℒ) (a + 1) :=
     TauCeti.CompletedGroup.degreeFiltration_antitone _ (by omega) hc
   have he : u * g * u⁻¹ = ⁅u, g⁆ * g := by
     rw [commutatorElement_def]
@@ -445,9 +445,9 @@ logarithmic coefficients in degrees at most `a + 1` are the sums of those of the
 modulo the next filtration step, these factors are central and their coefficients add. -/
 theorem inv_prod_filter_mul_prod_mem_degreeFiltration_and_logComponent {ι : Type*} (l : List ι)
     (x : ι → d.completedBCHGroup ℒ) (p : ι → Prop) [DecidablePred p] {a : ℕ}
-    (hx : ∀ i ∈ l, ¬p i → x i ∈ TauCeti.CompletedGroup.degreeFiltration (d.groupTower ℒ) (a + 1)) :
+    (hx : ∀ i ∈ l, ¬p i → x i ∈ TauCeti.CompletedGroup.degreeFiltration (d.bchTower ℒ) (a + 1)) :
     ((l.filter p).map x).prod⁻¹ * (l.map x).prod ∈
-      TauCeti.CompletedGroup.degreeFiltration (d.groupTower ℒ) (a + 1) ∧
+      TauCeti.CompletedGroup.degreeFiltration (d.bchTower ℒ) (a + 1) ∧
       ∀ n, d.degree n ≤ a + 1 →
         d.logComponent ℒ (((l.filter p).map x).prod⁻¹ * (l.map x).prod) n =
           ((l.filter fun i => ¬p i).map fun i => d.logComponent ℒ (x i) n).sum := by
@@ -472,7 +472,7 @@ theorem inv_prod_filter_mul_prod_mem_degreeFiltration_and_logComponent {ι : Typ
       have hsplit : u⁻¹ * (x i * (l.map x).prod) =
           (u⁻¹ * x i * u⁻¹⁻¹) * (u⁻¹ * (l.map x).prod) := by group
       have hconj :
-          u⁻¹ * x i * u⁻¹⁻¹ ∈ TauCeti.CompletedGroup.degreeFiltration (d.groupTower ℒ) (a + 1) :=
+          u⁻¹ * x i * u⁻¹⁻¹ ∈ TauCeti.CompletedGroup.degreeFiltration (d.bchTower ℒ) (a + 1) :=
         (TauCeti.CompletedGroup.degreeFiltration_normal _ (a + 1)).conj_mem _ hxi _
       simp only [he, he', List.map_cons, List.prod_cons, List.sum_cons]
       refine ⟨hsplit ▸ Subgroup.mul_mem _ hconj ihm, fun m hm => ?_⟩

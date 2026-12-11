@@ -5,6 +5,7 @@ Authors: Codex
 -/
 module
 
+public import TauCeti.Geometry.ScatteringDiagram.KS.Space
 public import Mei.Algebra.PositiveDegrees.Basic
 public import Mei.Analysis.Convex.Sign
 public import Mei.Geometry.Toric.Algebraic.DualLattice
@@ -31,80 +32,28 @@ comparison uses `IsIntegralLattice.eq_realCharacter`.
 
 public section
 
+open TauCeti (KSSpace)
 open TauCeti (PositiveDegrees)
 
 noncomputable section
 
-namespace Mei
+namespace TauCeti
+
+open Mei
 
 variable {N V : Type*} [AddCommGroup N] [AddCommGroup V] [Module ℝ V]
   {i : (N →+ ℤ) →+ V}
-
-/-- A model of the real character space with its compatible integral dual lattice. -/
-structure KSSpace (h : TauCeti.Toric.IsIntegralLattice i) where
-  /-- Evaluation identifies spatial points with real characters of the degree group. -/
-  evaluation : V ≃ₗ[ℝ] (N →+ ℝ)
-  /-- Integral lattice points evaluate as the corresponding integral characters. -/
-  evaluation_lattice : ∀ m n, evaluation (i m) n = (m n : ℝ)
-
-attribute [simp] KSSpace.evaluation_lattice
 
 namespace KSSpace
 
 variable {h : TauCeti.Toric.IsIntegralLattice i} (s : KSSpace h)
 
-/-- The evaluation equivalence determines a real dual model. -/
-@[ext]
-theorem ext {s t : KSSpace h} (he : s.evaluation = t.evaluation) : s = t := by
-  cases s
-  cases t
-  cases he
-  rfl
-
-/-- An integral dual lattice supplies its real character-space model when the
-degree group is a finite free integer module. -/
-def ofLattice [Module.Free ℤ N] [Module.Finite ℤ N]
-    (h : TauCeti.Toric.IsIntegralLattice i) : KSSpace h := by
-  let := h.finiteDimensional
-  let e : N ≃+ ((N →+ ℤ) →+ ℤ) := AddEquiv.ofBijective AddMonoidHom.eval (by
-    constructor
-    · intro x y he
-      apply (Module.evalEquiv ℤ N).injective
-      ext f
-      exact DFunLike.congr_fun he f.toAddMonoidHom
-    · intro f
-      let f' : Module.Dual ℤ (Module.Dual ℤ N) :=
-        f.toIntLinearMap.comp (addMonoidHomLequivInt ℤ).symm.toLinearMap
-      refine ⟨(Module.evalEquiv ℤ N).symm f', ?_⟩
-      ext m
-      exact (Module.apply_evalEquiv_symm_apply ℤ N m.toIntLinearMap f').trans (by rfl))
-  let ev : V →ₗ[ℝ] (N →+ ℝ) :=
-    { toFun := fun θ =>
-        { toFun := fun n => h.realCharacter (AddMonoidHom.eval n) θ
-          map_zero' := by simp
-          map_add' := by intros; simp }
-      map_add' := by intros; ext; simp
-      map_smul' := by intros; ext; simp }
-  refine
-    { evaluation := LinearEquiv.ofBijective ev ⟨?_, ?_⟩
-      evaluation_lattice := by intros; exact h.realCharacter_apply _ _ }
-  · intro x y he
-    apply (Module.evalEquiv ℝ V).injective
-    apply h.dual.isBaseChange.algHom_ext
-    intro m
-    obtain ⟨n, rfl⟩ := e.surjective m
-    exact DFunLike.congr_fun he n
-  · intro f
-    obtain ⟨θ, hθ⟩ := h.exists_realCharacter_apply_eq (f.comp e.symm.toAddMonoidHom)
-    refine ⟨θ, ?_⟩
-    ext n
-    exact (hθ (e n)).trans (congrArg f (e.symm_apply_apply n))
-
 /-- The constructed evaluation is real extension of integral evaluation. -/
 @[simp]
 theorem ofLattice_evaluation [Module.Free ℤ N] [Module.Finite ℤ N]
     (h : TauCeti.Toric.IsIntegralLattice i) (θ : V) (n : N) :
-    (ofLattice h).evaluation θ n = h.realCharacter (AddMonoidHom.eval n) θ := (rfl)
+    (ofLattice h).evaluation θ n = h.realCharacter (AddMonoidHom.eval n) θ :=
+  (ofLattice h).evaluation_apply_eq_realCharacter θ n
 
 /-- The continuous dual of a lattice is its canonical real character-space model.
 The required finite freeness follows from the original integral lattice. -/
@@ -121,51 +70,16 @@ theorem continuousDual_evaluation {W : Type*} [NormedAddCommGroup W] [NormedSpac
     (continuousDual h).evaluation θ n = θ (j n) := by
   simp [continuousDual, ofLattice_evaluation]
 
-/-- The linear normal associated to a degree. -/
-def normal (n : N) : V →ₗ[ℝ] ℝ where
-  toFun θ := s.evaluation θ n
-  map_add' θ η := by simp
-  map_smul' r θ := by simp
-
-/-- The degree normal evaluates the spatial character at that degree. -/
-@[simp]
-theorem normal_apply (n : N) (θ : V) : s.normal n θ = s.evaluation θ n := (rfl)
-
-/-- Degree normals are the real extensions of integral evaluation on the dual lattice. -/
-theorem normal_eq_realCharacter (n : N) :
-    s.normal n = h.realCharacter (AddMonoidHom.eval n) :=
-  h.eq_realCharacter (fun m => s.evaluation_lattice m n)
-
-/-- The point representing the positive degree functional. -/
-def degreePoint (d : PositiveDegrees N) : V :=
-  s.evaluation.symm ((Int.castAddHom ℝ).comp d.degree)
-
-/-- The character of the degree point is the cutoff degree. -/
-@[simp]
-theorem evaluation_degreePoint (d : PositiveDegrees N) (n : N) :
-    s.evaluation (s.degreePoint d) n = (d.degree n : ℝ) := by
-  simp [degreePoint]
-
 /-- The degree point is positive on every nonzero allowed degree. -/
 theorem evaluation_degreePoint_pos (d : PositiveDegrees N) {n : N}
     (hn : n ∈ d.monoid) (hn0 : n ≠ 0) : 0 < s.evaluation (s.degreePoint d) n := by
-  rw [evaluation_degreePoint]
-  exact Int.cast_pos.mpr (d.degree_pos hn hn0)
+  simpa only [normal_apply] using s.normal_degreePoint_pos d hn hn0
 
 /-- The negated degree point is negative on every nonzero allowed degree. -/
 theorem evaluation_neg_degreePoint_neg (d : PositiveDegrees N) {n : N}
     (hn : n ∈ d.monoid) (hn0 : n ≠ 0) : s.evaluation (-s.degreePoint d) n < 0 := by
   rw [map_neg, AddMonoidHom.neg_apply]
   exact neg_neg_of_pos (s.evaluation_degreePoint_pos d hn hn0)
-
-/-- Every nonzero allowed degree has a nonzero normal, without a saturation assumption. -/
-theorem normal_ne_zero (d : PositiveDegrees N) {n : N}
-    (hn : n ∈ d.monoid) (hn0 : n ≠ 0) : s.normal n ≠ 0 := by
-  intro he
-  have hz := LinearMap.congr_fun he (s.degreePoint d)
-  have hp : (0 : ℝ) < d.degree n := Int.cast_pos.mpr (d.degree_pos hn hn0)
-  rw [normal_apply, evaluation_degreePoint, LinearMap.zero_apply] at hz
-  exact hp.ne' hz
 
 /-- The zero degree has the zero normal. -/
 @[simp]
@@ -195,11 +109,12 @@ theorem exists_nsmul_eq_nsmul_of_ker_normal_le [Module.Projective ℤ N] (d : Po
     (hker : LinearMap.ker (s.normal n) ≤ LinearMap.ker (s.normal m)) :
     ∃ a b : ℕ, 0 < a ∧ 0 < b ∧ a • m = b • n := by
   obtain ⟨c, -, hc⟩ := LinearMap.exists_pos_smul_eq_of_ker_le_ker (s.normal n) (s.normal m)
-    hker (s.evaluation_degreePoint_pos d hn hn0) (s.evaluation_degreePoint_pos d hm hm0)
+    hker (s.normal_degreePoint_pos d hn hn0) (s.normal_degreePoint_pos d hm hm0)
   have hdn := d.degree_pos hn hn0
   have hdm := d.degree_pos hm hm0
   have hcd : c * d.degree n = d.degree m := by
-    simpa using LinearMap.congr_fun hc (s.degreePoint d)
+    simpa only [LinearMap.smul_apply, smul_eq_mul, normal_apply, evaluation_degreePoint] using
+      LinearMap.congr_fun hc (s.degreePoint d)
   refine ⟨(d.degree n).toNat, (d.degree m).toNat, by omega, by omega, ?_⟩
   rw [← sub_eq_zero, ← s.normal_eq_zero_iff]
   ext θ
@@ -290,4 +205,4 @@ theorem eventually_sign_evaluation_add_smul_degreePoint (d : PositiveDegrees N)
   exact ha ⟨n, hn⟩
 
 end KSSpace
-end Mei
+end TauCeti

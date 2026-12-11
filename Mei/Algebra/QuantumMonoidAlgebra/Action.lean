@@ -238,7 +238,7 @@ theorem coe_completedCoefficientLog_inv (g : d.completedBCHGroup ℒ) :
   have hg : TauCeti.BCHGroup.log (L := d.truncatedLie ℒ k) (projection k g⁻¹) =
       -TauCeti.BCHGroup.log (L := d.truncatedLie ℒ k) (projection k g) :=
     (congrArg (TauCeti.BCHGroup.log (L := d.truncatedLie ℒ k))
-      ((projection (F := d.groupTower ℒ) k).map_inv g)).trans
+      ((projection (F := d.bchTower ℒ) k).map_inv g)).trans
         (TauCeti.BCHGroup.log_inv (L := d.truncatedLie ℒ k) (projection k g))
   calc
     _ = truncatedCoefficientInclusion q β d k

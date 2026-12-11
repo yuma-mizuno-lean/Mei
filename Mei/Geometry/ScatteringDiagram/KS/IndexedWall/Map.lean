@@ -28,6 +28,8 @@ Gross–Hacking–Keel–Kontsevich, *Canonical bases for cluster algebras*, §1
 
 public section
 
+open TauCeti (KSSpace)
+
 open TauCeti (WallComplement AdmissiblePLPath GradedLieHom)
 
 open TauCeti (PositiveDegrees PositiveDegreeMap IsPositiveGrading)
@@ -113,7 +115,7 @@ theorem mem_active_map (k : ℕ) (j : ι) :
       (f.truncatedMap (a := k) k (by simp)).bchGroupMap
         (TauCeti.CompletedGroup.projection k (D.wall j).label) ≠ 1 := by
   rw [mem_active, map_wall, IndexedWall.map_label,
-    f.projection_completedMap_of_le k (a := k) (by simp)]
+    f.projection_completedMap_of_le_bchGroupMap k (a := k) (by simp)]
   -- The tower-group identity is definitionally the concrete BCH-group identity.
   rfl
 
@@ -159,7 +161,7 @@ theorem vertices_mapPathPrefunctor (k : ℕ)
   simp only [Prefunctor.vertices_mapPath, List.map_map, Function.comp_def,
     mapPathPrefunctor_obj_val]
 
-variable [Module.Free ℤ N] [IsAbelianRays d ℒ] [IsAbelianRays d ℳ]
+variable [Module.Free ℤ N] [TauCeti.IsAbelianRays d ℒ] [TauCeti.IsAbelianRays d ℳ]
 
 /-- Coefficient change commutes with transport along the same ambient path, including
 simultaneous crossings and labels that become trivial. -/
@@ -175,7 +177,7 @@ theorem levelPathProduct_mapPathPrefunctor (k : ℕ)
   have hlabel (j : ι) : TauCeti.CompletedGroup.projection k ((D.wall j).map f).label =
       F (TauCeti.CompletedGroup.projection k (D.wall j).label) := by
     rw [IndexedWall.map_label,
-      f.projection_completedMap_of_le k (a := k) (by simp)]
+      f.projection_completedMap_of_le_bchGroupMap k (a := k) (by simp)]
   have hm := p.map_wallPathProduct_restrict (fun j => (D.wall j).support)
     (fun j => s.normal (D.wall j).ray.generator)
     (fun j => TauCeti.CompletedGroup.projection k (D.wall j).label)

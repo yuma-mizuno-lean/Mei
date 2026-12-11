@@ -74,7 +74,7 @@ theorem exists_sweep_presentation (n : N) (f : OrientedCell h (k + 1) →₀ E)
       coboundaryOfFinsupp_mem_transverseSubmodule (i n) f hf⟩ :
       transverseSubmodule (i n)) =
       ∑ σ : f.support, ⟨σ.val.cellCoboundary (f σ.val),
-        σ.val.cellCoboundary_mem_transverseSubmodule (i n)
+        σ.val.cellCoboundary_mem_transverseSubmodule
           (hf σ.val σ.property) (f σ.val)⟩ := by
     apply Subtype.ext
     simpa only [Submodule.coe_sum] using hboundary

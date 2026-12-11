@@ -261,7 +261,7 @@ theorem rayExp_smul_negDilogNeg_pentagon {n₁ n₂ : Γ} (hn₁ : n₁ ∈ d.mo
   intro k
   have hk : T.modulus k ≤ k := (b.positiveDegreeMap_modulus _ _ _ k).le
   let ψ := (φ.truncatedMap k hk).bchGroupMap.comp
-    (TauCeti.CompletedGroup.projection (F := δ.groupTower
+    (TauCeti.CompletedGroup.projection (F := δ.bchTower
       (SkewLieAlgebra.positiveGrading (E.coefficientForm R) (E.isAlt_coefficientForm R) δ)) k)
   have h := congrArg ψ hp
   simp only [map_mul] at h

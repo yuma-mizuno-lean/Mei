@@ -26,6 +26,8 @@ injective or surjective.
 
 public section
 
+open TauCeti (KSSpace)
+
 open TauCeti (FinitePolyhedralComplex)
 
 open TauCeti (AdmissiblePLPath GradedLieHom)

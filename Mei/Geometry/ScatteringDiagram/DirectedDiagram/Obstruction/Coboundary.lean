@@ -7,7 +7,8 @@ module
 
 public import Mei.Geometry.ScatteringDiagram.DirectedDiagram.DefectCochain.Meridian
 public import Mei.Geometry.ScatteringDiagram.DirectedDiagram.Obstruction.Cochain
-public import Mei.Geometry.Convex.PolyhedralCochain.Differential
+public import TauCeti.Geometry.Convex.PolyhedralCochain.Coboundary
+public import Mei.Geometry.Convex.PolyhedralCochain.SquareZero
 
 /-!
 # The joint obstruction cochain is a coboundary
@@ -136,12 +137,14 @@ theorem exists_jointObstructionCochain_eq_coboundary
         (hσ W ▸ C.mem_cells_of_mem_walls W.property) hω)).1
   have hboundary : PolyhedralCochain.ofFinsupp (R := R) B =
       PolyhedralCochain.coboundary (crossingDefectCochain σ hσ cross hk b t ht) := by
-    rw [PolyhedralCochain.ofFinsupp_coboundaryPresentation,
-      ← PolyhedralCochain.coboundary_ofFinsupp]
+    rw [← PolyhedralCochain.coboundary_ofFinsupp]
     congr 1
     simp only [f, map_sum, PolyhedralCochain.ofFinsupp_single, crossingDefectCochain_def]
   rw [← hboundary, jointObstructionCochain_def,
     PolyhedralCochain.ofFinsupp_eq_sum_sub_reverse C τ hτ B hB]
+  have huniv : (C.cellsOfCodimension 2).attach = (Finset.univ : Finset C.joints) :=
+    Finset.eq_univ_of_forall fun J => Finset.mem_attach _ J
+  rw [huniv]
   apply Finset.sum_congr rfl
   intro J _
   congr 1

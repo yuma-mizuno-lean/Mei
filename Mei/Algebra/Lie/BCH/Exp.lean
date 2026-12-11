@@ -38,7 +38,7 @@ variable {L L' A B : Type*} [LieRing L] [LieAlgebra ℚ L]
 
 /-- Finite exponentials turn BCH into multiplication whenever the representation
 takes values in a nilpotent associative ideal. -/
-theorem exp_map_bch (f : L →ₗ⁅ℚ⁆ A) (I : Ideal A) (hI : IsNilpotent I)
+theorem exp_map_bch_of_nilpotent_ideal (f : L →ₗ⁅ℚ⁆ A) (I : Ideal A) (hI : IsNilpotent I)
     (hf : ∀ x, f x ∈ I) (x y : L) :
     IsNilpotent.exp (f (TauCeti.bch x y)) = IsNilpotent.exp (f x) * IsNilpotent.exp (f y) := by
   obtain ⟨c, hc⟩ := LieModule.IsNilpotent.nilpotent ℚ L L
@@ -62,7 +62,7 @@ noncomputable def bchExpHom (f : L →ₗ⁅ℚ⁆ A) (I : Ideal A) (hI : IsNilp
   map_mul' g h := by
     apply Units.ext
     simpa only [TauCeti.coe_nilpotentExpUnit, Units.val_mul, TauCeti.BCHGroup.log_mul] using
-      f.exp_map_bch I hI hf (TauCeti.BCHGroup.log g) (TauCeti.BCHGroup.log h)
+      f.exp_map_bch_of_nilpotent_ideal I hI hf (TauCeti.BCHGroup.log g) (TauCeti.BCHGroup.log h)
 
 /-- The integrated homomorphism is the finite exponential in logarithmic coordinates. -/
 @[simp]

@@ -20,7 +20,7 @@ A completed label lies on a ray exactly when its logarithmic coefficients vanish
 actual ray degrees. Distinct ray subgroups have trivial intersection. A nonidentity
 completed label whose nonidentity projections lie on rays belongs to one unique
 completed ray subgroup, even if those finite rays were chosen independently. Under
-`IsAbelianRays`, labels in one completed ray subgroup commute, so coincident supports
+`TauCeti.IsAbelianRays`, labels in one completed ray subgroup commute, so coincident supports
 can be merged
 without choosing an order, including labels indexed by different nonprimitive
 multiples of the same ray. Such a label then splits at every order into the
@@ -80,7 +80,7 @@ theorem map_bchSubgroup_rayLieSubalgebra (w : SupportedRay d)
     (rayLieSubalgebra (d.truncatedGrading ℒ l) w).bchSubgroupOver.map
         (d.truncationMap ℒ h).bchGroupMap =
       (rayLieSubalgebra (d.truncatedGrading ℒ k) w).bchSubgroupOver := by
-  rw [← LieSubalgebra.bchSubgroup_map, map_rayLieSubalgebra_truncationMap]
+  rw [← LieSubalgebra.bchSubgroup_map, map_truncationMap_rayLieSubalgebra]
 
 /-- Completed labels whose logarithms at every cutoff are supported on one ray. -/
 def completedRaySubgroup (w : SupportedRay d) : Subgroup (d.completedBCHGroup ℒ) :=
@@ -106,7 +106,7 @@ theorem completedRaySubgroup_eq_bot_of_rayLieSubalgebra_eq_bot (w : SupportedRay
   intro k
   apply (TauCeti.BCHGroup.log (L := d.truncatedLie ℒ k)).injective
   have hm := (d.mem_completedRaySubgroup ℒ w g).mp hg k
-  rw [← map_rayLieSubalgebra_mkQ, hw] at hm
+  rw [← map_mkQ_rayLieSubalgebra, hw] at hm
   obtain ⟨x, hx, he⟩ := (LieSubalgebra.mem_map _ _ _).mp hm
   rw [LieSubalgebra.mem_bot] at hx
   subst x
@@ -120,7 +120,7 @@ theorem expToCompletion_mem_completedRaySubgroup {w : SupportedRay d} {x : L}
     d.expToCompletion ℒ x ∈ d.completedRaySubgroup ℒ w := by
   rw [mem_completedRaySubgroup]
   intro k
-  rw [projection_expToCompletion, TauCeti.BCHGroup.log_exp, ← map_rayLieSubalgebra_mkQ]
+  rw [projection_expToCompletion, TauCeti.BCHGroup.log_exp, ← map_mkQ_rayLieSubalgebra]
   exact ⟨x, hx, rfl⟩
 
 /-- Every finite ray label lifts to a completed label on the same ray. -/
@@ -128,7 +128,7 @@ theorem exists_completedRaySubgroup_projection_eq (w : SupportedRay d) (k : ℕ)
     {g : d.truncatedGroup ℒ k}
     (hg : g ∈ (rayLieSubalgebra (d.truncatedGrading ℒ k) w).bchSubgroupOver) :
     ∃ G ∈ d.completedRaySubgroup ℒ w, TauCeti.CompletedGroup.projection k G = g := by
-  rw [LieSubalgebra.mem_bchSubgroupOver, ← d.map_rayLieSubalgebra_mkQ ℒ w k] at hg
+  rw [LieSubalgebra.mem_bchSubgroupOver, ← d.map_mkQ_rayLieSubalgebra ℒ w k] at hg
   obtain ⟨x, hx, he⟩ := (LieSubalgebra.mem_map _ _ _).mp hg
   refine ⟨d.expToCompletion ℒ x, d.expToCompletion_mem_completedRaySubgroup ℒ hx, ?_⟩
   rw [projection_expToCompletion, he, TauCeti.BCHGroup.exp_log]
@@ -167,7 +167,7 @@ theorem existsUnique_mem_completedRaySubgroup [HasUniqueDiv N]
   obtain ⟨w, hw⟩ := h k hk
   have hproj {a b : ℕ} (hab : a ≤ b) :
       (d.truncationMap ℒ hab).bchGroupMap (TauCeti.CompletedGroup.projection b g) =
-        TauCeti.CompletedGroup.projection a g := TauCeti.CompletedGroup.map_projection a b hab g
+        TauCeti.CompletedGroup.projection a g := d.bchGroupMap_projection ℒ hab g
   -- At every higher order the ray is forced by its nonidentity image at order `k`.
   have hhigh (l : ℕ) (hkl : k ≤ l) :
       TauCeti.CompletedGroup.projection l g ∈
@@ -210,7 +210,7 @@ theorem projection_eq_one_of_notMem_raysAtOrder {w : SupportedRay d}
     apply d.le_degreeIdeal ℒ
     exact lt_of_not_ge fun hnk => hw (d.mem_raysAtOrder.mpr ⟨n, hn, hnk⟩)
   obtain ⟨x, hx, he⟩ := (LieSubalgebra.mem_map _ _ _).mp
-    ((d.map_rayLieSubalgebra_mkQ ℒ w k).symm ▸
+    ((d.map_mkQ_rayLieSubalgebra ℒ w k).symm ▸
       (d.mem_completedRaySubgroup ℒ w g).mp hg k)
   apply (TauCeti.BCHGroup.log (L := d.truncatedLie ℒ k)).injective
   exact (he.symm.trans ((d.degreeIdeal ℒ k).mkQ_eq_zero.mpr (hle hx))).trans
@@ -227,7 +227,7 @@ theorem hasFiniteSupport_completedRaySubgroup [HasUniqueDiv N]
   exact hw (d.projection_eq_one_of_notMem_raysAtOrder ℒ (g w).property k hn)
 
 /-- Labels on one supported ray commute whenever the ray Lie algebras are abelian. -/
-theorem commute_of_mem_completedRaySubgroup [IsAbelianRays d ℒ]
+theorem commute_of_mem_completedRaySubgroup [TauCeti.IsAbelianRays d ℒ]
     {w : SupportedRay d} {g h : d.completedBCHGroup ℒ}
     (hg : g ∈ d.completedRaySubgroup ℒ w) (hh : h ∈ d.completedRaySubgroup ℒ w) :
     Commute g h := by
@@ -244,7 +244,7 @@ theorem commute_of_mem_completedRaySubgroup [IsAbelianRays d ℒ]
   exact hc.eq
 
 /-- Abelian rays give abelian completed ray subgroups. -/
-instance completedRaySubgroup_isMulCommutative [IsAbelianRays d ℒ] (w : SupportedRay d) :
+instance completedRaySubgroup_isMulCommutative [TauCeti.IsAbelianRays d ℒ] (w : SupportedRay d) :
     IsMulCommutative (d.completedRaySubgroup ℒ w) :=
   IsMulCommutative.of_setLike_mul_comm fun _ hg _ hh =>
     (d.commute_of_mem_completedRaySubgroup ℒ hg hh).eq
@@ -255,7 +255,7 @@ theorem logComponent_eq_zero_of_notMem_rayDegrees {w : SupportedRay d}
     (hn : n ∉ w.rayDegrees) : d.logComponent ℒ g n = 0 := by
   let k := (d.degree n).toNat
   obtain ⟨x, hx, he⟩ := (LieSubalgebra.mem_map _ _ _).mp
-    ((d.map_rayLieSubalgebra_mkQ ℒ w k).symm ▸
+    ((d.map_mkQ_rayLieSubalgebra ℒ w k).symm ▸
       (d.mem_completedRaySubgroup ℒ w g).mp hg k)
   rw [d.logComponent_eq_decompose ℒ g (Int.self_le_toNat _) he]
   exact Subtype.ext ((mem_rayLieSubalgebra_iff ℒ w x).mp hx n hn)
@@ -277,7 +277,7 @@ theorem mem_completedRaySubgroup_iff_logComponent (w : SupportedRay d)
   refine ⟨fun hg _ hn => d.logComponent_eq_zero_of_notMem_rayDegrees ℒ hg hn, fun h => ?_⟩
   rw [mem_completedRaySubgroup]
   intro k
-  rw [log_projection_eq_mkQ_sum, ← d.map_rayLieSubalgebra_mkQ ℒ w k]
+  rw [log_projection_eq_mkQ_sum, ← d.map_mkQ_rayLieSubalgebra ℒ w k]
   refine (LieSubalgebra.mem_map _ _ _).mpr ⟨_, Submodule.sum_mem (rayLieSubalgebra ℒ w).toSubmodule
     fun n _ => ?_, rfl⟩
   by_cases hn : n ∈ w.rayDegrees
@@ -303,7 +303,7 @@ theorem homogeneousFactor_eq_one_of_notMem_rayDegrees {w : SupportedRay d}
 every order it is the unordered product of its homogeneous factors, over any finite set
 containing the ray degrees retained at that order. -/
 theorem projection_eq_noncommProd_homogeneousFactor_of_mem_completedRaySubgroup
-    [IsAbelianRays d ℒ] {w : SupportedRay d} {g : d.completedBCHGroup ℒ}
+    [TauCeti.IsAbelianRays d ℒ] {w : SupportedRay d} {g : d.completedBCHGroup ℒ}
     (hg : g ∈ d.completedRaySubgroup ℒ w) (k : ℕ) (s : Finset N)
     (hs : ∀ n ∈ w.rayDegrees, d.degree n ≤ k → n ∈ s) :
     TauCeti.CompletedGroup.projection k g =

@@ -190,16 +190,18 @@ theorem truncation_combinedLabel {k l : ℕ} (hkl : k ≤ l) (θ v : V)
     have hone : TauCeti.CompletedGroup.projection k (D.wall a).label = 1 := by
       simpa only [mem_active, not_not] using hinactive
     simp only [hone, one_zpow]
-  -- Use the tower group instances to map the unordered product; the tower
-  -- transition is the BCH truncation map, as in `groupTower_map_hom`.
-  let F := ((d.groupTower ℒ).map (CategoryTheory.homOfLE hkl).op).hom
+  let arrow := (CategoryTheory.homOfLE hkl).op
+  let F := ((d.bchTower ℒ).map arrow).hom
   have hproj (a : D.active l) : F (TauCeti.CompletedGroup.projection l (D.wall a).label) =
       TauCeti.CompletedGroup.projection k (D.wall a).label :=
     TauCeti.CompletedGroup.map_projection k l hkl (D.wall a).label
+  rw [← d.groupTower_map_hom ℒ arrow]
   unfold combinedLabel
-  -- This exposes the tower homomorphism to the generic product-mapping lemma.
   change F (S.noncommProd _ _) = T.noncommProd _ _
   refine (Finset.map_noncommProd S _ _ F).trans ?_
+  change S.noncommProd
+    (fun j => F (TauCeti.CompletedGroup.projection l (D.wall j).label ^
+      (if 0 < h.realCharacter (D.wall j).normal v then -1 else 1 : ℤ))) _ = _
   simp only [map_zpow, hproj]
   generalize_proofs _ hcS hcT
   exact ((Finset.noncommProd_map T emb _ (hcS.mono (Finset.coe_subset.mpr hs))).symm.trans

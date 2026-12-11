@@ -83,8 +83,8 @@ theorem decompose_grade [DecidableEq Γ] (x : SkewLieAlgebra β hβ) (n : Γ) :
 variable (d : PositiveDegrees Γ)
 
 /-- Every supported ray of the skew Lie algebra is abelian. -/
-instance : IsAbelianRays d (grade β hβ) := by
-  apply (isAbelianRays_iff (grade β hβ)).mpr
+instance : TauCeti.IsAbelianRays d (grade β hβ) := by
+  apply (TauCeti.isAbelianRays_iff (ℒ := grade β hβ)).mpr
   intro w n m hn hm x hx y hy
   obtain ⟨_, a, _, rfl⟩ := SupportedRay.mem_rayDegrees.mp hn
   obtain ⟨_, b, _, rfl⟩ := SupportedRay.mem_rayDegrees.mp hm
@@ -169,11 +169,11 @@ instance : IsPositiveGrading d (positiveGrading β hβ d) where
     simp [← hr, hr0]
 
 /-- Restricting to the positive algebra preserves the abelian-ray property. -/
-instance : IsAbelianRays d (positiveGrading β hβ d) := by
-  apply (isAbelianRays_iff (positiveGrading β hβ d)).mpr
+instance : TauCeti.IsAbelianRays d (positiveGrading β hβ d) := by
+  apply (TauCeti.isAbelianRays_iff (ℒ := positiveGrading β hβ d)).mpr
   intro w n m hn hm x hx y hy
   apply Subtype.ext
-  exact (isAbelianRays_iff (grade β hβ)).mp inferInstance w n m hn hm
+  exact (TauCeti.isAbelianRays_iff (ℒ := grade β hβ)).mp inferInstance w n m hn hm
     x.val ((mem_positiveGrading_iff β hβ d n x).mp hx)
     y.val ((mem_positiveGrading_iff β hβ d m y).mp hy)
 

@@ -147,7 +147,7 @@ theorem principalGradedLieHom_completedMap_rayExp (q : T) (hq : q.val = D.princi
         (completedTropicalTangentField e ρ χ ((G).completedAeval u (X * d⁄dX a))) := by
   apply TauCeti.CompletedGroup.ext
   intro k
-  have hp := (D.principalGradedLieHom (R := R) d).projection_completedMap_of_le k
+  have hp := (D.principalGradedLieHom (R := R) d).projection_completedMap_of_le_bchGroupMap k
     (a := k) (by simp)
     (SkewLieAlgebra.rayExp β hβ hn hn0 (κ • a))
   refine hp.trans ?_

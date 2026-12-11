@@ -348,7 +348,7 @@ sends a monomial `z^p` to `z^p + y · z^p`, for any representative `y` of the lo
 label at that order: the square of the action of `y` raises the order beyond `a + 1`. -/
 theorem projection_completedBCHAction_single_of_mem_degreeFiltration
     {g : d.completedBCHGroup 𝓛} {a : ℕ}
-    (hg : g ∈ TauCeti.CompletedGroup.degreeFiltration (d.groupTower 𝓛) (a + 1)) {y : 𝔤}
+    (hg : g ∈ TauCeti.CompletedGroup.degreeFiltration (d.bchTower 𝓛) (a + 1)) {y : 𝔤}
     (hylog : (d.degreeIdeal 𝓛 (a + 1)).mkQ y =
       TauCeti.BCHGroup.log (L := d.truncatedLie 𝓛 (a + 1))
         (TauCeti.CompletedGroup.projection (a + 1) g))
@@ -383,9 +383,9 @@ theorem projection_completedBCHAction_single_of_mem_degreeFiltration
     (TauCeti.CompletedGroup.projection (a + 1) g)
   have hmk := GradedLieHom.truncatedMap_mk (D.principalGradedLieHom d) (a + 1) hle y
   simp only [AlgFiltration.projection_completedBCHAction, AlgFiltration.projection_toCompletion]
-  rw [GradedLieHom.projection_completedMap_of_le _ (a + 1) hle, hmap, ← hylog, LieIdeal.mkQ_apply,
-    hmk, AlgFiltration.truncatedExpLieAction_mk, AlgFiltration.quotientExpLieAction_apply,
-    IsNilpotent.exp_eq_sum hsq]
+  rw [GradedLieHom.projection_completedMap_of_le_bchGroupMap _ (a + 1) hle, hmap, ← hylog,
+    LieIdeal.mkQ_apply, hmk, AlgFiltration.truncatedExpLieAction_mk,
+    AlgFiltration.quotientExpLieAction_apply, IsNilpotent.exp_eq_sum hsq]
   simp only [Finset.sum_range_succ, Finset.range_zero, Finset.sum_empty, zero_add,
     Nat.factorial_zero, Nat.factorial_one, Nat.cast_one, inv_one, one_smul, pow_zero, pow_one,
     LinearMap.add_apply, one_apply_eq_self, AlgFiltration.quotientLieAction_mk, map_add,

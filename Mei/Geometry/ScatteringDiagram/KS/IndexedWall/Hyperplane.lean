@@ -23,6 +23,8 @@ Gross–Hacking–Keel–Kontsevich, *Canonical bases for cluster algebras*, §1
 
 public section
 
+open TauCeti (KSSpace)
+
 open TauCeti (IsRationalNormalPolyhedron)
 
 open TauCeti (PositiveDegrees IsPositiveGrading SupportedRay)
@@ -37,7 +39,7 @@ variable {N V : Type*} [AddCommGroup N] [NormedAddCommGroup V] [NormedSpace ℝ 
 namespace KSSpace
 
 /-- The hyperplane cut out by the normal of a degree has rational normals. -/
-theorem isRationalNormalPolyhedron_ker_normal (n : N) :
+theorem _root_.TauCeti.KSSpace.isRationalNormalPolyhedron_ker_normal (n : N) :
     IsRationalNormalPolyhedron h (LinearMap.ker (s.normal n) : Set V) := by
   let := h.finiteDimensional
   let ℓ := (s.normal n).toContinuousLinearMap

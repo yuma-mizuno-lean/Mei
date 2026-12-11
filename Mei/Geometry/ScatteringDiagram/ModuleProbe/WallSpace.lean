@@ -238,11 +238,11 @@ def wallSpaces : DirectedWallSpaces (spatialMap ρ) (grading d ℳ p ℒ) where
     · obtain ⟨n, m₀, x, rfl, rfl, hx, rfl⟩ := hxC
       obtain ⟨q, m₁, y, rfl, rfl, hy, rfl⟩ := hyC
       rw [← LieHom.map_lie]
-      simp only [Prod.mk_add_mk, zero_add, wallBracketNormal_base_base, wallSubmodule_base]
+      simp only [Prod.mk_add_mk, zero_add, bracketCharacter_base_base, wallSubmodule_base]
       exact Submodule.mem_map.mpr ⟨⁅x, y⁆, H.bracket_mem hx hy, rfl⟩
     · obtain ⟨n, m₀, x, rfl, rfl, hx, rfl⟩ := hxC
       obtain ⟨q, c, rfl, hc, rfl, hy⟩ := hyC
-      simpa only [Prod.mk_add_mk, zero_add, wallBracketNormal_base_probe] using
+      simpa only [Prod.mk_add_mk, zero_add, bracketCharacter_base_probe] using
         mixed_bracket_mem d ℳ p ℒ H hc hx hy
     · obtain ⟨q, c, rfl, hc, rfl, hx⟩ := hxC
       obtain ⟨n, m₀, y, rfl, rfl, hy, rfl⟩ := hyC
@@ -253,7 +253,7 @@ def wallSpaces : DirectedWallSpaces (spatialMap ρ) (grading d ℳ p ℒ) where
       have hs := wallSubmodule_rescale d ℳ p ℒ H (q + n, 1)
         ((m₀ (ρ q) * c) • probeNormal) (-1) (by norm_num)
       simp only [neg_one_smul] at hs
-      simpa only [Prod.mk_add_mk, add_zero, zero_add, wallBracketNormal_probe_base,
+      simpa only [Prod.mk_add_mk, add_zero, zero_add, bracketCharacter_probe_base,
         neg_smul, hs, add_comm] using h
     · obtain ⟨q, c, rfl, hc, rfl, hx⟩ := hxC
       obtain ⟨q', c', rfl, hc', rfl, hy⟩ := hyC

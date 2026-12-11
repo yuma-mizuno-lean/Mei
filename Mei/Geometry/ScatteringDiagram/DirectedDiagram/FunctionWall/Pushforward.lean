@@ -205,7 +205,7 @@ theorem groupLabel_pushforward (g : κ) (k : ℕ) :
 theorem label_pushforward (g : κ) :
     (G.pushforward hπ hprim).label g = P.lieHom.completedMap (G.label g) :=
   (((G.pushforward hπ hprim).eq_label_iff g _).mpr fun k => by
-    rw [P.lieHom.projection_completedMap k, projection_label, groupLabel_pushforward]).symm
+    rw [P.lieHom.projection_completedMap_bchGroupMap k, projection_label, groupLabel_pushforward]).symm
 
 variable {G} in
 /-- A crossing germ of the group `g` at the source order `a`, the point `θ` and the direction

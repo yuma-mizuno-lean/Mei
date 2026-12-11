@@ -70,7 +70,7 @@ theorem boundaryFacet_boundaryFacet_inter_eq_reverse (σ : OrientedCell h k)
   have := h.finiteDimensional
   dsimp only
   apply OrientedCell.ext (by simp only [boundaryFacet_carrier, reverse_carrier])
-  simp only [boundaryFacet_orientation, reverse_orientation]
+  simp only [boundaryFacet_orientation_eq_facetOrientation, reverse_orientation]
   simp_rw [boundaryFacet_carrier]
   exact hF.facetOrientation_inter_eq_neg hG hne hFdim hGdim hRdim σ.orientation
     (by simpa only [direction_affineSpan] using σ.isConormal)
@@ -129,7 +129,7 @@ theorem reverse_mem_boundaryFacets_of_subset (σ : OrientedCell h k)
     apply hne
     exact σ.carrier_injOn_boundaryFacets hτ hυ (hcτ.trans (he.trans hcυ.symm))
   have hQF : IsExposed ℝ F Q := by rwa [hcτ] at hQ
-  have he := hF.inter_eq_of_common_facet hG hQF hQn
+  have he := hF.inter_eq_of_common_facet_of_finrank hG hQF hQn
     (by rwa [hcr, hcυ] at hsub) hFG (by omega) (by rwa [hcτ] at hQd)
   exact σ.reverse_mem_boundaryFacets_of_carrier_eq_inter hτ hυ hr
     (by rw [hcr, hcτ, hcυ, he])

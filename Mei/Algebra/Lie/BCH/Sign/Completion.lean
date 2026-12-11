@@ -64,16 +64,16 @@ private def completedSignFactor (g : d.completedBCHGroup ℒ) (s : SignType) :
   ⟨⟨fun k => ((signFactorizationEquiv ℒ θ d k).symm (projection k g) s :
       d.truncatedGroup ℒ k), (TauCeti.mem_completedGroup_iff _ _).mpr (by
         intro k l h
-        -- The categorical tower arrow has the concrete quotient BCH map as its homomorphism.
-        change (d.truncationMap ℒ h).bchGroupMap
+        change TauCeti.BCHGroup.truncationMap d ℒ h
           ((signFactorizationEquiv ℒ θ d l).symm
             (projection l g) s : d.truncatedGroup ℒ l) =
           ((signFactorizationEquiv ℒ θ d k).symm
             (projection k g) s : d.truncatedGroup ℒ k)
+        rw [TauCeti.BCHGroup.truncationMap_eq_map, ← LieHom.bchGroupMap_eq_map]
         exact (truncationMap_signFactorizationEquiv_symm ℒ θ d h
           (projection l g) s).trans (congrArg (fun a =>
           ((signFactorizationEquiv ℒ θ d k).symm a s : d.truncatedGroup ℒ k))
-          (TauCeti.CompletedGroup.map_projection k l h g)))⟩,
+          (d.bchGroupMap_projection ℒ h g)))⟩,
     (mem_completedSignSubgroup ℒ θ d s _).mpr (fun k => by
       rw [TauCeti.CompletedGroup.projection_apply]
       exact ((signFactorizationEquiv ℒ θ d k).symm

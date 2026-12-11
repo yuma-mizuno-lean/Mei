@@ -164,18 +164,18 @@ sum of the differences of the individual logarithms. Unlike
 `Quiver.Path.log_wallPathProduct_mul_inv_eq_wallCrossingSum`, the labels need not agree
 wall by wall: only the combined labels of each simultaneous crossing are compared. -/
 theorem log_wallPathProduct_mul_inv_eq_wallCrossingSum_sub [FiniteDimensional ℝ V]
-    (hclosed : ∀ j, IsClosed (W j)) (ν : ι → V →ₗ[ℝ] ℝ) (a b : ι → TauCeti.BCHGroup L)
+    (_hclosed : ∀ j, IsClosed (W j)) (ν : ι → V →ₗ[ℝ] ℝ) (a b : ι → TauCeti.BCHGroup L)
     (ha : ∀ j k, affineSpan ℝ (W j) = affineSpan ℝ (W k) → ⁅log (a j), log (a k)⁆ = 0)
     (hb : ∀ j k, affineSpan ℝ (W j) = affineSpan ℝ (W k) → ⁅log (b j), log (b k)⁆ = 0)
     (f : L →ₗ⁅R⁆ L') (hc : f.ker ≤ LieAlgebra.center R L)
     (hab : ∀ {u v : WallComplement W} (e : u ⟶ v),
       f.bchGroupMap (e.toPath.wallPathProduct ν a
-        fun j k hjk => commute_of_lie_log_eq_zero _ _ (ha j k hjk)) =
+        fun j k hjk => commute_of_lie_log_eq_zero (ha j k hjk)) =
       f.bchGroupMap (e.toPath.wallPathProduct ν b
-        fun j k hjk => commute_of_lie_log_eq_zero _ _ (hb j k hjk)))
+        fun j k hjk => commute_of_lie_log_eq_zero (hb j k hjk)))
     (p : AdmissiblePLPath x y) :
-    log (p.wallPathProduct ν a (fun j k hjk => commute_of_lie_log_eq_zero _ _ (ha j k hjk)) *
-      (p.wallPathProduct ν b fun j k hjk => commute_of_lie_log_eq_zero _ _ (hb j k hjk))⁻¹) =
+    log (p.wallPathProduct ν a (fun j k hjk => commute_of_lie_log_eq_zero (ha j k hjk)) *
+      (p.wallPathProduct ν b fun j k hjk => commute_of_lie_log_eq_zero (hb j k hjk))⁻¹) =
         p.wallCrossingSum ν (fun j => log (a j) - log (b j)) := by
   classical
   let A := fun S : Finset (ι × ℤ) => (S.toList.map fun j => a j.1 ^ j.2).prod
@@ -186,7 +186,8 @@ theorem log_wallPathProduct_mul_inv_eq_wallCrossingSum_sub [FiniteDimensional �
     intro S hS
     obtain ⟨u, v, e, t, ht, rfl⟩ :=
       exists_eq_signedCrossingEvent_of_mem ν p (List.mem_reverse.mp hS)
-    obtain ⟨u', v', e', he'⟩ := exists_segmentCrossingEvents_eq_singleton hclosed ν e ht
+    obtain ⟨_, _, u', v', e', _, _, he'⟩ :=
+      exists_segmentCrossingEvents_eq_singleton ν e ht (show (0 : ℝ) < 1 from zero_lt_one)
     have hprod (c : ι → TauCeti.BCHGroup L) (hc) :
         e'.toPath.wallPathProduct ν c hc =
           ((signedCrossingEvent ν u v t).toList.map fun j => c j.1 ^ j.2).prod := by

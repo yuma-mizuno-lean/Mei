@@ -71,20 +71,22 @@ theorem truncatedBCHModuleAut_hom_apply (k : ℕ)
 
 /-- Finite BCH module automorphisms commute with quotient transitions. -/
 theorem truncatedBCHModuleAut_naturality {k l : ℕᵒᵖ} (f : k ⟶ l)
-    (g : (d.groupTower ℒ).obj k) :
+    (g : (d.bchTower ℒ).obj k) :
     (F.truncatedBCHModuleAut d ℒ k.unop g).asIso.hom ≫ F.quotientTower.map f =
       F.quotientTower.map f ≫
-        (F.truncatedBCHModuleAut d ℒ l.unop ((d.groupTower ℒ).map f g)).asIso.hom := by
+        (F.truncatedBCHModuleAut d ℒ l.unop ((d.bchTower ℒ).map f g)).asIso.hom := by
   apply ModuleCat.hom_ext
   apply LinearMap.ext
   intro x
-  exact F.transition_truncatedBCHAction d ℒ (leOfHom f.unop) g x
+  exact (F.transition_truncatedBCHAction d ℒ (leOfHom f.unop) g x).trans
+    (congrArg (fun z => F.truncatedBCHAction d ℒ l.unop z _)
+      (DFunLike.congr_fun (d.groupTower_map_hom ℒ f) g).symm)
 
 /-- The quotient-module actions represented on the total one-object label system. -/
 -- Keep coefficient objects reducible in the types of the represented comparisons.
 abbrev bchRepresentation :
-    Grothendieck (d.groupTower ℒ ⋙ forget₂ GrpCat MonCat ⋙ MonCat.toCat) ⥤ ModuleCat R :=
-  (d.groupTower ℒ).singleObjRepresentation F.quotientTower
+    Grothendieck (d.bchTower ℒ ⋙ forget₂ GrpCat MonCat ⋙ MonCat.toCat) ⥤ ModuleCat R :=
+  (d.bchTower ℒ).singleObjRepresentation F.quotientTower
     (fun k => F.truncatedBCHModuleAut d ℒ k.unop)
     (fun f g => truncatedBCHModuleAut_naturality F d ℒ f g)
 
@@ -128,7 +130,7 @@ def bchActionIntertwiner :
 @[simp]
 theorem bchActionIntertwiner_coefficient_app
     (a : Grothendieck ((⟨μ, hμ⟩ : ℕ →o ℕ).toFunctor.op ⋙
-      (d.groupTower ℒ ⋙ forget₂ GrpCat MonCat ⋙ MonCat.toCat))) :
+      (d.bchTower ℒ ⋙ forget₂ GrpCat MonCat ⋙ MonCat.toCat))) :
     (F.bchActionIntertwiner d ℒ G φ ψ μ hμ hT hψ hequiv).coefficient.app a =
       ModuleCat.ofHom ((F.submodule (μ a.base.unop + 1)).mapQ
         (G.submodule (a.base.unop + 1)) ψ (hψ a.base.unop)) := by

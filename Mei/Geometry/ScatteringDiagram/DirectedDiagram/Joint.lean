@@ -102,12 +102,12 @@ theorem decompose_log_levelPathProduct_loop_eq_zero (p : AdmissiblePLPath x x)
   have hf (u : d.truncatedLie ℒ k) :
       f u = DirectSum.decompose (d.truncatedGrading ℒ k) u n := (rfl)
   have hzero := p.wallCrossingSum_loop_eq_zero
-    (fun j : D.active k => h.realCharacter (D.wall j).normal) b
+    (fun j : D.active k => h.realCharacter (D.wall j).normal)
     (fun j => f (log (L := d.truncatedLie ℒ k)
       (TauCeti.CompletedGroup.projection k (D.wall j).label)))
-    (fun j hj => hfull j (fun he => hj (by
+    (fun j hj => ⟨b j, hfull j (fun he => hj (by
       apply Subtype.ext
-      simpa only [hf, ZeroMemClass.coe_zero] using he)))
+      simpa only [hf, ZeroMemClass.coe_zero] using he))⟩)
   rw [← AddMonoidHom.map_wallCrossingSum] at hzero
   simpa only [hf, ZeroMemClass.coe_zero] using congrArg Subtype.val hzero
 

@@ -101,7 +101,7 @@ def LoopProjection.ofSplitting {k : ℕ} (hq : (D.map π hπ).LevelConsistent k)
         (TauCeti.CompletedGroup.projection k (D.wall j).label) =
           s.truncatedMap k (by simp) (log (L := d.truncatedLie ℳ k)
             (TauCeti.CompletedGroup.projection k y)) := by
-        rw [hy, s.projection_completedMap_of_le k (a := k) (by simp)]
+        rw [hy, s.projection_completedMap_of_le_bchGroupMap k (a := k) (by simp)]
         exact LieHom.log_bchGroupMap _ _
       rw [hl, s.decompose_truncatedMap_id k le_rfl,
         GradedLieHom.idSubSectionComp_truncatedMap hsπ]

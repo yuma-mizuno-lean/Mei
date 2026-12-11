@@ -144,7 +144,7 @@ theorem pathProduct_crossingDefectDiagram
       affineSpan ℝ (a : Set V) = affineSpan ℝ (b : Set V) →
         Commute (A.label a) (A.label b) := by
     intro a b _
-    exact commute_of_lie_log_eq_zero _ _
+    exact commute_of_lie_log_eq_zero
       ((d.ker_truncationMap_succ_le_center ℒ k (hlabel b)) _)
   have he := K.log_wallPathProduct_sub_crossingSum_mem (⊥ : Submodule R _)
     (fun a _ b hb => by

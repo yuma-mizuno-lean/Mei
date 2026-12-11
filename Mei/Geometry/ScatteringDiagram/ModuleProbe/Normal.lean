@@ -23,7 +23,7 @@ for the module-probe wall spaces.
 
 public section
 
-open TauCeti (wallBracketNormal)
+open TauCeti (bracketCharacter)
 
 namespace Mei.ModuleProbe
 
@@ -131,31 +131,31 @@ theorem smul_mem_range_smul_probeNormal (m : (Λ × ℤ) →+ ℤ) {c : ℤ} (hc
   simp [hc]
 
 /-- Contracting two base normals commutes with their lift. -/
-theorem wallBracketNormal_base_base (ρ : Γ →+ Λ) (n n' : Γ) (m m' : Λ →+ ℤ) :
-    wallBracketNormal (spatialMap ρ) (n, 0) (n', 0)
-      (baseNormal m) (baseNormal m') = baseNormal (wallBracketNormal ρ n n' m m') := by
+theorem bracketCharacter_base_base (ρ : Γ →+ Λ) (n n' : Γ) (m m' : Λ →+ ℤ) :
+    bracketCharacter (spatialMap ρ) (n, 0) (n', 0)
+      (baseNormal m) (baseNormal m') = baseNormal (bracketCharacter ρ n n' m m') := by
   ext ⟨v, a⟩
   simp
 
 /-- A base wall and a charge-one wall have the expected contracted probe normal. -/
-theorem wallBracketNormal_base_probe (ρ : Γ →+ Λ) (n q : Γ) (m : Λ →+ ℤ) (c : ℤ) :
-    wallBracketNormal (spatialMap ρ) (n, 0) (q, 1)
+theorem bracketCharacter_base_probe (ρ : Γ →+ Λ) (n q : Γ) (m : Λ →+ ℤ) (c : ℤ) :
+    bracketCharacter (spatialMap ρ) (n, 0) (q, 1)
       (baseNormal m) (c • probeNormal) =
         (m (ρ q) * c) • (probeNormal : (Λ × ℤ) →+ ℤ) := by
   ext v
   simp [mul_assoc]
 
 /-- Reversing a mixed bracket reverses its contracted normal. -/
-theorem wallBracketNormal_probe_base (ρ : Γ →+ Λ) (q n : Γ) (m : Λ →+ ℤ) (c : ℤ) :
-    wallBracketNormal (spatialMap ρ) (q, 1) (n, 0)
+theorem bracketCharacter_probe_base (ρ : Γ →+ Λ) (q n : Γ) (m : Λ →+ ℤ) (c : ℤ) :
+    bracketCharacter (spatialMap ρ) (q, 1) (n, 0)
       (c • probeNormal) (baseNormal m) =
         -(m (ρ q) * c) • (probeNormal : (Λ × ℤ) →+ ℤ) := by
   ext v
   simp [mul_assoc]
 
 /-- Two charge-one probe normals have zero contracted bracket. -/
-theorem wallBracketNormal_probe_probe (ρ : Γ →+ Λ) (q q' : Γ) (c c' : ℤ) :
-    wallBracketNormal (spatialMap ρ) (q, 1) (q', 1)
+theorem bracketCharacter_probe_probe (ρ : Γ →+ Λ) (q q' : Γ) (c c' : ℤ) :
+    bracketCharacter (spatialMap ρ) (q, 1) (q', 1)
       (c • probeNormal) (c' • probeNormal) = 0 := by
   ext v
   simp

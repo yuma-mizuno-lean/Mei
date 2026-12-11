@@ -31,6 +31,7 @@ algebras*, §1.1 (arXiv:1411.1394v2), and Bridgeland, *Scattering diagrams, Hall
 algebras and stability conditions*, Definition 2.3 (arXiv:1603.00416v4).
 -/
 
+open TauCeti (KSSpace)
 open TauCeti (singularSupport mem_intrinsicInterior_of_notMem_singularSupport)
 
 public noncomputable section
@@ -50,7 +51,7 @@ variable {N V R L ι : Type*} [AddCommGroup N]
   [GradedLieAlgebra ℒ] [IsPositiveGrading d ℒ]
   (D : IndexedWallPresentation s d ℒ ι)
 
-variable [Module.Free ℤ N] [IsAbelianRays d ℒ]
+variable [Module.Free ℤ N] [TauCeti.IsAbelianRays d ℒ]
 
 /-- The finite local label is the unordered product of the active indexed
 labels through the point. No consistency or noncancellation hypothesis is needed. -/

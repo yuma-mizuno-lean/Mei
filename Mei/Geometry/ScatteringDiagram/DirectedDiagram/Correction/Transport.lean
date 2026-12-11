@@ -97,7 +97,7 @@ theorem log_levelPathProduct_mul_inv_restrict_eq_crossingSum
         exact hj (hs ((D.mem_active k j.val).mpr hne))
       have he : (d.truncationMap ℒ (Nat.le_succ k)).bchGroupMap (a j) =
           TauCeti.CompletedGroup.projection k (D.wall j).label :=
-        TauCeti.CompletedGroup.map_projection k (k + 1) (Nat.le_succ k) (D.wall j).label
+        d.bchGroupMap_projection ℒ (Nat.le_succ k) (D.wall j).label
       rw [he, hz, map_one]
       -- The tower identity and the identity in its concrete BCH group coincide.
       rfl
@@ -162,7 +162,7 @@ theorem log_levelPathProduct_eq_crossingSum_add_restrict
         exact hj (hs ((D.mem_active k j.val).mpr hne))
       have he : f.bchGroupMap (TauCeti.CompletedGroup.projection (k + 1) (D.wall j).label) =
           TauCeti.CompletedGroup.projection k (D.wall j).label :=
-        TauCeti.CompletedGroup.map_projection k (k + 1) (Nat.le_succ k) (D.wall j).label
+        d.bchGroupMap_projection ℒ (Nat.le_succ k) (D.wall j).label
       have he' : f (log (L := d.truncatedLie ℒ (k + 1))
         (TauCeti.CompletedGroup.projection (k + 1) (D.wall j).label)) =
           log (L := d.truncatedLie ℒ k) (TauCeti.CompletedGroup.projection k (D.wall j).label) :=

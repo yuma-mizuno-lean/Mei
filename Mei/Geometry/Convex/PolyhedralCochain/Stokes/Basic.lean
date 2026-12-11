@@ -87,7 +87,7 @@ theorem intersectionIndex_boundaryFacet_eq_sum_succAbove (σ : OrientedCell h k)
     exact hu.ne' hker
   have hcontract : σ.orientation =
       -τ.orientation.contract τ.isConormal τ.finrank_quotient_direction u huF := by
-    rw [σ.contract_boundaryFacet hF hne hdim u huF hu]
+    rw [σ.contract_boundaryFacet_outwardNormal hF hne hdim u huF hu]
     exact (neg_neg σ.orientation).symm
   rw [hcontract, Module.Ray.evalSign_neg, Module.Ray.evalSign_contract]
   -- Compute both signs with one representing form of the facet orientation.

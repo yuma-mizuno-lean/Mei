@@ -6,7 +6,7 @@ Authors: Codex, Claude
 module
 
 public import Mei.Algebra.Lie.BCH.Completion
-public import Mei.Algebra.PositiveDegrees.Scale
+public import TauCeti.Algebra.PositiveDegrees.Scale.Grading
 
 /-!
 # Independence of the positive degree function
@@ -63,7 +63,7 @@ private theorem changeDegree_completedMap_self (hP : d.monoid = e.monoid) :
 
 /-- Changing a positive degree function on a fixed allowed monoid gives a canonical
 isomorphism of completed BCH groups. Its inverse uses the reverse cutoff comparison. -/
-def _root_.TauCeti.PositiveDegrees.changeDegreeEquiv (hP : d.monoid = e.monoid) :
+def _root_.TauCeti.PositiveDegrees.changeDegreeEquivOver (hP : d.monoid = e.monoid) :
     d.completedBCHGroup ℒ ≃* e.completedBCHGroup ℒ :=
   (GradedLieHom.changeDegree d e hP ℒ).completedMap.toMulEquiv
     (GradedLieHom.changeDegree e d hP.symm ℒ).completedMap
@@ -71,33 +71,33 @@ def _root_.TauCeti.PositiveDegrees.changeDegreeEquiv (hP : d.monoid = e.monoid) 
     (changeDegree_completedMap_self e d ℒ hP.symm)
 
 /-- The forward comparison is the completed map of the identity Lie homomorphism. -/
-theorem _root_.TauCeti.PositiveDegrees.changeDegreeEquiv_apply
+theorem _root_.TauCeti.PositiveDegrees.changeDegreeEquivOver_apply
     (hP : d.monoid = e.monoid) (x : d.completedBCHGroup ℒ) :
-    d.changeDegreeEquiv e ℒ hP x = (GradedLieHom.changeDegree d e hP ℒ).completedMap x :=
+    d.changeDegreeEquivOver e ℒ hP x = (GradedLieHom.changeDegree d e hP ℒ).completedMap x :=
   (rfl)
 
 /-- Reversing the change of degree gives the inverse comparison. -/
 @[simp]
-theorem _root_.TauCeti.PositiveDegrees.changeDegreeEquiv_symm (hP : d.monoid = e.monoid) :
-    (d.changeDegreeEquiv e ℒ hP).symm = e.changeDegreeEquiv d ℒ hP.symm := by
+theorem _root_.TauCeti.PositiveDegrees.changeDegreeEquivOver_symm (hP : d.monoid = e.monoid) :
+    (d.changeDegreeEquivOver e ℒ hP).symm = e.changeDegreeEquivOver d ℒ hP.symm := by
   apply MulEquiv.ext
   intro x
   rfl
 
 /-- Projection computes the comparison at the canonical finite-maximum source cutoff. -/
 @[simp]
-theorem _root_.TauCeti.PositiveDegrees.projection_changeDegreeEquiv
+theorem _root_.TauCeti.PositiveDegrees.projection_changeDegreeEquivOver
     (hP : d.monoid = e.monoid) (k : ℕ)
     (x : d.completedBCHGroup ℒ) :
-    projection k (d.changeDegreeEquiv e ℒ hP x) =
+    projection k (d.changeDegreeEquivOver e ℒ hP x) =
       ((GradedLieHom.changeDegree d e hP ℒ).truncatedMap k le_rfl).bchGroupMap
         (projection ((PositiveDegreeMap.changeDegree d e hP).modulus k) x) :=
-  GradedLieHom.projection_completedMap _ k x
+  GradedLieHom.projection_completedMap_bchGroupMap _ k x
 
 /-- Changing to the same degree function is the identity. -/
 @[simp]
-theorem _root_.TauCeti.PositiveDegrees.changeDegreeEquiv_refl :
-    d.changeDegreeEquiv d ℒ rfl = MulEquiv.refl (d.completedBCHGroup ℒ) := by
+theorem _root_.TauCeti.PositiveDegrees.changeDegreeEquivOver_refl :
+    d.changeDegreeEquivOver d ℒ rfl = MulEquiv.refl (d.completedBCHGroup ℒ) := by
   apply MulEquiv.ext
   intro x
   exact DFunLike.congr_fun
@@ -107,10 +107,10 @@ theorem _root_.TauCeti.PositiveDegrees.changeDegreeEquiv_refl :
 
 /-- Successive changes of degree agree with the direct change. -/
 @[simp]
-theorem _root_.TauCeti.PositiveDegrees.changeDegreeEquiv_trans
+theorem _root_.TauCeti.PositiveDegrees.changeDegreeEquivOver_trans
     (hde : d.monoid = e.monoid) (hep : e.monoid = p.monoid) :
-    (d.changeDegreeEquiv e ℒ hde).trans (e.changeDegreeEquiv p ℒ hep) =
-      d.changeDegreeEquiv p ℒ (hde.trans hep) := by
+    (d.changeDegreeEquivOver e ℒ hde).trans (e.changeDegreeEquivOver p ℒ hep) =
+      d.changeDegreeEquivOver p ℒ (hde.trans hep) := by
   apply MulEquiv.ext
   intro x
   exact DFunLike.congr_fun
@@ -121,51 +121,51 @@ theorem _root_.TauCeti.PositiveDegrees.changeDegreeEquiv_trans
 
 /-- The comparison commutes with the canonical exponential map from the Lie algebra. -/
 @[simp]
-theorem _root_.TauCeti.PositiveDegrees.changeDegreeEquiv_expToCompletion
+theorem _root_.TauCeti.PositiveDegrees.changeDegreeEquivOver_expToCompletion
     (hP : d.monoid = e.monoid) (x : L) :
-    d.changeDegreeEquiv e ℒ hP (d.expToCompletion ℒ x) = e.expToCompletion ℒ x := by
-  rw [changeDegreeEquiv_apply, GradedLieHom.completedMap_expToCompletion]
+    d.changeDegreeEquivOver e ℒ hP (d.expToCompletion ℒ x) = e.expToCompletion ℒ x := by
+  rw [changeDegreeEquivOver_apply, GradedLieHom.completedMap_expToCompletion]
   simp
 
 /-- The canonical cutoff modulus controls the change in the completed filtrations.
 Applying this also in reverse proves that the two filtrations are cofinal. -/
-theorem _root_.TauCeti.PositiveDegrees.changeDegreeEquiv_mem_degreeFiltration
+theorem _root_.TauCeti.PositiveDegrees.changeDegreeEquivOver_mem_degreeFiltration
     (hP : d.monoid = e.monoid) (k : ℕ)
     {x : d.completedBCHGroup ℒ}
-    (hx : x ∈ TauCeti.CompletedGroup.degreeFiltration (d.groupTower ℒ)
+    (hx : x ∈ TauCeti.CompletedGroup.degreeFiltration (d.bchTower ℒ)
       ((PositiveDegreeMap.changeDegree d e hP).modulus k + 1)) :
-    d.changeDegreeEquiv e ℒ hP x ∈
-      TauCeti.CompletedGroup.degreeFiltration (e.groupTower ℒ) (k + 1) :=
+    d.changeDegreeEquivOver e ℒ hP x ∈
+      TauCeti.CompletedGroup.degreeFiltration (e.bchTower ℒ) (k + 1) :=
   (GradedLieHom.changeDegree d e hP ℒ).completedMap_mem_degreeFiltration k hx
 
 variable {ι : Type*}
 
 /-- Finite support at each order is independent of the positive degree function. -/
 @[simp]
-theorem _root_.TauCeti.PositiveDegrees.hasFiniteSupport_changeDegreeEquiv_iff
+theorem _root_.TauCeti.PositiveDegrees.hasFiniteSupport_changeDegreeEquivOver_iff
     (hP : d.monoid = e.monoid)
     (x : ι → d.completedBCHGroup ℒ) :
-    TauCeti.CompletedGroup.HasFiniteSupport (fun i => d.changeDegreeEquiv e ℒ hP (x i)) ↔
+    TauCeti.CompletedGroup.HasFiniteSupport (fun i => d.changeDegreeEquivOver e ℒ hP (x i)) ↔
       TauCeti.CompletedGroup.HasFiniteSupport x := by
   constructor
   · intro hx
     have h : TauCeti.CompletedGroup.HasFiniteSupport
-        (fun i => e.changeDegreeEquiv d ℒ hP.symm (d.changeDegreeEquiv e ℒ hP (x i))) := by
-      simpa only [changeDegreeEquiv_apply] using
+        (fun i => e.changeDegreeEquivOver d ℒ hP.symm (d.changeDegreeEquivOver e ℒ hP (x i))) := by
+      simpa only [changeDegreeEquivOver_apply] using
         (GradedLieHom.changeDegree e d hP.symm ℒ).hasFiniteSupport_completedMap hx
-    simpa only [(d.changeDegreeEquiv_symm e ℒ hP).symm, MulEquiv.symm_apply_apply] using h
+    simpa only [(d.changeDegreeEquivOver_symm e ℒ hP).symm, MulEquiv.symm_apply_apply] using h
   · intro hx
-    simpa only [changeDegreeEquiv_apply] using
+    simpa only [changeDegreeEquivOver_apply] using
       (GradedLieHom.changeDegree d e hP ℒ).hasFiniteSupport_completedMap hx
 
 /-- The canonical comparison preserves convergent products with the smallest index leftmost. -/
 @[simp]
-theorem _root_.TauCeti.PositiveDegrees.changeDegreeEquiv_orderedProd [LinearOrder ι]
+theorem _root_.TauCeti.PositiveDegrees.changeDegreeEquivOver_orderedProd [LinearOrder ι]
     (hP : d.monoid = e.monoid)
     (x : ι → d.completedBCHGroup ℒ) (hx : TauCeti.CompletedGroup.HasFiniteSupport x) :
-    d.changeDegreeEquiv e ℒ hP (TauCeti.CompletedGroup.orderedProd x hx) =
-      TauCeti.CompletedGroup.orderedProd (fun i => d.changeDegreeEquiv e ℒ hP (x i))
-        ((d.hasFiniteSupport_changeDegreeEquiv_iff e ℒ hP x).mpr hx) :=
+    d.changeDegreeEquivOver e ℒ hP (TauCeti.CompletedGroup.orderedProd x hx) =
+      TauCeti.CompletedGroup.orderedProd (fun i => d.changeDegreeEquivOver e ℒ hP (x i))
+        ((d.hasFiniteSupport_changeDegreeEquivOver_iff e ℒ hP x).mpr hx) :=
   GradedLieHom.completedMap_orderedProd _ x hx
 
 section Scale
@@ -173,20 +173,12 @@ section Scale
 variable (c : ℕ) [NeZero c]
 
 omit [Algebra ℚ R] [LieAlgebra ℚ L] [IsScalarTower ℚ R L] in
-/-- The ideal of terms of `c δ`-degree above `k` is that of `δ`-degree above `⌊k / c⌋`, so the
-order-`k` truncation for `c δ` is the order-`⌊k / c⌋` truncation for `δ`. -/
-theorem _root_.TauCeti.PositiveDegrees.degreeIdeal_scale
-    (k : ℕ) : (d.scale c).degreeIdeal ℒ k = d.degreeIdeal ℒ (k / c) :=
-  LieSubmodule.toSubmodule_injective <| by
-    rw [degreeIdeal_toSubmodule, degreeIdeal_toSubmodule, degreeSubmodule_scale]
-
-omit [Algebra ℚ R] [LieAlgebra ℚ L] [IsScalarTower ℚ R L] in
 /-- The identity of Lie algebras from the order-`⌊k / c⌋` truncation for `δ` to the order-`k`
 truncation for `c δ` is bijective. -/
 theorem _root_.TauCeti.PositiveDegrees.bijective_truncatedMap_changeDegree_scale (k : ℕ) :
     Function.Bijective
       ((GradedLieHom.changeDegree d (d.scale c) (d.scale_monoid c).symm ℒ).truncatedMap k
-        (PositiveDegreeMap.changeDegree_scale_modulus_le d c k)) := by
+        (PositiveDegreeMap.changeDegree_self_scale_modulus_le d c k)) := by
   refine ⟨fun x y hxy => ?_, fun y => ?_⟩
   · induction x using Submodule.Quotient.induction_on
     induction y using Submodule.Quotient.induction_on
@@ -199,23 +191,23 @@ theorem _root_.TauCeti.PositiveDegrees.bijective_truncatedMap_changeDegree_scale
 
 /-- At order `k`, the change of degree from `δ` to `c δ` is computed from the order-`⌊k / c⌋`
 projection. -/
-theorem _root_.TauCeti.PositiveDegrees.projection_changeDegreeEquiv_scale
+theorem _root_.TauCeti.PositiveDegrees.projection_changeDegreeEquivOver_scale
     (k : ℕ) (x : d.completedBCHGroup ℒ) :
-    projection k (d.changeDegreeEquiv (d.scale c) ℒ (d.scale_monoid c).symm x) =
+    projection k (d.changeDegreeEquivOver (d.scale c) ℒ (d.scale_monoid c).symm x) =
       ((GradedLieHom.changeDegree d (d.scale c) (d.scale_monoid c).symm ℒ).truncatedMap k
-        (PositiveDegreeMap.changeDegree_scale_modulus_le d c k)).bchGroupMap
+        (PositiveDegreeMap.changeDegree_self_scale_modulus_le d c k)).bchGroupMap
           (projection (k / c) x) :=
-  GradedLieHom.projection_completedMap_of_le _ k _ x
+  GradedLieHom.projection_completedMap_of_le_bchGroupMap _ k _ x
 
 /-- At order `k`, the change of degree from `c δ` back to `δ` is computed from the order-`c k`
 projection. -/
-theorem _root_.TauCeti.PositiveDegrees.projection_changeDegreeEquiv_scale_symm
+theorem _root_.TauCeti.PositiveDegrees.projection_changeDegreeEquivOver_scale_symm
     (k : ℕ) (x : (d.scale c).completedBCHGroup ℒ) :
-    projection k ((d.scale c).changeDegreeEquiv d ℒ (d.scale_monoid c) x) =
+    projection k ((d.scale c).changeDegreeEquivOver d ℒ (d.scale_monoid c) x) =
       ((GradedLieHom.changeDegree (d.scale c) d (d.scale_monoid c) ℒ).truncatedMap k
-        (PositiveDegreeMap.changeDegree_scale_symm_modulus_le d c k)).bchGroupMap
+        (PositiveDegreeMap.changeDegree_scale_self_modulus_le d c k)).bchGroupMap
           (projection (c * k) x) :=
-  GradedLieHom.projection_completedMap_of_le _ k _ x
+  GradedLieHom.projection_completedMap_of_le_bchGroupMap _ k _ x
 
 end Scale
 
@@ -241,15 +233,16 @@ variable {N M R : Type*} {L L' : Type u}
 
 /-- Changes of degree commute with graded completed maps. Only the underlying Lie
 homomorphisms must agree; the degree maps and their moduli may differ. -/
-theorem changeDegreeEquiv_naturality (hP : d.monoid = e.monoid)
+theorem changeDegreeEquivOver_naturality (hP : d.monoid = e.monoid)
     (hP' : d'.monoid = e'.monoid) (f : GradedLieHom T ℒ ℳ) (g : GradedLieHom U ℒ ℳ)
     (hfg : f.toLieHom = g.toLieHom) (x : d.completedBCHGroup ℒ) :
-    d'.changeDegreeEquiv e' ℳ hP' (f.completedMap x) =
-      g.completedMap (d.changeDegreeEquiv e ℒ hP x) := by
+    d'.changeDegreeEquivOver e' ℳ hP' (f.completedMap x) =
+      g.completedMap (d.changeDegreeEquivOver e ℒ hP x) := by
   have h := completedMap_eq_of_toLieHom_eq
     ((changeDegree d' e' hP' ℳ).comp f) (g.comp (changeDegree d e hP ℒ))
     (by simpa using hfg)
-  simpa only [completedMap_comp, MonoidHom.comp_apply, ← PositiveDegrees.changeDegreeEquiv_apply]
+  simpa only [completedMap_comp, MonoidHom.comp_apply,
+      ← PositiveDegrees.changeDegreeEquivOver_apply]
     using DFunLike.congr_fun h x
 
 end TauCeti.GradedLieHom

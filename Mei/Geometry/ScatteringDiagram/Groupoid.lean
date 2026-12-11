@@ -322,7 +322,7 @@ theorem consistent_iff_triangles : D.Consistent ↔
     -- join a point `z` to every vertex of the loop by an admissible spoke, then telescope.
     refine D.consistent_iff_loops.mpr fun x p => ?_
     have := h.finiteDimensional
-    obtain ⟨z, -, hz⟩ := WallComplement.exists_mem_open_admissible_spokes
+    obtain ⟨z, -, hz⟩ := WallComplement.exists_mem_open_admissible_spokes_to
       (fun P : C.walls => (P : Set V))
       (fun P => C.isConvexPolyhedron (C.mem_cells_of_mem_walls P.property))
       (fun P => C.finrank_direction_add_one_of_mem_walls P.property)
