@@ -199,7 +199,7 @@ theorem exists_segment_subdivision_subsingleton_crossingTimes (e : x ⟶ y) :
       obtain ⟨q, hq, hqsmall⟩ := ih _ (hn ▸ hlt) e₂ rfl
       refine ⟨e₁.toPath.comp q,
         (Quiver.Path.IsSubdivision.split e e₁ e₂ ht hz).trans (.comp (.refl _) hq), ?_⟩
-      exact (Quiver.Path.isChain_vertices_comp _ _ _).mpr
+      exact (Quiver.Path.isChain_vertices_comp _ _).mpr
         ⟨by simpa only [Quiver.Path.vertices_toPath, List.isChain_pair] using hsingle, hqsmall⟩
 
 end TauCeti.WallComplement
@@ -236,6 +236,6 @@ theorem exists_subdivision_subsingleton_crossingTimes (p : AdmissiblePLPath x y)
     obtain ⟨q, hq, hsmall⟩ := ih
     obtain ⟨r, hr, hrsmall⟩ := exists_segment_subdivision_subsingleton_crossingTimes e
     exact ⟨q.comp r, .comp hq hr,
-      (isChain_vertices_comp _ _ _).mpr ⟨hsmall, hrsmall⟩⟩
+      (isChain_vertices_comp _ _).mpr ⟨hsmall, hrsmall⟩⟩
 
 end Quiver.Path

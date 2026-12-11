@@ -8,6 +8,7 @@ module
 public import Mathlib.Combinatorics.Quiver.SingleObj
 public import TauCeti.Combinatorics.Quiver.Prefunctor
 public import TauCeti.Combinatorics.Quiver.Symmetric
+public import TauCeti.Combinatorics.Quiver.Vertices
 public import Mathlib.Data.List.Chain
 public import Mathlib.Data.Set.Finite.List
 public import Mathlib.Combinatorics.Quiver.Path.Weight
@@ -151,15 +152,6 @@ theorem weight_ofSeq {M : Type*} [Monoid M]
   induction n with
   | zero => simp
   | succ n ih => simp [ih, List.prod_range_succ]
-
-/-- A relation holds between consecutive vertices of a concatenated path exactly when
-it holds along both paths. The common endpoint is counted only once. -/
-theorem isChain_vertices_comp {x y z : V} (p : Path x y) (q : Path y z)
-    (r : V → V → Prop) :
-    (p.comp q).vertices.IsChain r ↔ p.vertices.IsChain r ∧ q.vertices.IsChain r := by
-  have hq : y :: q.vertices.tail = q.vertices :=
-    List.cons_head?_tail (by simp)
-  rw [vertices_comp, ← hq, List.isChain_split, dropLast_append_end_eq, hq]
 
 /-- Submonoid membership of the vertex-gauged edge weights propagates along a
 path: consecutive vertex factors cancel. -/

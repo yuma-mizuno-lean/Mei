@@ -11,7 +11,7 @@ public import Mei.Geometry.Convex.PolyhedralCochain.Basic
 public import Mei.Geometry.Convex.Polyhedron.Rational.Face
 public import Mei.Geometry.Convex.Polyhedron.Face.Cut
 public import Mei.Analysis.Convex.Exposed.Orientation
-public import Mei.Analysis.Convex.Exposed.Separation
+public import TauCeti.Analysis.Convex.Exposed.Separation
 
 /-!
 # Oriented boundary facets
@@ -185,8 +185,14 @@ theorem boundaryFacet_eq_reverse_of_common_facet (σ τ : OrientedCell h k)
   have := h.finiteDimensional
   obtain ⟨P, hP⟩ := isRationalNormalPolyhedron_iff.mp σ.rational
   obtain ⟨Q, hQ⟩ := isRationalNormalPolyhedron_iff.mp τ.rational
+  have hdisj : Disjoint (intrinsicInterior ℝ σ.carrier) τ.carrier := by
+    refine Set.disjoint_left.mpr fun x hxP hxQ => ?_
+    have hxF : x ∈ F := hinter ▸ ⟨intrinsicInterior_subset hxP, hxQ⟩
+    have he := hF.eq_of_mem_intrinsicInterior hxF hxP
+    rw [he] at hdim
+    omega
   obtain ⟨l, hl, hm⟩ := hF.exists_opposite_exposing hG (hP ▸ P.convex) (hQ ▸ Q.convex)
-    hne hdim hspan hinter
+    hne hdim hspan hdisj
   exact σ.boundaryFacet_eq_reverse_of_toExposed τ hF hG hne hdim ho l hl hm
 
 /-- The common slice of a hyperplane cut occurs in both signed facet families,

@@ -5,7 +5,8 @@ Authors: Codex
 -/
 module
 
-public import Mei.Analysis.Convex.Hull
+public import TauCeti.Analysis.Convex.Join
+public import Mei.Geometry.Affine.Generic
 
 /-!
 # Triangle fillings avoiding affine obstacles

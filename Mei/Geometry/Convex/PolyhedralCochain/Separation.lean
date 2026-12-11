@@ -8,7 +8,7 @@ module
 public import TauCeti.Geometry.Convex.PolyhedralCochain.Pairing.Basic
 public import Mei.Geometry.Convex.PolyhedralCochain.Basic
 public import Mei.Geometry.Convex.PolyhedralComplex.Strata
-public import Mei.Geometry.Affine.Simplex.Transverse
+public import TauCeti.Analysis.Normed.Affine.TransverseSimplex
 
 /-!
 # Detecting coefficients on a finite polyhedral complex

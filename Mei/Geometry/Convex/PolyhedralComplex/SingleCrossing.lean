@@ -80,6 +80,6 @@ theorem exists_subdivision_subsingleton_crossings (p : AdmissiblePLPath x y) :
     obtain ⟨q, hq, hsmall⟩ := ih
     obtain ⟨r, hr, hrsmall⟩ := C.exists_segment_subdivision_subsingleton_crossings e
     exact ⟨q.comp r, .comp hq hr,
-      (isChain_vertices_comp _ _ _).mpr ⟨hsmall, hrsmall⟩⟩
+      (isChain_vertices_comp _ _).mpr ⟨hsmall, hrsmall⟩⟩
 
 end Quiver.Path
