@@ -163,7 +163,7 @@ logarithms. Then the central difference of their path products is the signed cro
 sum of the differences of the individual logarithms. Unlike
 `Quiver.Path.log_wallPathProduct_mul_inv_eq_wallCrossingSum`, the labels need not agree
 wall by wall: only the combined labels of each simultaneous crossing are compared. -/
-theorem log_wallPathProduct_mul_inv_eq_wallCrossingSum_sub [FiniteDimensional ℝ V]
+theorem log_wallPathProduct_mul_inv_eq_wallCrossingSum_sub
     (ν : ι → V →ₗ[ℝ] ℝ) (a b : ι → TauCeti.BCHGroup L)
     (ha : ∀ j k, affineSpan ℝ (W j) = affineSpan ℝ (W k) → ⁅log (a j), log (a k)⁆ = 0)
     (hb : ∀ j k, affineSpan ℝ (W j) = affineSpan ℝ (W k) → ⁅log (b j), log (b k)⁆ = 0)

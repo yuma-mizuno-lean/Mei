@@ -65,7 +65,6 @@ theorem _root_.TauCeti.PositiveDegrees.groupTower_obj_one (k : ℕ) :
     (1 : (d.bchTower ℒ).obj (op k)) = (1 : d.truncatedGroup ℒ k) := (rfl)
 
 /-- Tower transitions are induced by the Lie quotient transitions. -/
-@[simp]
 theorem _root_.TauCeti.PositiveDegrees.groupTower_map_hom {k l : ℕᵒᵖ} (f : k ⟶ l) :
     ((d.bchTower ℒ).map f).hom =
       (d.truncationMap ℒ (leOfHom f.unop)).bchGroupMap := by

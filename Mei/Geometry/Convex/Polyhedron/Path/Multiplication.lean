@@ -35,7 +35,7 @@ variable {V ι G : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
 /-- Agreement on every segment survives pointwise multiplication by the same
 locally commuting family. Each event is tested on an admissible subsegment. -/
-theorem segmentPathProduct_mul_congr [FiniteDimensional ℝ V]
+theorem segmentPathProduct_mul_congr
     (ν : ι → V →ₗ[ℝ] ℝ) (a b c : ι → G)
     (ha : ∀ j k, affineSpan ℝ (W j) = affineSpan ℝ (W k) → Commute (a j) (a k))
     (hb : ∀ j k, affineSpan ℝ (W j) = affineSpan ℝ (W k) → Commute (b j) (b k))
