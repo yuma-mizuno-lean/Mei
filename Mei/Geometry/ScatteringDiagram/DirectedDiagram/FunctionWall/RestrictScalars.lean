@@ -390,10 +390,10 @@ the change of coefficient ring along `z^n ∂_m ↦ z^n ∂_(φ ∘ m)`, for the
 gradings, and the specialization is `coefficientMonoidPositiveSpecialization` with trivial
 twist. -/
 def coefficientMonoidPositiveCoefficientChange :
-    PositiveCoefficientChange φ* ((F).completedBCHAction d ℒ) ((G).completedBCHAction d ℳ)
+    PositiveCoefficientChange φ* ((F).completedBCHActionR d ℒ) ((G).completedBCHActionR d ℳ)
       P P' where
-  restrictedAction := (F).completedBCHAction (R := ℚ) d ℒℚ
-  restrictedAction' := (G).completedBCHAction (R := ℚ) d ℳℚ
+  restrictedAction := (F).completedBCHActionR (R := ℚ) d ℒℚ
+  restrictedAction' := (G).completedBCHActionR (R := ℚ) d ℳℚ
   restrictedAction_apply := (F).completedBCHAction_restrictScalars_apply d ℒ
   restrictedAction'_apply := (G).completedBCHAction_restrictScalars_apply d ℳ
   specialization := coefficientMonoidPositiveSpecialization d Q φ 1 (mapAlgHom Q φ)
@@ -409,13 +409,13 @@ def coefficientMonoidPositiveCoefficientChange :
 @[simp]
 theorem coefficientMonoidPositiveCoefficientChange_restrictedAction :
     (coefficientMonoidPositiveCoefficientChange φ hP).restrictedAction =
-      (F).completedBCHAction (R := ℚ) d ℒℚ := (rfl)
+      (F).completedBCHActionR (R := ℚ) d ℒℚ := (rfl)
 
 /-- The restricted target action is the completed BCH action of the restricted grading. -/
 @[simp]
 theorem coefficientMonoidPositiveCoefficientChange_restrictedAction' :
     (coefficientMonoidPositiveCoefficientChange φ hP).restrictedAction' =
-      (G).completedBCHAction (R := ℚ) d ℳℚ := (rfl)
+      (G).completedBCHActionR (R := ℚ) d ℳℚ := (rfl)
 
 /-- The specialization is the coefficientwise map along `φ`, with trivial twist. -/
 @[simp]
@@ -433,9 +433,9 @@ supported rays) sends a positive wall representative for the tropical vertex act
 to a positive wall representative for the tropical vertex action on `S[[Q]]`. -/
 theorem IsPositiveWallRepresentative.coefficientMonoidGradedLieHom {ι : Type t}
     {D : DirectedDiagram (d := d) h (tropicalVertexWallSpaces (R := R) d ρ) ι}
-    (hD : D.IsPositiveWallRepresentative ((F).completedBCHAction d ℒ) P π) :
+    (hD : D.IsPositiveWallRepresentative ((F).completedBCHActionR d ℒ) P π) :
     (D.mapRestrictScalars φ* hφ*).IsPositiveWallRepresentative
-      ((G).completedBCHAction d ℳ) P' π :=
+      ((G).completedBCHActionR d ℳ) P' π :=
   hD.mapRestrictScalars φ* hφ* (coefficientMonoidPositiveCoefficientChange φ hP)
 
 include hP in
@@ -446,11 +446,11 @@ theorem IsOutgoingCompletion.isPositiveWallRepresentative_coefficientMonoidGrade
     {D₀ : ι₀ → DirectedWall (d := d) h (tropicalVertexWallSpaces (R := R) d ρ)}
     {E : DirectedDiagram (d := d) h (tropicalVertexWallSpaces (R := R) d ρ) (ι₀ ⊕ η)}
     (hE : IsOutgoingCompletion D₀ E)
-    (hpos : E.IsPositiveWallRepresentative ((F).completedBCHAction d ℒ) P π) :
+    (hpos : E.IsPositiveWallRepresentative ((F).completedBCHActionR d ℒ) P π) :
     IsOutgoingCompletion (fun j => (D₀ j).mapRestrictScalars φ* hφ*)
         (E.mapRestrictScalars φ* hφ*) ∧
       (E.mapRestrictScalars φ* hφ*).IsPositiveWallRepresentative
-        ((G).completedBCHAction d ℳ) P' π :=
+        ((G).completedBCHActionR d ℳ) P' π :=
   hE.isPositiveWallRepresentative_mapRestrictScalars φ* hφ*
     (coefficientMonoidPositiveCoefficientChange φ hP) hpos
 
@@ -463,11 +463,11 @@ theorem Class.HasPositiveWallRepresentative.scat_coefficientMonoidGradedLieHom [
     {ι : Type t} (D : DirectedDiagram (d := d) h (tropicalVertexWallSpaces (R := R) d ρ) ι)
     (hfull : ∀ j, ∃ a : ℝ,
       (D.wall j).support = {x | h.realCharacter (D.wall j).normal x = a})
-    (hD : (D.Scat hfull).HasPositiveWallRepresentative ((F).completedBCHAction d ℒ) P π) :
+    (hD : (D.Scat hfull).HasPositiveWallRepresentative ((F).completedBCHActionR d ℒ) P π) :
     ((D.mapRestrictScalars φ* hφ*).Scat (by
       simpa only [mapRestrictScalars_wall, DirectedWall.mapRestrictScalars_support,
         DirectedWall.mapRestrictScalars_normal] using hfull)).HasPositiveWallRepresentative
-      ((G).completedBCHAction d ℳ) P' π :=
+      ((G).completedBCHActionR d ℳ) P' π :=
   scat_mapRestrictScalars φ* hφ* (coefficientMonoidPositiveCoefficientChange φ hP) D hfull hD
 
 end TropicalVertex

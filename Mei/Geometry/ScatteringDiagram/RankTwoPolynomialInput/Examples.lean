@@ -244,7 +244,7 @@ positive wall representative: its wall function `1 + c z^{2e₁}` has coefficien
 theorem isPositiveWallRepresentative :
     (horizontalInput.incomingDiagram h MvPolynomial.X).IsPositiveWallRepresentative
       ((TropicalVertexCoefficientAction.filtration
-        (R := MvPolynomial horizontalInput.Variable ℚ) evenOrthant ⊤).completedBCHAction
+        (R := MvPolynomial horizontalInput.Variable ℚ) evenOrthant ⊤).completedBCHActionR
           evenOrthant (tropicalVertexGrading (R := MvPolynomial horizontalInput.Variable ℚ)
             evenOrthant ρ))
       (AddMonoidAlgebra.mapRingHom (⊤ : AddSubmonoid (ℤ × ℤ))
@@ -324,7 +324,7 @@ theorem eq_completedInitialFunction_of_equivalent {ι' κ' : Type*}
     (hgerm : ∀ k, G'.IsCrossingGerm g' k θ v) {j' : ι'} (hj' : G'.group j' = g')
     (hν : (E.wall j').normal = horizontalInput.wallNormal ())
     {f' : (Fc).completionˣ}
-    (hf' : G'.IsWallFunction ((Fc).completedBCHAction evenOrthant
+    (hf' : G'.IsWallFunction ((Fc).completedBCHActionR evenOrthant
       (tropicalVertexGrading (R := MvPolynomial horizontalInput.Variable ℚ) evenOrthant ρ)) g' f') :
     f' = horizontalInput.completedInitialFunction MvPolynomial.X ⊤ () ∧
       (Fc).IsPositive (AddMonoidAlgebra.mapRingHom (⊤ : AddSubmonoid (ℤ × ℤ))
@@ -358,7 +358,7 @@ theorem isGermWallFunction_iff_of_equivalent {ι' : Type*}
     (hDE : (horizontalInput.incomingDiagram h MvPolynomial.X).Equivalent E) {θ v : ℝ × ℝ}
     (hE : E.IsGenericPoint (horizontalLine h) θ)
     (hv : h.realCharacter (horizontalInput.wallNormal ()) v < 0) (f' : (Fc).completionˣ) :
-    E.IsGermWallFunction ((Fc).completedBCHAction evenOrthant
+    E.IsGermWallFunction ((Fc).completedBCHActionR evenOrthant
         (tropicalVertexGrading (R := MvPolynomial horizontalInput.Variable ℚ) evenOrthant ρ))
         θ v hE.isRegular (horizontalInput.wallNormal ()) f' ↔
       f' = horizontalInput.completedInitialFunction MvPolynomial.X ⊤ () := by
@@ -443,7 +443,7 @@ theorem isPositiveWallRepresentative_pushforward :
     ((horizontalInput.incomingDiagram h MvPolynomial.X).pushforward
         (evenOrthantPushforward h)).IsPositiveWallRepresentative
       ((TropicalVertexCoefficientAction.filtration
-        (R := MvPolynomial horizontalInput.Variable ℚ) ℕ² ⊤).completedBCHAction
+        (R := MvPolynomial horizontalInput.Variable ℚ) ℕ² ⊤).completedBCHActionR
           ℕ² (tropicalVertexGrading (R := MvPolynomial horizontalInput.Variable ℚ) ℕ² ρ))
       (AddMonoidAlgebra.mapRingHom (⊤ : AddSubmonoid (ℤ × ℤ))
         (MvPolynomial.map (σ := horizontalInput.Variable) (Nat.castRingHom ℚ))).rangeS
@@ -492,7 +492,7 @@ theorem hasPositiveWallRepresentative_scat_aeval_one :
       simpa only [DirectedDiagram.mapRestrictScalars_wall,
         DirectedWall.mapRestrictScalars_support, DirectedWall.mapRestrictScalars_normal] using
         horizontalInput.incomingDiagram_full h MvPolynomial.X)).HasPositiveWallRepresentative
-      ((TropicalVertexCoefficientAction.filtration (R := ℚ) evenOrthant ⊤).completedBCHAction
+      ((TropicalVertexCoefficientAction.filtration (R := ℚ) evenOrthant ⊤).completedBCHActionR
         evenOrthant (tropicalVertexGrading (R := ℚ) evenOrthant ρ))
       (AddMonoidAlgebra.mapRingHom (⊤ : AddSubmonoid (ℤ × ℤ)) (Nat.castRingHom ℚ)).rangeS
       horizontalInput.projection := by

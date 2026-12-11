@@ -95,7 +95,7 @@ local notation "G" => TropicalVertexCoefficientAction.filtration (R := R) d Q
 `f_i` is the wall function of the group of the hyperplane `i`. -/
 theorem isWallFunction_grouping (i : ι) {p : Γ} (hp : I.normal i (ρ p) = 1) (hpQ : p ∈ Q)
     (hnpQ : -p ∈ Q) :
-    (I.grouping h c π u hμ hu).IsWallFunction ((G).completedBCHAction d ℒ) i
+    (I.grouping h c π u hμ hu).IsWallFunction ((G).completedBCHActionR d ℒ) i
       (I.completedWallFunction c Q i) :=
   FunctionWallGrouping.isWallFunction_ofRayFactors _ hμ π u _ Q i _ (I.label_def c i) _
     (by
@@ -112,7 +112,7 @@ include hQ hc
 the image of `φ` and `Q` contains `±p` for a degree `p` of normal pairing one on each
 hyperplane. -/
 theorem isPositive_grouping :
-    (I.grouping h c π u hμ hu).IsPositive ((G).completedBCHAction d ℒ) (mapRingHom Q φ).rangeS :=
+    (I.grouping h c π u hμ hu).IsPositive ((G).completedBCHActionR d ℒ) (mapRingHom Q φ).rangeS :=
   ((I.grouping h c π u hμ hu).isPositive_iff _ _).mpr fun i => by
     obtain ⟨p, hpQ, hnpQ, hp⟩ := hQ i
     exact ⟨I.completedWallFunction c Q i, I.isWallFunction_grouping h c π u hμ hu Q i hp hpQ hnpQ,
@@ -126,7 +126,7 @@ image of `φ : S →+* R`, and `Q` contains `±p` for a degree `p` of normal pai
 hyperplane, then the ray presentation `I.diagram` is a positive wall representative for the
 image of `S[Q]`. -/
 theorem isPositiveWallRepresentative_diagram :
-    (I.diagram h c).IsPositiveWallRepresentative ((G).completedBCHAction d ℒ)
+    (I.diagram h c).IsPositiveWallRepresentative ((G).completedBCHActionR d ℒ)
       (mapRingHom Q φ).rangeS π :=
   (I.isPositive_grouping h c π u (fun i => by
     obtain ⟨p, -, -, hp⟩ := hQ i
@@ -166,7 +166,7 @@ presentation of the lifted walls `1 + ∑ c_α z^{τ x_α}` is a positive wall r
 the image of `S[Q]` and the projection `π`. -/
 theorem isPositiveWallRepresentative_liftFiniteAlphabet_diagram :
     ((I.liftFiniteAlphabet hτ hτ0 hπ).diagram g c).IsPositiveWallRepresentative
-      ((TropicalVertexCoefficientAction.filtration (R := R) f Q).completedBCHAction f
+      ((TropicalVertexCoefficientAction.filtration (R := R) f Q).completedBCHActionR f
         (tropicalVertexGrading (R := R) f π)) (mapRingHom Q φ).rangeS π :=
   (I.liftFiniteAlphabet hτ hτ0 hπ).isPositiveWallRepresentative_diagram g c π u
     (I.liftFiniteAlphabet_projectedDirection hτ hτ0 hπ u hu) Q (by simpa using hQ) φ hc
