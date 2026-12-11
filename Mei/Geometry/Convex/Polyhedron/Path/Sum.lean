@@ -36,20 +36,6 @@ open Set TauCeti.WallComplement
 
 namespace Quiver.Path
 
-variable {V ι E : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [Finite ι]
-  [AddCommGroup E] {W : ι → Set V}
-  {x y z : WallComplement W}
-
-/-- The signed event list computes the additive crossing sum. -/
-theorem wallCrossingSum_def (p : AdmissiblePLPath x y) (ν : ι → V →ₗ[ℝ] ℝ) (c : ι → E) :
-    p.wallCrossingSum ν c =
-      ((p.signedCrossingEvents ν).map (fun S => ∑ a ∈ S, a.2 • c a.1)).sum :=
-  p.wallCrossingSum_eq_sum_signedCrossingEvents ν c
-
-end Quiver.Path
-
-namespace Quiver.Path
-
 open TauCeti.WallComplement
 
 variable {V ι κ E : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [Finite ι] [Finite κ]

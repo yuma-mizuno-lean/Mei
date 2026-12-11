@@ -156,7 +156,7 @@ private theorem wallCrossingSum_loop_eq_zero_of_eq_coboundary
     have heq := congrArg (fun events : List (Finset (ι × ℤ)) =>
       (events.map (fun S => ∑ a ∈ S, a.2 • c a.1)).sum) hevents
     have heq' : q₀.wallCrossingSum ν c = loop.wallCrossingSum ν c := by
-      simpa only [wallCrossingSum_def] using heq
+      simpa only [wallCrossingSum_eq_sum_signedCrossingEvents] using heq
     exact heq'.symm.trans (neg_eq_zero.mp hfinal)
 
 /-- A closed codimension-one wall cochain has zero additive transport around

@@ -48,13 +48,6 @@ namespace KSSpace
 
 variable {h : TauCeti.Toric.IsIntegralLattice i} (s : KSSpace h)
 
-/-- The constructed evaluation is real extension of integral evaluation. -/
-@[simp]
-theorem ofLattice_evaluation [Module.Free ℤ N] [Module.Finite ℤ N]
-    (h : TauCeti.Toric.IsIntegralLattice i) (θ : V) (n : N) :
-    (ofLattice h).evaluation θ n = h.realCharacter (AddMonoidHom.eval n) θ :=
-  (ofLattice h).evaluation_apply_eq_realCharacter θ n
-
 /-- The continuous dual of a lattice is its canonical real character-space model.
 The required finite freeness follows from the original integral lattice. -/
 def continuousDual {W : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W]
@@ -68,18 +61,13 @@ def continuousDual {W : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W]
 theorem continuousDual_evaluation {W : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W]
     {j : N →+ W} (h : TauCeti.Toric.IsIntegralLattice j) (θ : W →L[ℝ] ℝ) (n : N) :
     (continuousDual h).evaluation θ n = θ (j n) := by
-  simp [continuousDual, ofLattice_evaluation]
-
-/-- The degree point is positive on every nonzero allowed degree. -/
-theorem evaluation_degreePoint_pos (d : PositiveDegrees N) {n : N}
-    (hn : n ∈ d.monoid) (hn0 : n ≠ 0) : 0 < s.evaluation (s.degreePoint d) n := by
-  simpa only [normal_apply] using s.normal_degreePoint_pos d hn hn0
+  simp [continuousDual, evaluation_apply_eq_realCharacter]
 
 /-- The negated degree point is negative on every nonzero allowed degree. -/
 theorem evaluation_neg_degreePoint_neg (d : PositiveDegrees N) {n : N}
     (hn : n ∈ d.monoid) (hn0 : n ≠ 0) : s.evaluation (-s.degreePoint d) n < 0 := by
-  rw [map_neg, AddMonoidHom.neg_apply]
-  exact neg_neg_of_pos (s.evaluation_degreePoint_pos d hn hn0)
+  rw [map_neg, AddMonoidHom.neg_apply, ← s.normal_apply]
+  exact neg_neg_of_pos (s.normal_degreePoint_pos d hn hn0)
 
 /-- The zero degree has the zero normal. -/
 @[simp]
@@ -188,7 +176,9 @@ theorem eventually_sign_evaluation_add_smul_degreePoint (d : PositiveDegrees N)
         SignType.sign (s.evaluation (θ + a • s.degreePoint d) n) =
           if s.evaluation θ n = 0 then SignType.sign a else SignType.sign (s.evaluation θ n) := by
     by_cases hz : s.evaluation θ n = 0
-    · have hp := s.evaluation_degreePoint_pos d (d.mem_cutoff.mp n.property.1).1 n.property.2
+    · have hp : 0 < s.evaluation (s.degreePoint d) n := by
+        rw [← s.normal_apply]
+        exact s.normal_degreePoint_pos d (d.mem_cutoff.mp n.property.1).1 n.property.2
       exact Filter.Eventually.of_forall fun a => by
         simp only [map_add, map_smul, AddMonoidHom.add_apply, AddMonoidHom.smul_apply,
           hz, zero_add, smul_eq_mul, sign_mul, sign_pos hp, mul_one, ↓reduceIte]

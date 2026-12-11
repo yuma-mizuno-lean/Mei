@@ -194,8 +194,8 @@ theorem pathProduct_eq_signFactorizationEquiv_symm_neg_mul_inv (hD : D.Consisten
   let := h.finiteDimensional
   let F := (D.diagram k).toFiniteWallDiagram
   have hpos : ∀ n ∈ d.cutoff k \ {0}, 0 < s.evaluation D.degreePoint.val n := fun n hn => by
-    rw [degreePoint_val]
-    exact s.evaluation_degreePoint_pos d (d.mem_cutoff.mp hn.1).1 hn.2
+    rw [degreePoint_val, ← s.normal_apply]
+    exact s.normal_degreePoint_pos d (d.mem_cutoff.mp hn.1).1 hn.2
   have hneg : ∀ n ∈ d.cutoff k \ {0}, s.evaluation D.negDegreePoint.val n < 0 := fun n hn => by
     rw [negDegreePoint_val]
     exact s.evaluation_neg_degreePoint_neg d (d.mem_cutoff.mp hn.1).1 hn.2

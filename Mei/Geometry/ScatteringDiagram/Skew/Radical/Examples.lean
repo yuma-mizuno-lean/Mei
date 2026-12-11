@@ -313,7 +313,7 @@ def ksSpace : KSSpace isIntegralLattice_ksLattice :=
 @[simp]
 theorem ksSpace_evaluation (θ : Fin 3 → ℝ) (n : degenerateRankThree.unfrozen) :
     ksSpace.evaluation θ n = isIntegralLattice_ksLattice.realCharacter (AddMonoidHom.eval n) θ :=
-  KSSpace.ofLattice_evaluation _ θ n
+  ksSpace.evaluation_apply_eq_realCharacter θ n
 
 /-- With `N° = N_uf = ℤ³`, the identity of `ℝ³` restricts characters. -/
 def ksRestriction : degenerateRankThree.KSRestriction isIntegralLattice_characterLattice ksSpace

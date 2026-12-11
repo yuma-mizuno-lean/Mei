@@ -156,7 +156,8 @@ theorem pathProduct_crossingDefectDiagram
   rw [he, log_inv_mul_levelPathProduct_mul_eq_neg_wallCrossingSum_defect
     σ hσ cross hk b t ht p P Q hx hy]
   simp only [A, crossingDefectDiagram_normal, crossingDefectDiagram_label, log_exp]
-  simp only [Quiver.Path.wallCrossingSum_def, zsmul_neg, Finset.sum_neg_distrib,
+  simp only [Quiver.Path.wallCrossingSum_eq_sum_signedCrossingEvents, zsmul_neg,
+    Finset.sum_neg_distrib,
     List.sum_neg, List.map_map, Function.comp_def]
 
 /-- Around an actual adapted loop the chamber lift disappears, and its central

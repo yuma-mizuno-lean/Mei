@@ -6,7 +6,8 @@ Authors: Codex
 module
 
 public import TauCeti.Geometry.Convex.PolyhedralCochain.Sweep.Boundary
-public import Mei.Geometry.Convex.PolyhedralCochain.Transverse.Coboundary
+public import TauCeti.Geometry.Convex.PolyhedralCochain.Transverse.Coboundary
+public import Mei.Geometry.Convex.PolyhedralCochain.Coboundary
 public import Mei.Geometry.Convex.PolyhedralCochain.Prism
 public import Mei.Geometry.Convex.PolyhedralCochain.Sweep.SideFacet
 public import Mei.Geometry.Convex.PolyhedralCochain.Sweep.Map

@@ -106,12 +106,4 @@ theorem card_boundaryFacets_containing_le_two (σ : OrientedCell h k) {Q : Set V
     (by simpa only [r, boundaryFacet_carrier] using hQυ)
     (by simpa only [r, boundaryFacet_carrier] using hQη))
 
-/-- Every signed facet of a boundary facet occurs with reversed orientation
-in the boundary of a different facet of the original cell. -/
-theorem exists_reverse_mem_boundaryFacets (σ : OrientedCell h k)
-    {τ : OrientedCell h (k + 1)} (hτ : τ ∈ σ.boundaryFacets)
-    {r : OrientedCell h (k + 1 + 1)} (hr : r ∈ τ.boundaryFacets) :
-    ∃ υ ∈ σ.boundaryFacets, υ ≠ τ ∧ r.reverse ∈ υ.boundaryFacets :=
-  (σ.existsUnique_reverse_mem_boundaryFacets hτ hr).exists
-
 end TauCeti.OrientedCell

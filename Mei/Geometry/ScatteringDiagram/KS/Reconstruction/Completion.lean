@@ -120,8 +120,9 @@ theorem transport_reconstruct (g : d.completedBCHGroup ℒ) :
   apply d.transport_reconstruct_of_mem_chambers h ℒ g
   · rw [AddSubmonoid.mem_positiveChamber]
     intro n hn hn0
-    rw [CompletedDiagram.degreePoint_val, ← KSSpace.continuousDual_evaluation h]
-    exact KSSpace.evaluation_degreePoint_pos _ d hn hn0
+    rw [CompletedDiagram.degreePoint_val, ← KSSpace.continuousDual_evaluation h,
+      ← KSSpace.normal_apply]
+    exact KSSpace.normal_degreePoint_pos _ d hn hn0
   · rw [AddSubmonoid.mem_negativeChamber]
     intro n hn hn0
     rw [CompletedDiagram.negDegreePoint_val, ← KSSpace.continuousDual_evaluation h]

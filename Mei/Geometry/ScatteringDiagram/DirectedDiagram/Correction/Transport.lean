@@ -171,7 +171,7 @@ theorem log_levelPathProduct_eq_crossingSum_add_restrict
       exact he'.trans (log_one (L := d.truncatedLie ℒ k))
   have hmem : log (A * B⁻¹) ∈ f.ker := by
     rw [D.log_levelPathProduct_mul_inv_restrict_eq_crossingSum s hs p,
-      Quiver.Path.wallCrossingSum_def]
+      Quiver.Path.wallCrossingSum_eq_sum_signedCrossingEvents]
     apply f.ker.toSubmodule.toAddSubgroup.list_sum_mem
     intro c hc
     obtain ⟨S, _, rfl⟩ := List.mem_map.mp hc

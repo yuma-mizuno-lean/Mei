@@ -50,7 +50,7 @@ theorem sum_log_signedCrossingEvents (p : AdmissiblePLPath x y)
     ((p.signedCrossingEvents ν).map
       (fun S => ∑ a ∈ S, TauCeti.BCHGroup.log (label a.1 ^ a.2))).sum =
         p.wallCrossingSum ν (fun j => TauCeti.BCHGroup.log (label j)) := by
-  simp [wallCrossingSum_def]
+  simp [wallCrossingSum_eq_sum_signedCrossingEvents]
 
 /-- The linear logarithmic contribution around a loop vanishes under any additive
 projection that kills the logarithms of all walls other than full hyperplanes.

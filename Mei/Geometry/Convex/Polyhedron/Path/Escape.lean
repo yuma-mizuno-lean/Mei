@@ -174,7 +174,7 @@ theorem wallCrossingSum_eq_zero_of_notMem_recessionCone
     (by rwa [vertices_restrictPrefunctor, hr'v])
   have hr0 : r.wallCrossingSum ν c = 0 := by
     rw [← wallCrossingSum_restrict ν c Subtype.val Subtype.val_injective hc r,
-      wallCrossingSum_def, hq, hr'e, List.map_nil, List.sum_nil]
+      wallCrossingSum_eq_sum_signedCrossingEvents, hq, hr'e, List.map_nil, List.sum_nil]
   have hloop' := hloop (p.comp r)
   rwa [wallCrossingSum_comp, hr0, add_zero] at hloop'
 

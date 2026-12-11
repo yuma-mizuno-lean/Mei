@@ -52,8 +52,8 @@ theorem exists_sweep_presentation (n : N) (f : OrientedCell h (k + 1) →₀ E)
       ofFinsupp (R := R) g = sweep n
         ⟨ofFinsupp f, (mem_transverseSubmodule_iff_exists (i n) _).mpr ⟨f, hf, rfl⟩⟩ ∧
       coboundary (ofFinsupp (R := R) g) + sweep n
-        ⟨coboundary (ofFinsupp (R := R) f),
-          coboundary_ofFinsupp_mem_transverseSubmodule (i n) f hf⟩ =
+        (transverseCoboundary (i n)
+          ⟨ofFinsupp f, (mem_transverseSubmodule_iff_exists (i n) _).mpr ⟨f, hf, rfl⟩⟩) =
           -ofFinsupp (R := R) f ∧
       ∀ τ ∈ g.support, ∃ (σ : OrientedCell h (k + 1)) (hσ : σ ∈ f.support),
         τ = σ.sweep n (hf σ hσ) ∧
@@ -70,14 +70,13 @@ theorem exists_sweep_presentation (n : N) (f : OrientedCell h (k + 1) →₀ E)
     conv_lhs => rw [← Finsupp.sum_single f]
     simp only [Finsupp.sum, map_sum, ofFinsupp_single]
     exact (Finset.sum_attach f.support _).symm
-  have htrans : (⟨coboundary (ofFinsupp (R := R) f),
-      coboundary_ofFinsupp_mem_transverseSubmodule (i n) f hf⟩ :
-      transverseSubmodule (i n)) =
+  have htrans : transverseCoboundary (i n)
+      ⟨ofFinsupp (R := R) f, (mem_transverseSubmodule_iff_exists (i n) _).mpr ⟨f, hf, rfl⟩⟩ =
       ∑ σ : f.support, ⟨σ.val.cellCoboundary (f σ.val),
         σ.val.cellCoboundary_mem_transverseSubmodule
           (hf σ.val σ.property) (f σ.val)⟩ := by
     apply Subtype.ext
-    simpa only [Submodule.coe_sum] using hboundary
+    simpa only [coe_transverseCoboundary, Submodule.coe_sum] using hboundary
   refine ⟨g, ?_, ?_, ?_⟩
   · rw [sweep_ofFinsupp n f hf]
     simp only [g, map_sum, ofFinsupp_single]
@@ -105,9 +104,11 @@ theorem exists_outgoing_filling_of_coboundary_eq_zero (n : N)
       coboundary (ofFinsupp (R := R) g) = -ofFinsupp (R := R) f ∧
       ∀ τ ∈ g.support, i n ∉ Set.recessionCone ℝ τ.carrier := by
   obtain ⟨g, hg, hd, hout⟩ := exists_sweep_presentation (R := R) n f hf
-  have hz : (⟨coboundary (ofFinsupp (R := R) f),
-      coboundary_ofFinsupp_mem_transverseSubmodule (i n) f hf⟩ :
-      transverseSubmodule (i n)) = 0 := Subtype.ext hclosed
+  have hz : transverseCoboundary (i n)
+      ⟨ofFinsupp (R := R) f,
+        (mem_transverseSubmodule_iff_exists (i n) _).mpr ⟨f, hf, rfl⟩⟩ = 0 := by
+    apply Subtype.ext
+    simpa only [coe_transverseCoboundary, ZeroMemClass.coe_zero] using hclosed
   rw [hz, map_zero, add_zero] at hd
   exact ⟨g, hg, hd, fun τ hτ => (hout τ hτ).choose_spec.2.2⟩
 

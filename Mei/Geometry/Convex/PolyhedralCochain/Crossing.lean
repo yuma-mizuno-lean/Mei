@@ -337,7 +337,7 @@ theorem wallCrossingSum_eq_zero_of_cochain_eq_zero (p : AdmissiblePLPath x y)
   have he := p.wallCrossingSum_eq_of_cochain_eq (R := R) p ν ν c (fun _ => 0)
     hν (by simp) (by simpa only [map_zero, Finset.sum_const_zero] using hc)
     (fun _ => rfl) (fun _ => rfl) rfl
-  simpa [wallCrossingSum_def] using he
+  simpa [wallCrossingSum_eq_sum_signedCrossingEvents] using he
 
 end Quiver.Path
 

@@ -197,7 +197,8 @@ theorem log_wallPathProduct_mul_inv_eq_wallCrossingSum_sub [FiniteDimensional â„
     have := hab e'
     rwa [hprod, hprod] at this
   rw [wallPathProduct_eq_prod_signedCrossingEvents, wallPathProduct_eq_prod_signedCrossingEvents,
-    f.log_prod_mul_inv_prod_of_eq hc _ A B hAB, wallCrossingSum_def, List.map_reverse,
+    f.log_prod_mul_inv_prod_of_eq hc _ A B hAB, wallCrossingSum_eq_sum_signedCrossingEvents,
+    List.map_reverse,
     List.sum_reverse]
   congr 1
   apply List.map_congr_left
