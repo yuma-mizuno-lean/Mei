@@ -29,6 +29,7 @@ Gross–Hacking–Keel–Kontsevich, *Canonical bases for cluster algebras*, §1
 (arXiv:1411.1394v2).
 -/
 
+open TauCeti (KSSpace)
 open TauCeti (WallComplement singularSupport)
 
 public noncomputable section

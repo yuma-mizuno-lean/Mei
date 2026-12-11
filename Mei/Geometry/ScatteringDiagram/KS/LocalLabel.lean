@@ -30,6 +30,7 @@ algebras and stability conditions*, Definition 2.3 and §§2.9–2.11
 algebras*, §1.1 (arXiv:1411.1394v2).
 -/
 
+open TauCeti (KSSpace)
 open TauCeti (singularSupport)
 
 public noncomputable section
@@ -136,7 +137,8 @@ theorem truncation_localLabel {k l : ℕ} (hkl : k ≤ l) :
 coorientation is the one positive on the degree point. -/
 def germLabel : d.completedBCHGroup ℒ :=
   ⟨fun k => (D.diagram k).localLabel θ (hθ k),
-    (TauCeti.mem_completedGroup_iff _ _).mpr (fun _ _ hkl => D.truncation_localLabel θ hθ hkl)⟩
+    (TauCeti.mem_completedGroup_iff _ _).mpr fun _ _ hkl =>
+      (d.bchTower_map_apply ℒ hkl _).trans (D.truncation_localLabel θ hθ hkl)⟩
 
 /-- Each projection is the actual local label of the finite complex. -/
 @[simp]
@@ -210,7 +212,7 @@ theorem existsUnique_germLabel_mem_completedRaySubgroup [Module.Free ℤ N]
 /-- The logarithmic coefficients of a regular completed germ commute pairwise
 when ray Lie algebras are abelian. -/
 @[simp]
-theorem lie_logComponent_germLabel [Module.Free ℤ N] [IsAbelianRays d ℒ] (n m : N) :
+theorem lie_logComponent_germLabel [Module.Free ℤ N] [TauCeti.IsAbelianRays d ℒ] (n m : N) :
     ⁅(d.logComponent ℒ (D.germLabel θ hθ) n : L),
       (d.logComponent ℒ (D.germLabel θ hθ) m : L)⁆ = 0 := by
   by_cases hg : D.germLabel θ hθ = 1

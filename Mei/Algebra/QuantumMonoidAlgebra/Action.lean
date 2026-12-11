@@ -20,7 +20,7 @@ Every completed label acts by conjugation with its completed exponential;
 finite projections compute this formula by nilpotent exponentials.
 
 Open `Mei.QuantumMonoidAlgebra.CoefficientAction` to select the inner action, and
-use `AlgFiltration.completedBCHAction` with `positiveFiltration` and
+use `AlgFiltration.completedBCHActionR` with `positiveFiltration` and
 `positiveLieGrading`. The action uses Mathlib's `LieRingModule.compLieHom`;
 integration and conjugation reuse `AlgFiltration.completedBCHAction_eq_inner`,
 `AlgFiltration.truncatedExpLieAction_eq_inner`, and `AlgFiltration.completedInnerElement`.
@@ -238,7 +238,7 @@ theorem coe_completedCoefficientLog_inv (g : d.completedBCHGroup ℒ) :
   have hg : TauCeti.BCHGroup.log (L := d.truncatedLie ℒ k) (projection k g⁻¹) =
       -TauCeti.BCHGroup.log (L := d.truncatedLie ℒ k) (projection k g) :=
     (congrArg (TauCeti.BCHGroup.log (L := d.truncatedLie ℒ k))
-      ((projection (F := d.groupTower ℒ) k).map_inv g)).trans
+      ((projection (F := d.bchTower ℒ) k).map_inv g)).trans
         (TauCeti.BCHGroup.log_inv (L := d.truncatedLie ℒ k) (projection k g))
   calc
     _ = truncatedCoefficientInclusion q β d k
@@ -267,7 +267,7 @@ theorem truncatedExpLieAction_apply (k : ℕ) (x : d.truncatedLie ℒ k)
 exponential of its coefficient logarithm. The inverse factor uses the inverse label. -/
 @[simp]
 theorem completedBCHAction_apply (g : d.completedBCHGroup ℒ) (a : (𝓕).completion) :
-    (𝓕).completedBCHAction d ℒ g a =
+    (𝓕).completedBCHActionR d ℒ g a =
       (𝓕).completedExp (completedCoefficientLog q β d g) * a *
         (𝓕).completedExp (completedCoefficientLog q β d g⁻¹) := by
   refine ((𝓕).completedBCHAction_eq_inner d ℒ j hj (lie_eq q β d) g a).trans ?_

@@ -48,10 +48,10 @@ local notation "π" =>
 noncomputable def completedBCHExp : d.filtrationCompletedLie ℒ ≃ d.completedBCHGroup ℒ where
   toFun x := ⟨fun k => TauCeti.BCHGroup.exp (π k x), (TauCeti.mem_completedGroup_iff _ _).mpr (by
     intro k l h
-    -- The categorical tower map conceals the concrete BCH quotient homomorphism.
-    change (d.truncationMap ℒ h).bchGroupMap (TauCeti.BCHGroup.exp (π l x)) =
+    -- In the BCH tower the arrow for this inequality is the group truncation map.
+    change TauCeti.BCHGroup.truncationMap d ℒ h (TauCeti.BCHGroup.exp (π l x)) =
       TauCeti.BCHGroup.exp (π k x)
-    rw [LieHom.bchGroupMap_exp, truncationMap_eq_factor,
+    rw [TauCeti.BCHGroup.truncationMap_exp, truncationMap_eq_factor,
       Mei.LieIdeal.factor_completionProjection])⟩
   invFun g := ⟨fun k =>
     TauCeti.BCHGroup.log (L := d.truncatedLie ℒ k.unop) (projection k.unop g),
@@ -59,7 +59,7 @@ noncomputable def completedBCHExp : d.filtrationCompletedLie ℒ ≃ d.completed
       intro k l h
       rw [Mei.LieIdeal.completionFiltration_transition, LieHom.coe_toLinearMap]
       have hg := congrArg (TauCeti.BCHGroup.log (L := d.truncatedLie ℒ k))
-        (TauCeti.CompletedGroup.map_projection k l h g)
+        (d.bchGroupMap_projection ℒ h g)
       -- Rewrite the categorical arrow at its concrete quotient group type.
       change TauCeti.BCHGroup.log (L := d.truncatedLie ℒ k) ((d.truncationMap ℒ h).bchGroupMap
         (projection l g)) =
@@ -100,7 +100,7 @@ theorem completedBCHExp_zero : d.completedBCHExp ℒ 0 = 1 := by
   apply TauCeti.CompletedGroup.ext
   intro k
   rw [projection_completedBCHExp, map_zero, TauCeti.BCHGroup.exp_zero]
-  exact ((projection (F := d.groupTower ℒ) k).map_one).symm
+  exact ((projection (F := d.bchTower ℒ) k).map_one).symm
 
 /-- Negation of a completed Lie coordinate gives inversion in the completed group. -/
 @[simp]
@@ -180,7 +180,7 @@ theorem completedBCHExp_symm_completedMap (f : GradedLieHom T ℒ ℳ)
   intro k
   rw [ModuleFiltration.projection_completionMap]
   rw [← Mei.LieIdeal.completionProjection_apply,
-    e.completionProjection_completedBCHExp_symm ℳ, projection_completedMap]
+    e.completionProjection_completedBCHExp_symm ℳ, projection_completedMap_bchGroupMap]
   refine ((f.truncatedMap k le_rfl).log_bchGroupMap
     (projection (T.modulus k) g)).trans ?_
   rw [← d.completionProjection_completedBCHExp_symm ℒ,

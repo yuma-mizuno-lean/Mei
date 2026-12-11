@@ -122,7 +122,7 @@ theorem levelPathProduct_eq_one_of_outgoing_of_projection_eq_one {k : ℕ}
   have he : (d.truncationMap ℒ (Nat.le_succ k)).bchGroupMap
       (TauCeti.CompletedGroup.projection (k + 1) (D.wall j).label) =
         TauCeti.CompletedGroup.projection k (D.wall j).label :=
-    TauCeti.CompletedGroup.map_projection k (k + 1) (Nat.le_succ k) (D.wall j).label
+    d.bchGroupMap_projection ℒ (Nat.le_succ k) (D.wall j).label
   have he' := congrArg (log (L := d.truncatedLie ℒ k)) (he.trans (hlabel j))
   exact ((d.truncationMap ℒ (Nat.le_succ k)).log_bchGroupMap _).symm.trans
     (he'.trans log_one)

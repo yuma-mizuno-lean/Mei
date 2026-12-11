@@ -138,8 +138,8 @@ theorem mapCompletionₐ_completedBCHAction_tropicalVertexGradedLieHom
       p.characterMap m (ρ' (p.degreeMap q)) = m.val (ρ q))
     (g : d.completedBCHGroup (tropicalVertexGrading (R := R) d ρ)) (a : (F).completion) :
     (F).mapCompletionₐ G ψ p.degreeMap.modulus p.degreeMap.monotone_modulus hψ
-        ((F).completedBCHAction (R := R) d (tropicalVertexGrading (R := R) d ρ) g a) =
-      (G).completedBCHAction (R := R) e (tropicalVertexGrading (R := R) e ρ')
+        ((F).completedBCHActionR (R := R) d (tropicalVertexGrading (R := R) d ρ) g a) =
+      (G).completedBCHActionR (R := R) e (tropicalVertexGrading (R := R) e ρ')
         (p.tropicalVertexGradedLieHom.completedMap g)
         ((F).mapCompletionₐ G ψ p.degreeMap.modulus p.degreeMap.monotone_modulus hψ a) := by
   apply (F).mapCompletionₐ_completedBCHAction_of_gradedLieHom G p.tropicalVertexGradedLieHom ψ

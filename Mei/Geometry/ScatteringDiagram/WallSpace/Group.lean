@@ -131,7 +131,7 @@ theorem wallGroup_le_completedRaySubgroup (w : SupportedRay d) (m : Λ →+ ℤ)
   intro g hg
   rw [TauCeti.PositiveDegrees.mem_completedRaySubgroup]
   intro k
-  rw [← d.map_rayLieSubalgebra_mkQ ℒ w k]
+  rw [← d.map_mkQ_rayLieSubalgebra ℒ w k]
   obtain ⟨x, hx, he⟩ := (H.mem_truncatedRayLieSubalgebra w m k _).mp
     ((H.mem_wallGroup w m g).mp hg k)
   exact ⟨x, H.raySubmodule_le_rayLieSubalgebra w m hx, he⟩
@@ -147,7 +147,7 @@ theorem wallGroup_eq_completedRaySubgroup (w : SupportedRay d) (m : Λ →+ ℤ)
     exact LieSubalgebra.mem_toSubmodule (TauCeti.rayLieSubalgebra ℒ w)
   ext g
   simp only [H.mem_wallGroup, TauCeti.PositiveDegrees.mem_completedRaySubgroup,
-    truncatedRayLieSubalgebra, he, d.map_rayLieSubalgebra_mkQ]
+    truncatedRayLieSubalgebra, he, d.map_mkQ_rayLieSubalgebra]
 
 /-- Exponentiating an element of a supported-ray wall algebra gives a completed wall label. -/
 theorem expToCompletion_mem_wallGroup {w : SupportedRay d} {m : Λ →+ ℤ} {x : L}

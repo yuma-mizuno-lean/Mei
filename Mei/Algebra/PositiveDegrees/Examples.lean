@@ -8,7 +8,7 @@ module
 public import TauCeti.Algebra.PositiveDegrees.Examples
 public import TauCeti.Algebra.PositiveDegrees.FinitelyGenerated
 public import Mei.Algebra.PositiveDegrees.Ray.Basic
-public import Mei.Algebra.PositiveDegrees.Scale
+public import TauCeti.Algebra.PositiveDegrees.Scale.Grading
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Algebra.Order.Ring.Abs
 public import Mathlib.Algebra.Group.Subgroup.ZPowers.Basic
@@ -29,7 +29,7 @@ supported primitive rays.
 
 Two further examples compute the canonical cutoff moduli of changes of degree on a fixed
 monoid, `TauCeti.PositiveDegreeMap.changeDegree`, which also computes
-`TauCeti.PositiveDegrees.changeDegreeEquiv` on completed BCH groups.
+`TauCeti.PositiveDegrees.changeDegreeEquivOver` on completed BCH groups.
 
 * On `ℕ`, the change from `δ(a) = a` to `2δ` has modulus `⌊k / 2⌋`, and the reverse change
   has modulus `2k`.

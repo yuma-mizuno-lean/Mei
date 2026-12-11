@@ -205,7 +205,8 @@ theorem groupLabel_pushforward (g : κ) (k : ℕ) :
 theorem label_pushforward (g : κ) :
     (G.pushforward hπ hprim).label g = P.lieHom.completedMap (G.label g) :=
   (((G.pushforward hπ hprim).eq_label_iff g _).mpr fun k => by
-    rw [P.lieHom.projection_completedMap k, projection_label, groupLabel_pushforward]).symm
+    rw [P.lieHom.projection_completedMap_bchGroupMap k, projection_label,
+      groupLabel_pushforward]).symm
 
 variable {G} in
 /-- A crossing germ of the group `g` at the source order `a`, the point `θ` and the direction
@@ -488,10 +489,10 @@ on `R[[Q]]` is a positive wall representative for the tropical vertex action on 
 theorem IsPositiveWallRepresentative.pushforward_ofTropicalPairing
     {S : Subsemiring R[Q]} {S' : Subsemiring R[Q']} (hS : ∀ a ∈ S, mapDomainAlgHom R R τ a ∈ S')
     (hD : D.IsPositiveWallRepresentative
-      ((F).completedBCHAction d (tropicalVertexGrading (R := R) d ρ)) S π) :
+      ((F).completedBCHActionR d (tropicalVertexGrading (R := R) d ρ)) S π) :
     (D.pushforward (DirectedWall.Pushforward.ofTropicalPairing p ν hν A hA hνA)
       ).IsPositiveWallRepresentative
-        ((F').completedBCHAction e (tropicalVertexGrading (R := R) e ρ')) S' π' := by
+        ((F').completedBCHActionR e (tropicalVertexGrading (R := R) e ρ')) S' π' := by
   have hT : Q.map p.degreeMap.toAddMonoidHom ≤ Q' := by
     rintro _ ⟨q, hq, rfl⟩
     rw [← hτ ⟨q, hq⟩]
@@ -532,11 +533,11 @@ sends one into the other (`AddMonoidAlgebra.mapDomainAlgHom_mem_rangeS_mapRingHo
 theorem IsPositiveWallRepresentative.pushforward_ofTropicalPairing_rangeS {B : Type*}
     [CommSemiring B] (ι : B →+* R)
     (hD : D.IsPositiveWallRepresentative
-      ((F).completedBCHAction d (tropicalVertexGrading (R := R) d ρ))
+      ((F).completedBCHActionR d (tropicalVertexGrading (R := R) d ρ))
       (AddMonoidAlgebra.mapRingHom Q ι).rangeS π) :
     (D.pushforward (DirectedWall.Pushforward.ofTropicalPairing p ν hν A hA hνA)
       ).IsPositiveWallRepresentative
-        ((F').completedBCHAction e (tropicalVertexGrading (R := R) e ρ'))
+        ((F').completedBCHActionR e (tropicalVertexGrading (R := R) e ρ'))
         (AddMonoidAlgebra.mapRingHom Q' ι).rangeS π' :=
   hD.pushforward_ofTropicalPairing p ν hν A hA hνA τ hτ hτs hπ heval hprim hνQ
     fun _ ha => mapDomainAlgHom_mem_rangeS_mapRingHom ι τ ha
@@ -572,10 +573,10 @@ representatives for the tropical vertex action on `R[[Q']]`. -/
 theorem IsPositiveWallRepresentative.pushforward_ofTropicalDegreeMap
     {S : Subsemiring R[Q]} {S' : Subsemiring R[Q']} (hS : ∀ a ∈ S, mapDomainAlgHom R R τ a ∈ S')
     (hD : D.IsPositiveWallRepresentative
-      ((F).completedBCHAction d (tropicalVertexGrading (R := R) d ρ)) S π) :
+      ((F).completedBCHActionR d (tropicalVertexGrading (R := R) d ρ)) S π) :
     (D.pushforward (DirectedWall.Pushforward.ofTropicalDegreeMap T hT)
       ).IsPositiveWallRepresentative
-        ((F').completedBCHAction e (tropicalVertexGrading (R := R) e ρ')) S' π' := by
+        ((F').completedBCHActionR e (tropicalVertexGrading (R := R) e ρ')) S' π' := by
   rw [DirectedWall.Pushforward.ofTropicalDegreeMap_eq_ofTropicalPairing]
   exact hD.pushforward_ofTropicalPairing _ _ _ _ _ _ τ
     (fun q => by rw [TropicalPairing.ofDegreeMap_degreeMap, hτ]) hτs
@@ -590,11 +591,11 @@ images `ι(B)[Q]` and `ι(B)[Q']` of a coefficient semiring `B`, such as `ℕ[c]
 theorem IsPositiveWallRepresentative.pushforward_ofTropicalDegreeMap_rangeS {B : Type*}
     [CommSemiring B] (ι : B →+* R)
     (hD : D.IsPositiveWallRepresentative
-      ((F).completedBCHAction d (tropicalVertexGrading (R := R) d ρ))
+      ((F).completedBCHActionR d (tropicalVertexGrading (R := R) d ρ))
       (AddMonoidAlgebra.mapRingHom Q ι).rangeS π) :
     (D.pushforward (DirectedWall.Pushforward.ofTropicalDegreeMap T hT)
       ).IsPositiveWallRepresentative
-        ((F').completedBCHAction e (tropicalVertexGrading (R := R) e ρ'))
+        ((F').completedBCHActionR e (tropicalVertexGrading (R := R) e ρ'))
         (AddMonoidAlgebra.mapRingHom Q' ι).rangeS π' :=
   hD.pushforward_ofTropicalDegreeMap T hT τ hτ hτs hρQ hπ
     fun _ ha => mapDomainAlgHom_mem_rangeS_mapRingHom ι τ ha

@@ -135,7 +135,7 @@ theorem isWallFunction_ofRayFactors [Module.Free ℤ Γ] (Q : AddSubmonoid Γ) [
       completedTropicalTangentInclusion d ρ ((Int.castAddHom R).comp (μ j)) Q f)
     {p : Γ} (hp : μ j (ρ p) = 1) (hpQ : p ∈ Q) (hnpQ : -p ∈ Q) :
     (ofRayFactors hD hμ π u hu).IsWallFunction
-      ((TropicalVertexCoefficientAction.filtration (R := R) d Q).completedBCHAction d ℒ) j F := by
+      ((TropicalVertexCoefficientAction.filtration (R := R) d Q).completedBCHActionR d ℒ) j F := by
   refine ((ofRayFactors hD hμ π u hu).isWallFunction_iff _ j F).mpr fun x hx => ?_
   rw [ofRayFactors_group] at hx
   subst hx

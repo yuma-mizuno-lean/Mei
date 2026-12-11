@@ -80,10 +80,10 @@ private theorem bchGroupMap_truncatedMap_comp_eq_id {M' : Type*} [AddCommMonoid 
     (G.truncatedMap k hG).bchGroupMap.comp (F.truncatedMap k hF).bchGroupMap =
       MonoidHom.id _ := by
   refine MonoidHom.ext fun y => ?_
-  obtain ⟨x, rfl⟩ := TauCeti.CompletedGroup.projection_surjective (d.groupTower ℒ)
-    (fun n => d.groupTower_map_surjective ℒ (CategoryTheory.homOfLE (Nat.le_succ n)).op) k y
-  have hf := F.projection_completedMap_of_le k hF x
-  have hg := G.projection_completedMap_of_le k hG (F.completedMap x)
+  obtain ⟨x, rfl⟩ := TauCeti.CompletedGroup.projection_surjective (d.bchTower ℒ)
+    (fun n => d.bchTower_map_surjective ℒ (CategoryTheory.homOfLE (Nat.le_succ n)).op) k y
+  have hf := F.projection_completedMap_of_le_bchGroupMap k hF x
+  have hg := G.projection_completedMap_of_le_bchGroupMap k hG (F.completedMap x)
   rw [h] at hg
   -- Both sides are applications of the composite and identity homomorphisms.
   exact (congrArg _ hf.symm).trans hg.symm
@@ -118,7 +118,8 @@ theorem graphTruncatedGroupEquiv_symm_apply (k : ℕ)
 theorem projection_graphBCHGroupEquiv (k : ℕ) (x : d.completedBCHGroup ℒ) :
     TauCeti.CompletedGroup.projection k (d.graphBCHGroupEquiv ℒ f x) =
       d.graphTruncatedGroupEquiv ℒ f k (TauCeti.CompletedGroup.projection k x) :=
-  (graphGradedLieHom ℒ f d).projection_completedMap_of_le k (d.swappedGraphMap_modulus f k).le x
+  (graphGradedLieHom ℒ f d).projection_completedMap_of_le_bchGroupMap k
+    (d.swappedGraphMap_modulus f k).le x
 
 /-- The inverse completed graph comparison projects to the inverse finite graph comparison
 at every cutoff. -/
@@ -127,7 +128,7 @@ theorem projection_graphBCHGroupEquiv_symm (k : ℕ)
     (x : (d.swappedGraph f).completedBCHGroup (graphGrading ℒ f)) :
     TauCeti.CompletedGroup.projection k ((d.graphBCHGroupEquiv ℒ f).symm x) =
       (d.graphTruncatedGroupEquiv ℒ f k).symm (TauCeti.CompletedGroup.projection k x) :=
-  (graphProjectionGradedLieHom ℒ f d).projection_completedMap_of_le k
+  (graphProjectionGradedLieHom ℒ f d).projection_completedMap_of_le_bchGroupMap k
     (d.swappedGraphProjection_modulus f k).le x
 
 end TauCeti.PositiveDegrees

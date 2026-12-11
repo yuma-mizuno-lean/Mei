@@ -57,23 +57,20 @@ private theorem moduleBCHComponent_apply (k : ℕ)
   simp [moduleBCHComponent, AddMonoidHom.toMultiplicative]
 
 private theorem moduleBCHComponent_compatible (k l : ℕ) (h : k ≤ l) :
-    (((positiveDegrees d p).groupTower (grading d ℳ p ℒ)).map
+    (((positiveDegrees d p).bchTower (grading d ℳ p ℒ)).map
       (CategoryTheory.homOfLE h).op).hom.comp (moduleBCHComponent d ℳ p ℒ l) =
         moduleBCHComponent d ℳ p ℒ k := by
   apply MonoidHom.ext
   intro a
-  -- `groupTower_map_hom` alone leaves categorical object types in `MonoidHom.comp`;
-  -- subsequent rewrites cannot match through the unexposed `TauCeti.BCHGroup` wrapper.
-  -- Specify the concrete quotient types as well as the transition map.
-  change ((positiveDegrees d p).truncationMap (grading d ℳ p ℒ) h).bchGroupMap
-    (moduleBCHComponent d ℳ p ℒ l a) = moduleBCHComponent d ℳ p ℒ k a
+  refine ((positiveDegrees d p).bchTower_map_apply (grading d ℳ p ℒ) h
+    (moduleBCHComponent d ℳ p ℒ l a)).trans ?_
   simp only [moduleBCHComponent_apply, LieHom.bchGroupMap_exp]
-  congr 1
   rw [← LieHom.comp_apply, PositiveDegrees.truncationMap_comp,
     ← PositiveDegrees.truncationMap_comp (positiveDegrees d p) (grading d ℳ p ℒ)
       (Nat.le_succ k) (Nat.add_le_add_right h 1), LieHom.comp_apply,
     truncationMap_moduleQuotientInclusion d ℳ p ℒ h,
     ModuleFiltration.transition_projection]
+  exact (moduleBCHComponent_apply d ℳ p ℒ k a).symm
 
 /-- Exponentiation includes completed shifted coefficients as charge-one probe labels. -/
 def completedModuleBCHInclusion :
@@ -91,7 +88,7 @@ theorem projection_completedModuleBCHInclusion (k : ℕ)
       moduleBCHInclusion d ℳ p ℒ k
         (Multiplicative.ofAdd ((d.shiftedFiltration ℳ p).projection k a.toAdd)) := by
   have hp := TauCeti.CompletedGroup.projection_lift
-    (F := (positiveDegrees d p).groupTower (grading d ℳ p ℒ))
+    (F := (positiveDegrees d p).bchTower (grading d ℳ p ℒ))
     (moduleBCHComponent d ℳ p ℒ)
     (moduleBCHComponent_compatible d ℳ p ℒ) (k + 1) a
   have hc : moduleBCHComponent d ℳ p ℒ (k + 1) a =
@@ -168,14 +165,9 @@ theorem base_conj_completedModuleBCHInclusion (g : d.completedBCHGroup ℒ)
         ((baseGradedLieHom d ℳ p ℒ).completedMap g) =
         ((baseGradedLieHom d ℳ p ℒ).truncatedMap (a := k + 1) (k + 1)
           (by simp)).bchGroupMap (TauCeti.CompletedGroup.projection (k + 1) g) :=
-      GradedLieHom.projection_completedMap_of_le (baseGradedLieHom d ℳ p ℒ)
+      GradedLieHom.projection_completedMap_of_le_bchGroupMap (baseGradedLieHom d ℳ p ℒ)
         (k + 1) (by simp) g
-    have hg := TauCeti.CompletedGroup.map_projection k (k + 1) (Nat.le_succ k) g
-    -- `map_projection` uses `ConcreteCategory.hom`, which `groupTower_map_hom`
-    -- does not match directly. This also identifies the categorical object types
-    -- with the concrete BCH quotients, avoiding unexposed-wrapper rewrite failures.
-    change (d.truncationMap ℒ (Nat.le_succ k)).bchGroupMap
-      (TauCeti.CompletedGroup.projection (k + 1) g) = TauCeti.CompletedGroup.projection k g at hg
+    have hg := d.bchGroupMap_projection ℒ (Nat.le_succ k) g
     have hc := base_conj_moduleBCHInclusion d ℳ p ℒ k
       (TauCeti.CompletedGroup.projection (k + 1) g)
       (Multiplicative.ofAdd ((d.shiftedFiltration ℳ p).projection k a.toAdd))

@@ -5,7 +5,8 @@ Authors: Codex
 -/
 module
 
-public import Mei.Geometry.Convex.PolyhedralCochain.Transverse.Differential
+public import TauCeti.Geometry.Convex.PolyhedralCochain.Sweep.Homotopy
+public import TauCeti.Geometry.Convex.PolyhedralCochain.Transverse.Coboundary
 public import Mei.Geometry.Convex.PolyhedralCochain.Sweep.Filling
 
 /-!
@@ -40,23 +41,6 @@ variable {N V : Type*} [AddCommGroup N] [NormedAddCommGroup V] [NormedSpace ℝ 
   {i : N →+ V} {h : TauCeti.Toric.IsIntegralLattice i}
   {R E : Type*} [Ring R] [AddCommGroup E] [Module R E] {k : ℕ}
 
-/-- The sweep homotopy on transverse cochains, with equality in ordinary cochains.
-The swept coboundary uses the restricted coboundary on the transverse submodule. -/
-theorem coboundary_sweep_add_sweep_coboundary (n : N)
-    (C : transverseSubmodule (R := R) (h := h) (E := E) (k := k + 1) (i n)) :
-    coboundary (sweep n C) + sweep n (transverseCoboundary (i n) C) =
-      -(C : PolyhedralCochain R h E (k + 1)) := by
-  have he : coboundary ∘ₗ sweep n + sweep n ∘ₗ transverseCoboundary (i n) =
-      -(transverseSubmodule (R := R) (h := h) (E := E) (k := k + 1) (i n)).subtype := by
-    apply transverse_hom_ext (i n)
-    intro σ hn c
-    simp only [LinearMap.add_apply, LinearMap.comp_apply, LinearMap.neg_apply,
-      Submodule.subtype_apply]
-    rw [sweep_mk (R := R) n σ hn c, coboundary_mk,
-      transverseCoboundary_mk (i n) σ hn c]
-    exact σ.cellCoboundary_sweep_add_sweep_cellCoboundary (R := R) n hn c
-  exact LinearMap.congr_fun he C
-
 /-- Sweeping a closed transverse cochain gives a coboundary cancelling that cochain. -/
 @[simp]
 theorem coboundary_sweep_of_coboundary_eq_zero (n : N)
@@ -67,18 +51,6 @@ theorem coboundary_sweep_of_coboundary_eq_zero (n : N)
     apply Subtype.ext
     simpa only [coe_transverseCoboundary, ZeroMemClass.coe_zero] using hC
   simpa only [hz, map_zero, add_zero] using coboundary_sweep_add_sweep_coboundary n C
-
-/-- The canonical swept filling cancels the source precisely when it is closed. -/
-@[simp]
-theorem coboundary_sweep_eq_neg_iff (n : N)
-    (C : transverseSubmodule (R := R) (h := h) (E := E) (k := k + 1) (i n)) :
-    coboundary (sweep n C) = -(C : PolyhedralCochain R h E (k + 1)) ↔
-      coboundary (C : PolyhedralCochain R h E (k + 1)) = 0 := by
-  constructor
-  · intro hC
-    have he := congrArg coboundary hC
-    simpa only [coboundary_coboundary, map_neg, zero_eq_neg] using he
-  · exact coboundary_sweep_of_coboundary_eq_zero n C
 
 /-- A closed transverse cochain has a finite outgoing presentation of its canonical
 sweep. Its coboundary cancels the source, without choosing a source presentation

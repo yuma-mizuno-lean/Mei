@@ -26,6 +26,8 @@ Gross–Hacking–Keel–Kontsevich, *Canonical bases for cluster algebras*, §1
 
 public section
 
+open TauCeti (KSSpace)
+
 open TauCeti (WallComplement AdmissiblePLPath GradedLieHom)
 
 open TauCeti (PositiveDegrees PositiveDegreeMap IsPositiveGrading)
@@ -49,7 +51,7 @@ variable {N V R : Type*} {L L' : Type u} [AddCommGroup N]
   {ℒ : N → Submodule R L} {ℳ : N → Submodule R L'}
   [GradedLieAlgebra ℒ] [GradedLieAlgebra ℳ]
   [IsPositiveGrading d ℒ] [IsPositiveGrading d ℳ]
-  [IsAbelianRays d ℒ] [IsAbelianRays d ℳ]
+  [TauCeti.IsAbelianRays d ℒ] [TauCeti.IsAbelianRays d ℳ]
   {ι : Type*} (D : IndexedWallPresentation s d ℒ ι)
   (f : GradedLieHom (PositiveDegreeMap.id d) ℒ ℳ)
 

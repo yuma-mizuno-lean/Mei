@@ -30,6 +30,8 @@ stability conditions*, Definition 2.3 (arXiv:1603.00416v4).
 
 public section
 
+open TauCeti (KSSpace)
+
 open TauCeti (FinitePolyhedralComplex)
 
 open TauCeti (WallComplement AdmissiblePLPath)
@@ -49,7 +51,7 @@ variable {N V R L ι κ η : Type*} [AddCommGroup N]
   {i : (N →+ ℤ) →+ V} {h : TauCeti.Toric.IsIntegralLattice i}
   {s : KSSpace h} {d : PositiveDegrees N} {ℒ : N → Submodule R L}
   [GradedLieAlgebra ℒ] [IsPositiveGrading d ℒ]
-  [Module.Free ℤ N] [IsAbelianRays d ℒ]
+  [Module.Free ℤ N] [TauCeti.IsAbelianRays d ℒ]
   (D : IndexedWallPresentation s d ℒ ι) (E : IndexedWallPresentation s d ℒ κ)
 
 /-- Agreement of the active-wall products on every common admissible vertex list

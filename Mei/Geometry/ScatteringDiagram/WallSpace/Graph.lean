@@ -30,7 +30,7 @@ public section
 
 open TauCeti (SupportedRay)
 
-open TauCeti (DirectedWallSpaces wallBracketNormal)
+open TauCeti (DirectedWallSpaces bracketCharacter)
 
 noncomputable section
 
@@ -71,10 +71,10 @@ def graph : DirectedWallSpaces ρ' (graphGrading ℒ f) where
     · by_cases hb : b = f n'
       · subst a b
         rw [graphGrading_apply] at hx hy
-        have he : wallBracketNormal ρ' (f n, n) (f n', n') m m' =
-            wallBracketNormal ρ n n' m m' := by
+        have he : bracketCharacter ρ' (f n, n) (f n', n') m m' =
+            bracketCharacter ρ n n' m m' := by
           ext v
-          simp only [wallBracketNormal_apply, hρ]
+          simp only [bracketCharacter_apply, hρ]
         simpa only [Prod.mk_add_mk, ← map_add, graphGrading_apply, he] using
           H.bracket_mem hx hy
       · rw [graphGrading_eq_bot _ _ hb, Submodule.mem_bot] at hy

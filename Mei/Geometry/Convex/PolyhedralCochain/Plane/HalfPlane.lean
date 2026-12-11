@@ -256,7 +256,7 @@ open Classical in
 segment from `(0, 1)` to `(0, -1)` pairs with it to give `-c`. -/
 theorem intersectionPairing_eq_neg_of_ofFinsupp_eq_coboundary_upperHalfPlane (c : E)
     {y : OrientedCell h 1 →₀ E}
-    (hy : ofFinsupp (R := R) y = coboundaryOfFinsupp (Finsupp.single (upperHalfPlane h) c))
+    (hy : ofFinsupp (R := R) y = coboundary (ofFinsupp (Finsupp.single (upperHalfPlane h) c)))
     (hT : ∀ τ ∈ y.support, τ.IsWeaklyTransverse ![((0 : ℝ), (1 : ℝ)), (0, -1)]) :
     intersectionPairing (R := R) ![((0 : ℝ), (1 : ℝ)), (0, -1)] y = -c := by
   rw [← intersectionPairing_coboundaryPresentation_upperHalfPlane (R := R) (h := h) c]

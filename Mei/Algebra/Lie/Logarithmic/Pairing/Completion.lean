@@ -65,8 +65,8 @@ theorem mapCompletionₐ_completedBCHAction
       p.characterMap m (ρ' (p.degreeMap q)) = m.val (ρ q))
     (g : d.completedBCHGroup (tropicalSubalgebraGrading ρ U d)) (a : (F).completion) :
     (F).mapCompletionₐ G ψ p.degreeMap.modulus p.degreeMap.monotone_modulus hψ
-        ((F).completedBCHAction (R := R) d (tropicalSubalgebraGrading ρ U d) g a) =
-      (G).completedBCHAction (R := R) e (tropicalVertexGrading (R := R) e ρ')
+        ((F).completedBCHActionR (R := R) d (tropicalSubalgebraGrading ρ U d) g a) =
+      (G).completedBCHActionR (R := R) e (tropicalVertexGrading (R := R) e ρ')
         (p.gradedLieHom.completedMap g)
         ((F).mapCompletionₐ G ψ p.degreeMap.modulus p.degreeMap.monotone_modulus hψ a) := by
   apply (F).mapCompletionₐ_completedBCHAction_of_gradedLieHom G p.gradedLieHom ψ
@@ -92,8 +92,8 @@ theorem completedBCHAction_tropicalSubalgebraInclusion (Q : AddSubmonoid Γ)
     [Fact (d.monoid ≤ Q)]
     (g : d.completedBCHGroup ℳ)
     (a : (TropicalVertexCoefficientAction.filtration (R := R) d Q).completion) :
-    (TropicalVertexCoefficientAction.filtration (R := R) d Q).completedBCHAction d ℳ g a =
-      (TropicalVertexCoefficientAction.filtration (R := R) d Q).completedBCHAction d ℒ
+    (TropicalVertexCoefficientAction.filtration (R := R) d Q).completedBCHActionR d ℳ g a =
+      (TropicalVertexCoefficientAction.filtration (R := R) d Q).completedBCHActionR d ℒ
         ((TropicalPairing.id d ρ U).gradedLieHom.completedMap g) a := by
   let J := TropicalVertexCoefficientAction.filtration (R := R) d Q
   have he := J.mapCompletionₐ_completedBCHAction_of_gradedLieHom J

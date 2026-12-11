@@ -5,8 +5,10 @@ Authors: Codex
 -/
 module
 
+public import Mei.Geometry.Convex.PolyhedralCochain.Incidence
 public import Mei.Geometry.Convex.PolyhedralCochain.NormalForm
-public import Mei.Geometry.Convex.PolyhedralCochain.Differential
+public import TauCeti.Geometry.Convex.PolyhedralCochain.Coboundary
+public import Mei.Geometry.Convex.PolyhedralCochain.SquareZero
 
 /-!
 # Reconstructing cochains from isolating pairings
@@ -87,7 +89,8 @@ theorem ofFinsupp_eq_sum_intersectionPairing_of_isolating :
     ofFinsupp (R := R) f = ∑ Q, mk (σ Q)
       ((σ Q).intersectionIndex (v Q) • OrientedCell.intersectionPairing (R := R) (v Q) f) := by
   classical
-  rw [ofFinsupp_eq_sum_sub_reverse C σ hσ f hf]
+  rw [ofFinsupp_eq_sum_sub_reverse C σ hσ f hf,
+    show (C.cellsOfCodimension k).attach = Finset.univ by ext; simp]
   apply Finset.sum_congr rfl
   intro Q _
   rw [intersectionPairing_eq_index_smul_sub_reverse_of_isolating C σ hσ f hf Q (v Q) (ho Q)]
@@ -105,7 +108,8 @@ theorem ofFinsupp_eq_sum_mk_iff_isolating_pairings (c : C.cellsOfCodimension k �
   classical
   have hcoeff : ofFinsupp (R := R) f = ∑ Q, mk (σ Q) (c Q) ↔
       ∀ Q, f (σ Q) - f (σ Q).reverse = c Q := by
-    rw [ofFinsupp_eq_sum_sub_reverse C σ hσ f hf, ← sub_eq_zero,
+    rw [ofFinsupp_eq_sum_sub_reverse C σ hσ f hf,
+      show (C.cellsOfCodimension k).attach = Finset.univ by ext; simp, ← sub_eq_zero,
       ← Finset.sum_sub_distrib]
     simp only [← map_sub]
     rw [sum_mk_eq_zero_iff C σ hσ]

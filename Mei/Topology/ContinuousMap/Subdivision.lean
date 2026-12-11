@@ -6,7 +6,7 @@ Authors: Patrick Massot, Kim Morrison, Codex
 module
 
 public import Mathlib.Analysis.Normed.Module.Convex
-public import Mei.Topology.UnitInterval
+public import TauCeti.Topology.UnitInterval.Mesh
 
 /-!
 # Subdivisions stable under vertex perturbations

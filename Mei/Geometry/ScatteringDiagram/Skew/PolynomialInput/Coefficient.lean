@@ -359,8 +359,8 @@ This is the same coefficient map as the finite polynomial substitution. -/
 theorem principalCoefficientCompletionMap_completedBCHAction
     (g : (d).completedBCHGroup 𝓛) (a : (F).completion) :
     I.principalCoefficientCompletionMap
-        ((F).completedBCHAction d 𝓛 g a) =
-      (G).completedBCHAction (R := R) e 𝓛'
+        ((F).completedBCHActionR d 𝓛 g a) =
+      (G).completedBCHActionR (R := R) e 𝓛'
         ((I.principalCoefficientGradedLieHom R).completedMap g)
         (I.principalCoefficientCompletionMap a) := by
   apply (F).mapCompletionₐ_completedBCHAction_of_gradedLieHom G

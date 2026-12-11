@@ -147,8 +147,7 @@ theorem exists_joint_correction_potential
       have ha := (E.mem_active k a).mpr hne
       have := (hE a).2.2.2.2.2.2 k |>.mp ha
       omega
-    exact (TauCeti.CompletedGroup.map_projection k (k + 1) (Nat.le_succ k)
-      (E.wall a).label).trans hz
+    exact (d.bchGroupMap_projection ℒ (Nat.le_succ k) (E.wall a).label).trans hz
   let c := fun a : D.JointCorrectionIndex x p => Multiplicative.toAdd
     (π.kernelLogEquiv ⟨TauCeti.CompletedGroup.projection (k + 1) (E.wall a).label, hker a⟩)
   have hc (a : D.JointCorrectionIndex x p) :
@@ -163,8 +162,8 @@ theorem exists_joint_correction_potential
     have hsource := (D.jointObstructionCochain_eq_iff τ x p hτ hk
       (PolyhedralCochain.coboundary A)).mp hobstruction
     simpa only [B, map_sum, PolyhedralCochain.map_mk, Submodule.subtype_apply, hc,
-      ← PolyhedralCochain.coboundary_ofFinsupp, PolyhedralCochain.ofFinsupp_single,
-      PolyhedralCochain.map_coboundary, η]
+      PolyhedralCochain.coboundary_mk, PolyhedralCochain.ofFinsupp_single,
+      OrientedCell.map_cellCoboundary, PolyhedralCochain.map_coboundary, η]
       using hbnd.trans hsource
   obtain ⟨_, f, hf, _⟩ := PolyhedralCochain.exists_outgoing_primitive (A - B) (by
     rw [map_sub, hcancel, sub_self])

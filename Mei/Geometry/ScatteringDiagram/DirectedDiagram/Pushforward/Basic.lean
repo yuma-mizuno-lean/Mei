@@ -95,7 +95,7 @@ theorem projection_pushforward_wall_label (k : ℕ) {a : ℕ} (ha : P.degreeMap.
       (P.lieHom.truncatedMap k ha).bchGroupMap
         (TauCeti.CompletedGroup.projection a (D.wall j).label) := by
   rw [pushforward_wall, DirectedWall.pushforward_label]
-  exact P.lieHom.projection_completedMap_of_le k ha _
+  exact P.lieHom.projection_completedMap_of_le_bchGroupMap k ha _
 
 /-- Move a path avoiding the source walls that survive at target order `k` by the spatial
 affine equivalence. -/
@@ -277,7 +277,7 @@ theorem pathProduct_pushforward {x y : D.Point} (p : Quiver.Path x y) :
       (D.pushforward P).levelPathProduct k (F.mapPath p))
     (D.pathPushforward_comp_projection P k)
   simp only [Prefunctor.mapPath_comp_apply] at hp
-  rw [projection_pathProduct, P.lieHom.projection_completedMap, projection_pathProduct]
+  rw [projection_pathProduct, P.lieHom.projection_completedMap_bchGroupMap, projection_pathProduct]
   exact hp.trans (D.levelPathProduct_pushforward P k le_rfl
     ((CommonWallComplement.projectionPrefunctor (P.degreeMap.modulus k)).mapPath p))
 

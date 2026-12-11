@@ -52,6 +52,8 @@ for cluster algebras*, §1 and Appendix B (arXiv:1411.1394v2).
 
 public section
 
+open TauCeti (KSSpace)
+
 open TauCeti (AlgFiltration)
 
 open TauCeti (PositiveDegrees SupportedRay)
@@ -79,9 +81,9 @@ zero-form datum on the completed principal coefficients `R[M°][[t]]` is faithfu
 theorem zeroForm_principal_completedBCHAction_injective (d : PositiveDegrees zeroForm.unfrozen) :
     Function.Injective
       ((TropicalVertexCoefficientAction.filtration (R := R) (zeroForm.principalPositiveDegrees d)
-        (zeroForm.principalCoefficientMonoid d)).completedBCHAction d
+        (zeroForm.principalCoefficientMonoid d)).completedBCHActionR d
         (SkewLieAlgebra.positiveGrading _ (zeroForm.isAlt_coefficientForm R) d)) :=
-  AlgFiltration.completedBCHAction_injective _ _ _
+  AlgFiltration.completedBCHActionR_injective _ _ _
 
 end ZeroForm
 
@@ -311,7 +313,7 @@ def ksSpace : KSSpace isIntegralLattice_ksLattice :=
 @[simp]
 theorem ksSpace_evaluation (θ : Fin 3 → ℝ) (n : degenerateRankThree.unfrozen) :
     ksSpace.evaluation θ n = isIntegralLattice_ksLattice.realCharacter (AddMonoidHom.eval n) θ :=
-  KSSpace.ofLattice_evaluation _ θ n
+  ksSpace.evaluation_apply_eq_realCharacter θ n
 
 /-- With `N° = N_uf = ℤ³`, the identity of `ℝ³` restricts characters. -/
 def ksRestriction : degenerateRankThree.KSRestriction isIntegralLattice_characterLattice ksSpace
@@ -405,7 +407,7 @@ theorem radicalLabel_ne_one [Nontrivial R] : radicalLabel R ≠ 1 := by
   intro h
   have hp := congrArg (TauCeti.CompletedGroup.projection 2) h
   rw [map_one, radicalLabel_def] at hp
-  rcases (PositiveDegrees.projection_expToCompletion_eq_one_iff _ _
+  rcases (PositiveDegrees.projection_expToCompletion_eq_one_iff_of_mem _ _
     (radicalGenerator_mem R) 2).mp hp with hp | hp
   · have hv := congrArg Subtype.val hp
     simp [radicalGenerator] at hv

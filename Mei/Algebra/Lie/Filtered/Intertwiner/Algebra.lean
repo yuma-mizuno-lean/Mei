@@ -20,7 +20,7 @@ limits retain multiplication as well as the linear action.
 This is the algebra-valued companion to the module construction in
 `Mei.Algebra.Lie.Filtered.Intertwiner.Basic`. It uses
 `Functor.singleObjActionIntertwiner` and the existing
-`AlgFiltration.truncatedBCHAction`, with finite equivariance supplied by
+`AlgFiltration.truncatedBCHActionR`, with finite equivariance supplied by
 `quotientMapₐ_truncatedExpLieAction_of_gradedLieHom`. The concrete completion map
 is identified with the comparison of quotient algebra limits in
 `mapCompletionₐ_completionAlgebraIsoLimit`. No cofinality of the common cutoff
@@ -55,7 +55,7 @@ variable {N R : Type*} {L : Type u} {A : Type v}
 /-- The finite BCH action as categorical automorphisms of the coefficient algebra. -/
 def truncatedBCHAlgebraAut (k : ℕ) :
     TauCeti.BCHGroup (d.truncatedLie ℒ k) →* Aut (AlgCat.of R (A ⧸ F.ideal (k + 1))) where
-  toFun g := Aut.of (F.truncatedBCHAction d ℒ k g).toAlgebraIso
+  toFun g := Aut.of (F.truncatedBCHActionR d ℒ k g).toAlgebraIso
   map_one' := by
     apply Aut.ext
     apply Iso.ext
@@ -74,25 +74,27 @@ def truncatedBCHAlgebraAut (k : ℕ) :
 theorem truncatedBCHAlgebraAut_hom_apply (k : ℕ)
     (g : TauCeti.BCHGroup (d.truncatedLie ℒ k)) (x : A ⧸ F.ideal (k + 1)) :
     (F.truncatedBCHAlgebraAut d ℒ k g).asIso.hom x =
-      F.truncatedBCHAction d ℒ k g x := (rfl)
+      F.truncatedBCHActionR d ℒ k g x := (rfl)
 
 /-- Finite BCH algebra automorphisms commute with the quotient algebra transitions. -/
 theorem truncatedBCHAlgebraAut_naturality {k l : ℕᵒᵖ} (f : k ⟶ l)
-    (g : (d.groupTower ℒ).obj k) :
+    (g : (d.bchTower ℒ).obj k) :
     (F.truncatedBCHAlgebraAut d ℒ k.unop g).asIso.hom ≫
         F.quotientAlgebraDiagram.map f =
       F.quotientAlgebraDiagram.map f ≫
-        (F.truncatedBCHAlgebraAut d ℒ l.unop ((d.groupTower ℒ).map f g)).asIso.hom := by
+        (F.truncatedBCHAlgebraAut d ℒ l.unop ((d.bchTower ℒ).map f g)).asIso.hom := by
   apply AlgCat.hom_ext
   apply AlgHom.ext
   intro x
-  exact F.factor_truncatedBCHAction d ℒ (leOfHom f.unop) g x
+  exact (F.factor_truncatedBCHActionR d ℒ (leOfHom f.unop) g x).trans
+    (congrArg (fun z => F.truncatedBCHActionR d ℒ l.unop z _)
+      (DFunLike.congr_fun (d.groupTower_map_hom ℒ f) g).symm)
 
 /-- The quotient-algebra actions represented on the total one-object label system. -/
 -- Coefficient objects must compute in the types of represented comparisons.
 abbrev bchRepresentation :
-    Grothendieck (d.groupTower ℒ ⋙ forget₂ GrpCat MonCat ⋙ MonCat.toCat) ⥤ AlgCat R :=
-  (d.groupTower ℒ).singleObjRepresentation F.quotientAlgebraDiagram
+    Grothendieck (d.bchTower ℒ ⋙ forget₂ GrpCat MonCat ⋙ MonCat.toCat) ⥤ AlgCat R :=
+  (d.bchTower ℒ).singleObjRepresentation F.quotientAlgebraDiagram
     (fun k => F.truncatedBCHAlgebraAut d ℒ k.unop)
     (fun f g => truncatedBCHAlgebraAut_naturality F d ℒ f g)
 
@@ -134,10 +136,10 @@ def bchActionIntertwiner :
       -- Restore concrete quotient types after categorical reindexing, so the
       -- action computation lemmas can rewrite under their original scalar action.
       change Ideal.quotientMapₐ (G.ideal (k.unop + 1)) ψ (hψ k.unop)
-          (F.truncatedBCHAction d ℒ (μ k.unop) g a) =
-        G.truncatedBCHAction e ℒ' k.unop ((φ.truncatedMap k.unop (hT k.unop)).bchGroupMap g)
+          (F.truncatedBCHActionR d ℒ (μ k.unop) g a) =
+        G.truncatedBCHActionR e ℒ' k.unop ((φ.truncatedMap k.unop (hT k.unop)).bchGroupMap g)
           (Ideal.quotientMapₐ (G.ideal (k.unop + 1)) ψ (hψ k.unop) a)
-      erw [truncatedBCHAction_apply, truncatedBCHAction_apply, LieHom.log_bchGroupMap]
+      erw [truncatedBCHActionR_apply, truncatedBCHActionR_apply, LieHom.log_bchGroupMap]
       exact F.quotientMapₐ_truncatedExpLieAction_of_gradedLieHom G φ ψ hequiv
         k.unop (hT k.unop) (hψ k.unop) (TauCeti.BCHGroup.log g) a)
 
@@ -145,7 +147,7 @@ def bchActionIntertwiner :
 @[simp]
 theorem bchActionIntertwiner_coefficient_app
     (a : Grothendieck ((⟨μ, hμ⟩ : ℕ →o ℕ).toFunctor.op ⋙
-      (d.groupTower ℒ ⋙ forget₂ GrpCat MonCat ⋙ MonCat.toCat))) :
+      (d.bchTower ℒ ⋙ forget₂ GrpCat MonCat ⋙ MonCat.toCat))) :
     (F.bchActionIntertwiner d ℒ G φ ψ μ hμ hT hψ hequiv).coefficient.app a =
       AlgCat.ofHom (Ideal.quotientMapₐ (G.ideal (a.base.unop + 1)) ψ (hψ a.base.unop)) := by
   unfold bchActionIntertwiner
@@ -169,7 +171,7 @@ theorem bchActionIntertwiner_labelMap_map (k : ℕᵒᵖ)
 quotient algebras. Its limit is therefore the filtered algebra completion map. -/
 theorem bchActionIntertwiner_sectionComparison_app (k : ℕᵒᵖ) :
     ((F.bchActionIntertwiner d ℒ G φ ψ μ hμ hT hψ hequiv).sectionComparison
-      (d.groupTower ℒ).singleObjSection.toSection).app k =
+      (d.bchTower ℒ).singleObjSection.toSection).app k =
       AlgCat.ofHom (Ideal.quotientMapₐ (G.ideal (k.unop + 1)) ψ (hψ k.unop)) := by
   unfold bchActionIntertwiner
   -- Identify the quotient objects under the identity-transport section wrappers.

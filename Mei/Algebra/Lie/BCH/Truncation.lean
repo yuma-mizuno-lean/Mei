@@ -85,8 +85,8 @@ theorem truncatedBCHCompletionEquiv_completedMap_truncation (k : ℕ)
       (d.degreeIdeal (d.truncatedGrading ℒ k) l).mkQ.bchGroupMap gk := by
     rw [hmap, LieHom.bchGroupMap_comp, MonoidHom.comp_apply]
     exact congrArg (d.degreeIdeal (d.truncatedGrading ℒ k) l).mkQ.bchGroupMap
-      (TauCeti.CompletedGroup.map_projection k (max k l) (le_max_left k l) g)
-  exact (f.projection_completedMap_of_le l (a := max k l) (by simp) g).trans
+      (d.bchGroupMap_projection ℒ (le_max_left k l) g)
+  exact (f.projection_completedMap_of_le_bchGroupMap l (a := max k l) (by simp) g).trans
     (hp.trans (d.projection_bchToCompletion (d.truncatedGrading ℒ k) l gk).symm)
 
 end TauCeti.PositiveDegrees

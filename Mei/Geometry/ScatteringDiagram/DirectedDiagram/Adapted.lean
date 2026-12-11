@@ -7,7 +7,7 @@ module
 
 public import Mei.Geometry.ScatteringDiagram.DirectedDiagram.Basic
 public import Mei.Geometry.Convex.PolyhedralComplex.AmbientSubdivision
-public import Mei.Geometry.Convex.Polyhedron.Path.Coarsening
+public import TauCeti.Geometry.ScatteringDiagram.Path.WallCover
 
 /-!
 # Ambient complexes adapted to directed diagrams

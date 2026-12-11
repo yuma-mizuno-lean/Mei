@@ -31,6 +31,8 @@ conditions*, §§2–3 (arXiv:1603.00416v4). The central formal inputs are
 
 public section
 
+open TauCeti (KSSpace)
+
 open TauCeti (FinitePolyhedralComplex)
 
 open TauCeti.CompletedGroup (projection)
@@ -174,7 +176,7 @@ private theorem primitiveDiagram_pathProduct
 
 /-- At the represented cutoff the indexed presentation computes the original KS product.
 The path simply forgets walls whose original labels are the identity. -/
-theorem levelPathProduct_indexedPresentation [IsAbelianRays d ℒ]
+theorem levelPathProduct_indexedPresentation [TauCeti.IsAbelianRays d ℒ]
     {x y : WallComplement (fun P : C.walls => (P : Set V))}
     (p : AdmissiblePLPath x y) :
     D.indexedPresentation.levelPathProduct k (D.indexedPathPrefunctor.mapPath p) =
@@ -198,7 +200,7 @@ theorem levelPathProduct_indexedPresentation [IsAbelianRays d ℒ]
 
 /-- Every common vertex list has the same transport in the original complex and its
 indexed representative, even when the endpoints use different admissibility proofs. -/
-theorem pathProduct_indexedPresentation [IsAbelianRays d ℒ]
+theorem pathProduct_indexedPresentation [TauCeti.IsAbelianRays d ℒ]
     {x y : WallComplement (fun P : C.walls => (P : Set V))}
     {x' y' : WallComplement (fun P : D.indexedPresentation.active k =>
       (D.indexedPresentation.wall P).support)}
@@ -221,7 +223,7 @@ theorem pathProduct_indexedPresentation [IsAbelianRays d ℒ]
 
 /-- Converting the indexed representative back to a KS complex recovers the original
 finite diagram up to its actual path-product equivalence. -/
-theorem toKSComplex_indexedPresentation_equivalent [IsAbelianRays d ℒ] :
+theorem toKSComplex_indexedPresentation_equivalent [TauCeti.IsAbelianRays d ℒ] :
     (D.indexedPresentation.toKSComplex k).toFiniteWallDiagram.Equivalent
       D.toFiniteWallDiagram := by
   rw [FiniteWallDiagram.equivalent_def]

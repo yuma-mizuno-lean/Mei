@@ -33,6 +33,8 @@ Neither the square nor its boundary is required to be embedded or nondegenerate.
 
 public section
 
+open TauCeti.WallComplement
+
 open TauCeti (WallComplement)
 
 noncomputable section
@@ -45,6 +47,7 @@ namespace Mei.Convex
 variable {V ι : Type*} {κ : Sort*} [NormedAddCommGroup V] [NormedSpace ℝ V]
   [FiniteDimensional ℝ V] [Finite ι]
 
+omit [FiniteDimensional ℝ V] in
 /-- Subdivide a square with polygonal admissible sides under an open cover, keeping all
 boundary vertices fixed. Off a countable set `S` of parameters the four sides avoid the walls,
 and between two such parameters not separated by a time of the finite set `T`, each side is an
@@ -156,6 +159,7 @@ theorem exists_admissible_filling_grid_of_sides
   obtain ⟨j, hj, hhull⟩ := hgrid a b
   exact ⟨j, hj, hhull _ (fun c => (hwnear _).trans_le (min_le_left _ _))⟩
 
+omit [FiniteDimensional ℝ V] in
 /-- Subdivide a square with affine admissible sides under an open cover, keeping
 all boundary vertices fixed. The mesh avoids boundary wall crossings, so each
 boundary edge is an admissible subsegment of the original side. Every original

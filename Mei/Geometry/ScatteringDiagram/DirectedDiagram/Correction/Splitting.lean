@@ -24,7 +24,7 @@ hypothesis is imposed on the lifted walls. This is the one-order step of relativ
 completion over a split extension: it combines `LoopProjection.ofSplitting` with
 `LoopProjection.exists_consistent_outgoing_extension`, then reads off kernel membership
 from the projection-fixed correction logarithms using
-`PositiveDegrees.projection_expToCompletion_eq_one_iff`.
+`PositiveDegrees.projection_expToCompletion_eq_one_iff_of_mem`.
 -/
 
 public section
@@ -105,14 +105,14 @@ theorem exists_consistent_kernel_extension
   rw [LoopProjection.ofSplitting_toLinearMap] at hfix
   have h0 := GradedLieHom.truncatedMap_eq_zero_of_idSubSectionComp_eq hsπ (k + 1) hfix
   have hproj : projection (k + 1) (π.completedMap (F.wall (.inr a)).label) = 1 := by
-    rw [π.projection_completedMap_of_le (k + 1) (a := k + 1) (by simp)]
+    rw [π.projection_completedMap_of_le_bchGroupMap (k + 1) (a := k + 1) (by simp)]
     apply log.injective
     have h1 := LieHom.log_bchGroupMap (π.truncatedMap (k + 1) (by simp))
       (projection (k + 1) (F.wall (.inr a)).label)
     exact h1.trans (h0.trans log_one.symm)
   rw [hlabel, GradedLieHom.completedMap_expToCompletion] at hproj
   have hπz : π z = 0 := by
-    rcases (d.projection_expToCompletion_eq_one_iff ℳ (π.map_mem hz) (k + 1)).mp hproj with
+    rcases (d.projection_expToCompletion_eq_one_iff_of_mem ℳ (π.map_mem hz) (k + 1)).mp hproj with
       hzero | hlt
     · exact hzero
     · simp only [PositiveDegreeMap.id_apply] at hlt

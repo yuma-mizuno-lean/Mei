@@ -198,7 +198,7 @@ theorem lie_eq_zero_atOne (x : positiveLieAlgebra (1 : Sˣ) β d)
 /-- At `q = 1` every completed label acts as the identity on completed positive
 coefficients. -/
 theorem completedBCHAction_atOne [Algebra ℚ S] [DecidableEq Γ] (g : d.completedBCHGroup ℒ)
-    (a : (𝓕).completion) : (𝓕).completedBCHAction d ℒ g a = a := by
+    (a : (𝓕).completion) : (𝓕).completedBCHActionR d ℒ g a = a := by
   let E := (𝓕).completedExp (completedCoefficientLog (1 : Sˣ) β d g)
   let E' := (𝓕).completedExp (completedCoefficientLog (1 : Sˣ) β d g⁻¹)
   -- The action fixes `1`, so the two exponential factors are mutually inverse.

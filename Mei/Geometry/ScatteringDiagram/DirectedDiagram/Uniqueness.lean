@@ -88,7 +88,7 @@ private theorem levelPathProduct_restrict_eq (s : Set ι) [DecidablePred (· ∈
     (F.restrict s).levelPathProduct k ((F.restrictPathPrefunctor s k).mapPath r) =
       r.wallPathProduct (fun j : F.active k => h.realCharacter (F.wall j).normal)
         (F.indicatorLabel s k) fun j j' hjj' =>
-          commute_of_lie_log_eq_zero _ _ (F.lie_log_indicatorLabel s k j j' hjj') :=
+          commute_of_lie_log_eq_zero (F.lie_log_indicatorLabel s k j j' hjj') :=
   F.levelPathProduct_restrictPathPrefunctor s k _ r
 
 variable {F}
@@ -103,11 +103,11 @@ private theorem truncation_wallPathProduct_indicatorLabel_eq {s t : Set ι}
     (d.truncationMap ℒ (Nat.le_succ k)).bchGroupMap
         (r.wallPathProduct (fun j : F.active (k + 1) => h.realCharacter (F.wall j).normal)
           (F.indicatorLabel s (k + 1)) fun j j' hjj' =>
-            commute_of_lie_log_eq_zero _ _ (F.lie_log_indicatorLabel s (k + 1) j j' hjj')) =
+            commute_of_lie_log_eq_zero (F.lie_log_indicatorLabel s (k + 1) j j' hjj')) =
       (d.truncationMap ℒ (Nat.le_succ k)).bchGroupMap
         (r.wallPathProduct (fun j : F.active (k + 1) => h.realCharacter (F.wall j).normal)
           (F.indicatorLabel t (k + 1)) fun j j' hjj' =>
-            commute_of_lie_log_eq_zero _ _ (F.lie_log_indicatorLabel t (k + 1) j j' hjj')) := by
+            commute_of_lie_log_eq_zero (F.lie_log_indicatorLabel t (k + 1) j j' hjj')) := by
   let rs := restrictPrefunctor
     (fun j : (F.restrict s).active (k + 1) => ((F.restrict s).wall j).support)
     (Set.inclusion ((F.restrict s).active_mono (Nat.le_succ k)))
@@ -135,10 +135,10 @@ private theorem wallPathProduct_indicatorLabel_eq {s t : Set ι} [DecidablePred 
     (r : AdmissiblePLPath x y) :
     r.wallPathProduct (fun j : F.active (k + 1) => h.realCharacter (F.wall j).normal)
         (F.indicatorLabel s (k + 1)) (fun j j' hjj' =>
-          commute_of_lie_log_eq_zero _ _ (F.lie_log_indicatorLabel s (k + 1) j j' hjj')) =
+          commute_of_lie_log_eq_zero (F.lie_log_indicatorLabel s (k + 1) j j' hjj')) =
       r.wallPathProduct (fun j : F.active (k + 1) => h.realCharacter (F.wall j).normal)
         (F.indicatorLabel t (k + 1)) (fun j j' hjj' =>
-          commute_of_lie_log_eq_zero _ _ (F.lie_log_indicatorLabel t (k + 1) j j' hjj')) := by
+          commute_of_lie_log_eq_zero (F.lie_log_indicatorLabel t (k + 1) j j' hjj')) := by
   classical
   let := h.finiteDimensional
   let ν := fun j : F.active (k + 1) => h.realCharacter (F.wall j).normal
@@ -147,7 +147,7 @@ private theorem wallPathProduct_indicatorLabel_eq {s t : Set ι} [DecidablePred 
   let c := fun j => log (a j) - log (b j)
   have hdiff {u v : WallComplement (fun j : F.active (k + 1) => (F.wall j).support)}
       (q : AdmissiblePLPath u v) := q.log_wallPathProduct_mul_inv_eq_wallCrossingSum_sub
-    (fun j : F.active (k + 1) => (F.wall j).isConvexPolyhedron.isClosed) ν a b
+    ν a b
     (F.lie_log_indicatorLabel s (k + 1)) (F.lie_log_indicatorLabel t (k + 1))
     (d.truncationMap ℒ (Nat.le_succ k)) (d.ker_truncationMap_succ_le_center ℒ k)
     fun e => truncation_wallPathProduct_indicatorLabel_eq hk e.toPath

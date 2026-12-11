@@ -83,7 +83,7 @@ local notation "G" => TropicalVertexCoefficientAction.filtration (R := R) 𝒅 Q
 /-- The initial polynomial is the wall function of the grouped ray walls over it. -/
 theorem isWallFunction_incomingGrouping (i : B.unfrozenIndex)
     (hQ : (B.basis.coord i, 0) ∈ Q ∧ (-B.basis.coord i, 0) ∈ Q) :
-    (I.incomingGrouping (R := R) h).IsWallFunction ((G).completedBCHAction 𝒅 ℒ) i
+    (I.incomingGrouping (R := R) h).IsWallFunction ((G).completedBCHActionR 𝒅 ℒ) i
       (I.completedInitialFunction Q i) := by
   let := Module.Free.of_basis B.basis
   have hp : I.alphabetNormal i (AddMonoidHom.id _ (B.basis.coord i, 0)) = 1 := by simp
@@ -101,7 +101,7 @@ include hQ
 /-- The grouping of the incoming diagram by initial polynomial is positive when the
 coefficient monoid contains both signs of the spatial basis characters. -/
 theorem isPositive_incomingGrouping {S : Type*} [Semiring S] (φ : S →+* R) :
-    (I.incomingGrouping (R := R) h).IsPositive ((G).completedBCHAction 𝒅 ℒ)
+    (I.incomingGrouping (R := R) h).IsPositive ((G).completedBCHActionR 𝒅 ℒ)
       (AddMonoidAlgebra.mapRingHom Q φ).rangeS :=
   ((I.incomingGrouping h).isPositive_iff _ _).mpr fun i =>
     ⟨I.completedInitialFunction Q i, I.isWallFunction_incomingGrouping h Q i (hQ i),
@@ -112,7 +112,7 @@ the coefficient monoid contains both signs of the spatial basis characters. -/
 theorem isPositiveWallRepresentative_incomingDiagram {S : Type*} [Semiring S]
     (φ : S →+* R) :
     (I.incomingDiagram (R := R) h).IsPositiveWallRepresentative
-      ((G).completedBCHAction 𝒅 ℒ) (AddMonoidAlgebra.mapRingHom Q φ).rangeS
+      ((G).completedBCHActionR 𝒅 ℒ) (AddMonoidAlgebra.mapRingHom Q φ).rangeS
       (AddMonoidHom.fst _ _) :=
   (I.isPositive_incomingGrouping h Q hQ φ).isPositiveWallRepresentative
 

@@ -140,7 +140,7 @@ theorem eq_of_projection_prod_rayExp_smul_negDilogNeg_eq_of_le
     (hc' : projection l (prodDilog c') = projection l g)
     (i : Fin r) (hi : d.degree (m i) ≤ k) : c i = c' i := by
   apply eq_of_projection_prod_rayExp_smul_negDilogNeg_eq β hβ m hm hm0 hinj c c' _ i hi
-  have he := congrArg ((d.groupTower ℒ).map
+  have he := congrArg ((d.bchTower ℒ).map
     (CategoryTheory.homOfLE hkl).op) hc'
   simp only [TauCeti.CompletedGroup.map_projection] at he
   exact hc.trans he.symm

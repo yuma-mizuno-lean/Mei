@@ -24,11 +24,12 @@ representatives from finite KS labels.
 
 The argument uses `FiniteWallDiagram.Equivalent.label_eq` and
 `FiniteWallDiagram.Equivalent.label_eq_one`, together with
-`KSSpace.evaluation_degreePoint_pos`. It follows the regular-wall test in
+`KSSpace.normal_degreePoint_pos`. It follows the regular-wall test in
 Bridgeland, *Scattering diagrams, Hall algebras and stability conditions*,
 Definition 2.3 and §§2.9–2.11 (arXiv:1603.00416v4).
 -/
 
+open TauCeti (KSSpace)
 open TauCeti (singularSupport)
 
 public noncomputable section

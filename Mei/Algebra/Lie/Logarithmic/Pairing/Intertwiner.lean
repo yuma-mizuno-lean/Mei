@@ -75,7 +75,7 @@ quotient algebras. -/
 theorem bchActionIntertwiner_coefficient_app
     (a : Grothendieck
       ((⟨p.degreeMap.modulus, p.degreeMap.monotone_modulus⟩ : ℕ →o ℕ).toFunctor.op ⋙
-        (d.groupTower (tropicalSubalgebraGrading ρ U d) ⋙
+        (d.bchTower (tropicalSubalgebraGrading ρ U d) ⋙
           forget₂ GrpCat MonCat ⋙ MonCat.toCat))) :
     (p.bchActionIntertwiner hT heval).coefficient.app a =
       AlgCat.ofHom (Ideal.quotientMapₐ ((G).ideal (a.base.unop + 1)) ψ (hψ a.base.unop)) :=

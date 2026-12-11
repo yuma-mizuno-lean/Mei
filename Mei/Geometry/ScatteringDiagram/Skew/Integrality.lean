@@ -133,7 +133,7 @@ private theorem isPositive_completedBCHAction_rayExp_zsmul_of_unit (φ : S →+*
     (hUval : (U : (F).completion) = 1 + (F).toCompletion (single q 1)) {x : (F).completion}
     (hx : (F).IsPositive (mapRingHom Q φ).rangeS x) :
     (F).IsPositive (mapRingHom Q φ).rangeS
-      ((F).completedBCHAction (R := R) e ℳ ((D.principalGradedLieHom d).completedMap
+      ((F).completedBCHActionR (R := R) e ℳ ((D.principalGradedLieHom d).completedMap
         (SkewLieAlgebra.rayExp β hβ hn hn0
           (algebraMap ℚ R ((s : ℚ) * D.sublattice.toAddSubgroup.rayIndex n) •
             negDilogNeg R))) x) := by
@@ -161,7 +161,7 @@ private theorem isPositive_completedBCHAction_rayExp_zsmul_of_unit (φ : S →+*
       exact hUinv.pow (m + 1)
   -- Monomials, hence all integral polynomials, have integral images.
   have hpoly (a : S[Q]) : (F).IsPositive (mapRingHom Q φ).rangeS
-      ((F).completedBCHAction (R := R) e ℳ ((D.principalGradedLieHom d).completedMap
+      ((F).completedBCHActionR (R := R) e ℳ ((D.principalGradedLieHom d).completedMap
         (SkewLieAlgebra.rayExp β hβ hn hn0
           (algebraMap ℚ R ((s : ℚ) * D.sublattice.toAddSubgroup.rayIndex n) •
             negDilogNeg R))) ((F).toCompletion (mapRingHom Q φ a))) := by
@@ -173,10 +173,10 @@ private theorem isPositive_completedBCHAction_rayExp_zsmul_of_unit (φ : S →+*
         s Q q hq U hUval p (φ c)
       simpa only [mapRingHom_single, hmon] using (hUzpow _).mul (hsingle p c)
   refine AlgFiltration.IsPositive.apply_of_projection_congr
-    ((F).completedBCHAction (R := R) e ℳ ((D.principalGradedLieHom d).completedMap
+    ((F).completedBCHActionR (R := R) e ℳ ((D.principalGradedLieHom d).completedMap
       (SkewLieAlgebra.rayExp β hβ hn hn0
         (algebraMap ℚ R ((s : ℚ) * D.sublattice.toAddSubgroup.rayIndex n) • negDilogNeg R))))
-    (fun k y z h => by simp only [AlgFiltration.projection_completedBCHAction, h])
+    (fun k y z h => by simp only [AlgFiltration.projection_completedBCHActionR, h])
     (fun a ha => (RingHom.mem_rangeS.mp ha).elim fun b hb => hb ▸ hpoly b) hx
 
 /-- **Integral powers act integrally.** For an integer `s`, the principal action of the
@@ -186,7 +186,7 @@ containing the principal positive degrees. -/
 theorem isPositive_completedBCHAction_rayExp_zsmul (φ : S →+* R) (s : ℤ) {x : (F).completion}
     (hx : (F).IsPositive (mapRingHom Q φ).rangeS x) :
     (F).IsPositive (mapRingHom Q φ).rangeS
-      ((F).completedBCHAction (R := R) e ℳ ((D.principalGradedLieHom d).completedMap
+      ((F).completedBCHActionR (R := R) e ℳ ((D.principalGradedLieHom d).completedMap
         (SkewLieAlgebra.rayExp β hβ hn hn0
           (algebraMap ℚ R ((s : ℚ) * D.sublattice.toAddSubgroup.rayIndex n) •
             negDilogNeg R))) x) :=
@@ -217,10 +217,10 @@ over the coefficients `c_m X_m` of degree `deg n`, and the monomials `z^{p + r(m
 distinct. -/
 theorem algebraMap_inv_rayIndex_mul_mem_rangeS_of_isPositive [Module.Free ℤ D.sublattice]
     (φ : S →+* R) {g : d.completedBCHGroup 𝓛}
-    (hg : g ∈ TauCeti.CompletedGroup.degreeFiltration (d.groupTower 𝓛) (d.degree n).toNat)
+    (hg : g ∈ TauCeti.CompletedGroup.degreeFiltration (d.bchTower 𝓛) (d.degree n).toNat)
     (h : ∀ x : (Fpr).completion, (Fpr).IsPositive (mapRingHom Qpr φ).rangeS x →
       (Fpr).IsPositive (mapRingHom Qpr φ).rangeS
-        ((Fpr).completedBCHAction (R := R) e ℳ ((D.principalGradedLieHom d).completedMap g) x))
+        ((Fpr).completedBCHActionR (R := R) e ℳ ((D.principalGradedLieHom d).completedMap g) x))
     {c : R}
     (hc : ((d.logComponent 𝓛 g n : 𝔤) : D.skewLieAlgebra R) = SkewLieAlgebra.single β hβ n c) :
     algebraMap ℚ R (D.sublattice.toAddSubgroup.rayIndex n)⁻¹ * c ∈ φ.rangeS := by
@@ -296,7 +296,7 @@ theorem algebraMap_div_rayIndex_mem_rangeS_of_isPositive [Module.Free ℤ D.subl
     (φ : S →+* R) {c : ℚ}
     (h : ∀ x : (Fpr).completion, (Fpr).IsPositive (mapRingHom Qpr φ).rangeS x →
       (Fpr).IsPositive (mapRingHom Qpr φ).rangeS
-        ((Fpr).completedBCHAction (R := R) e ℳ ((D.principalGradedLieHom d).completedMap
+        ((Fpr).completedBCHActionR (R := R) e ℳ ((D.principalGradedLieHom d).completedMap
           (SkewLieAlgebra.rayExp β hβ hn hn0 (algebraMap ℚ R c • negDilogNeg R))) x)) :
     algebraMap ℚ R (c / D.sublattice.toAddSubgroup.rayIndex n) ∈ φ.rangeS := by
   have hnN : (n : N) ≠ 0 := fun h => hn0 (Subtype.ext h)
@@ -331,7 +331,7 @@ theorem algebraMap_div_rayIndex_mem_rangeS_of_isPositive [Module.Free ℤ D.subl
   have hpp' : p + p' = 0 := Subtype.ext (by simp [hpv, hp'v])
   have haction := D.completedBCHAction_completedMap_rayExp_eulerDerivInv_logOf d hn hn0 1 Qpr
     f hf q hq ⟨_, hmem⟩ rfl fQ hfQ p 1
-  have hθ : (Fpr).completedBCHAction (R := R) e ℳ ((D.principalGradedLieHom d).completedMap
+  have hθ : (Fpr).completedBCHActionR (R := R) e ℳ ((D.principalGradedLieHom d).completedMap
       (SkewLieAlgebra.rayExp β hβ hn hn0 (algebraMap ℚ R c • negDilogNeg R)))
         ((Fpr).toCompletion (single p 1)) = fQ * (Fpr).toCompletion (single p 1) := by
     simpa only [hlabel, hp, mul_one, zpow_one] using haction
@@ -371,7 +371,7 @@ theorem forall_isPositive_completedBCHAction_rayExp_iff [Module.Free ℤ D.subla
           (D.principalPositiveDegrees d) Qpr).IsPositive
           (mapRingHom Qpr (Int.castRingHom ℚ)).rangeS
           ((TropicalVertexCoefficientAction.filtration (R := ℚ)
-            (D.principalPositiveDegrees d) Qpr).completedBCHAction (R := ℚ) e
+            (D.principalPositiveDegrees d) Qpr).completedBCHActionR (R := ℚ) e
             (tropicalVertexGrading (R := ℚ) e ρ)
             ((D.principalGradedLieHom (R := ℚ) d).completedMap
               (SkewLieAlgebra.rayExp (D.coefficientForm ℚ) (D.isAlt_coefficientForm ℚ) hn hn0
@@ -408,7 +408,7 @@ def IsIntegralLabel (g : d.completedBCHGroup 𝓛ℚ) : Prop :=
   ∀ x : (Fℚ).completion,
     (Fℚ).IsPositive (mapRingHom Qpr (Int.castRingHom ℚ)).rangeS x →
       (Fℚ).IsPositive (mapRingHom Qpr (Int.castRingHom ℚ)).rangeS
-        ((Fℚ).completedBCHAction (R := ℚ) e (tropicalVertexGrading (R := ℚ) e ρ)
+        ((Fℚ).completedBCHActionR (R := ℚ) e (tropicalVertexGrading (R := ℚ) e ρ)
           ((D.principalGradedLieHom (R := ℚ) d).completedMap g) x)
 
 omit [Module.Free ℤ N] in
@@ -449,11 +449,11 @@ private theorem isPositive_completedBCHAction_list_prod (L : List (d.completedBC
     (hL : ∀ y ∈ L, ∀ x : (Fℚ).completion,
       (Fℚ).IsPositive (mapRingHom Qpr (Int.castRingHom ℚ)).rangeS x →
         (Fℚ).IsPositive (mapRingHom Qpr (Int.castRingHom ℚ)).rangeS
-          ((Fℚ).completedBCHAction (R := ℚ) e (tropicalVertexGrading (R := ℚ) e ρ)
+          ((Fℚ).completedBCHActionR (R := ℚ) e (tropicalVertexGrading (R := ℚ) e ρ)
             ((D.principalGradedLieHom (R := ℚ) d).completedMap y) x))
     {x : (Fℚ).completion} (hx : (Fℚ).IsPositive (mapRingHom Qpr (Int.castRingHom ℚ)).rangeS x) :
     (Fℚ).IsPositive (mapRingHom Qpr (Int.castRingHom ℚ)).rangeS
-      ((Fℚ).completedBCHAction (R := ℚ) e (tropicalVertexGrading (R := ℚ) e ρ)
+      ((Fℚ).completedBCHActionR (R := ℚ) e (tropicalVertexGrading (R := ℚ) e ρ)
         ((D.principalGradedLieHom (R := ℚ) d).completedMap L.prod) x) := by
   induction L generalizing x with
   | nil => simpa only [List.prod_nil, map_one, AlgEquiv.one_apply] using hx
@@ -501,7 +501,7 @@ theorem exists_eq_intCast_mul_rayIndex_of_projection_eq_prod [Module.Free ℤ D.
   obtain ⟨P, hP⟩ : ∃ P : d.completedBCHGroup 𝓛ℚ → Prop, P = fun h => ∀ x : (Fℚ).completion,
       (Fℚ).IsPositive (mapRingHom Qpr (Int.castRingHom ℚ)).rangeS x →
         (Fℚ).IsPositive (mapRingHom Qpr (Int.castRingHom ℚ)).rangeS
-          ((Fℚ).completedBCHAction (R := ℚ) e (tropicalVertexGrading (R := ℚ) e ρ)
+          ((Fℚ).completedBCHActionR (R := ℚ) e (tropicalVertexGrading (R := ℚ) e ρ)
             ((D.principalGradedLieHom (R := ℚ) d).completedMap h) x) := ⟨_, rfl⟩
   have hPprod (L : List (d.completedBCHGroup 𝓛ℚ)) (hL : ∀ y ∈ L, P y) : P L.prod := by
     subst hP
@@ -543,13 +543,13 @@ private theorem isPositive_completedBCHAction_ofFn_prod_rayExp {r : ℕ} (m : Fi
     (h : ∀ i, ∃ s : ℤ, c i = s * D.sublattice.toAddSubgroup.rayIndex (m i))
     {x : (Fℚ).completion} (hx : (Fℚ).IsPositive (mapRingHom Qpr (Int.castRingHom ℚ)).rangeS x) :
     (Fℚ).IsPositive (mapRingHom Qpr (Int.castRingHom ℚ)).rangeS
-      ((Fℚ).completedBCHAction (R := ℚ) e (tropicalVertexGrading (R := ℚ) e ρ)
+      ((Fℚ).completedBCHActionR (R := ℚ) e (tropicalVertexGrading (R := ℚ) e ρ)
         ((D.principalGradedLieHom (R := ℚ) d).completedMap (List.ofFn fun i =>
           SkewLieAlgebra.rayExp βℚ hβℚ (hm i) (hm0 i) (c i • negDilogNeg ℚ)).prod) x) := by
   have hfac : ∀ j, ∀ z : (Fℚ).completion,
       (Fℚ).IsPositive (mapRingHom Qpr (Int.castRingHom ℚ)).rangeS z →
         (Fℚ).IsPositive (mapRingHom Qpr (Int.castRingHom ℚ)).rangeS
-          ((Fℚ).completedBCHAction (R := ℚ) e (tropicalVertexGrading (R := ℚ) e ρ)
+          ((Fℚ).completedBCHActionR (R := ℚ) e (tropicalVertexGrading (R := ℚ) e ρ)
             ((D.principalGradedLieHom (R := ℚ) d).completedMap
               (SkewLieAlgebra.rayExp βℚ hβℚ (hm j) (hm0 j) (c j • negDilogNeg ℚ))) z) :=
     fun j z hz => (h j).elim fun s hs => D.isIntegralLabel_rayExp d (hm j) (hm0 j) hs z hz

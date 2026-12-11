@@ -193,13 +193,10 @@ private def baseProjectionComponent (k : ℕ) :
   (baseQuotientProjection d ℳ p ℒ k).bchGroupMap.comp (TauCeti.CompletedGroup.projection k)
 
 private theorem baseProjectionComponent_compatible (k l : ℕ) (h : k ≤ l) :
-    ((d.groupTower ℒ).map (CategoryTheory.homOfLE h).op).hom.comp
+    ((d.bchTower ℒ).map (CategoryTheory.homOfLE h).op).hom.comp
       (baseProjectionComponent d ℳ p ℒ l) = baseProjectionComponent d ℳ p ℒ k := by
   ext g
-  -- The tower arrows conceal the concrete BCH quotient types.
-  change (d.truncationMap ℒ h).bchGroupMap
-    ((baseQuotientProjection d ℳ p ℒ l).bchGroupMap (TauCeti.CompletedGroup.projection l g)) =
-      (baseQuotientProjection d ℳ p ℒ k).bchGroupMap (TauCeti.CompletedGroup.projection k g)
+  refine (d.bchTower_map_apply ℒ h (baseProjectionComponent d ℳ p ℒ l g)).trans ?_
   have hs : (d.truncationMap ℒ h).comp (baseQuotientProjection d ℳ p ℒ l) =
       (baseQuotientProjection d ℳ p ℒ k).comp
         ((positiveDegrees d p).truncationMap (grading d ℳ p ℒ) h) := by
@@ -211,7 +208,7 @@ private theorem baseProjectionComponent_compatible (k l : ℕ) (h : k ≤ l) :
   simp only [LieHom.bchGroupMap_comp] at he
   have hp : ((positiveDegrees d p).truncationMap (grading d ℳ p ℒ) h).bchGroupMap
       (TauCeti.CompletedGroup.projection l g) = TauCeti.CompletedGroup.projection k g :=
-    TauCeti.CompletedGroup.map_projection k l h g
+    (positiveDegrees d p).bchGroupMap_projection (grading d ℳ p ℒ) h g
   exact he.trans (congrArg (baseQuotientProjection d ℳ p ℒ k).bchGroupMap hp)
 
 /-- Forget the completed coefficient label, retaining the completed base label. -/
@@ -235,7 +232,7 @@ theorem completedBaseProjection_base (g : d.completedBCHGroup ℒ) :
   apply TauCeti.CompletedGroup.ext
   intro k
   rw [projection_completedBaseProjection,
-    (baseGradedLieHom d ℳ p ℒ).projection_completedMap_of_le k (a := k) (by simp)]
+    (baseGradedLieHom d ℳ p ℒ).projection_completedMap_of_le_bchGroupMap k (a := k) (by simp)]
   have hs : (baseQuotientProjection d ℳ p ℒ k).comp
       ((baseGradedLieHom d ℳ p ℒ).truncatedMap (a := k) k (by simp)) = LieHom.id := by
     apply LieHom.ext
@@ -254,8 +251,8 @@ theorem completedMap_chargeZeroGradedLieHom
       (baseGradedLieHom d ℳ p ℒ).completedMap (completedBaseProjection d ℳ p ℒ g) := by
   apply TauCeti.CompletedGroup.ext
   intro k
-  rw [GradedLieHom.projection_completedMap_of_le _ k (a := k) (by simp),
-    GradedLieHom.projection_completedMap_of_le _ k (a := k) (by simp),
+  rw [GradedLieHom.projection_completedMap_of_le_bchGroupMap _ k (a := k) (by simp),
+    GradedLieHom.projection_completedMap_of_le_bchGroupMap _ k (a := k) (by simp),
     projection_completedBaseProjection, truncatedMap_chargeZeroGradedLieHom,
     LieHom.bchGroupMap_comp]
   exact MonoidHom.comp_apply _ _ _
@@ -340,7 +337,8 @@ theorem completedBaseProjection_eq_one_iff
       have hp : ((positiveDegrees d p).truncationMap (grading d ℳ p ℒ)
           (Nat.add_le_add_right h 1)).bchGroupMap (TauCeti.CompletedGroup.projection (l + 1) g) =
             TauCeti.CompletedGroup.projection (k + 1) g :=
-        TauCeti.CompletedGroup.map_projection (k + 1) (l + 1) (Nat.add_le_add_right h 1) g
+        (positiveDegrees d p).bchGroupMap_projection (grading d ℳ p ℒ)
+          (Nat.add_le_add_right h 1) g
       have hl := (((positiveDegrees d p).truncationMap (grading d ℳ p ℒ)
         (Nat.add_le_add_right h 1)).log_bchGroupMap
           (TauCeti.CompletedGroup.projection (l + 1) g)).symm.trans

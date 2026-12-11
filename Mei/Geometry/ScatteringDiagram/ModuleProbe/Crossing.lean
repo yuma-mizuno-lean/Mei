@@ -68,8 +68,8 @@ theorem baseBCHProjection_combinedLabel_vertical_eq_one (k : ℕ) (θ : V × E)
     (π (k + 1)).bchGroupMap (D.combinedLabel (k + 1) θ v hθ) = 1 := by
   classical
   let S := (Set.toFinite {a : D.active (k + 1) | θ ∈ (D.wall a).support}).toFinset
-  let f : ((positiveDegrees d p).groupTower (grading d ℳ p ℒ)).obj (Opposite.op (k + 1)) →*
-      (d.groupTower ℒ).obj (Opposite.op (k + 1)) := (π (k + 1)).bchGroupMap
+  let f : ((positiveDegrees d p).bchTower (grading d ℳ p ℒ)).obj (Opposite.op (k + 1)) →*
+      (d.bchTower ℒ).obj (Opposite.op (k + 1)) := (π (k + 1)).bchGroupMap
   -- Products of projected labels use the categorical tower's group instances.
   change f (D.combinedLabel (k + 1) θ v hθ) = 1
   rw [D.combinedLabel_eq_prod (k + 1) θ v hθ S.toList S.nodup_toList (by simp [S])]

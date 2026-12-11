@@ -94,7 +94,7 @@ local notation "G" => TropicalVertexCoefficientAction.filtration (R := R) d Q
 when the coefficient monoid contains both signs of a degree of normal pairing one. -/
 theorem isWallFunction_incomingGrouping (i : ι)
     (hQ : ∃ p : L, I.wallNormal i p = 1 ∧ p ∈ Q ∧ -p ∈ Q) :
-    (I.incomingGrouping h c).IsWallFunction ((G).completedBCHAction d ℒ) i
+    (I.incomingGrouping h c).IsWallFunction ((G).completedBCHActionR d ℒ) i
       (I.completedInitialFunction c Q i) :=
   let := h.free
   let ⟨_, hp, hpQ, hnpQ⟩ := hQ
@@ -125,7 +125,7 @@ include hQ hc
 /-- The grouping of the incoming diagram by line is positive for the image of `S[Q]` when the
 coefficients lie in the image of `φ`. -/
 theorem isPositive_incomingGrouping :
-    (I.incomingGrouping h c).IsPositive ((G).completedBCHAction d ℒ)
+    (I.incomingGrouping h c).IsPositive ((G).completedBCHActionR d ℒ)
       (AddMonoidAlgebra.mapRingHom Q φ).rangeS :=
   ((I.incomingGrouping h c).isPositive_iff _ _).mpr fun i =>
     ⟨I.completedInitialFunction c Q i, I.isWallFunction_incomingGrouping h c Q i (hQ i),
@@ -135,7 +135,7 @@ theorem isPositive_incomingGrouping :
 for the image of `S[Q]` when its coefficients lie in the image of `φ : S →+* R`. -/
 theorem isPositiveWallRepresentative_incomingDiagram :
     (I.incomingDiagram h c).IsPositiveWallRepresentative
-      ((G).completedBCHAction d ℒ) (AddMonoidAlgebra.mapRingHom Q φ).rangeS I.projection :=
+      ((G).completedBCHActionR d ℒ) (AddMonoidAlgebra.mapRingHom Q φ).rangeS I.projection :=
   (I.isPositive_incomingGrouping h c Q hQ φ hc).isPositiveWallRepresentative
 
 end Action
@@ -155,7 +155,7 @@ incoming diagram is a positive wall representative: its grouped wall functions h
 coefficients in `ℕ[c_{j,n}]`. -/
 theorem isPositiveWallRepresentative_incomingDiagram_variables :
     (I.incomingDiagram h MvPolynomial.X).IsPositiveWallRepresentative
-      ((G).completedBCHAction d (tropicalVertexGrading (R := MvPolynomial I.Variable ℚ) d ρ))
+      ((G).completedBCHActionR d (tropicalVertexGrading (R := MvPolynomial I.Variable ℚ) d ρ))
       (AddMonoidAlgebra.mapRingHom (⊤ : AddSubmonoid L)
         (MvPolynomial.map (σ := I.Variable) (Nat.castRingHom ℚ))).rangeS I.projection :=
   I.isPositiveWallRepresentative_incomingDiagram h MvPolynomial.X ⊤

@@ -65,7 +65,7 @@ theorem cylinderDiagram_active (k : ℕ) :
     (Function.LeftInverse.injective (baseQuotientProjection_base d ℳ p ℒ k))
   ext a
   simp only [DirectedDiagram.mem_active, cylinderDiagram_wall, baseCylinder_label,
-    GradedLieHom.projection_completedMap_of_le (baseGradedLieHom d ℳ p ℒ)
+    GradedLieHom.projection_completedMap_of_le_bchGroupMap (baseGradedLieHom d ℳ p ℒ)
       k (a := k) (by simp), ne_eq]
   exact not_congr (map_eq_one_iff _ hinj)
 
@@ -129,7 +129,7 @@ theorem levelPathProduct_cylinderDiagram (k : ℕ)
     (fun a => TauCeti.CompletedGroup.projection k (C.wall a).label) label
     (C.activeLabels_commute k) comm (MonoidHom.id _)
     (by intro a; simp [C, label, r, f,
-      GradedLieHom.projection_completedMap_of_le (baseGradedLieHom d ℳ p ℒ)
+      GradedLieHom.projection_completedMap_of_le_bchGroupMap (baseGradedLieHom d ℳ p ℒ)
         k (a := k) (by simp)]; rfl)
   have hp := q'.wallPathProduct_cylinderProjection W ν label
     (fun a b hab => (D.activeLabels_commute k a b hab).map f)

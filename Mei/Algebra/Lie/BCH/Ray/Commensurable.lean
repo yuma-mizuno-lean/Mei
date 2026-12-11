@@ -14,7 +14,8 @@ public import Mei.Algebra.PositiveDegrees.Ray.Commensurable
 For a nonzero allowed degree `n`, consider completed labels, elements of the completed BCH group,
 whose logarithmic coefficients vanish off the positive multiples `(j + 1) • n`. Such a label lies
 in the completed subgroup of the supported ray through `n`. When rays are abelian
-(`IsAbelianRays`) and the degree lattice is free, two such labels for commensurable allowed degrees
+(`TauCeti.IsAbelianRays`) and the degree lattice is free, two such labels for
+commensurable allowed degrees
 `n` and `n'` commute, as elements of the completed group of their common supported ray, although
 neither set of positive multiples need contain the other.
 
@@ -61,7 +62,7 @@ allowed degree with `p • n' = q • n` for nonzero `q`. Completed labels suppo
 positive multiples of `n` commute with completed labels supported on the positive multiples
 of `n'`. -/
 theorem commute_of_logComponent_eq_zero_of_nsmul_eq_nsmul [Module.Free ℤ N]
-    [IsAbelianRays d ℒ] {n n' : N} (hn : n ∈ d.monoid) (hn0 : n ≠ 0) (hn' : n' ∈ d.monoid)
+    [TauCeti.IsAbelianRays d ℒ] {n n' : N} (hn : n ∈ d.monoid) (hn0 : n ≠ 0) (hn' : n' ∈ d.monoid)
     {p q : ℕ} (hq : q ≠ 0) (h : p • n' = q • n) {g g' : d.completedBCHGroup ℒ}
     (hg : ∀ m, (∀ j : ℕ, (j + 1) • n ≠ m) → d.logComponent ℒ g m = 0)
     (hg' : ∀ m, (∀ j : ℕ, (j + 1) • n' ≠ m) → d.logComponent ℒ g' m = 0) :
@@ -77,7 +78,7 @@ theorem commute_of_logComponent_eq_zero_of_nsmul_eq_nsmul [Module.Free ℤ N]
 /-- With abelian rays over a free degree lattice, for `m ≠ 0` and nonzero `p`, `q` with `p • m`
 and `q • m` allowed, completed labels supported on the positive multiples of `p • m` commute with
 completed labels supported on the positive multiples of `q • m`. -/
-theorem commute_of_logComponent_eq_zero_nsmul_nsmul [Module.Free ℤ N] [IsAbelianRays d ℒ]
+theorem commute_of_logComponent_eq_zero_nsmul_nsmul [Module.Free ℤ N] [TauCeti.IsAbelianRays d ℒ]
     {m : N} (hm0 : m ≠ 0) {p q : ℕ} (hp : p ≠ 0) (hq : q ≠ 0) (hpm : p • m ∈ d.monoid)
     (hqm : q • m ∈ d.monoid) {g g' : d.completedBCHGroup ℒ}
     (hg : ∀ n, (∀ j : ℕ, (j + 1) • (p • m) ≠ n) → d.logComponent ℒ g n = 0)
@@ -91,7 +92,7 @@ theorem commute_of_logComponent_eq_zero_nsmul_nsmul [Module.Free ℤ N] [IsAbeli
 but `m` is not, completed labels supported on the positive multiples of `2 • m` commute with
 completed labels supported on the positive multiples of `3 • m`. -/
 theorem commute_of_logComponent_eq_zero_two_nsmul_three_nsmul [Module.Free ℤ N]
-    [IsAbelianRays d ℒ] {m : N} (h2 : 2 • m ∈ d.monoid) (h3 : 3 • m ∈ d.monoid)
+    [TauCeti.IsAbelianRays d ℒ] {m : N} (h2 : 2 • m ∈ d.monoid) (h3 : 3 • m ∈ d.monoid)
     (hm : m ∉ d.monoid) {g g' : d.completedBCHGroup ℒ}
     (hg : ∀ n, (∀ j : ℕ, (j + 1) • (2 • m) ≠ n) → d.logComponent ℒ g n = 0)
     (hg' : ∀ n, (∀ j : ℕ, (j + 1) • (3 • m) ≠ n) → d.logComponent ℒ g' n = 0) :

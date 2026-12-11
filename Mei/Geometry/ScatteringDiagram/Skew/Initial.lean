@@ -163,7 +163,7 @@ theorem completedBCHAction_polynomialWallLabel (i : B.unfrozenIndex)
     (f : (F).completionˣ)
     (hf : (f : (F).completion) = (F).completedAeval u (B.polynomialWallFunction ℓ a i))
     (p : Q) (c : R) :
-    (F).completedBCHAction (R := R)
+    (F).completedBCHActionR (R := R)
       (L := tropicalVertexLieAlgebra (R := R) e (AddMonoidHom.id Lpr)) e ℳ
         ((D.principalGraphGradedLieHom 𝒅).completedMap (B.polynomialWallLabel ℓ a i))
         ((F).toCompletion (single p c)) =
@@ -180,7 +180,7 @@ theorem completedBCHAction_polynomialWallLabel (i : B.unfrozenIndex)
   simp only [MonoidHom.comp_apply, MulEquiv.coe_toMonoidHom] at hmap
   have hlabel := (congrArg (D.principalGraphGradedLieHom (R := R) 𝒅).completedMap
     (B.coe_polynomialWallLabel (R := R) ℓ a i)).trans hmap.symm
-  refine (congrArg (fun z => (F).completedBCHAction (R := R) e ℳ z
+  refine (congrArg (fun z => (F).completedBCHActionR (R := R) e ℳ z
     ((F).toCompletion (single p c))) hlabel).trans ?_
   simpa only [Int.cast_one, one_mul] using
     D.completedBCHAction_completedMap_rayExp_eulerDerivInv_logOf 𝒅

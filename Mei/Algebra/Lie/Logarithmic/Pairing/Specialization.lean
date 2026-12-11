@@ -172,8 +172,8 @@ theorem mapCompletionₐ_coefficientGradedLieHom
       p.characterMap m (ρ' (p.degreeMap q)) = m.val (ρ q))
     (g : d.completedBCHGroup ℒ) (a : (F).completion) :
     (F).mapCompletionₐ G ψ p.degreeMap.modulus p.degreeMap.monotone_modulus hmap
-        ((F).completedBCHAction (R := ℚ) d ℒ g a) =
-      (G).completedBCHAction (R := ℚ) e ℳ
+        ((F).completedBCHActionR (R := ℚ) d ℒ g a) =
+      (G).completedBCHActionR (R := ℚ) e ℳ
         ((p.coefficientGradedLieHom φ χ Fact.out hφ).completedMap g)
         ((F).mapCompletionₐ G ψ p.degreeMap.modulus p.degreeMap.monotone_modulus hmap a) := by
   apply (F).mapCompletionₐ_completedBCHAction_of_gradedLieHom G

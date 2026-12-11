@@ -159,7 +159,7 @@ theorem axisInput_liftFiniteAlphabet_isPositiveWallRepresentative :
     ((axisInput.liftFiniteAlphabet axisExponent_mem axisExponent_ne_zero id_axisExponent).diagram
         h (MvPolynomial.X : Fin 2 → MvPolynomial (Fin 2) ℚ)).IsPositiveWallRepresentative
       ((TropicalVertexCoefficientAction.filtration (R := MvPolynomial (Fin 2) ℚ) ℕ²
-        ⊤).completedBCHAction ℕ²
+        ⊤).completedBCHActionR ℕ²
         (tropicalVertexGrading (R := MvPolynomial (Fin 2) ℚ) ℕ² (AddMonoidHom.id (ℤ × ℤ))))
       (AddMonoidAlgebra.mapRingHom (⊤ : AddSubmonoid (ℤ × ℤ))
         (MvPolynomial.map (σ := Fin 2) (Nat.castRingHom ℚ))).rangeS

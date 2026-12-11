@@ -106,7 +106,7 @@ theorem existsUnique_orderedProd_rayExp_smul_negDilogNeg
   choose a ha using hfact
   have hcoh {k l : ℕ} (hkl : k ≤ l) (i : ι) (hi : d.degree (m i) ≤ k) :
       a k i = a l i := by
-    have hl := congrArg ((d.groupTower ℒ).map
+    have hl := congrArg ((d.bchTower ℒ).map
       (CategoryTheory.homOfLE hkl).op) (ha l)
     simp only [TauCeti.CompletedGroup.map_projection] at hl
     exact (projection_orderedDilogProduct_eq_iff_of_support β hβ m hm hm0

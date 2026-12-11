@@ -9,19 +9,11 @@ public import Mei.Geometry.Convex.Polyhedron.Face
 public import Mei.Analysis.Convex.Exposed
 
 /-!
-# A second facet at a polyhedral ridge
+# An incomparable exposed face
 
-Every nonempty ridge in a facet of a convex polyhedron is also contained in a
-different facet. The two facets meet exactly in the ridge. This supplies the
-existence of the second incidence needed to cancel iterated signed boundaries.
-Unbounded polyhedra, lower-dimensional affine spans, lineality and redundant
-inequalities are allowed.
-
-The construction uses `IsExposed.eq_setOf_active` and
-`Convex.exists_mem_zero_iff_forall` to work with the active rows at a point of
-the ridge. A minimum of finitely many ratios produces another active face
-containing the ridge and incomparable with the first facet. Dimension then
-identifies it as a facet, using `IsExposed.eq_of_finrank_vectorSpan_eq`.
+An active inequality produces a face containing a given smaller exposed face
+and extending outside a specified proper exposed face. The construction uses
+the active rows at a point of the smaller face and applies in arbitrary dimension.
 -/
 
 public section
@@ -118,41 +110,5 @@ theorem exists_incomparable_superset_of_isConvexPolyhedron
       TauCeti.isExposed_setOf_active g {j}
   refine ⟨G, hG, fun q hq => ⟨hrows (hQ.subset hq), (hxzero j).mp hjx q hq⟩,
     fun hyG => hjy.ne hyG.2, fun hGF => hpF (hGF ⟨hstep, hpzero⟩)⟩
-
-variable [FiniteDimensional ℝ V]
-
-/-- A nonempty facet of a facet of a polyhedron is the intersection with a
-second distinct facet of the original polyhedron. -/
-theorem exists_second_facet_at_ridge (hF : IsExposed ℝ P F)
-    (hQ : IsExposed ℝ F Q) (hP : TauCeti.IsConvexPolyhedron P) (hne : Q.Nonempty)
-    (hFdim : finrank ℝ (vectorSpan ℝ F) + 1 = finrank ℝ (vectorSpan ℝ P))
-    (hQdim : finrank ℝ (vectorSpan ℝ Q) + 1 = finrank ℝ (vectorSpan ℝ F)) :
-    ∃ G, IsExposed ℝ P G ∧
-      finrank ℝ (vectorSpan ℝ G) + 1 = finrank ℝ (vectorSpan ℝ P) ∧
-      G ≠ F ∧ Q = F ∩ G := by
-  have hQP := hF.trans_of_isConvexPolyhedron hQ hP
-  have hproper : F ≠ P := by rintro rfl; omega
-  have hQproper : Q ≠ F := by rintro rfl; omega
-  obtain ⟨y, hy, hyQ⟩ := exists_of_ssubset (lt_of_le_of_ne hQ.subset hQproper)
-  obtain ⟨G, hG, hQG, hyG, hGF⟩ :=
-    hF.exists_incomparable_superset_of_isConvexPolyhedron hP hQP hne hQ.subset
-      hproper hy hyQ
-  have hGproper : G ≠ P := by rintro rfl; exact hyG (hF.subset hy)
-  have hGlt : finrank ℝ (vectorSpan ℝ G) < finrank ℝ (vectorSpan ℝ P) := by
-    have hle := Submodule.finrank_mono (vectorSpan_mono ℝ hG.subset)
-    by_contra! hn
-    exact hGproper (hG.eq_of_finrank_vectorSpan_eq (hne.mono hQG) (by omega))
-  have hQlt : finrank ℝ (vectorSpan ℝ Q) < finrank ℝ (vectorSpan ℝ G) := by
-    have hle := Submodule.finrank_mono (vectorSpan_mono ℝ hQG)
-    by_contra! hn
-    have he := (hQP.mono hG.subset hQG).eq_of_finrank_vectorSpan_eq hne (by omega)
-    exact hGF (he ▸ hQ.subset)
-  have hFG : Q = F ∩ G := by
-    apply hQ.eq_of_subset_of_finrank_add_one hne hQdim
-      ((hF.inter hG).mono hF.subset inter_subset_left)
-      (subset_inter hQ.subset hQG)
-    intro he
-    exact hyG ((he.symm ▸ hy).2)
-  exact ⟨G, hG, by omega, fun he => hGF (he ▸ Subset.rfl), hFG⟩
 
 end IsExposed

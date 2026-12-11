@@ -30,11 +30,6 @@ instance [Subsingleton L] : Subsingleton (BCHGroup L) :=
 
 variable [LieRing L] [LieAlgebra ℚ L] [LieRing.IsNilpotent L]
 
-/-- Group elements whose logarithms have zero Lie bracket commute. -/
-theorem commute_of_lie_log_eq_zero (g h : BCHGroup L) (hgh : ⁅log g, log h⁆ = 0) :
-    Commute g h := by
-  simpa only [exp_log] using commute_exp_of_lie_eq_zero hgh
-
 /-- A finite family of pairwise commuting Lie algebra elements has additive exponential
 coordinates: the exponential of the sum is the unordered product of the exponentials. -/
 theorem exp_sum_of_lie_eq_zero {ι : Type*} (s : Finset ι) (x : ι → L)
@@ -69,6 +64,10 @@ variable {R L L' L'' : Type*} [CommRing R] [Algebra ℚ R]
 /-- A Lie homomorphism induces a homomorphism of algebraic BCH groups. -/
 def bchGroupMap (f : L →ₗ⁅R⁆ L') : TauCeti.BCHGroup L →* TauCeti.BCHGroup L' :=
   map (f.restrictScalars ℚ)
+
+/-- The BCH homomorphism is the map of the rational restriction of the Lie homomorphism. -/
+theorem bchGroupMap_eq_map (f : L →ₗ⁅R⁆ L') :
+    f.bchGroupMap = map (f.restrictScalars ℚ) := (rfl)
 
 /-- The induced group homomorphism agrees with the Lie homomorphism in exponential
 coordinates. -/

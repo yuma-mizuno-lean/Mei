@@ -26,7 +26,7 @@ public section
 
 open TauCeti (WallComplement singularSupport singularSupport_subset_iUnion)
 
-open Set
+open Set TauCeti.WallComplement
 
 namespace Mei.Convex
 
@@ -37,6 +37,7 @@ variable {V ι A : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
 include hpoly hdim
 
+omit [FiniteDimensional ℝ V] in
 open Classical in
 /-- Choose the vertices indexed by `T` in prescribed open sets, retaining all
 other positions. Every segment involving a newly chosen vertex and any vertex
@@ -65,7 +66,7 @@ theorem exists_mem_open_admissible_vertices
       (fun b hb => hne b (Finset.mem_insert_of_mem hb))
     let p : (R ∪ T : Finset A) → WallComplement W :=
       fun b => ⟨y b, hyallowed b b.property⟩
-    obtain ⟨z, hzU, hz⟩ := WallComplement.exists_mem_open_admissible_spokes W hpoly hdim p
+    obtain ⟨z, hzU, hz⟩ := WallComplement.exists_mem_open_admissible_spokes hpoly hdim p
       (hU a (Finset.mem_insert_self a T)) (hne a (Finset.mem_insert_self a T))
     refine ⟨Function.update y a z.val, ?_, ?_, ?_, ?_⟩
     · intro b hb
@@ -95,18 +96,17 @@ theorem exists_mem_open_admissible_vertices
             exact z.notMem i hi
           simpa using (mem_admissiblePairs_iff z z).mpr (.refl z hregular)
         · have hc' : c ∈ R ∪ T := by simpa [hca] using hc
-          obtain ⟨e⟩ := hz ⟨c, hc'⟩
-          simpa [hca, p] using (mem_admissiblePairs_iff z (p ⟨c, hc'⟩)).mpr e.down
+          simpa [hca, p] using (mem_admissiblePairs_iff z (p ⟨c, hc'⟩)).mpr (hz ⟨c, hc'⟩).symm
       · by_cases hca : c = a
         · subst c
           have hb' : b ∈ R ∪ T := by simpa [hba] using hb
-          obtain ⟨e⟩ := hz ⟨b, hb'⟩
-          simpa [hba, p] using (mem_admissiblePairs_iff (p ⟨b, hb'⟩) z).mpr e.down.symm
+          simpa [hba, p] using (mem_admissiblePairs_iff (p ⟨b, hb'⟩) z).mpr (hz ⟨b, hb'⟩)
         · have hb' : b ∈ R ∪ T := by simpa [hba] using hb
           have hc' : c ∈ R ∪ T := by simpa [hca] using hc
           have hf : b ∈ T ∨ c ∈ T := by simpa [hba, hca] using hfree
           simpa [hba, hca] using hypairs b hb' c hc' hf
 
+omit [FiniteDimensional ℝ V] in
 open Classical in
 /-- Perturb the vertices of any finite directed graph, fixing a prescribed
 subset and retaining its edges. Original free vertices may lie on walls.

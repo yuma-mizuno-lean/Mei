@@ -133,7 +133,7 @@ theorem exists_isPositiveWallRepresentative_of_forall_form_eq_zero
     {S : Type*} [Semiring S] (φ : S →+* R) :
     ∃ (κ : Type _) (E : DirectedDiagram (d := 𝒅) h (H) κ),
       E.toClass = (I.incomingDiagram (R := R) h).Scat (I.incomingDiagram_full h) ∧
-        E.IsPositiveWallRepresentative ((G).completedBCHAction 𝒅 ℒ) (mapRingHom Q φ).rangeS
+        E.IsPositiveWallRepresentative ((G).completedBCHActionR 𝒅 ℒ) (mapRingHom Q φ).rangeS
           (AddMonoidHom.fst _ _) :=
   ⟨_, _, (I.scat_incomingDiagram_of_forall_form_eq_zero h hform).symm,
     I.isPositiveWallRepresentative_incomingDiagram h Q hQ φ⟩

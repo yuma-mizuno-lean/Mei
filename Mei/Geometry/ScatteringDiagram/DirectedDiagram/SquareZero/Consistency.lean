@@ -393,7 +393,7 @@ theorem levelConsistent_completion_of_exp_commutatorLog_eq_one
     obtain ⟨j | u, hj⟩ := j
     · exact ⟨j, rfl⟩
     · have h1 : projection k (D.wall (.inr u)).label =
-          (1 : (d.groupTower ℒ).obj (Opposite.op k)) := by
+          (1 : (d.bchTower ℒ).obj (Opposite.op k)) := by
         rw [P.projection_completion_label_inr, hC]
         exact (d.groupTower_obj_one ℒ k).symm
       exact absurd h1 ((D.mem_active k _).mp hj)
@@ -414,7 +414,7 @@ theorem mem_active_completion (hC : TauCeti.BCHGroup.exp (P.commutatorLog k) ≠
     (j : Fin 2 ⊕ Unit) : j ∈ (P.completion h θ₀ hw hμ).active k := by
   have hc0 : P.commutatorLog k ≠ 0 := fun h0 => hC (by rw [h0, TauCeti.BCHGroup.exp_zero])
   have hexp_ne {x : d.truncatedLie ℒ k} (hx : x ≠ 0) :
-      TauCeti.BCHGroup.exp x ≠ (1 : (d.groupTower ℒ).obj (Opposite.op k)) := by
+      TauCeti.BCHGroup.exp x ≠ (1 : (d.bchTower ℒ).obj (Opposite.op k)) := by
     rw [d.groupTower_obj_one]
     intro h1
     apply hx

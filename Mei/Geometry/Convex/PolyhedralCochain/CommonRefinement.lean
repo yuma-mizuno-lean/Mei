@@ -44,21 +44,6 @@ namespace TauCeti.OrientedCell
 
 open Mei
 
-/-- Any finite family of oriented cells can be subdivided simultaneously using
-the cells of one finite complex. Each piece inherits its parent's orientation. -/
-theorem exists_common_subdivision {ι : Type*} [Finite ι] (σ : ι → OrientedCell h k) :
-    ∃ C : FinitePolyhedralComplex h, ∀ a,
-      IsOrientedSubdivision (σ a) ((σ a).subdivisionPieces C) := by
-  classical
-  choose P hP using fun a => isRationalNormalPolyhedron_iff.mp (σ a).rational
-  refine ⟨FinitePolyhedralComplex.ambientSubdivision P, fun a => ?_⟩
-  apply (σ a).isOrientedSubdivision_subdivisionPieces_of_cover
-  intro x hx
-  obtain ⟨Q, hQ, hxQ, hsub⟩ :=
-    FinitePolyhedralComplex.exists_mem_cells_ambientSubdivision_subset P a
-      (by rwa [hP a])
-  exact ⟨Q, hQ, by rwa [hP a] at hsub, hxQ⟩
-
 end TauCeti.OrientedCell
 
 open Mei TauCeti.PolyhedralCochain

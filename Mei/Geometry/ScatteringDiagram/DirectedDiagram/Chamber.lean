@@ -144,7 +144,7 @@ theorem exists_chamberTransport_lifts {k l : ℕ} (hkl : k ≤ l)
         ∀ C, (d.truncationMap ℒ hkl).bchGroupMap (t C) = D.chamberTransport hD b C := by
   classical
   have hsurj : Function.Surjective (d.truncationMap ℒ hkl).bchGroupMap :=
-    d.groupTower_map_surjective ℒ (CategoryTheory.homOfLE hkl).op
+    LieHom.bchGroupMap_surjective (d.truncationMap_surjective ℒ hkl)
   choose t ht using fun C => hsurj (D.chamberTransport hD b C)
   refine ⟨Function.update t (D.levelChamber b) 1, by simp, ?_⟩
   intro C

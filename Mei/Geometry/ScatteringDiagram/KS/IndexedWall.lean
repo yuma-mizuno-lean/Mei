@@ -20,8 +20,8 @@ presentation is a family of indexed walls only finitely many of whose labels sur
 degree cutoff. Repeated supports keep distinct indices, and supports need not form a complex.
 
 Two indexed walls with the same affine span lie on the same supported ray, since the degree
-lattice is free. When rays are abelian (`IsAbelianRays`) their labels therefore commute, so at
-each cutoff the active walls of a presentation have a finite path product: all signed labels
+lattice is free. When rays are abelian (`TauCeti.IsAbelianRays`) their labels commute.
+At each cutoff the active walls of a presentation have a finite path product: all signed labels
 crossed at one time are multiplied without choosing an order. This is the abelian-ray
 description of scattering diagrams in Gross–Hacking–Keel–Kontsevich, *Canonical bases for
 cluster algebras*, §1.1 (arXiv:1411.1394v2), in the KS setting of Bridgeland, *Scattering
@@ -33,6 +33,8 @@ The path products use `Quiver.Path.wallPathProduct`; ray uniqueness is
 -/
 
 public section
+
+open TauCeti (KSSpace)
 
 open TauCeti (IsRationalNormalPolyhedron RationalAffinePolyhedron)
 
@@ -128,7 +130,7 @@ theorem ray_eq_of_affineSpan_eq [Module.Free ℤ N] (W W' : IndexedWall s d ℒ)
   rw [W.ker_normal_of_mem_rayDegrees hn, W'.ker_normal_of_mem_rayDegrees hm, hWW']
 
 /-- With abelian rays, the labels of indexed walls with the same affine span commute. -/
-theorem commute_label [Module.Free ℤ N] [IsAbelianRays d ℒ] (W W' : IndexedWall s d ℒ)
+theorem commute_label [Module.Free ℤ N] [TauCeti.IsAbelianRays d ℒ] (W W' : IndexedWall s d ℒ)
     (hWW' : affineSpan ℝ W.support = affineSpan ℝ W'.support) : Commute W.label W'.label :=
   d.commute_of_mem_completedRaySubgroup ℒ W.label_mem
     (W.ray_eq_of_affineSpan_eq W' hWW' ▸ W'.label_mem)
@@ -165,7 +167,7 @@ instance finiteActive (k : ℕ) : Finite (D.active k) :=
 theorem active_mono : Monotone D.active :=
   TauCeti.CompletedGroup.monotone_mulSupport_projection (fun j => (D.wall j).label)
 
-variable [Module.Free ℤ N] [IsAbelianRays d ℒ]
+variable [Module.Free ℤ N] [TauCeti.IsAbelianRays d ℒ]
 
 /-- The projected labels of active walls with the same affine span commute. -/
 theorem activeLabels_commute (k : ℕ) (a b : D.active k)

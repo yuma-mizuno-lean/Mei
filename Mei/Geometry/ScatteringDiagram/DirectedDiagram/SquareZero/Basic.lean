@@ -47,7 +47,7 @@ open TauCeti (IsRationalNormalPolyhedron)
 
 open TauCeti (PositiveDegrees IsPositiveGrading SupportedRay)
 
-open TauCeti (DirectedWallSpaces wallBracketNormal)
+open TauCeti (DirectedWallSpaces bracketCharacter)
 
 noncomputable section
 
@@ -97,7 +97,7 @@ theorem normal_degree (j : Fin 2) : P.normal j (ρ (P.degree j)) = 0 := by
 
 /-- The normal `μ = m₀(ρ n₁) m₁ - m₁(ρ n₀) m₀` of the bracket `⁅x₀, x₁⁆`. -/
 def bracketNormal : Λ →+ ℤ :=
-  wallBracketNormal ρ (P.degree 0) (P.degree 1) (P.normal 0) (P.normal 1)
+  bracketCharacter ρ (P.degree 0) (P.degree 1) (P.normal 0) (P.normal 1)
 
 /-- The correction coefficient `t₀ t₁ ⁅x₀, x₁⁆`. -/
 def commutator : L :=
@@ -129,7 +129,7 @@ theorem lie_smul_coeff_one_commutator :
 theorem bracketNormal_eq : P.bracketNormal =
     P.normal 0 (ρ (P.degree 1)) • P.normal 1 - P.normal 1 (ρ (P.degree 0)) • P.normal 0 := by
   ext v
-  simp [bracketNormal, TauCeti.wallBracketNormal_apply]
+  simp [bracketNormal, TauCeti.bracketCharacter_apply]
 
 /-- A nonzero bracket normal has a nonzero coefficient `m₀(ρ n₁)` or `m₁(ρ n₀)`. -/
 theorem ne_zero_or_ne_zero_of_bracketNormal_ne_zero (hμ : P.bracketNormal ≠ 0) :
@@ -166,7 +166,7 @@ theorem bracketNormal_eq_zero_of_direction_eq_zero
   have h₀₁' : P.normal 0 (ρ (P.degree 1)) = 0 := by
     rw [h₀₁, map_neg, h₀, neg_zero]
   ext v
-  simp [bracketNormal, TauCeti.wallBracketNormal_apply, h₁₀, h₀₁']
+  simp [bracketNormal, TauCeti.bracketCharacter_apply, h₁₀, h₀₁']
 
 /-- If the total degree has zero geometric direction, the correction coefficient vanishes. -/
 theorem commutator_eq_zero_of_direction_eq_zero

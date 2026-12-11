@@ -65,7 +65,7 @@ unit powers. Any coefficient monoid containing the positive degrees is allowed. 
 theorem completedBCHAction_completedMap_rayExp_smul_negDilogNeg (q : Q)
     (hq : q.val = D.principalEmbedding n) (f : (F).completionˣ)
     (hf : (f : (F).completion) = 1 + (F).toCompletion (single q 1)) (p : Q) (c : R) :
-    (F).completedBCHAction (R := R) e ℳ
+    (F).completedBCHActionR (R := R) e ℳ
         ((D.principalGradedLieHom d).completedMap
           (SkewLieAlgebra.rayExp β hβ hn hn0 (κ • negDilogNeg R)))
         ((F).toCompletion (single p c)) =

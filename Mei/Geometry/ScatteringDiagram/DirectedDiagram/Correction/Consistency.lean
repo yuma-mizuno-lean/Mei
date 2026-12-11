@@ -108,8 +108,7 @@ theorem levelConsistent_succ_of_closed_residual
   let K := PolyhedralCochain.coboundaryPresentation (R := R) F
   have hFK : PolyhedralCochain.ofFinsupp (R := R) (A - B) =
       PolyhedralCochain.ofFinsupp K := by
-    rw [PolyhedralCochain.ofFinsupp_coboundaryPresentation,
-      ← PolyhedralCochain.coboundary_ofFinsupp, hF]
+    rw [← PolyhedralCochain.coboundary_ofFinsupp, hF]
   let υ : D.active (k + 1) ⊕
       ((E.adaptedComplex (k + 1)).walls ⊕ (Σ P : F.support, P.val.boundaryFacets)) →
       OrientedCell h 1 := Sum.elim ω (Sum.elim σ (fun a => a.2.val))

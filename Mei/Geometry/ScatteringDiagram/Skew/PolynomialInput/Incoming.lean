@@ -375,7 +375,7 @@ theorem completedBCHAction_initialLabel (i : B.unfrozenIndex)
           (Fact.out : (PositiveDegrees.finiteAlphabet I.letterExponent).monoid ≤ Q)
             (PositiveDegrees.letter_mem _ _)⟩ : Q) 1))
     (p : Q) (c : R) :
-    (G).completedBCHAction 𝒅 ℒ (I.initialLabel i) ((G).toCompletion (single p c)) =
+    (G).completedBCHActionR 𝒅 ℒ (I.initialLabel i) ((G).toCompletion (single p c)) =
       (f ^ I.alphabetNormal i p.val : (G).completionˣ) *
         (G).toCompletion (single p c) := by
   have he := completedBCHAction_completedBCHExp_completedTropicalTangentField_completedLog

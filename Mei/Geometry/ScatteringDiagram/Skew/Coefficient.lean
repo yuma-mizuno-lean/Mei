@@ -21,8 +21,8 @@ positive-increment filtration is exactly the degree filtration on the second
 coordinate, so this action integrates on its completion.
 
 Open the `Mei.SkewLatticeDatum.PrincipalCoefficientAction` scope to use the
-Lie module and filtration instances with `AlgFiltration.completedBCHAction`
-and `AlgFiltration.completedBCHAction_injective`.
+Lie module and filtration instances with `AlgFiltration.completedBCHActionR`
+and `AlgFiltration.completedBCHActionR_injective`.
 The resulting representation is faithful when the ambient integer module is
 projective, in particular for every lattice. No spanning assumption on `P`
 or nondegeneracy assumption on the skew form is needed.
@@ -324,13 +324,13 @@ open scoped Mei.TropicalVertexCoefficientAction PrincipalCoefficientAction
 variable [DecidableEq D.unfrozen] [DecidableEq (Module.Dual ℤ D.sublattice)]
   [Fact ((D.principalPositiveDegrees d).monoid ≤ D.principalCoefficientMonoid d)]
 
-local notation "𝒜" => AlgFiltration.completedBCHAction (Fpr) (D.principalPositiveDegrees d)
+local notation "𝒜" => AlgFiltration.completedBCHActionR (Fpr) (D.principalPositiveDegrees d)
     (tropicalVertexGrading (R := R) (D.principalPositiveDegrees d) (AddMonoidHom.id Lpr))
 
 /-- The integrated principal action of a completed skew group element is the completed
 tropical vertex action of its principal image. -/
 theorem completedBCHAction_eq_completedMap (g : d.completedBCHGroup 𝓛) :
-    (Fpr).completedBCHAction d 𝓛 g = 𝒜 ((D.principalGradedLieHom d).completedMap g) := by
+    (Fpr).completedBCHActionR d 𝓛 g = 𝒜 ((D.principalGradedLieHom d).completedMap g) := by
   apply AlgEquiv.ext
   intro z
   have h := (Fpr).mapCompletionₐ_completedBCHAction_of_gradedLieHom (Fpr)
@@ -348,12 +348,12 @@ sends a monomial `z^p` to `z^p + y · z^p`, for any representative `y` of the lo
 label at that order: the square of the action of `y` raises the order beyond `a + 1`. -/
 theorem projection_completedBCHAction_single_of_mem_degreeFiltration
     {g : d.completedBCHGroup 𝓛} {a : ℕ}
-    (hg : g ∈ TauCeti.CompletedGroup.degreeFiltration (d.groupTower 𝓛) (a + 1)) {y : 𝔤}
+    (hg : g ∈ TauCeti.CompletedGroup.degreeFiltration (d.bchTower 𝓛) (a + 1)) {y : 𝔤}
     (hylog : (d.degreeIdeal 𝓛 (a + 1)).mkQ y =
       TauCeti.BCHGroup.log (L := d.truncatedLie 𝓛 (a + 1))
         (TauCeti.CompletedGroup.projection (a + 1) g))
     (p : Qpr) :
-    (Fpr).projection (a + 1) ((Fpr).completedBCHAction (R := R) e ℳ
+    (Fpr).projection (a + 1) ((Fpr).completedBCHActionR (R := R) e ℳ
         ((D.principalGradedLieHom d).completedMap g) ((Fpr).toCompletion (single p 1))) =
       Ideal.Quotient.mk _ (single p 1 + D.principalCoefficientAction d y (single p 1)) := by
   have hya : y ∈ d.degreeIdeal 𝓛 a :=
@@ -382,10 +382,10 @@ theorem projection_completedBCHAction_single_of_mem_degreeFiltration
   have hmap := ((D.principalGradedLieHom d).truncatedMap (a + 1) hle).log_bchGroupMap
     (TauCeti.CompletedGroup.projection (a + 1) g)
   have hmk := GradedLieHom.truncatedMap_mk (D.principalGradedLieHom d) (a + 1) hle y
-  simp only [AlgFiltration.projection_completedBCHAction, AlgFiltration.projection_toCompletion]
-  rw [GradedLieHom.projection_completedMap_of_le _ (a + 1) hle, hmap, ← hylog, LieIdeal.mkQ_apply,
-    hmk, AlgFiltration.truncatedExpLieAction_mk, AlgFiltration.quotientExpLieAction_apply,
-    IsNilpotent.exp_eq_sum hsq]
+  simp only [AlgFiltration.projection_completedBCHActionR, AlgFiltration.projection_toCompletion]
+  rw [GradedLieHom.projection_completedMap_of_le_bchGroupMap _ (a + 1) hle, hmap, ← hylog,
+    LieIdeal.mkQ_apply, hmk, AlgFiltration.truncatedExpLieAction_mk,
+    AlgFiltration.quotientExpLieAction_apply, IsNilpotent.exp_eq_sum hsq]
   simp only [Finset.sum_range_succ, Finset.range_zero, Finset.sum_empty, zero_add,
     Nat.factorial_zero, Nat.factorial_one, Nat.cast_one, inv_one, one_smul, pow_zero, pow_one,
     LinearMap.add_apply, one_apply_eq_self, AlgFiltration.quotientLieAction_mk, map_add,
@@ -407,7 +407,7 @@ theorem eq_of_completedBCHAction_completedMap_single_eq {g h : d.completedBCHGro
         ((Fpr).toCompletionₐ (R := R))) :=
     AddMonoidAlgebra.algHom_ext (fun p => by simpa using hgh p)
       (Subsingleton.elim _ _)
-  refine AlgFiltration.completedBCHAction_injective (Fpr) d 𝓛
+  refine AlgFiltration.completedBCHActionR_injective (Fpr) d 𝓛
     ((D.completedBCHAction_eq_completedMap d g).trans
       (((Fpr).completedBCHAction_eq_of_forall_toCompletion _ _ fun a => ?_).trans
         (D.completedBCHAction_eq_completedMap d h).symm))

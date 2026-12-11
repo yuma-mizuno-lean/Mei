@@ -29,6 +29,7 @@ Gross–Hacking–Keel–Kontsevich, *Canonical bases for cluster algebras*, §1
 (arXiv:1411.1394v2).
 -/
 
+open TauCeti (KSSpace)
 open TauCeti (WallComplement AdmissiblePLPath GradedLieHom)
 
 public noncomputable section
@@ -50,7 +51,7 @@ variable {N V R ι : Type*} {L : Type u} [AddCommGroup N]
   {i : (N →+ ℤ) →+ V} {h : TauCeti.Toric.IsIntegralLattice i}
   {s : KSSpace h} {d : PositiveDegrees N} {ℒ : N → Submodule R L}
   [GradedLieAlgebra ℒ] [IsPositiveGrading d ℒ]
-  [IsAbelianRays d ℒ]
+  [TauCeti.IsAbelianRays d ℒ]
   (D : IndexedWallPresentation s d ℒ ι)
 
 private def homogeneousParent (k : ℕ) (a : D.homogeneousPresentation.active k) : D.active k :=
@@ -156,7 +157,7 @@ private theorem crossingEventProduct_homogeneousPresentation (k : ℕ)
       exact ⟨(hmem a).mpr (he.symm ▸ hj), he⟩
   have hσ : σ = -1 ∨ σ = 1 := by
     have hs := ((mem_signedCrossingEvent _ _ _ _ j σ).mp hj).2
-    rw [hs]
+    rw [hs, crossingExponent]
     split_ifs <;> simp
   exact D.homogeneousFiber_product k j σ _ hT _ hσ
 
@@ -197,7 +198,7 @@ section Map
 variable {L' : Type u} [LieRing L'] [LieAlgebra R L']
   [LieAlgebra ℚ L'] [IsScalarTower ℚ R L']
   {ℳ : N → Submodule R L'} [GradedLieAlgebra ℳ] [IsPositiveGrading d ℳ]
-  [IsAbelianRays d ℳ]
+  [TauCeti.IsAbelianRays d ℳ]
 
 /-- Splitting after coefficient change maps the original transport on every
 common admissible vertex list. Killed labels and simultaneous crossings are

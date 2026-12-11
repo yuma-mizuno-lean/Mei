@@ -257,10 +257,10 @@ theorem projection_coefficientCompletedMap (k : ℕ) (g : d.completedBCHGroup �
       (coefficientTruncatedMap β hβ γ hγ φ hφ d k).bchGroupMap
         (TauCeti.CompletedGroup.projection k g) := by
   simp only [coefficientCompletedMap, MonoidHom.comp_apply, MulEquiv.coe_toMonoidHom,
-    PositiveDegrees.projection_completedBCHRestrictScalarsEquiv,
-    GradedLieHom.projection_completedMap_of_le
+    PositiveDegrees.projection_completedBCHRestrictScalarsEquiv_bchGroupMap,
+    GradedLieHom.projection_completedMap_of_le_bchGroupMap
       (coefficientGradedLieHom β hβ γ hγ φ hφ d) k (a := k) (by simp),
-    PositiveDegrees.projection_completedBCHRestrictScalarsEquiv_symm,
+    PositiveDegrees.projection_completedBCHRestrictScalarsEquiv_symm_exp,
     LieHom.bchGroupMap_exp]
   -- The projection has a categorical tower-object type. Re-elaborate the RHS
   -- with the concrete quotient before rewriting it as an exponential.

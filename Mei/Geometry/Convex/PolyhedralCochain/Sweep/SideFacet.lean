@@ -136,7 +136,7 @@ theorem boundaryFacet_sweep_side (σ : OrientedCell h (k + 1)) (n : N)
     rwa [hdir]
   have hcontract := τ.orientation.contract_contract_eq_neg τ.isConormal
     τ.finrank_quotient_direction (i n) v hnτ hvτ hkn hkm hvn hnv
-  have hboundary := σ.contract_boundaryFacet hF hne hdim v hvτ hvpos
+  have hboundary := σ.contract_boundaryFacet_outwardNormal hF hne hdim v hvτ hvpos
   -- The two contractions exchange order with a minus sign; the boundary already has a minus.
   have hcb := Module.Ray.contract_congr _ (-σ.orientation)
     (τ.orientation.isConormal_contract τ.isConormal τ.finrank_quotient_direction v hvτ)

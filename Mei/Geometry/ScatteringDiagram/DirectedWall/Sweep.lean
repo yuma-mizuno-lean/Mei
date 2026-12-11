@@ -163,7 +163,7 @@ theorem exists_outgoing_sweep {P : Set V} (hP : IsRationalNormalPolyhedron h P)
     ofSweep_outgoing _ _ _ _ _ _ _ _ _ _ _ htrans, ?_⟩
   · rw [ofSweep_label, neg_neg]
   · intro l hl
-    rw [ofSweep_label, d.projection_expToCompletion_eq_one_iff ℒ
+    rw [ofSweep_label, d.projection_expToCompletion_eq_one_iff_of_mem ℒ
       (H.wall_le_piece _ _ ((H.wall n m).neg_mem ((H.wall n m).neg_mem ha)))]
     exact Or.inr hl
 
@@ -195,7 +195,7 @@ theorem exists_sweep_correction_wall_of_ker_eq [Module.Free ℤ Γ]
     rw [he, map_zsmul, map_zsmul, ← Int.cast_smul_eq_zsmul ℝ]
     exact Set.sweep_smul_of_pos P _ (by exact_mod_cast ha)
   · intro k
-    rw [ofSweep_label, d.projection_expToCompletion_eq_one_iff ℒ
+    rw [ofSweep_label, d.projection_expToCompletion_eq_one_iff_of_mem ℒ
       (H.wall_le_piece _ _ ((H.wall _ _).neg_mem hc))]
     simp only [neg_eq_zero]
 

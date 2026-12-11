@@ -21,7 +21,7 @@ completed group acting equally on every positive monomial are equal
 (`TropicalVertexCoefficientAction.eq_of_completedBCHAction_toCompletion_single_eq`).
 
 This connects `exists_action_apply_single_coeff_ne_zero_of_notMem_degreeSubmodule`
-to `AlgFiltration.completedBCHAction_injective`, using the monomial ideal support
+to `AlgFiltration.completedBCHActionR_injective`, using the monomial ideal support
 characterization and `mapDomain_tropicalVertexCoefficientAction`. The action and
 its spanning hypothesis are those of Mandel, *Scattering diagrams, theta functions,
 and refined tropical curve counts*, Example 2.1(i), arXiv:1503.06183v5.
@@ -106,10 +106,10 @@ coefficient algebra when its spatial exponents span the rational tangent space. 
 theorem completedBCHAction_injective
     (hspan : Submodule.span ℚ
       ((fun p : Γ => (1 : ℚ) ⊗ₜ[ℤ] ρ p) '' (d.monoid : Set Γ)) = ⊤) :
-    Function.Injective ((filtration (R := R) d d.monoid).completedBCHAction d
+    Function.Injective ((filtration (R := R) d d.monoid).completedBCHActionR d
       (tropicalVertexGrading (R := R) d ρ)) := by
   let := isFiltrationDetected (R := R) d ρ hspan
-  exact AlgFiltration.completedBCHAction_injective _ _ _
+  exact AlgFiltration.completedBCHActionR_injective _ _ _
 
 /-- Monomials detect the completed tropical vertex group when its spatial exponents span the
 rational tangent space: two elements acting equally on every completed positive monomial `z^p`
@@ -119,19 +119,19 @@ theorem eq_of_completedBCHAction_toCompletion_single_eq
       ((fun p : Γ => (1 : ℚ) ⊗ₜ[ℤ] ρ p) '' (d.monoid : Set Γ)) = ⊤)
     {g h : d.completedBCHGroup (tropicalVertexGrading (R := R) d ρ)}
     (hgh : ∀ p : d.monoid,
-      (filtration (R := R) d d.monoid).completedBCHAction d (tropicalVertexGrading (R := R) d ρ) g
+      (filtration (R := R) d d.monoid).completedBCHActionR d (tropicalVertexGrading (R := R) d ρ) g
           ((filtration (R := R) d d.monoid).toCompletion (single p 1)) =
-        (filtration (R := R) d d.monoid).completedBCHAction d
+        (filtration (R := R) d d.monoid).completedBCHActionR d
           (tropicalVertexGrading (R := R) d ρ) h
           ((filtration (R := R) d d.monoid).toCompletion (single p 1))) :
     g = h := by
   refine completedBCHAction_injective d ρ hspan
     ((filtration (R := R) d d.monoid).completedBCHAction_eq_of_forall_toCompletion _ _ fun a => ?_)
   -- Both actions are algebra maps on `R[P]`, and they agree on the monomials `z^p`.
-  have key : (((filtration (R := R) d d.monoid).completedBCHAction d
+  have key : (((filtration (R := R) d d.monoid).completedBCHActionR d
         (tropicalVertexGrading (R := R) d ρ) g).toAlgHom.comp
         ((filtration (R := R) d d.monoid).toCompletionₐ (R := R))) =
-      (((filtration (R := R) d d.monoid).completedBCHAction d
+      (((filtration (R := R) d d.monoid).completedBCHActionR d
         (tropicalVertexGrading (R := R) d ρ) h).toAlgHom.comp
         ((filtration (R := R) d d.monoid).toCompletionₐ (R := R))) :=
     AddMonoidAlgebra.algHom_ext (fun p => by simpa using hgh p) (Subsingleton.elim _ _)

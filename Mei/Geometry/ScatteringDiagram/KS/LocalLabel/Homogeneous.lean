@@ -34,6 +34,7 @@ finite-order cone complexes of Bridgeland, *Scattering diagrams, Hall algebras
 and stability conditions*, Definition 2.3 and §§2–3 (arXiv:1603.00416v4).
 -/
 
+open TauCeti (KSSpace)
 open TauCeti (FinitePolyhedralComplex singularSupport)
 
 public noncomputable section
@@ -100,7 +101,7 @@ theorem homogeneousWall_projection_ne_one_iff (a : HomogeneousWallIndex d C) (k 
       d.degree a.1.val ≤ k ∧ d.logComponent ℒ
         ((D.diagram (d.degree a.1.val).toNat).indexedWall a.2).label a.1.val ≠ 0 := by
   rw [homogeneousWall_label, PositiveDegrees.homogeneousFactor_def, ne_eq,
-    d.projection_expToCompletion_eq_one_iff ℒ (d.logComponent ℒ _ _).property]
+    d.projection_expToCompletion_eq_one_iff_of_mem ℒ (d.logComponent ℒ _ _).property]
   simp only [not_or, not_lt, Submodule.coe_eq_zero, and_comm]
 
 private theorem finite_homogeneousWall_active (k : ℕ) :

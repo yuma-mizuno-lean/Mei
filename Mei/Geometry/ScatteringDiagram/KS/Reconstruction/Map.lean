@@ -17,7 +17,7 @@ element. This holds as an equality of completed diagrams on the same
 bounded-degree arrangements, not merely up to equivalence.
 
 The proof assembles the finite identity `PositiveDegrees.map_reconstructFinite`
-order by order, using `GradedLieHom.projection_completedMap_of_le` to compute the
+order by order, using `GradedLieHom.projection_completedMap_of_le_bchGroupMap` to compute the
 projections of the completed map. No injectivity or surjectivity of the coefficient
 map is needed. The reconstruction is that of Tom Bridgeland,
 *Scattering diagrams, Hall algebras and stability conditions*, §3.4,
@@ -53,7 +53,7 @@ theorem mapDiagram_reconstruct (f : GradedLieHom (PositiveDegreeMap.id d) ℒ �
   apply CompletedDiagram.ext
   funext k
   rw [CompletedDiagram.mapDiagram_diagram, reconstruct_diagram, reconstruct_diagram,
-    f.projection_completedMap_of_le k (a := k) (by simp)]
+    f.projection_completedMap_of_le_bchGroupMap k (a := k) (by simp)]
   exact d.map_reconstructFinite h ℒ ℳ f (TauCeti.CompletedGroup.projection k g)
 
 end TauCeti.PositiveDegrees

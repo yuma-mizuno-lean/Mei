@@ -34,10 +34,9 @@ variable {V ι G : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
   [Finite ι] [Group G] {W : ι → Set V}
 
 /-- Agreement on every segment survives pointwise multiplication by the same
-locally commuting family. Closed supports and finite dimension allow isolation
-of the events; no global commutativity or consistency is assumed. -/
-theorem segmentPathProduct_mul_congr [FiniteDimensional ℝ V]
-    (hclosed : ∀ j, IsClosed (W j)) (ν : ι → V →ₗ[ℝ] ℝ) (a b c : ι → G)
+locally commuting family. Each event is tested on an admissible subsegment. -/
+theorem segmentPathProduct_mul_congr
+    (ν : ι → V →ₗ[ℝ] ℝ) (a b c : ι → G)
     (ha : ∀ j k, affineSpan ℝ (W j) = affineSpan ℝ (W k) → Commute (a j) (a k))
     (hb : ∀ j k, affineSpan ℝ (W j) = affineSpan ℝ (W k) → Commute (b j) (b k))
     (hc : ∀ j k, affineSpan ℝ (W j) = affineSpan ℝ (W k) → Commute (c j) (c k))
@@ -54,7 +53,8 @@ theorem segmentPathProduct_mul_congr [FiniteDimensional ℝ V]
           (((hbc k j hjk.symm).symm).mul_right (hc j k hjk))) e := by
   have hevent (t : ℝ) (ht : t ∈ orderedCrossingTimes e) :
       crossingEventProduct ν a ha e t = crossingEventProduct ν b hb e t := by
-    obtain ⟨u, v, q, hq⟩ := exists_segmentCrossingEvents_eq_singleton hclosed ν e ht
+    obtain ⟨_, _, u, v, q, _, _, hq⟩ :=
+      exists_segmentCrossingEvents_eq_singleton ν e ht (show (0 : ℝ) < 1 from zero_lt_one)
     have hp (label : ι → G) (comm) :
         segmentPathProduct ν label comm q = crossingEventProduct ν label comm e t := by
       rw [← Quiver.Path.wallPathProduct_toPath ν label comm,

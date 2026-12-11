@@ -258,8 +258,8 @@ labels and completed coefficients in the original principal realization. -/
 theorem principalBLMExtensionCompletionMap_completedBCHAction
     (g : (𝒅).completedBCHGroup 𝓛) (a : (F).completion) :
     B.principalBLMExtensionCompletionMap ℓ
-        ((F).completedBCHAction 𝒅 𝓛 g a) =
-      (G).completedBCHAction (R := R) 𝒆 𝓛'
+        ((F).completedBCHActionR 𝒅 𝓛 g a) =
+      (G).completedBCHActionR (R := R) 𝒆 𝓛'
         ((B.principalBLMExtensionCoefficientGradedLieHom ℓ R).completedMap g)
         (B.principalBLMExtensionCompletionMap ℓ a) := by
   simp only [B.principalBLMExtensionCompletionMap_def ℓ (R := R)]

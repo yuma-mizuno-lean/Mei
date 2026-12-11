@@ -147,7 +147,7 @@ theorem principalGradedLieHom_completedMap_rayExp (q : T) (hq : q.val = D.princi
         (completedTropicalTangentField e ρ χ ((G).completedAeval u (X * d⁄dX a))) := by
   apply TauCeti.CompletedGroup.ext
   intro k
-  have hp := (D.principalGradedLieHom (R := R) d).projection_completedMap_of_le k
+  have hp := (D.principalGradedLieHom (R := R) d).projection_completedMap_of_le_bchGroupMap k
     (a := k) (by simp)
     (SkewLieAlgebra.rayExp β hβ hn hn0 (κ • a))
   refine hp.trans ?_
@@ -204,7 +204,7 @@ theorem completedBCHAction_completedMap_rayExp_eulerDerivInv_logOf
     (uQ : (F).completionIdeal 1) (huQ : uQ.val = (F).toCompletion (single q 1))
     (fQ : (F).completionˣ) (hfQ : (fQ : (F).completion) = (F).completedAeval uQ f)
     (p : Q) (c : R) :
-    (F).completedBCHAction (R := R) e ℳ
+    (F).completedBCHActionR (R := R) e ℳ
         ((D.principalGradedLieHom d).completedMap
           (SkewLieAlgebra.rayExp β hβ hn hn0 (κ • eulerDerivInv (logOf f))))
         ((F).toCompletion (single p c)) =
@@ -225,7 +225,7 @@ theorem completedBCHAction_completedMap_rayExp_eulerDerivInv_logOf
     D.toCompletion_single_principalEmbedding_mem_first d hn hn0 T t ht⟩
   have hlabel := D.principal_rayLog (R := R) d hn hn0 s f hconst t ht u rfl
   refine (congrArg (fun z =>
-    (F).completedBCHAction (R := R) e ℳ z ((F).toCompletion (single p c))) hlabel).trans ?_
+    (F).completedBCHActionR (R := R) e ℳ z ((F).toCompletion (single p c))) hlabel).trans ?_
   have hg : (G).completedAeval u f - 1 ∈ (G).completionIdeal 1 :=
     (G).completedAeval_sub_one_mem_first u f hconst
   have hmono : completedTropicalTangentInclusion e ρ χ Q u.val = uQ.val := by

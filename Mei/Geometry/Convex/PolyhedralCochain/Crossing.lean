@@ -26,7 +26,7 @@ This allows cochain cancellation to be used for central wall corrections.
 
 The segment endpoint formula uses `WallComplement.crossingExponent_eq_side_sub`.
 The comparison uses `OrientedCell.intersectionPairing` and its invariance under
-cochain relations, `WallComplement.wallCrossingSum_toPath`, and Mathlib's
+cochain relations, `Quiver.Hom.wallCrossingSum_toPath`, and Mathlib's
 `Quiver.Path.addWeightOfEPs` to sum the segment pairings.
 -/
 
@@ -58,7 +58,7 @@ theorem intersectionIndex_eq_sub_side (σ : OrientedCell h 1)
   let W : Unit → Set V := fun _ => {z | ν z = b}
   let a : WallComplement W := ⟨x, fun _ => hx⟩
   let c : WallComplement W := ⟨y, fun _ => hy⟩
-  have hc := WallComplement.crossingExponent_eq_side_sub a c ν b () rfl
+  have hc := WallComplement.crossingExponent_eq_side_sub a c ν b () (fun _ _ => Iff.rfl)
   dsimp only [a, c] at hc
   have hm : (convexHull ℝ (range ![x, y]) ∩ σ.carrier).Nonempty ↔
       ∃ t, ((), t) ∈ WallComplement.crossings a c := by
@@ -198,7 +198,7 @@ theorem intersectionPairing_eq_neg_wallCrossingSum (e : x ⟶ y)
     OrientedCell.intersectionPairing (R := R) ![x.val, y.val]
         (∑ j, Finsupp.single (σ j) (c j)) = -e.toPath.wallCrossingSum ν c := by
   classical
-  have he := wallCrossingSum_toPath e ν c
+  have he := e.wallCrossingSum_toPath ν c
   dsimp only at he
   -- The segment formula chooses a finite enumeration; the indexed presentation uses ours.
   rw [Subsingleton.elim (Fintype.ofFinite ι) (inferInstance : Fintype ι)] at he
@@ -337,7 +337,7 @@ theorem wallCrossingSum_eq_zero_of_cochain_eq_zero (p : AdmissiblePLPath x y)
   have he := p.wallCrossingSum_eq_of_cochain_eq (R := R) p ν ν c (fun _ => 0)
     hν (by simp) (by simpa only [map_zero, Finset.sum_const_zero] using hc)
     (fun _ => rfl) (fun _ => rfl) rfl
-  simpa [wallCrossingSum_def] using he
+  simpa [wallCrossingSum_eq_sum_signedCrossingEvents] using he
 
 end Quiver.Path
 

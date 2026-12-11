@@ -22,7 +22,7 @@ The finite comparison uses the commutator action from
 the general filtered inner-action conjugation theorems. Linear-map comparisons
 identify their canonical inner images with the existing enveloping Lie maps.
 The completed comparison uses the existing
-finite projection laws for `completedBCHAction` and `completedBCHToGroupLike`.
+finite projection laws for `AlgFiltration.completedBCHActionR` and `completedBCHToGroupLike`.
 No freeness, PBW, or injectivity assumption on the canonical Lie map is required.
 -/
 
@@ -75,26 +75,26 @@ variable [LieAlgebra ℚ L] [IsScalarTower ℚ R L]
 /-- The finite inner BCH action is conjugation by the canonical enveloping unit. -/
 theorem truncatedBCHAction_apply (k : ℕ) (g : TauCeti.BCHGroup (d.truncatedLie ℒ k))
     (a : U ⧸ (F).ideal (k + 1)) :
-    (F).truncatedBCHAction d ℒ k g a =
+    (F).truncatedBCHActionR d ℒ k g a =
       (truncatedBCHToUnits d ℒ k g : U ⧸ (F).ideal (k + 1)) * a *
         (truncatedBCHToUnits d ℒ k g⁻¹ : U ⧸ (F).ideal (k + 1)) := by
-  simp only [TauCeti.AlgFiltration.truncatedBCHAction_apply,
+  simp only [TauCeti.AlgFiltration.truncatedBCHActionR_apply,
     truncatedExpLieAction_apply, coe_truncatedBCHToUnits, TauCeti.BCHGroup.log_inv, map_neg]
 
 /-- The inner representation of every completed BCH label is conjugation by its
 canonical completed group-like unit. -/
 @[simp]
 theorem completedBCHAction_apply (g : d.completedBCHGroup ℒ) (a : (F).completion) :
-    (F).completedBCHAction d ℒ g a =
+    (F).completedBCHActionR d ℒ g a =
       ((completedBCHToGroupLike d ℒ g).val : (F).completion) * a *
         ((completedBCHToGroupLike d ℒ g⁻¹).val : (F).completion) := by
   apply (F).completion_ext
   intro k
-  rw [TauCeti.AlgFiltration.projection_completedBCHAction, map_mul, map_mul,
+  rw [TauCeti.AlgFiltration.projection_completedBCHActionR, map_mul, map_mul,
     projection_completedBCHToGroupLike, projection_completedBCHToGroupLike]
   have h := truncatedBCHAction_apply d ℒ k
     (TauCeti.CompletedGroup.projection k g) ((F).projection k a)
-  rw [(F).truncatedBCHAction_apply d ℒ k (TauCeti.CompletedGroup.projection k g)] at h
+  rw [(F).truncatedBCHActionR_apply d ℒ k (TauCeti.CompletedGroup.projection k g)] at h
   simp only [map_inv] at h ⊢
   -- The categorical tower object and its concrete BCH group carry the same operations.
   convert h using 1
@@ -103,7 +103,7 @@ theorem completedBCHAction_apply (g : d.completedBCHGroup ℒ) (a : (F).completi
 /-- In completed Lie coordinates, the inner action is conjugation by the completed
 exponential of the canonical Lie image, with inverse given by its negative. -/
 theorem completedBCHAction_exp_apply (x : d.filtrationCompletedLie ℒ) (a : (F).completion) :
-    (F).completedBCHAction d ℒ (d.completedBCHExp ℒ x) a =
+    (F).completedBCHActionR d ℒ (d.completedBCHExp ℒ x) a =
       (F).completedExp ⟨completedLieToU d ℒ x,
         completedLieToU_mem_completionIdeal_one d ℒ x⟩ * a *
       (F).completedExp (-⟨completedLieToU d ℒ x,

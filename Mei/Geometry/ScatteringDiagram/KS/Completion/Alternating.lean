@@ -34,6 +34,8 @@ cutoff diagrams is `FiniteWallDiagram.IsCompatibleRefinement.pathProduct_eq`.
 
 public section
 
+open TauCeti (KSSpace)
+
 open TauCeti (FinitePolyhedralComplex)
 
 open TauCeti.CompletedGroup (projection)
@@ -312,7 +314,7 @@ def alternating (x : d.completedBCHGroup ℒ)
   diagram k := stageKS hb hb0 ha ha0 (projection k x) (hx k) (decide (Even k))
   compatible k _ _ _ _ p q hpq :=
     truncationMap_pathProduct_stageKS hb hb0 ha ha0 (hx k) (hx (k + 1))
-      (TauCeti.CompletedGroup.map_projection k (k + 1) (Nat.le_succ k) x) _ _
+      (d.bchGroupMap_projection ℒ (Nat.le_succ k) x) _ _
       (by simp only [Nat.even_add_one, decide_not]) p q hpq
 
 /-- The diagram of the completed diagram at cutoff `k` is the stage of the parity of `k`. -/

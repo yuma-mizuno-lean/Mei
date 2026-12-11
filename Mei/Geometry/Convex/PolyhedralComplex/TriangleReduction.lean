@@ -124,12 +124,11 @@ theorem crossingWord_mem_normalClosure_triangles (p : AdmissiblePLPath x x)
   have := h.finiteDimensional
   let A := p.vertices.toFinset
   obtain ⟨z, hzU, hz⟩ := WallComplement.exists_mem_open_admissible_spokes
-    (fun P : C.walls => (P : Set V))
-    (fun P => C.isConvexPolyhedron (C.mem_cells_of_mem_walls P.property))
+    (fun P : C.walls => C.isConvexPolyhedron (C.mem_cells_of_mem_walls P.property))
     (fun P => C.finrank_direction_add_one_of_mem_walls P.property)
     (fun u : A => u.val) hU ⟨x.val, hp x p.start_mem_vertices⟩
   have hs (u) (hu : u ∈ p.vertices) : Nonempty (z ⟶ u) :=
-    hz ⟨u, by simpa only [A, List.mem_toFinset] using hu⟩
+    ⟨⟨(hz ⟨u, by simpa only [A, List.mem_toFinset] using hu⟩).symm⟩⟩
   let s := fun u hu => (hs u hu).some
   exact p.crossingWord_mem_of_triangles_mem ν hν _
     (Subgroup.normalClosure_normal (s := C.triangleWords ν U)) z s

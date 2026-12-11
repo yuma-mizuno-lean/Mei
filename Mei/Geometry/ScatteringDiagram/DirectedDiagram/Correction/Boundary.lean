@@ -7,7 +7,8 @@ module
 
 public import Mei.Geometry.ScatteringDiagram.DirectedDiagram.Correction.Family
 public import Mei.Geometry.Convex.PolyhedralCochain.Sweep.Family
-public import Mei.Geometry.Convex.PolyhedralCochain.Differential
+public import TauCeti.Geometry.Convex.PolyhedralCochain.Coboundary
+public import Mei.Geometry.Convex.PolyhedralCochain.SquareZero
 public import Mei.Geometry.ScatteringDiagram.DirectedDiagram.Obstruction.Cochain
 
 /-!
@@ -100,10 +101,10 @@ theorem exists_joint_sweep_correction_family {k : ℕ}
             ∀ l : ℕ, a ∈ E.active l ↔ k + 1 ≤ l) ∧
           (PolyhedralCochain.coboundary
               (D.jointObstructionCochain σ x p hσ hk) = 0 →
-            PolyhedralCochain.coboundaryOfFinsupp (R := R)
+            PolyhedralCochain.coboundary (PolyhedralCochain.ofFinsupp (R := R)
               (∑ a : D.JointCorrectionIndex x p,
                 Finsupp.single ((σ a.1).sweep (ρ a.2.val) (htrans a))
-                  (log (L := d.truncatedLie ℒ (k + 1)) (projection (k + 1) (E.wall a).label))) =
+                  (log (L := d.truncatedLie ℒ (k + 1)) (projection (k + 1) (E.wall a).label)))) =
               ∑ J : (D.adaptedComplex (k + 1)).joints,
                 PolyhedralCochain.mk (σ J) (log (L := d.truncatedLie ℒ (k + 1))
                   (D.levelPathProduct (k + 1) (p J)))) := by
@@ -160,11 +161,11 @@ theorem exists_joint_sweep_correction_family {k : ℕ}
     exact he.trans (by omega)
   · intro hclosed
     -- Coefficient projections commute with the coboundary on the cochain quotient.
-    have hcomponent (n : Γ) : PolyhedralCochain.coboundaryOfFinsupp (R := R)
+    have hcomponent (n : Γ) : PolyhedralCochain.coboundary (PolyhedralCochain.ofFinsupp (R := R)
         (∑ J : (D.adaptedComplex (k + 1)).joints, Finsupp.single (σ J)
           (DirectSum.decompose (d.truncatedGrading ℒ (k + 1))
             (log (L := d.truncatedLie ℒ (k + 1))
-              (D.levelPathProduct (k + 1) (p J))) n : d.truncatedLie ℒ (k + 1))) = 0 := by
+              (D.levelPathProduct (k + 1) (p J))) n : d.truncatedLie ℒ (k + 1)))) = 0 := by
       let f := (d.truncatedGrading ℒ (k + 1) n).subtype ∘ₗ
         DirectSum.component R Γ (d.truncatedGrading ℒ (k + 1) ·) n ∘ₗ
         (DirectSum.decomposeLinearEquiv (d.truncatedGrading ℒ (k + 1))).toLinearMap ∘ₗ
@@ -180,8 +181,7 @@ theorem exists_joint_sweep_correction_family {k : ℕ}
       have hm := congrArg (PolyhedralCochain.map f) hclosed
       rw [PolyhedralCochain.map_coboundary, D.jointObstructionCochain_def, map_sum] at hm
       simp only [PolyhedralCochain.map_mk, hf, map_zero] at hm
-      simpa only [← PolyhedralCochain.coboundary_ofFinsupp, map_sum,
-        PolyhedralCochain.ofFinsupp_single] using hm
+      simpa only [map_sum, PolyhedralCochain.ofFinsupp_single] using hm
     -- Discarding zero components does not alter any homogeneous source presentation.
     have hfiber (n : Γ) :
         (∑ a ∈ Finset.univ.filter (fun a : D.JointCorrectionIndex x p => a.2.val = n),
@@ -205,7 +205,7 @@ theorem exists_joint_sweep_correction_family {k : ℕ}
         dsimp only [f] at hz
         simp only [Finset.sum_ite_eq', ite_eq_right hn, hz, ZeroMemClass.coe_zero,
           Finsupp.single_zero]
-    have hboundary := PolyhedralCochain.coboundaryOfFinsupp_sum_sweep_of_fiberwise_closed (R := R)
+    have hboundary := PolyhedralCochain.coboundary_ofFinsupp_sum_sweep_of_fiberwise_closed (R := R)
       (fun a : D.JointCorrectionIndex x p => a.2.val) ρ (fun a => σ a.1) htrans c
       (fun n => by rw [hfiber]; exact hcomponent n)
     -- Sum the actual homogeneous components back to each original loop logarithm.
@@ -226,6 +226,6 @@ theorem exists_joint_sweep_correction_family {k : ℕ}
           (DirectSum.sum_support_decompose (d.truncatedGrading ℒ (k + 1))
             (log (L := d.truncatedLie ℒ (k + 1)) (D.levelPathProduct (k + 1) (p J))))
     simp only [ofFinite_wall, hlog, Finsupp.single_neg]
-    rw [Finset.sum_neg_distrib, map_neg, hboundary, neg_neg, hsource]
+    rw [Finset.sum_neg_distrib, map_neg, map_neg, hboundary, neg_neg, hsource]
 
 end Mei.DirectedDiagram

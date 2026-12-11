@@ -24,6 +24,8 @@ This is the reconstruction of Tom Bridgeland,
 
 public section
 
+open TauCeti (KSSpace)
+
 open TauCeti (PositiveDegrees IsPositiveGrading)
 
 noncomputable section
@@ -63,7 +65,7 @@ def reconstruct (g : d.completedBCHGroup ℒ) :
     rw [d.pathProduct_reconstructFinite h ℒ b q, map_mul, map_inv,
       truncationMap_signFactorizationEquiv_symm, truncationMap_signFactorizationEquiv_symm]
     have hg : (d.truncationMap ℒ (Nat.le_succ k)).bchGroupMap b = a :=
-      TauCeti.CompletedGroup.map_projection k (k + 1) (Nat.le_succ k) g
+      d.bchGroupMap_projection ℒ (Nat.le_succ k) g
     rw [hg, d.pathProduct_reconstructFinite h ℒ a p, hx, hy]
 
 /-- At each order, completed reconstruction is the existing finite reconstruction
@@ -118,8 +120,9 @@ theorem transport_reconstruct (g : d.completedBCHGroup ℒ) :
   apply d.transport_reconstruct_of_mem_chambers h ℒ g
   · rw [AddSubmonoid.mem_positiveChamber]
     intro n hn hn0
-    rw [CompletedDiagram.degreePoint_val, ← KSSpace.continuousDual_evaluation h]
-    exact KSSpace.evaluation_degreePoint_pos _ d hn hn0
+    rw [CompletedDiagram.degreePoint_val, ← KSSpace.continuousDual_evaluation h,
+      ← KSSpace.normal_apply]
+    exact KSSpace.normal_degreePoint_pos _ d hn hn0
   · rw [AddSubmonoid.mem_negativeChamber]
     intro n hn hn0
     rw [CompletedDiagram.negDegreePoint_val, ← KSSpace.continuousDual_evaluation h]

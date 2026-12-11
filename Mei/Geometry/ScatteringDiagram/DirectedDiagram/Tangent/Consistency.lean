@@ -123,7 +123,7 @@ theorem eventually_exists_segment_levelPathProduct_tangentAt (k : ℕ)
     ((D.combinedLabel_tangentAt_smul_pos k _ _ ht hreg).trans
       ((D.tangentAt x).combinedLabel_smul_pos k _ _ _ ht))
   -- Event products use the categorical tower carrier; normalize it to the BCH quotient.
-  simpa only [PositiveDegrees.groupTower, hline, hsub] using hc
+  simpa only [PositiveDegrees.bchTower, hline, hsub] using hc
 
 /-- Shrinking an admissible tangent path preserves its complete vertex list and
 finite-order product. Every sufficiently small positive scale works. -/

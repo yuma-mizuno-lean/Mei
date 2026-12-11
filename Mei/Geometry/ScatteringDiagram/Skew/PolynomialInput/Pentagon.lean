@@ -205,7 +205,7 @@ theorem exists_isPositiveWallRepresentative_scat
     ∃ (κ : Type) (E : DirectedDiagram (d := 𝒅) h H (I.IncomingIndex ⊕ κ)),
       DirectedDiagram.IsOutgoingCompletion (I.incomingDiagram (R := R) h).wall E ∧
       E.toClass = (I.incomingDiagram (R := R) h).Scat (I.incomingDiagram_full h) ∧
-      E.IsPositiveWallRepresentative ((G).completedBCHAction 𝒅 ℒ) (mapRingHom Q φ).rangeS
+      E.IsPositiveWallRepresentative ((G).completedBCHActionR 𝒅 ℒ) (mapRingHom Q φ).rangeS
         (AddMonoidHom.fst _ _) :=
   let := Module.Free.of_basis B.basis
   -- The monomial `z^{(e_{i₁}*, 0)}` is invertible, and the cylinder normals `e_{i₁}`, `e_{i₂}`

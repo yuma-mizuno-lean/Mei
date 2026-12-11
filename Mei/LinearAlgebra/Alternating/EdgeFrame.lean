@@ -31,7 +31,7 @@ Over a field, `mul_map_faceEdgeFrame_eq_neg` compares the two signed face evalua
 of a conormal form along a nonzero tangent chord. The omitted barycentric coordinates
 give the weights. This supplies the cancellation of entry and exit intersection signs.
 It uses the face formula and
-`Submodule.curryLeft_alternatizeUncurryFin_smulRight_of_mem` to extend the conormal
+`TauCeti.curryLeft_alternatizeUncurryFin_smulRight_of_mem` to extend the conormal
 form by a covector taking value one on the chord.
 -/
 
@@ -168,7 +168,7 @@ theorem mul_map_faceEdgeFrame_eq_neg (f : M [⋀^Fin n]→ₗ[R] R)
   obtain ⟨a, ha⟩ := Module.Projective.exists_dual_eq_one R (sub_ne_zero.mpr hne)
   let g := AlternatingMap.alternatizeUncurryFin (a.smulRight f)
   have hg : g.curryLeft (∑ j, c j • v j - ∑ j, b j • v j) = f := by
-    rw [Submodule.curryLeft_alternatizeUncurryFin_smulRight_of_mem hf a hu, ha, one_smul]
+    rw [TauCeti.curryLeft_alternatizeUncurryFin_smulRight_of_mem hf a hu, ha, one_smul]
   have hl := g.map_vecCons_sub_faceEdgeFrame v l hb hq
   have hm := g.map_vecCons_sub_faceEdgeFrame v m hc hp
   rw [← curryLeft_apply_apply, hg, smul_eq_mul] at hl

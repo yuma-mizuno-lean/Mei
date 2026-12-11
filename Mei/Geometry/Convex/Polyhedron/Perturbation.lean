@@ -30,7 +30,7 @@ vertices make it admissible for any further finite family of codimension-one pol
 Normal signs are stable as well. The shared theorem
 `Quiver.Path.exists_pos_invariant_eq_of_forall₂_dist_lt` lifts stability of segment
 data to stability of recursively accumulated path invariants.
-`CommonWallComplement.exists_forall₂_dist_lt_forall` retains finitely many locally
+`Mei.Convex.CommonWallComplement.exists_forall₂_dist_lt_forall` retains finitely many locally
 constant tests while choosing a common admissible path. The normal-sign and
 path-invariant arguments are extracted from Claude's crossing-word stability proof
 in `Mei.Geometry.Convex.PolyhedralComplex.Perturbation`.
@@ -218,21 +218,21 @@ theorem exists_forall₂_dist_lt [Finite ι] (hpoly : ∀ i, TauCeti.IsConvexPol
     {l : List V} (hl : l ≠ []) {ε : ℝ} (hε : 0 < ε) (x y : WallComplement W) :
     ∃ p : AdmissiblePLPath x y, List.Forall₂ (fun a b => dist a b < ε)
       (x.val :: (l ++ [y.val])) (p.vertices.map WallComplement.val) := by
-  let x' : CommonWallComplement (fun _ : Unit => W) := ⟨x.val, fun _ => x.notMem⟩
-  let y' : CommonWallComplement (fun _ : Unit => W) := ⟨y.val, fun _ => y.notMem⟩
-  obtain ⟨p, hp⟩ := CommonWallComplement.exists_forall₂_dist_lt
+  let x' : Mei.Convex.CommonWallComplement (fun _ : Unit => W) := ⟨x.val, fun _ => x.notMem⟩
+  let y' : Mei.Convex.CommonWallComplement (fun _ : Unit => W) := ⟨y.val, fun _ => y.notMem⟩
+  obtain ⟨p, hp⟩ := Mei.Convex.CommonWallComplement.exists_forall₂_dist_lt
     (fun _ => hpoly) (fun _ => hdim) hl hε x' y'
   have hp' : ∃ q : Quiver.Path
-      ((CommonWallComplement.projectionPrefunctor ()).obj x')
-      ((CommonWallComplement.projectionPrefunctor ()).obj y'),
+      ((Mei.Convex.CommonWallComplement.projectionPrefunctor ()).obj x')
+      ((Mei.Convex.CommonWallComplement.projectionPrefunctor ()).obj y'),
       List.Forall₂ (fun a b => dist a b < ε) (x.val :: (l ++ [y.val]))
         (q.vertices.map WallComplement.val) := by
-    refine ⟨(CommonWallComplement.projectionPrefunctor ()).mapPath p, ?_⟩
-    exact (CommonWallComplement.vertices_projection () p).symm ▸ hp
-  have hx : (CommonWallComplement.projectionPrefunctor ()).obj x' = x := by
+    refine ⟨(Mei.Convex.CommonWallComplement.projectionPrefunctor ()).mapPath p, ?_⟩
+    exact (Mei.Convex.CommonWallComplement.vertices_projection () p).symm ▸ hp
+  have hx : (Mei.Convex.CommonWallComplement.projectionPrefunctor ()).obj x' = x := by
     ext
     simp [x']
-  have hy : (CommonWallComplement.projectionPrefunctor ()).obj y' = y := by
+  have hy : (Mei.Convex.CommonWallComplement.projectionPrefunctor ()).obj y' = y := by
     ext
     simp [y']
   rw [hx, hy] at hp'
@@ -288,7 +288,7 @@ theorem exists_forall₂_dist_lt_forall
     (hpoly : ∀ j i, TauCeti.IsConvexPolyhedron (W j i))
     (hdim : ∀ j i, Module.finrank ℝ (affineSpan ℝ (W j i)).direction + 1 =
       Module.finrank ℝ V)
-    (a : K → J) {x y : CommonWallComplement W} {l : List V} (hl : l ≠ [])
+    (a : K → J) {x y : Mei.Convex.CommonWallComplement W} {l : List V} (hl : l ≠ [])
     {ε : ℝ} (hε : 0 < ε)
     (test : ∀ k, AdmissiblePLPath (projection (a k) x) (projection (a k) y) → Prop)
     (htest : ∀ k, ∃ r > 0,
@@ -297,7 +297,7 @@ theorem exists_forall₂_dist_lt_forall
           (q.vertices.map WallComplement.val) → test k q) :
     ∃ q : Quiver.Path x y,
       List.Forall₂ (fun u v => dist u v < ε) (x.val :: (l ++ [y.val]))
-        (q.vertices.map CommonWallComplement.val) ∧
+        (q.vertices.map Mei.Convex.CommonWallComplement.val) ∧
       ∀ k, test k ((projectionPrefunctor (a k)).mapPath q) := by
   classical
   let := Fintype.ofFinite K

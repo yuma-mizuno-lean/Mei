@@ -51,7 +51,8 @@ its relative boundary and all other joints. Every cell meeting the filled
 triangle contains the joint. The vertex formula specifies the actual loop,
 and the triangle's centroid is the chosen relative interior point. Its vertices
 avoid the affine span of every wall containing that joint. -/
-theorem exists_isolating_joint_triangle (C : FinitePolyhedralComplex h) {J : Set V}
+theorem exists_isolating_joint_triangle_with_admissible_boundary
+    (C : FinitePolyhedralComplex h) {J : Set V}
     (hJ : J ∈ C.joints) {p : V} (hp : p ∈ intrinsicInterior ℝ J)
     {ε : ℝ} (hε : 0 < ε) :
     ∃ (s : Affine.Triangle ℝ V)
@@ -142,7 +143,7 @@ theorem exists_positive_isolating_joint_triangle (C : FinitePolyhedralComplex h)
       (∀ Q ∈ C.cells, (convexHull ℝ (range s.points) ∩ Q).Nonempty → J ⊆ Q) ∧
       ∀ j W, W ∈ C.walls → J ⊆ W → s.points j ∉ affineSpan ℝ W := by
   obtain ⟨s, x, γ, hsp, hvertices, hcompl, hball, hskeleton, hfrontier, hother, hcells, hspan⟩ :=
-    C.exists_isolating_joint_triangle hJ hp hε
+    C.exists_isolating_joint_triangle_with_admissible_boundary hJ hp hε
   have hne := s.conormal_apply_ne_zero hcompl
     (Module.Ray.isConormal_iff.mp ho) o.someVector_ne_zero
   by_cases hpos : 0 < o.someVector (fun j : Fin 2 => s.points j.succ - s.points 0)

@@ -169,9 +169,9 @@ positive for the image of `A[a_{i,s}][Q']`. -/
 theorem isPositive_completedBCHAction_principalCoefficientGradedLieHom
     {g : (d).completedBCHGroup 𝓛} {a : (F).completion}
     (h : (F).IsPositive (mapRingHom I.coefficientMonoid σ).rangeS
-      ((F).completedBCHAction d 𝓛 g a)) :
+      ((F).completedBCHActionR d 𝓛 g a)) :
     (G).IsPositive (mapRingHom 𝒬 (MvPolynomial.map (σ := I.Letter) σ)).rangeS
-      ((G).completedBCHAction (R := R) e 𝓛'
+      ((G).completedBCHActionR (R := R) e 𝓛'
         ((I.principalCoefficientGradedLieHom R).completedMap g)
         (I.principalCoefficientCompletionMap a)) := by
   rw [← I.principalCoefficientCompletionMap_completedBCHAction R g a]

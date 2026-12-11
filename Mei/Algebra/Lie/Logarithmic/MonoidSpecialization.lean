@@ -118,8 +118,8 @@ labels are viewed over the common rational scalar ring. -/
 theorem mapCompletionₐ_coefficientMonoidGradedLieHom
     (g : d.completedBCHGroup ℒ) (a : (F).completion) :
     (F).mapCompletionₐ G f id monotone_id hmap
-        ((F).completedBCHAction (R := ℚ) d ℒ g a) =
-      (G).completedBCHAction (R := ℚ) d ℳ
+        ((F).completedBCHActionR (R := ℚ) d ℒ g a) =
+      (G).completedBCHActionR (R := ℚ) d ℳ
         ((coefficientMonoidGradedLieHom ρ φ Q χ d Fact.out).completedMap g)
         ((F).mapCompletionₐ G f id monotone_id hmap a) := by
   apply (F).mapCompletionₐ_completedBCHAction_of_gradedLieHom G

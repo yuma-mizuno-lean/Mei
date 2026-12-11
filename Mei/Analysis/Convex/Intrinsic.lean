@@ -239,7 +239,7 @@ variable {𝕜 E : Type*} [Field 𝕜] [PartialOrder 𝕜]
 
 /-- The relative interior of a convex set is convex: segments with both endpoints in
 its relative interior stay in the relative interior. -/
-protected theorem intrinsicInterior {s : Set E} (hs : Convex 𝕜 s) :
+protected theorem intrinsicInterior_over {s : Set E} (hs : Convex 𝕜 s) :
     Convex 𝕜 (intrinsicInterior 𝕜 s) :=
   convex_iff_forall_pos.mpr fun _ hx _ hy _ _ ha hb hab =>
     hs.openSegment_intrinsicInterior_intrinsicClosure_subset_intrinsicInterior hx

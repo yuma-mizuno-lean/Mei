@@ -131,9 +131,9 @@ theorem mapPositiveCompletion_completedCoefficientLog (g : d.completedBCHGroup �
   intro k
   simp only [projection_mapPositiveCompletion, projection_completedCoefficientLog,
     MonoidHom.comp_apply, MulEquiv.coe_toMonoidHom,
-    PositiveDegrees.projection_completedBCHRestrictScalarsEquiv,
-    GradedLieHom.projection_completedMap,
-    PositiveDegrees.projection_completedBCHRestrictScalarsEquiv_symm,
+    PositiveDegrees.projection_completedBCHRestrictScalarsEquiv_bchGroupMap,
+    GradedLieHom.projection_completedMap_bchGroupMap,
+    PositiveDegrees.projection_completedBCHRestrictScalarsEquiv_symm_exp,
     LieHom.log_bchGroupMap, TauCeti.BCHGroup.log_exp]
   exact quotientMap_truncatedCoefficientInclusion d e T φ.toRatAlgHom h k _
 
@@ -172,8 +172,8 @@ quantum inner actions. Both the label and coefficient may be arbitrary completed
 elements; no injectivity, alternatingness or nondegeneracy hypothesis is needed. -/
 theorem mapPositiveCompletion_completedBCHAction (g : d.completedBCHGroup ℒ)
     (a : (F).completion) :
-    Φ ((F).completedBCHAction d ℒ g a) =
-      (G).completedBCHAction e ℳ (Ψ g) (Φ a) := by
+    Φ ((F).completedBCHActionR d ℒ g a) =
+      (G).completedBCHActionR e ℳ (Ψ g) (Φ a) := by
   let u := (F).completedExp (completedCoefficientLog q β d g)
   let v := (F).completedExp (completedCoefficientLog q β d g⁻¹)
   calc

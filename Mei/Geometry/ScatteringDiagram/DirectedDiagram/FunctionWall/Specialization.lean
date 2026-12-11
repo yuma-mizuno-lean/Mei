@@ -129,13 +129,14 @@ theorem groupLabel_map (g : κ) (k : ℕ) :
     G.groupLabel_eq_noncommProd g k s hs hact]
   refine (Finset.noncommProd_congr rfl (fun j _ => ?_) _).trans
     (Finset.map_noncommProd s _ _ _).symm
-  rw [map_wall, DirectedWall.map_label, f.projection_completedMap_of_le k (a := k) (by simp)]
+  rw [map_wall, DirectedWall.map_label,
+    f.projection_completedMap_of_le_bchGroupMap k (a := k) (by simp)]
 
 /-- The completed label of an image group is the image of the completed group label. -/
 @[simp]
 theorem label_map (g : κ) : (G.map f hf).label g = f.completedMap (G.label g) :=
   (((G.map f hf).eq_label_iff g _).mpr fun k => by
-    rw [f.projection_completedMap_of_le k (a := k) (by simp), projection_label,
+    rw [f.projection_completedMap_of_le_bchGroupMap k (a := k) (by simp), projection_label,
       groupLabel_map]).symm
 
 section WallFunction

@@ -32,6 +32,8 @@ finite generation or saturation of the positive monoid is required.
 
 public section
 
+open TauCeti (KSSpace)
+
 open TauCeti (FinitePolyhedralComplex)
 
 open TauCeti.Convex (closure_signCell exists_zero_sign_of_affineSpan_ne_top signCell)

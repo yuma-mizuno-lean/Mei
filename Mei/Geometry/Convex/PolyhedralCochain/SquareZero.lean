@@ -24,10 +24,9 @@ coefficient module, including modules with `2`-torsion. The involution argument 
 with `PolyhedralCochain.sum_mk_eq_zero_of_existsUnique_reverse`, factored out of
 `OrientedCell.IsOrientedSubdivision.sum_internal_boundaryFacets_eq_zero`.
 
-Consequently, the presentation-level signed facet sum
-`PolyhedralCochain.coboundaryPresentation` of any finite presentation is a presentation
-whose own signed facet sum vanishes. This identity holds for the source presentation itself;
-it does not require the coboundary to descend through subdivision relations.
+Tau Ceti’s `PolyhedralCochain.coboundary_coboundary` gives the corresponding
+identity on cochain classes. On a finite presentation, it applies through
+`PolyhedralCochain.coboundary_ofFinsupp`.
 
 Arbitrary codimension, unbounded cells and lineality are allowed. The finite cancellation
 uses `Finset.sum_sum_eq_zero_of_unique_partner` and
@@ -61,19 +60,5 @@ theorem sum_cellCoboundary_boundaryFacets_eq_zero (σ : OrientedCell h k) (c : E
     (fun r => PolyhedralCochain.mk r c) (fun r => PolyhedralCochain.mk_reverse r c)
 
 end OrientedCell
-
-namespace PolyhedralCochain
-
-/-- The signed facet sum of the presentation-level signed facet sum vanishes: every finite
-presentation of a coboundary obtained by `coboundaryPresentation` is closed. -/
-@[simp]
-theorem coboundaryOfFinsupp_coboundaryPresentation (x : OrientedCell h k →₀ E) :
-    coboundaryOfFinsupp (R := R) (coboundaryPresentation (R := R) x) = 0 := by
-  induction x using Finsupp.induction_linear with
-  | zero => simp
-  | add x y hx hy => rw [map_add, map_add, hx, hy, add_zero]
-  | single σ c => simp [coboundaryPresentation_single]
-
-end PolyhedralCochain
 
 end TauCeti
