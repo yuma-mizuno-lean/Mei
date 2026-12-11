@@ -20,7 +20,7 @@ Every completed label acts by conjugation with its completed exponential;
 finite projections compute this formula by nilpotent exponentials.
 
 Open `Mei.QuantumMonoidAlgebra.CoefficientAction` to select the inner action, and
-use `AlgFiltration.completedBCHAction` with `positiveFiltration` and
+use `AlgFiltration.completedBCHActionR` with `positiveFiltration` and
 `positiveLieGrading`. The action uses Mathlib's `LieRingModule.compLieHom`;
 integration and conjugation reuse `AlgFiltration.completedBCHAction_eq_inner`,
 `AlgFiltration.truncatedExpLieAction_eq_inner`, and `AlgFiltration.completedInnerElement`.

@@ -17,7 +17,7 @@ monoid `Q` containing the positive monoid. The action retains the formal Lie
 algebra even when some characters act trivially. It raises the allowed-increment
 filtration, so its BCH group acts on the completed coefficient algebra.
 With the `TropicalVertexCoefficientAction` scope open, use
-`AlgFiltration.completedBCHAction` and `AlgFiltration.projection_completedBCHAction`
+`AlgFiltration.completedBCHActionR` and `AlgFiltration.projection_completedBCHActionR`
 with `TropicalVertexCoefficientAction.filtration` and `tropicalVertexGrading`.
 
 For a positive degree map `T`, the monomial map `z^q ↦ z^(T q)` on coefficient

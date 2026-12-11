@@ -26,8 +26,9 @@ polyhedral coboundary.
 The construction uses `IsExposed.facetOrientation`, which extends the outward
 covector and forms the signed wedge with the parent's conormal orientation.
 The contraction characterization proves independence of the outward vector
-and determines the oriented facet uniquely. `boundaryFacet_orientation` identifies
-it with the general ordered-field construction `IsExposed.facetOrientation`.
+and determines the oriented facet uniquely. The comparison theorem
+`boundaryFacet_orientation_eq_facetOrientation` identifies it with the general
+ordered-field construction `IsExposed.facetOrientation`.
 Equally oriented cells induce opposite boundary orientations on a common facet
 exposed by opposite functionals, as computed by
 `IsExposed.facetOrientation_eq_neg_wedgeCovector`. In particular, the common

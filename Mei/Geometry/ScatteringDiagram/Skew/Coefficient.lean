@@ -21,8 +21,8 @@ positive-increment filtration is exactly the degree filtration on the second
 coordinate, so this action integrates on its completion.
 
 Open the `Mei.SkewLatticeDatum.PrincipalCoefficientAction` scope to use the
-Lie module and filtration instances with `AlgFiltration.completedBCHAction`
-and `AlgFiltration.completedBCHAction_injective`.
+Lie module and filtration instances with `AlgFiltration.completedBCHActionR`
+and `AlgFiltration.completedBCHActionR_injective`.
 The resulting representation is faithful when the ambient integer module is
 projective, in particular for every lattice. No spanning assumption on `P`
 or nondegeneracy assumption on the skew form is needed.

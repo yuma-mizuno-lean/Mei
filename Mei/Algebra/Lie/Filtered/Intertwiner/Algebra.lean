@@ -20,7 +20,7 @@ limits retain multiplication as well as the linear action.
 This is the algebra-valued companion to the module construction in
 `Mei.Algebra.Lie.Filtered.Intertwiner.Basic`. It uses
 `Functor.singleObjActionIntertwiner` and the existing
-`AlgFiltration.truncatedBCHAction`, with finite equivariance supplied by
+`AlgFiltration.truncatedBCHActionR`, with finite equivariance supplied by
 `quotientMapₐ_truncatedExpLieAction_of_gradedLieHom`. The concrete completion map
 is identified with the comparison of quotient algebra limits in
 `mapCompletionₐ_completionAlgebraIsoLimit`. No cofinality of the common cutoff

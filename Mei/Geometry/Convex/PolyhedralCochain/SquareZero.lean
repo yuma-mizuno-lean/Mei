@@ -24,10 +24,9 @@ coefficient module, including modules with `2`-torsion. The involution argument 
 with `PolyhedralCochain.sum_mk_eq_zero_of_existsUnique_reverse`, factored out of
 `OrientedCell.IsOrientedSubdivision.sum_internal_boundaryFacets_eq_zero`.
 
-Consequently, the presentation-level signed facet sum
-`PolyhedralCochain.coboundaryPresentation` of any finite presentation is a presentation
-whose own signed facet sum vanishes. This identity holds for the source presentation itself;
-it does not require the coboundary to descend through subdivision relations.
+Tau Ceti’s `PolyhedralCochain.coboundary_coboundary` gives the corresponding
+identity on cochain classes. On a finite presentation, it applies through
+`PolyhedralCochain.coboundary_ofFinsupp`.
 
 Arbitrary codimension, unbounded cells and lineality are allowed. The finite cancellation
 uses `Finset.sum_sum_eq_zero_of_unique_partner` and

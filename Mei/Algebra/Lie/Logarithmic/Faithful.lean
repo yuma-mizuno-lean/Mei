@@ -21,7 +21,7 @@ completed group acting equally on every positive monomial are equal
 (`TropicalVertexCoefficientAction.eq_of_completedBCHAction_toCompletion_single_eq`).
 
 This connects `exists_action_apply_single_coeff_ne_zero_of_notMem_degreeSubmodule`
-to `AlgFiltration.completedBCHAction_injective`, using the monomial ideal support
+to `AlgFiltration.completedBCHActionR_injective`, using the monomial ideal support
 characterization and `mapDomain_tropicalVertexCoefficientAction`. The action and
 its spanning hypothesis are those of Mandel, *Scattering diagrams, theta functions,
 and refined tropical curve counts*, Example 2.1(i), arXiv:1503.06183v5.

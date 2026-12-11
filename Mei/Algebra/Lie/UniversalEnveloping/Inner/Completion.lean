@@ -22,7 +22,7 @@ The finite comparison uses the commutator action from
 the general filtered inner-action conjugation theorems. Linear-map comparisons
 identify their canonical inner images with the existing enveloping Lie maps.
 The completed comparison uses the existing
-finite projection laws for `completedBCHAction` and `completedBCHToGroupLike`.
+finite projection laws for `AlgFiltration.completedBCHActionR` and `completedBCHToGroupLike`.
 No freeness, PBW, or injectivity assumption on the canonical Lie map is required.
 -/
 

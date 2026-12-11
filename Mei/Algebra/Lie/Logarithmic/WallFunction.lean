@@ -29,7 +29,7 @@ These are the function walls of tropical vertex wall-crossing automorphisms; a r
 along a primitive degree `w` with `n(ρ w) = 0` is the special case of a series supported on
 `ℕ w`.
 
-The construction uses `tropicalVertexCoefficientAction`, `AlgFiltration.completedBCHAction`,
+The construction uses `tropicalVertexCoefficientAction`, `AlgFiltration.completedBCHActionR`,
 `AlgFiltration.completedExp` and `AlgFiltration.completedLog`, and Mei's
 `Units.exp_zsmul_log` for the integral powers. The formula
 `exp(log(f) ∂_m)(z^p) = z^p f^{m(ρ p)}` is that of Mandel, *Scattering diagrams, theta

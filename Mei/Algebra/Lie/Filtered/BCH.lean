@@ -24,10 +24,14 @@ the existing exponential operators, so their previously established truncation
 and coefficient-map laws apply. Filtration detection makes this representation
 faithful, without requiring faithful representations at individual orders.
 
-The finite representation composes
+For a filtered module, the finite representation composes
 `Mei.UniversalEnvelopingAlgebra.truncatedBCHToUnits` with
 `Mei.ModuleFiltration.truncatedEnvelopingAction` and Mathlib's general linear group
 comparison. `ModuleFiltration.completedAction` assembles its inverse limit.
+
+For a filtered algebra, `AlgFiltration.truncatedBCHActionR` and
+`AlgFiltration.completedBCHActionR` transport the Tau Ceti actions along restriction of
+scalars from the coefficient ring `R` to `ℚ`, so labels retain their original coordinates.
 -/
 
 public section
