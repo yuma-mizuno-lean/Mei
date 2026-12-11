@@ -17,16 +17,10 @@ outward tangent vector gives the negative parent orientation. Thus every geometr
 appears once, independently of the inequalities used to present the polyhedron. Unbounded
 cells and lineality are allowed.
 
-The construction is linear in coefficients, changes sign under orientation reversal, and
-commutes with coefficient maps. `PolyhedralCochain.coboundaryOfFinsupp` applies this formula
-to finite presentations, and `PolyhedralCochain.coboundaryPresentation` records the same
-signed facet sum as a finite presentation, so that it can be fed back into the formula.
-This is the generator formula only: descent through subdivision relations requires
-additional geometric cancellation results. In particular, no coboundary on the quotient of
-source presentations is defined here.
-
-The finite assembly uses `TauCeti.IsConvexPolyhedron.finite_setOf_isExposed`,
-`OrientedCell.boundaryFacet` and its reversal law, and Mathlib's `Finsupp.lsum`.
+The established cochain coboundary is linear in coefficients, changes sign under orientation
+reversal, and commutes with coefficient maps. `PolyhedralCochain.coboundaryOfFinsupp` applies it
+after interpreting a finite presentation as a cochain. The result is represented by
+`PolyhedralCochain.coboundaryPresentation`, the finite signed sum of the boundary facets.
 -/
 
 public section
