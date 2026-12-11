@@ -34,10 +34,9 @@ variable {V ι G : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
   [Finite ι] [Group G] {W : ι → Set V}
 
 /-- Agreement on every segment survives pointwise multiplication by the same
-locally commuting family. Closed supports and finite dimension allow isolation
-of the events; no global commutativity or consistency is assumed. -/
+locally commuting family. Each event is tested on an admissible subsegment. -/
 theorem segmentPathProduct_mul_congr [FiniteDimensional ℝ V]
-    (_hclosed : ∀ j, IsClosed (W j)) (ν : ι → V →ₗ[ℝ] ℝ) (a b c : ι → G)
+    (ν : ι → V →ₗ[ℝ] ℝ) (a b c : ι → G)
     (ha : ∀ j k, affineSpan ℝ (W j) = affineSpan ℝ (W k) → Commute (a j) (a k))
     (hb : ∀ j k, affineSpan ℝ (W j) = affineSpan ℝ (W k) → Commute (b j) (b k))
     (hc : ∀ j k, affineSpan ℝ (W j) = affineSpan ℝ (W k) → Commute (c j) (c k))

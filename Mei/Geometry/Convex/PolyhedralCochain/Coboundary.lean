@@ -6,6 +6,7 @@ Authors: Codex
 module
 
 public import Mei.Geometry.Convex.PolyhedralCochain.Facet
+public import TauCeti.Geometry.Convex.PolyhedralCochain.Coboundary
 
 /-!
 # The signed facet sum of a polyhedral cell
@@ -57,17 +58,20 @@ end OrientedCell
 
 namespace PolyhedralCochain
 
-/-- Apply the signed facet formula to a finite formal sum of cells. The source retains its
-presentation; compatibility with subdivision is needed to descend this map to cochains. -/
-@[expose]
+/-- The coboundary of a finite formal sum of cells, viewed as a cochain. -/
 def coboundaryOfFinsupp : (OrientedCell h k →₀ E) →ₗ[R] PolyhedralCochain R h E (k + 1) :=
-  Finsupp.lsum ℕ OrientedCell.cellCoboundary
+  coboundary.comp ofFinsupp
+
+/-- The coboundary of a finite sum is represented by its signed facet presentation. -/
+theorem coboundaryOfFinsupp_eq_ofFinsupp (f : OrientedCell h k →₀ E) :
+    coboundaryOfFinsupp (R := R) f = ofFinsupp (coboundaryPresentation (R := R) f) :=
+  coboundary_ofFinsupp f
 
 /-- The finite-presentation map has the specified signed facet sum on generators. -/
 @[simp]
 theorem coboundaryOfFinsupp_single (σ : OrientedCell h k) (c : E) :
     coboundaryOfFinsupp (R := R) (Finsupp.single σ c) = σ.cellCoboundary c :=
-  Finsupp.lsum_single (S := ℕ) OrientedCell.cellCoboundary σ c
+  (congrArg (coboundary (R := R)) (ofFinsupp_single σ c)).trans (coboundary_mk σ c)
 
 /-- Coefficient maps commute with the coboundary on arbitrary finite presentations. -/
 @[simp]

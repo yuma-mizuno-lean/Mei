@@ -164,7 +164,7 @@ sum of the differences of the individual logarithms. Unlike
 `Quiver.Path.log_wallPathProduct_mul_inv_eq_wallCrossingSum`, the labels need not agree
 wall by wall: only the combined labels of each simultaneous crossing are compared. -/
 theorem log_wallPathProduct_mul_inv_eq_wallCrossingSum_sub [FiniteDimensional ℝ V]
-    (_hclosed : ∀ j, IsClosed (W j)) (ν : ι → V →ₗ[ℝ] ℝ) (a b : ι → TauCeti.BCHGroup L)
+    (ν : ι → V →ₗ[ℝ] ℝ) (a b : ι → TauCeti.BCHGroup L)
     (ha : ∀ j k, affineSpan ℝ (W j) = affineSpan ℝ (W k) → ⁅log (a j), log (a k)⁆ = 0)
     (hb : ∀ j k, affineSpan ℝ (W j) = affineSpan ℝ (W k) → ⁅log (b j), log (b k)⁆ = 0)
     (f : L →ₗ⁅R⁆ L') (hc : f.ker ≤ LieAlgebra.center R L)

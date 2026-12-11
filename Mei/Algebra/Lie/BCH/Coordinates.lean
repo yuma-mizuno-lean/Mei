@@ -48,6 +48,7 @@ local notation "π" =>
 noncomputable def completedBCHExp : d.filtrationCompletedLie ℒ ≃ d.completedBCHGroup ℒ where
   toFun x := ⟨fun k => TauCeti.BCHGroup.exp (π k x), (TauCeti.mem_completedGroup_iff _ _).mpr (by
     intro k l h
+    -- In the BCH tower the arrow for this inequality is the group truncation map.
     change TauCeti.BCHGroup.truncationMap d ℒ h (TauCeti.BCHGroup.exp (π l x)) =
       TauCeti.BCHGroup.exp (π k x)
     rw [TauCeti.BCHGroup.truncationMap_exp, truncationMap_eq_factor,

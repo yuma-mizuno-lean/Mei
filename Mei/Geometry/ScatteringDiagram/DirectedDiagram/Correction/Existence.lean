@@ -150,8 +150,7 @@ theorem exists_joint_correction_boundary
   let := Fintype.ofFinite (D.adaptedComplex (k + 1)).joints
   obtain ⟨htrans, E, hE, hboundary⟩ := hcorrection x γ hvertices
   have hboundary' := hboundary hclosed
-  rw [PolyhedralCochain.coboundaryOfFinsupp,
-    ← PolyhedralCochain.ofFinsupp_coboundaryPresentation] at hboundary'
+  rw [PolyhedralCochain.coboundaryOfFinsupp_eq_ofFinsupp] at hboundary'
   refine ⟨s, x, γ, ?_, hcomparison, htrans, E, hE, ?_⟩
   · intro J
     obtain ⟨hp, hc, hv, ht, hb, hskel, hf, ho⟩ := hs J

@@ -197,8 +197,10 @@ theorem truncation_combinedLabel {k l : ℕ} (hkl : k ≤ l) (θ v : V)
     TauCeti.CompletedGroup.map_projection k l hkl (D.wall a).label
   rw [← d.groupTower_map_hom ℒ arrow]
   unfold combinedLabel
+  -- Give the finite wall sets explicitly so the homomorphism can map their products.
   change F (S.noncommProd _ _) = T.noncommProd _ _
   refine (Finset.map_noncommProd S _ _ F).trans ?_
+  -- Expose each signed projected label for the power and projection formulas.
   change S.noncommProd
     (fun j => F (TauCeti.CompletedGroup.projection l (D.wall j).label ^
       (if 0 < h.realCharacter (D.wall j).normal v then -1 else 1 : ℤ))) _ = _

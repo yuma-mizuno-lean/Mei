@@ -230,6 +230,7 @@ def groupTowerMap (f : GradedLieHom T ℒ ℳ) (μ : ℕ →o ℕ)
   app k := GrpCat.ofHom (f.truncatedMap k.unop (hT k.unop)).bchGroupMap
   naturality {k l} h := by
     apply GrpCat.hom_ext
+    -- Pass from the reindexed categorical arrows to their BCH truncation homomorphisms.
     change (f.truncatedMap l.unop (hT l.unop)).bchGroupMap.comp
         (BCHGroup.truncationMap d ℒ (μ.monotone (leOfHom h.unop))) =
       (BCHGroup.truncationMap e ℳ (leOfHom h.unop)).comp

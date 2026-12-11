@@ -109,13 +109,12 @@ theorem crossingWord_mem_normalClosure_transverse_triangles
     {z | (u.val.val, z) ∈ admissiblePairs W ∧ (z, u.val.val) ∈ admissiblePairs W}
   have hS : IsOpen S := hU.inter (isOpen_iInter_of_finite fun u =>
     isOpen_setOf_admissiblePairs W (fun P => (hpoly P).isClosed) u.val.val u.val.val)
-  obtain ⟨z₀, hz₀, hspokes⟩ := WallComplement.exists_mem_open_admissible_spokes_to
-    W hpoly hdim (fun u : A => u.val) hU ⟨x.val, hp x p.start_mem_vertices⟩
+  obtain ⟨z₀, hz₀, hspokes⟩ := WallComplement.exists_mem_open_admissible_spokes
+    hpoly hdim (fun u : A => u.val) hU ⟨x.val, hp x p.start_mem_vertices⟩
   have hSne : S.Nonempty := by
     refine ⟨z₀.val, hz₀, mem_iInter.mpr fun u => ?_⟩
-    obtain ⟨e⟩ := hspokes u
-    exact ⟨(mem_admissiblePairs_iff _ _).mpr e.down.symm,
-      (mem_admissiblePairs_iff _ _).mpr e.down⟩
+    exact ⟨(mem_admissiblePairs_iff _ _).mpr (hspokes u),
+      (mem_admissiblePairs_iff _ _).mpr (hspokes u).symm⟩
   -- All admissible pairs among the finite vertex set can be treated at once.
   let E := {a : A × A // Nonempty (a.1.val ⟶ a.2.val)}
   obtain ⟨z, hz, -, havoid, htrans⟩ := C.exists_mem_open_triangle_fillings_transverse_joints

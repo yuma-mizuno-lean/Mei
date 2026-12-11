@@ -225,7 +225,6 @@ private theorem levelPathProduct_restrict_union {s t u : Set ι} {k : ℕ}
     congr 1
     -- `hs` and `ht` replace indicator functions; commutation witnesses are propositions.
     simpa only [← hs, ← ht] using segmentPathProduct_mul_congr
-      (fun j : F.active k => (F.wall j).isConvexPolyhedron.isClosed)
       ν (a s) (a t) (a u) (comm s s) (comm t t) (comm u u) (comm s u) (comm t u) hab e
 
 /-- Adjoining the same indexed walls to equivalent subdiagrams preserves

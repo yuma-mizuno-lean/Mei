@@ -19,7 +19,7 @@ arbitrarily small vertex perturbations making every edge admissible.
 This supplies relative general position for the edges of a polygonal mesh:
 its boundary vertices can be fixed while its interior vertices move. No
 embedding or distinctness assumption is imposed on the vertex positions.
-The construction iterates `WallComplement.exists_mem_open_admissible_spokes_to`.
+The construction iterates `WallComplement.exists_mem_open_admissible_spokes`.
 -/
 
 public section
@@ -66,7 +66,7 @@ theorem exists_mem_open_admissible_vertices
       (fun b hb => hne b (Finset.mem_insert_of_mem hb))
     let p : (R ∪ T : Finset A) → WallComplement W :=
       fun b => ⟨y b, hyallowed b b.property⟩
-    obtain ⟨z, hzU, hz⟩ := WallComplement.exists_mem_open_admissible_spokes_to W hpoly hdim p
+    obtain ⟨z, hzU, hz⟩ := WallComplement.exists_mem_open_admissible_spokes hpoly hdim p
       (hU a (Finset.mem_insert_self a T)) (hne a (Finset.mem_insert_self a T))
     refine ⟨Function.update y a z.val, ?_, ?_, ?_, ?_⟩
     · intro b hb
@@ -96,13 +96,11 @@ theorem exists_mem_open_admissible_vertices
             exact z.notMem i hi
           simpa using (mem_admissiblePairs_iff z z).mpr (.refl z hregular)
         · have hc' : c ∈ R ∪ T := by simpa [hca] using hc
-          obtain ⟨e⟩ := hz ⟨c, hc'⟩
-          simpa [hca, p] using (mem_admissiblePairs_iff z (p ⟨c, hc'⟩)).mpr e.down
+          simpa [hca, p] using (mem_admissiblePairs_iff z (p ⟨c, hc'⟩)).mpr (hz ⟨c, hc'⟩).symm
       · by_cases hca : c = a
         · subst c
           have hb' : b ∈ R ∪ T := by simpa [hba] using hb
-          obtain ⟨e⟩ := hz ⟨b, hb'⟩
-          simpa [hba, p] using (mem_admissiblePairs_iff (p ⟨b, hb'⟩) z).mpr e.down.symm
+          simpa [hba, p] using (mem_admissiblePairs_iff (p ⟨b, hb'⟩) z).mpr (hz ⟨b, hb'⟩)
         · have hb' : b ∈ R ∪ T := by simpa [hba] using hb
           have hc' : c ∈ R ∪ T := by simpa [hca] using hc
           have hf : b ∈ T ∨ c ∈ T := by simpa [hba, hca] using hfree

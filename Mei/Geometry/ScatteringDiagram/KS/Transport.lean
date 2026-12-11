@@ -30,7 +30,7 @@ This is the classification of consistent diagrams by their chamber transport in
 Tom Bridgeland, *Scattering diagrams, Hall algebras and stability conditions*, §3,
 [arXiv:1603.00416](https://arxiv.org/abs/1603.00416). It uses
 `PositiveDegrees.signFactorizationEquiv`, the orthogonal wall labels of `KSComplex`, and
-Mei's generic two-segment paths `TauCeti.exists_mem_open_two_transverse_lineMaps`.
+Tau Ceti’s common-apex construction `TauCeti.exists_mem_open_transverse_lineMaps`.
 No finite generation of the positive monoid is needed. For the continuous-dual KS space,
 `Mei.Geometry.ScatteringDiagram.KS.Reconstruction.Classification` identifies each
 consistent diagram with a reconstruction.
@@ -46,7 +46,7 @@ open TauCeti.CompletedGroup (projection)
 
 open TauCeti (signSubalgebra mem_signSubalgebra_iff)
 
-open TauCeti (WallComplement AdmissiblePLPath exists_mem_open_two_transverse_lineMaps)
+open TauCeti (WallComplement AdmissiblePLPath exists_mem_open_transverse_lineMaps)
 
 open TauCeti (PositiveDegrees IsPositiveGrading)
 
@@ -101,16 +101,16 @@ theorem exists_pathProduct_mem_bchSubgroup_signSubalgebra {σ : SignType} (hσ :
   let U : Set V := {θ | ∀ n ∈ d.cutoff k \ {0}, SignType.sign (s.evaluation θ n) = σ}
   have hU : IsOpen U := s.isOpen_setOf_forall_sign_evaluation_eq (d.finite_cutoff k).sdiff hσ
   have hUc : Convex ℝ U := s.convex_setOf_forall_sign_evaluation_eq _ σ
-  obtain ⟨v, hvU, hv, htrans, hreg⟩ := exists_mem_open_two_transverse_lineMaps
+  obtain ⟨v, hvU, hv, htrans, hreg⟩ := exists_mem_open_transverse_lineMaps
     (fun P : C.walls => (P : Set V))
     (fun P => C.isConvexPolyhedron (C.mem_cells_of_mem_walls P.property))
-    (fun P => C.finrank_direction_add_one_of_mem_walls P.property) x.notMem y.notMem
-    hU ⟨x.val, hx⟩
+    (fun P => C.finrank_direction_add_one_of_mem_walls P.property) (![x.val, y.val] : Fin 2 → V)
+    (by intro j; fin_cases j <;> first | exact x.notMem | exact y.notMem) hU ⟨x.val, hx⟩
   let z : WallComplement (fun P : C.walls => (P : Set V)) := ⟨v, hv⟩
   have hxz : WallComplement.AdmissibleSegment x z :=
-    ⟨fun P _ => (htrans P).1, fun t _ => (hreg t).1⟩
+    ⟨fun P _ => htrans 0 P, fun t _ => hreg 0 t⟩
   have hyz : WallComplement.AdmissibleSegment y z :=
-    ⟨fun P _ => (htrans P).2, fun t _ => (hreg t).2⟩
+    ⟨fun P _ => htrans 1 P, fun t _ => hreg 1 t⟩
   refine ⟨((Quiver.Path.nil : AdmissiblePLPath x x).cons (PLift.up hxz)).cons
     (PLift.up hyz.symm), D.toFiniteWallDiagram.pathProduct_mem _ ?_⟩
   rintro ⟨j, P, t⟩ hj

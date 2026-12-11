@@ -43,7 +43,7 @@ theorem intersectionPairing_eq_coboundaryPresentation_of_ofFinsupp_eq {σ : Orie
     intersectionPairing (R := R) v y =
       intersectionPairing (R := R) v (coboundaryPresentation (R := R) (Finsupp.single σ c)) := by
   refine intersectionPairing_eq_of_ofFinsupp_eq
-    (by rw [hy, ofFinsupp_coboundaryPresentation, coboundaryOfFinsupp]) hT fun τ hτ => ?_
+    (by rw [hy, coboundaryOfFinsupp_eq_ofFinsupp]) hT fun τ hτ => ?_
   obtain ⟨σ', hσ', hτσ⟩ := Finset.mem_biUnion.mp
     (support_coboundaryPresentation_subset (R := R) (Finsupp.single σ c) hτ)
   rw [Finset.mem_singleton.mp (Finsupp.support_single_subset hσ')] at hτσ

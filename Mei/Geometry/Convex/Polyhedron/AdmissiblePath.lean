@@ -33,27 +33,3 @@ theorem endpoints_val_eq_of_vertices_eq {κ : Type*} {W' : κ → Set V}
       List.getLast?_eq_getLast_of_ne_nil q.vertices_ne_nil] using congrArg List.getLast? hpq⟩
 
 end Quiver.Path
-
-namespace TauCeti
-
-open Set
-
-variable {V ι : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
-
-/-- Two allowed vertices have a common transverse apex in any nonempty open set. -/
-theorem exists_mem_open_two_transverse_lineMaps [Countable ι]
-    (W : ι → Set V) (hpoly : ∀ i, TauCeti.IsConvexPolyhedron (W i))
-    (hdim : ∀ i, Module.finrank ℝ (affineSpan ℝ (W i)).direction + 1 = Module.finrank ℝ V)
-    {x y : V} (hx : ∀ i, x ∉ W i) (hy : ∀ i, y ∉ W i)
-    {U : Set V} (hU : IsOpen U) (hne : U.Nonempty) :
-    ∃ z ∈ U, (∀ i, z ∉ W i) ∧
-      (∀ i, z - x ∉ (affineSpan ℝ (W i)).direction ∧
-        z - y ∉ (affineSpan ℝ (W i)).direction) ∧
-      ∀ t : ℝ, AffineMap.lineMap x z t ∉ singularSupport W ∧
-        AffineMap.lineMap y z t ∉ singularSupport W := by
-  obtain ⟨z, hzU, hz, ht, hr⟩ := exists_mem_open_transverse_lineMaps W hpoly hdim
-    (![x, y] : Fin 2 → V)
-    (by intro a; fin_cases a <;> first | exact hx | exact hy) hU hne
-  exact ⟨z, hzU, hz, fun i => ⟨ht 0 i, ht 1 i⟩, fun t => ⟨hr 0 t, hr 1 t⟩⟩
-
-end TauCeti

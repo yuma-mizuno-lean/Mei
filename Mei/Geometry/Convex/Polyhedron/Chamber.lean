@@ -25,7 +25,7 @@ complement is disconnected. Chambers use Mathlib's `ConnectedComponents` and
 
 public section
 
-open TauCeti (WallComplement singularSupport exists_mem_open_two_transverse_lineMaps)
+open TauCeti (WallComplement singularSupport exists_mem_open_transverse_lineMaps)
 
 open Set AffineSubspace
 
@@ -103,13 +103,12 @@ theorem chamberGraph_reachable {U : Set V} (hconv : Convex ℝ U) [Finite ι]
     (chamberGraph W U).Reachable (ConnectedComponents.mk x) (ConnectedComponents.mk y) := by
   have hx : ∀ i, x.val ∉ W i := fun i hi => x.property.2 (mem_iUnion.mpr ⟨i, hi⟩)
   have hy : ∀ i, y.val ∉ W i := fun i hi => y.property.2 (mem_iUnion.mpr ⟨i, hi⟩)
-  obtain ⟨p, hpU, hp, htrans, hreg⟩ := exists_mem_open_two_transverse_lineMaps
-    W hpoly hdim hx hy hU ⟨x.val, x.property.1⟩
+  obtain ⟨p, hpU, hp, htrans, hreg⟩ := exists_mem_open_transverse_lineMaps
+    W hpoly hdim (![x.val, y.val] : Fin 2 → V)
+    (by intro j; fin_cases j <;> first | exact hx | exact hy) hU ⟨x.val, x.property.1⟩
   let z : ↥(U \ ⋃ i, W i) := ⟨p, hpU, by simpa only [mem_iUnion, not_exists] using hp⟩
-  have hleft := lineMap_reachable hconv x z (fun i => (htrans i).1)
-    (fun t _ => (hreg t).1)
-  have hright := lineMap_reachable hconv y z (fun i => (htrans i).2)
-    (fun t _ => (hreg t).2)
+  have hleft := lineMap_reachable hconv x z (htrans 0) (fun t _ => hreg 0 t)
+  have hright := lineMap_reachable hconv y z (htrans 1) (fun t _ => hreg 1 t)
   exact hleft.trans hright.symm
 
 /-- The chamber graph of an open convex region is preconnected, including

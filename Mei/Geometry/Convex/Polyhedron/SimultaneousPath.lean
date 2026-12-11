@@ -23,7 +23,7 @@ all of them by admissible segments.
 
 This develops the endpoint topology of `WallComplement.AdmissibleSegment`,
 using the finite-family construction
-`TauCeti.exists_mem_open_two_transverse_lineMaps` and Mathlib's
+`TauCeti.exists_mem_open_transverse_lineMaps` and Mathlib's
 `dense_iInter_of_isOpen`. No preservation of prescribed crossing words is asserted.
 -/
 
@@ -60,16 +60,6 @@ theorem dense_setOf_admissiblePairs [Finite ι]
   rintro z ⟨hz, h⟩
   exact ⟨mem_admissiblePairs.mpr ⟨hx, hz (), (h ()).1⟩,
     mem_admissiblePairs.mpr ⟨hz (), hy, (h ()).2⟩⟩
-
-/-- Countably many allowed vertices can be reached from one common apex. -/
-theorem _root_.TauCeti.WallComplement.exists_mem_open_admissible_spokes_to
-    [Finite ι] {κ : Type*} [Countable κ]
-    (W : ι → Set V) (hpoly : ∀ i, TauCeti.IsConvexPolyhedron (W i))
-    (hdim : ∀ i, Module.finrank ℝ (affineSpan ℝ (W i)).direction + 1 = Module.finrank ℝ V)
-    (a : κ → WallComplement W) {U : Set V} (hU : IsOpen U) (hne : U.Nonempty) :
-    ∃ z : WallComplement W, z.val ∈ U ∧ ∀ j, Nonempty (z ⟶ a j) := by
-  obtain ⟨z, hz, h⟩ := WallComplement.exists_mem_open_admissible_spokes hpoly hdim a hU hne
-  exact ⟨z, hz, fun j => ⟨⟨(h j).symm⟩⟩⟩
 
 section Simultaneous
 

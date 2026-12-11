@@ -147,7 +147,7 @@ private theorem wallPathProduct_indicatorLabel_eq {s t : Set ι} [DecidablePred 
   let c := fun j => log (a j) - log (b j)
   have hdiff {u v : WallComplement (fun j : F.active (k + 1) => (F.wall j).support)}
       (q : AdmissiblePLPath u v) := q.log_wallPathProduct_mul_inv_eq_wallCrossingSum_sub
-    (fun j : F.active (k + 1) => (F.wall j).isConvexPolyhedron.isClosed) ν a b
+    ν a b
     (F.lie_log_indicatorLabel s (k + 1)) (F.lie_log_indicatorLabel t (k + 1))
     (d.truncationMap ℒ (Nat.le_succ k)) (d.ker_truncationMap_succ_le_center ℒ k)
     fun e => truncation_wallPathProduct_indicatorLabel_eq hk e.toPath

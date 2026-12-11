@@ -64,6 +64,7 @@ private def completedSignFactor (g : d.completedBCHGroup ℒ) (s : SignType) :
   ⟨⟨fun k => ((signFactorizationEquiv ℒ θ d k).symm (projection k g) s :
       d.truncatedGroup ℒ k), (TauCeti.mem_completedGroup_iff _ _).mpr (by
         intro k l h
+        -- Evaluate the tower arrow as the BCH truncation on the chosen finite factor.
         change TauCeti.BCHGroup.truncationMap d ℒ h
           ((signFactorizationEquiv ℒ θ d l).symm
             (projection l g) s : d.truncatedGroup ℒ l) =

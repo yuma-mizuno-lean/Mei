@@ -20,7 +20,7 @@ of the original polygon; no perturbation of its edges or endpoints is needed.
 The filled triangles may meet joints, and may be degenerate. Reducing each
 triangle further to small joint meridians is a separate geometric step.
 
-The construction uses `WallComplement.exists_mem_open_admissible_spokes_to` and
+The construction uses `WallComplement.exists_mem_open_admissible_spokes` and
 `Quiver.Path.mul_weight_mul_inv_mem_of_isChain`. Mathlib's opposite group keeps
 the first crossing rightmost while consecutive spoke factors cancel. The final
 conjugation accounts for the original loop's basepoint. No commutativity of
@@ -123,13 +123,12 @@ theorem crossingWord_mem_normalClosure_triangles (p : AdmissiblePLPath x x)
   classical
   have := h.finiteDimensional
   let A := p.vertices.toFinset
-  obtain ⟨z, hzU, hz⟩ := WallComplement.exists_mem_open_admissible_spokes_to
-    (fun P : C.walls => (P : Set V))
-    (fun P => C.isConvexPolyhedron (C.mem_cells_of_mem_walls P.property))
+  obtain ⟨z, hzU, hz⟩ := WallComplement.exists_mem_open_admissible_spokes
+    (fun P : C.walls => C.isConvexPolyhedron (C.mem_cells_of_mem_walls P.property))
     (fun P => C.finrank_direction_add_one_of_mem_walls P.property)
     (fun u : A => u.val) hU ⟨x.val, hp x p.start_mem_vertices⟩
   have hs (u) (hu : u ∈ p.vertices) : Nonempty (z ⟶ u) :=
-    hz ⟨u, by simpa only [A, List.mem_toFinset] using hu⟩
+    ⟨⟨(hz ⟨u, by simpa only [A, List.mem_toFinset] using hu⟩).symm⟩⟩
   let s := fun u hu => (hs u hu).some
   exact p.crossingWord_mem_of_triangles_mem ν hν _
     (Subgroup.normalClosure_normal (s := C.triangleWords ν U)) z s
