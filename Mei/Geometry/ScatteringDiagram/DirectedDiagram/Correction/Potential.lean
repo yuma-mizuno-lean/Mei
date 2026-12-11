@@ -162,7 +162,7 @@ theorem exists_joint_correction_potential
     have hsource := (D.jointObstructionCochain_eq_iff τ x p hτ hk
       (PolyhedralCochain.coboundary A)).mp hobstruction
     simpa only [B, map_sum, PolyhedralCochain.map_mk, Submodule.subtype_apply, hc,
-      PolyhedralCochain.coboundary_mk, PolyhedralCochain.coboundaryOfFinsupp_single,
+      PolyhedralCochain.coboundary_mk, PolyhedralCochain.ofFinsupp_single,
       OrientedCell.map_cellCoboundary, PolyhedralCochain.map_coboundary, η]
       using hbnd.trans hsource
   obtain ⟨_, f, hf, _⟩ := PolyhedralCochain.exists_outgoing_primitive (A - B) (by

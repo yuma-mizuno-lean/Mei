@@ -44,13 +44,13 @@ variable {N V : Type*} [AddCommGroup N] [NormedAddCommGroup V] [NormedSpace ℝ 
 
 /-- The signed facet sum of a finite transverse presentation is transverse.
 The transversality condition is imposed only on cells with nonzero coefficient. -/
-theorem coboundaryOfFinsupp_mem_transverseSubmodule (v : V)
+theorem coboundary_ofFinsupp_mem_transverseSubmodule (v : V)
     (f : OrientedCell h k →₀ E)
     (hf : ∀ σ ∈ f.support, v ∉ (affineSpan ℝ σ.carrier).direction) :
-    coboundaryOfFinsupp (R := R) f ∈ transverseSubmodule v := by
+    coboundary (ofFinsupp (R := R) f) ∈ transverseSubmodule v := by
   classical
   rw [← Finsupp.sum_single f]
-  simp only [Finsupp.sum, map_sum, coboundaryOfFinsupp_single]
+  simp only [Finsupp.sum, map_sum, ofFinsupp_single, coboundary_mk]
   exact Submodule.sum_mem _ fun σ hσ =>
     σ.cellCoboundary_mem_transverseSubmodule (hf σ hσ) (f σ)
 

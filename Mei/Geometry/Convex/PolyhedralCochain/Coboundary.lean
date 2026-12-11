@@ -18,9 +18,10 @@ appears once, independently of the inequalities used to present the polyhedron. 
 cells and lineality are allowed.
 
 The established cochain coboundary is linear in coefficients, changes sign under orientation
-reversal, and commutes with coefficient maps. `PolyhedralCochain.coboundaryOfFinsupp` applies it
-after interpreting a finite presentation as a cochain. The result is represented by
-`PolyhedralCochain.coboundaryPresentation`, the finite signed sum of the boundary facets.
+reversal, and commutes with coefficient maps. To compute it on a finite presentation, apply
+`PolyhedralCochain.coboundary` to its image under `PolyhedralCochain.ofFinsupp`. The theorem
+`PolyhedralCochain.coboundary_ofFinsupp` represents the result by the finite signed facet sum
+`PolyhedralCochain.coboundaryPresentation`.
 -/
 
 public section
@@ -35,8 +36,7 @@ open Mei
 
 variable {N V : Type*} [AddCommGroup N] [NormedAddCommGroup V] [NormedSpace ℝ V]
   {i : N →+ V} {h : TauCeti.Toric.IsIntegralLattice i}
-  {R E E' : Type*} [Ring R] [AddCommGroup E] [Module R E]
-  [AddCommGroup E'] [Module R E'] {k : ℕ}
+  {R E : Type*} [Ring R] [AddCommGroup E] [Module R E] {k : ℕ}
 
 namespace OrientedCell
 
@@ -51,31 +51,6 @@ theorem cellCoboundary_eq_zero_of_finrank_eq (σ : OrientedCell h k)
 end OrientedCell
 
 namespace PolyhedralCochain
-
-/-- The coboundary of a finite formal sum of cells, viewed as a cochain. -/
-def coboundaryOfFinsupp : (OrientedCell h k →₀ E) →ₗ[R] PolyhedralCochain R h E (k + 1) :=
-  coboundary.comp ofFinsupp
-
-/-- The coboundary of a finite sum is represented by its signed facet presentation. -/
-theorem coboundaryOfFinsupp_eq_ofFinsupp (f : OrientedCell h k →₀ E) :
-    coboundaryOfFinsupp (R := R) f = ofFinsupp (coboundaryPresentation (R := R) f) :=
-  coboundary_ofFinsupp f
-
-/-- The finite-presentation map has the specified signed facet sum on generators. -/
-@[simp]
-theorem coboundaryOfFinsupp_single (σ : OrientedCell h k) (c : E) :
-    coboundaryOfFinsupp (R := R) (Finsupp.single σ c) = σ.cellCoboundary c :=
-  (congrArg (coboundary (R := R)) (ofFinsupp_single σ c)).trans (coboundary_mk σ c)
-
-/-- Coefficient maps commute with the coboundary on arbitrary finite presentations. -/
-@[simp]
-theorem map_coboundaryOfFinsupp (f : E →ₗ[R] E') (x : OrientedCell h k →₀ E) :
-    map f (coboundaryOfFinsupp x) =
-      coboundaryOfFinsupp (Finsupp.mapRange.linearMap f x) := by
-  induction x using Finsupp.induction_linear with
-  | zero => simp
-  | add x y hx hy => simp only [map_add, hx, hy]
-  | single σ c => simp
 
 open Classical in
 /-- Every cell with nonzero coefficient in a signed boundary presentation is

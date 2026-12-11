@@ -422,7 +422,7 @@ theorem intersectionPairing_coboundaryPresentation_unitSegment_one (c : E) :
 around `p₀` pairs with it to give `c`. -/
 theorem intersectionPairing_eq_of_ofFinsupp_eq_coboundary_unitSegment_zero (c : E)
     {y : OrientedCell h (1 + 1) →₀ E}
-    (hy : ofFinsupp (R := R) y = coboundaryOfFinsupp (Finsupp.single (unitSegment h) c))
+    (hy : ofFinsupp (R := R) y = coboundary (ofFinsupp (Finsupp.single (unitSegment h) c)))
     (hT : ∀ τ ∈ y.support, τ.IsWeaklyTransverse (Plane.smallTriangle (0, 0))) :
     intersectionPairing (R := R) (Plane.smallTriangle (0, 0)) y = c := by
   rw [← intersectionPairing_coboundaryPresentation_unitSegment_zero (R := R) (h := h) c]
@@ -433,7 +433,7 @@ theorem intersectionPairing_eq_of_ofFinsupp_eq_coboundary_unitSegment_zero (c : 
 around `p₁` pairs with it to give `-c`. -/
 theorem intersectionPairing_eq_neg_of_ofFinsupp_eq_coboundary_unitSegment_one (c : E)
     {y : OrientedCell h (1 + 1) →₀ E}
-    (hy : ofFinsupp (R := R) y = coboundaryOfFinsupp (Finsupp.single (unitSegment h) c))
+    (hy : ofFinsupp (R := R) y = coboundary (ofFinsupp (Finsupp.single (unitSegment h) c)))
     (hT : ∀ τ ∈ y.support, τ.IsWeaklyTransverse (Plane.smallTriangle (1, 0))) :
     intersectionPairing (R := R) (Plane.smallTriangle (1, 0)) y = -c := by
   rw [← intersectionPairing_coboundaryPresentation_unitSegment_one (R := R) (h := h) c]

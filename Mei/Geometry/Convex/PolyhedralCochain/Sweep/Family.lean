@@ -16,7 +16,7 @@ its sweeps is the negative of the entire source cochain. Components are indexed
 independently of their directions: distinct components may have the same direction.
 This permits homogeneous obstruction components to be swept simultaneously.
 
-The result assembles `coboundaryOfFinsupp_sum_sweep_of_coboundary_eq_zero` using
+The result assembles `coboundary_ofFinsupp_sum_sweep_of_coboundary_eq_zero` using
 Mathlib's `Finset.sum_fiberwise_of_maps_to`. Original indices are retained, so
 coincident cells and repeated directions keep their multiplicities.
 -/
@@ -38,31 +38,31 @@ variable {N V ι κ : Type*} [AddCommGroup N] [NormedAddCommGroup V] [NormedSpac
 /-- Sweep each closed component in its own transverse lattice direction.
 The boundary of the combined filling is the negative source cochain. The
 component assignment need not be injective or determined by the geometry. -/
-theorem coboundaryOfFinsupp_sum_sweep_of_fiberwise_closed [Fintype ι] [DecidableEq κ]
+theorem coboundary_ofFinsupp_sum_sweep_of_fiberwise_closed [Fintype ι] [DecidableEq κ]
     (component : ι → κ) (n : κ → N) (σ : ι → OrientedCell h (k + 1))
     (hn : ∀ a, i (n (component a)) ∉ (affineSpan ℝ (σ a).carrier).direction)
     (c : ι → E)
-    (hclosed : ∀ b, coboundaryOfFinsupp (R := R)
-      (∑ a ∈ Finset.univ.filter (fun a => component a = b), Finsupp.single (σ a) (c a)) = 0) :
-    coboundaryOfFinsupp (R := R)
-      (∑ a, Finsupp.single ((σ a).sweep (n (component a)) (hn a)) (c a)) =
+    (hclosed : ∀ b, coboundary (ofFinsupp (R := R)
+      (∑ a ∈ Finset.univ.filter (fun a => component a = b), Finsupp.single (σ a) (c a))) = 0) :
+    coboundary (ofFinsupp (R := R)
+      (∑ a, Finsupp.single ((σ a).sweep (n (component a)) (hn a)) (c a))) =
         -∑ a, mk (σ a) (c a) := by
   classical
   have hfiber (b : κ) :
-      coboundaryOfFinsupp (R := R)
+      coboundary (ofFinsupp (R := R)
         (∑ a ∈ Finset.univ.filter (fun a => component a = b),
-          Finsupp.single ((σ a).sweep (n (component a)) (hn a)) (c a)) =
+          Finsupp.single ((σ a).sweep (n (component a)) (hn a)) (c a))) =
         -∑ a ∈ Finset.univ.filter (fun a => component a = b), mk (σ a) (c a) := by
     let S := Finset.univ.filter (fun a => component a = b)
     have heq (a : S) : component a.val = b := (Finset.mem_filter.mp a.property).2
     have htrans (a : S) : i (n b) ∉ (affineSpan ℝ (σ a.val).carrier).direction := by
       rw [← heq a]
       exact hn a.val
-    have hc : coboundaryOfFinsupp (R := R)
-        (∑ a : S, Finsupp.single (σ a.val) (c a.val)) = 0 := by
+    have hc : coboundary (ofFinsupp (R := R)
+        (∑ a : S, Finsupp.single (σ a.val) (c a.val))) = 0 := by
       rw [Finset.sum_coe_sort S (fun a => Finsupp.single (σ a) (c a))]
       exact hclosed b
-    have he := coboundaryOfFinsupp_sum_sweep_of_coboundary_eq_zero (n b)
+    have he := coboundary_ofFinsupp_sum_sweep_of_coboundary_eq_zero (n b)
       (fun a : S => σ a.val) htrans (fun a => c a.val) hc
     have hs : (∑ a : S, Finsupp.single ((σ a.val).sweep (n b) (htrans a)) (c a.val)) =
         ∑ a ∈ S, Finsupp.single ((σ a).sweep (n (component a)) (hn a)) (c a) := by
@@ -76,7 +76,7 @@ theorem coboundaryOfFinsupp_sum_sweep_of_fiberwise_closed [Fintype ι] [Decidabl
   have hmaps : ∀ a ∈ (Finset.univ : Finset ι),
       component a ∈ Finset.univ.image component := fun a ha => Finset.mem_image_of_mem _ ha
   rw [← Finset.sum_fiberwise_of_maps_to hmaps
-    (fun a => Finsupp.single ((σ a).sweep (n (component a)) (hn a)) (c a)), map_sum]
+    (fun a => Finsupp.single ((σ a).sweep (n (component a)) (hn a)) (c a)), map_sum, map_sum]
   simp_rw [hfiber]
   simpa only [Finset.sum_neg_distrib] using
     congrArg Neg.neg (Finset.sum_fiberwise_of_maps_to hmaps (fun a => mk (σ a) (c a)))

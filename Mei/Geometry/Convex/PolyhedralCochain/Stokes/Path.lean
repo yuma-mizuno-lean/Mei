@@ -196,7 +196,7 @@ theorem wallCrossingSum_eq_sub_of_eq_coboundary
     (f : OrientedCell h 0 →₀ E)
     (hf : ∀ υ ∈ f.support, ∀ τ ∈ υ.boundaryFacets, ∃ j, τ.carrier = (σ j).carrier)
     (hboundary : ∑ j, PolyhedralCochain.mk (R := R) (σ j) (c j) =
-      PolyhedralCochain.coboundaryOfFinsupp (R := R) f) :
+      PolyhedralCochain.coboundary (PolyhedralCochain.ofFinsupp (R := R) f)) :
     p.wallCrossingSum ν c =
       OrientedCell.intersectionPairing (R := R) ![x.val] f -
         OrientedCell.intersectionPairing (R := R) ![y.val] f := by
@@ -206,7 +206,7 @@ theorem wallCrossingSum_eq_sub_of_eq_coboundary
       PolyhedralCochain.ofFinsupp
         (PolyhedralCochain.coboundaryPresentation (R := R) f) := by
     simpa only [g, map_sum, PolyhedralCochain.ofFinsupp_single,
-      PolyhedralCochain.coboundaryOfFinsupp_eq_ofFinsupp] using hboundary
+      PolyhedralCochain.coboundary_ofFinsupp] using hboundary
   have hsegment {a b : WallComplement (fun j => (σ j).carrier)} (e : a ⟶ b) :
       OrientedCell.intersectionPairing (R := R) ![a.val, b.val] g =
         OrientedCell.intersectionPairing (R := R) ![b.val] f -

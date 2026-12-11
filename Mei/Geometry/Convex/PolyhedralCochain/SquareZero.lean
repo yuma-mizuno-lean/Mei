@@ -62,18 +62,4 @@ theorem sum_cellCoboundary_boundaryFacets_eq_zero (σ : OrientedCell h k) (c : E
 
 end OrientedCell
 
-namespace PolyhedralCochain
-
-/-- The signed facet sum of the presentation-level signed facet sum vanishes: every finite
-presentation of a coboundary obtained by `coboundaryPresentation` is closed. -/
-@[simp]
-theorem coboundaryOfFinsupp_coboundaryPresentation (x : OrientedCell h k →₀ E) :
-    coboundaryOfFinsupp (R := R) (coboundaryPresentation (R := R) x) = 0 := by
-  induction x using Finsupp.induction_linear with
-  | zero => simp
-  | add x y hx hy => rw [map_add, map_add, hx, hy, add_zero]
-  | single σ c => simp [coboundaryPresentation_single]
-
-end PolyhedralCochain
-
 end TauCeti

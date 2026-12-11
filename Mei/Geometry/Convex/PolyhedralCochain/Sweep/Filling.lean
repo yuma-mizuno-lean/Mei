@@ -18,9 +18,8 @@ the positive lattice direction outside its recession cone.
 
 More generally, `exists_sweep_presentation` realizes the cochain sweep by a finite
 presentation and gives its boundary formula, including the swept boundary term.
-Closedness means that `coboundaryOfFinsupp` vanishes in polyhedral cochains; it
-does not require cancellation of the formal facet presentation. No coboundary on
-the quotient of source presentations is assumed or constructed here.
+Closedness means that the cochain represented by the finite presentation has zero
+coboundary. The signed facets can still occur in the formal boundary presentation.
 
 The construction assembles `OrientedCell.cellCoboundary_sweep_add_sweep_cellCoboundary`
 and `OrientedCell.notMem_recessionCone_sweep_carrier`, using the existing linear sweep on
@@ -52,8 +51,9 @@ theorem exists_sweep_presentation (n : N) (f : OrientedCell h (k + 1) →₀ E)
     ∃ g : OrientedCell h k →₀ E,
       ofFinsupp (R := R) g = sweep n
         ⟨ofFinsupp f, (mem_transverseSubmodule_iff_exists (i n) _).mpr ⟨f, hf, rfl⟩⟩ ∧
-      coboundaryOfFinsupp (R := R) g + sweep n
-        ⟨coboundaryOfFinsupp (R := R) f, coboundaryOfFinsupp_mem_transverseSubmodule (i n) f hf⟩ =
+      coboundary (ofFinsupp (R := R) g) + sweep n
+        ⟨coboundary (ofFinsupp (R := R) f),
+          coboundary_ofFinsupp_mem_transverseSubmodule (i n) f hf⟩ =
           -ofFinsupp (R := R) f ∧
       ∀ τ ∈ g.support, ∃ (σ : OrientedCell h (k + 1)) (hσ : σ ∈ f.support),
         τ = σ.sweep n (hf σ hσ) ∧
@@ -61,17 +61,17 @@ theorem exists_sweep_presentation (n : N) (f : OrientedCell h (k + 1) →₀ E)
   classical
   let g : OrientedCell h k →₀ E :=
     ∑ σ : f.support, Finsupp.single (σ.val.sweep n (hf σ.val σ.property)) (f σ.val)
-  have hboundary : coboundaryOfFinsupp (R := R) f =
+  have hboundary : coboundary (ofFinsupp (R := R) f) =
       ∑ σ : f.support, σ.val.cellCoboundary (f σ.val) := by
     conv_lhs => rw [← Finsupp.sum_single f]
-    simp only [Finsupp.sum, map_sum, coboundaryOfFinsupp_single]
+    simp only [Finsupp.sum, map_sum, ofFinsupp_single, coboundary_mk]
     exact (Finset.sum_attach f.support _).symm
   have hbase : ofFinsupp (R := R) f = ∑ σ : f.support, mk σ.val (f σ.val) := by
     conv_lhs => rw [← Finsupp.sum_single f]
     simp only [Finsupp.sum, map_sum, ofFinsupp_single]
     exact (Finset.sum_attach f.support _).symm
-  have htrans : (⟨coboundaryOfFinsupp (R := R) f,
-      coboundaryOfFinsupp_mem_transverseSubmodule (i n) f hf⟩ :
+  have htrans : (⟨coboundary (ofFinsupp (R := R) f),
+      coboundary_ofFinsupp_mem_transverseSubmodule (i n) f hf⟩ :
       transverseSubmodule (i n)) =
       ∑ σ : f.support, ⟨σ.val.cellCoboundary (f σ.val),
         σ.val.cellCoboundary_mem_transverseSubmodule
@@ -82,7 +82,7 @@ theorem exists_sweep_presentation (n : N) (f : OrientedCell h (k + 1) →₀ E)
   · rw [sweep_ofFinsupp n f hf]
     simp only [g, map_sum, ofFinsupp_single]
   · rw [htrans, hbase]
-    exact coboundaryOfFinsupp_sum_sweep_add_sweep_sum_cellCoboundary n
+    exact coboundary_ofFinsupp_sum_sweep_add_sweep_sum_cellCoboundary n
       (fun σ : f.support => σ.val) (fun σ => hf σ.val σ.property) (fun σ => f σ.val)
   · intro τ hτ
     dsimp only [g] at hτ
@@ -98,15 +98,15 @@ its boundary is an equality in cochains, including subdivision relations. -/
 theorem exists_outgoing_filling_of_coboundary_eq_zero (n : N)
     (f : OrientedCell h (k + 1) →₀ E)
     (hf : ∀ σ ∈ f.support, i n ∉ (affineSpan ℝ σ.carrier).direction)
-    (hclosed : coboundaryOfFinsupp (R := R) f = 0) :
+    (hclosed : coboundary (ofFinsupp (R := R) f) = 0) :
     ∃ g : OrientedCell h k →₀ E,
       ofFinsupp (R := R) g = sweep n
         ⟨ofFinsupp f, (mem_transverseSubmodule_iff_exists (i n) _).mpr ⟨f, hf, rfl⟩⟩ ∧
-      coboundaryOfFinsupp (R := R) g = -ofFinsupp (R := R) f ∧
+      coboundary (ofFinsupp (R := R) g) = -ofFinsupp (R := R) f ∧
       ∀ τ ∈ g.support, i n ∉ Set.recessionCone ℝ τ.carrier := by
   obtain ⟨g, hg, hd, hout⟩ := exists_sweep_presentation (R := R) n f hf
-  have hz : (⟨coboundaryOfFinsupp (R := R) f,
-      coboundaryOfFinsupp_mem_transverseSubmodule (i n) f hf⟩ :
+  have hz : (⟨coboundary (ofFinsupp (R := R) f),
+      coboundary_ofFinsupp_mem_transverseSubmodule (i n) f hf⟩ :
       transverseSubmodule (i n)) = 0 := Subtype.ext hclosed
   rw [hz, map_zero, add_zero] at hd
   exact ⟨g, hg, hd, fun τ hτ => (hout τ hτ).choose_spec.2.2⟩

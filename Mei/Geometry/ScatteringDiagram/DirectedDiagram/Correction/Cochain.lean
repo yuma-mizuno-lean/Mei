@@ -85,12 +85,12 @@ theorem exists_sweep_correction_family [Fintype ι]
             PolyhedralCochain.mk_mem_transverseSubmodule (i (ρ n)) (σ j)
               (htrans j) (c j)⟩ : PolyhedralCochain.transverseSubmodule (R := R)
                 (h := h) (E := d.truncatedLie ℒ k) (k := 2) (i (ρ n)))) ∧
-      (PolyhedralCochain.coboundaryOfFinsupp (R := R)
-          (∑ j, Finsupp.single (σ j) (c j)) = 0 →
-        PolyhedralCochain.coboundaryOfFinsupp (R := R)
+      (PolyhedralCochain.coboundary (PolyhedralCochain.ofFinsupp (R := R)
+          (∑ j, Finsupp.single (σ j) (c j))) = 0 →
+        PolyhedralCochain.coboundary (PolyhedralCochain.ofFinsupp (R := R)
           (∑ j, Finsupp.single ((σ j).sweep (ρ n) (htrans j))
             (log (L := d.truncatedLie ℒ k)
-              (TauCeti.CompletedGroup.projection k (E.wall j).label))) =
+              (TauCeti.CompletedGroup.projection k (E.wall j).label)))) =
           ∑ j, PolyhedralCochain.mk (σ j) (c j)) := by
   classical
   choose W hs hsign hray hpure hout hlog hactive using fun j =>
@@ -106,11 +106,12 @@ theorem exists_sweep_correction_family [Fintype ι]
     intro j _
     exact (PolyhedralCochain.sweep_mk (k := 1) (ρ n) (σ j) (htrans j) (c j)).symm
   · intro hclosed
-    have hsum := PolyhedralCochain.coboundaryOfFinsupp_sum_sweep_of_coboundary_eq_zero
+    have hsum := PolyhedralCochain.coboundary_ofFinsupp_sum_sweep_of_coboundary_eq_zero
       (ρ n) σ htrans c hclosed
-    simp only [map_sum, PolyhedralCochain.coboundaryOfFinsupp_single,
+    simp only [map_sum, PolyhedralCochain.ofFinsupp_single, PolyhedralCochain.coboundary_mk,
       ofFinite_wall, hlog, map_neg, Finset.sum_neg_distrib]
-    simpa only [map_sum, PolyhedralCochain.coboundaryOfFinsupp_single, neg_neg] using
+    simpa only [map_sum, PolyhedralCochain.ofFinsupp_single, PolyhedralCochain.coboundary_mk,
+      neg_neg] using
       congrArg Neg.neg hsum
 
 end Mei.DirectedDiagram
