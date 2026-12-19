@@ -18,7 +18,7 @@ acts on classes without choosing a common sequence of complexes for the two filt
 
 The comparison respects identity, inverses and composition and commutes with coefficient
 maps. Its finite projections use the actual cutoff modulus of the group comparison.
-The construction combines `PositiveDegrees.reconstructionEquiv` with
+The construction combines `PositiveDegrees.indexedReconstructionEquiv` with
 `PositiveDegrees.changeDegreeEquivOver`; no finiteness assumption on generators of the
 positive monoid is needed.
 -/
@@ -50,8 +50,8 @@ group filtration, and reconstructing. This does not change arbitrary inconsisten
 def changeDegreeEquivOver (hP : d.monoid = e.monoid) :
     Class (s := KSSpace.continuousDual h) (d := d) (ℒ := ℒ) ≃
       Class (s := KSSpace.continuousDual h) (d := e) (ℒ := ℒ) :=
-  (d.reconstructionEquiv h ℒ).trans
-    ((d.changeDegreeEquivOver e ℒ hP).toEquiv.trans (e.reconstructionEquiv h ℒ).symm)
+  (d.indexedReconstructionEquiv h ℒ).trans
+    ((d.changeDegreeEquivOver e ℒ hP).toEquiv.trans (e.indexedReconstructionEquiv h ℒ).symm)
 
 /-- The class comparison has the changed completed chamber transport. -/
 @[simp]
@@ -59,9 +59,10 @@ theorem chamberTransport_changeDegreeEquiv (hP : d.monoid = e.monoid)
     (x : Class (s := KSSpace.continuousDual h) (d := d) (ℒ := ℒ)) :
     (changeDegreeEquivOver h d e ℒ hP x).chamberTransport =
       d.changeDegreeEquivOver e ℒ hP x.chamberTransport := by
-  rw [← e.reconstructionEquiv_apply h ℒ]
+  rw [← e.indexedReconstructionEquiv_apply h ℒ]
   simp only [changeDegreeEquivOver, Equiv.trans_apply, Equiv.apply_symm_apply,
-    PositiveDegrees.reconstructionEquiv_apply, MulEquiv.toEquiv_eq_coe, MulEquiv.coe_toEquiv]
+    PositiveDegrees.indexedReconstructionEquiv_apply,
+    MulEquiv.toEquiv_eq_coe, MulEquiv.coe_toEquiv]
 
 /-- Changing to the same degree function leaves the diagram class unchanged. -/
 @[simp]
@@ -97,12 +98,13 @@ theorem changeDegreeEquivOver_trans (hde : d.monoid = e.monoid) (hep : e.monoid 
 /-- Changing degree carries the class of a reconstruction to the reconstruction of
 the changed group element. -/
 @[simp]
-theorem changeDegreeEquiv_reconstructionEquiv_symm (hP : d.monoid = e.monoid)
+theorem changeDegreeEquiv_indexedReconstructionEquiv_symm (hP : d.monoid = e.monoid)
     (g : d.completedBCHGroup ℒ) :
-    changeDegreeEquivOver h d e ℒ hP ((d.reconstructionEquiv h ℒ).symm g) =
-      (e.reconstructionEquiv h ℒ).symm (d.changeDegreeEquivOver e ℒ hP g) := by
-  exact congrArg (e.reconstructionEquiv h ℒ).symm
-    (congrArg (d.changeDegreeEquivOver e ℒ hP) ((d.reconstructionEquiv h ℒ).apply_symm_apply g))
+    changeDegreeEquivOver h d e ℒ hP ((d.indexedReconstructionEquiv h ℒ).symm g) =
+      (e.indexedReconstructionEquiv h ℒ).symm (d.changeDegreeEquivOver e ℒ hP g) := by
+  exact congrArg (e.indexedReconstructionEquiv h ℒ).symm
+    (congrArg (d.changeDegreeEquivOver e ℒ hP)
+      ((d.indexedReconstructionEquiv h ℒ).apply_symm_apply g))
 
 variable {ℳ : N → Submodule R L'} [GradedLieAlgebra ℳ]
   [IsPositiveGrading d ℳ] [IsPositiveGrading e ℳ]

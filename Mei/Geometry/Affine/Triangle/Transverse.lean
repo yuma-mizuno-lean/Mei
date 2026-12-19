@@ -7,7 +7,7 @@ module
 
 public import TauCeti.Analysis.Convex.Join
 public import Mei.Geometry.Affine.Generic
-public import Mei.Algebra.Order.Field.Finite
+public import TauCeti.LinearAlgebra.AffineSpace.Ordered
 public import Mei.LinearAlgebra.FiniteDimensional
 
 /-!

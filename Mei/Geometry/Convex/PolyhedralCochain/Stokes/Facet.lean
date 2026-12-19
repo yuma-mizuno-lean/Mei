@@ -7,7 +7,7 @@ module
 
 public import Mei.Geometry.Convex.PolyhedralCochain.Stokes.Basic
 public import Mei.Geometry.Convex.Polyhedron.Face.Local
-public import Mei.Geometry.Affine.Simplex.Ray
+public import TauCeti.LinearAlgebra.AffineSpace.Simplex.Ray
 import Mathlib.Analysis.Convex.Combination
 
 /-!
