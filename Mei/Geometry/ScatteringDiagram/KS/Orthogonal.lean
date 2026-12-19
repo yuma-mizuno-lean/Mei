@@ -55,12 +55,15 @@ theorem map_orthogonalLieSubalgebra_le {L' : Type*} [LieRing L'] [LieAlgebra R L
 
 variable [DecidableEq N] [DirectSum.Decomposition ℒ]
 
-/-- The zero point imposes no condition on degrees. -/
+/-- Every degree has sign zero at the zero functional. -/
 @[simp]
+theorem signSubalgebra_zero_zero :
+    TauCeti.signSubalgebra ℒ (0 : N →+ ℝ) 0 = ⊤ :=
+  TauCeti.signSubalgebra_eq_top_of_sign_eq ℒ _ _ (by simp)
+
+/-- The zero point imposes no condition on degrees. -/
 theorem orthogonalLieSubalgebra_singleton_zero :
     orthogonalLieSubalgebra ℒ ({0} : Set (N →+ ℝ)) = ⊤ := by
-  ext x
-  rw [TauCeti.mem_orthogonalLieSubalgebra_iff]
   simp
 
 end General

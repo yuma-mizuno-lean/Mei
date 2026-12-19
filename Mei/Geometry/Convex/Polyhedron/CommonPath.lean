@@ -75,7 +75,7 @@ instance {J' : Type*} (f : J' → J) : (reindexPrefunctor (W := W) f).MapReverse
 /-- Any nonempty list of interior vertices can be approximated by a path
 admissible for countably many finite polyhedral wall families simultaneously.
 The endpoints stay fixed, and no extra vertices are inserted. -/
-theorem exists_forall₂_dist_lt [FiniteDimensional ℝ V] [Countable J]
+theorem exists_forall₂_dist_lt [Countable J]
     [∀ j, Finite (I j)]
     (hpoly : ∀ j i, TauCeti.IsConvexPolyhedron (W j i))
     (hdim : ∀ j i, Module.finrank ℝ (affineSpan ℝ (W j i)).direction + 1 =
@@ -152,7 +152,7 @@ theorem exists_forall₂_dist_lt_free_endpoints [FiniteDimensional ℝ V] [Count
 
 /-- Countably many finite polyhedral wall families admit a common two-edge path
 between any common allowed endpoints. -/
-theorem exists_length_eq_two [FiniteDimensional ℝ V] [Countable J]
+theorem exists_length_eq_two [Countable J]
     [∀ j, Finite (I j)]
     (hpoly : ∀ j i, TauCeti.IsConvexPolyhedron (W j i))
     (hdim : ∀ j i, Module.finrank ℝ (affineSpan ℝ (W j i)).direction + 1 =

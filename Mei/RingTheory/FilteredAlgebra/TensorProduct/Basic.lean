@@ -118,12 +118,12 @@ theorem comm_mem_tensorFiltration (I : ℕ → Ideal A) (J : ℕ → Ideal B) (k
 /-- The factor exchange identifies each total-degree tensor ideal exactly. -/
 @[simp]
 theorem tensorFiltration_comap_comm (I : ℕ → Ideal A) (J : ℕ → Ideal B) (k : ℕ) :
-    (tensorFiltration R J I k).comap (Algebra.TensorProduct.comm R A B).toAlgHom =
+    (tensorFiltration R J I k).comap (Algebra.TensorProduct.comm R A B) =
       tensorFiltration R I J k := by
   ext x
   constructor
   · intro hx
-    rw [Ideal.mem_comap, AlgHom.coe_toRingHom, AlgEquiv.coe_toAlgHom] at hx
+    change Algebra.TensorProduct.comm R A B x ∈ tensorFiltration R J I k at hx
     have h := comm_mem_tensorFiltration R J I k hx
     rw [← Algebra.TensorProduct.comm_symm R A B] at h
     simpa only [AlgEquiv.symm_apply_apply] using h
