@@ -91,6 +91,31 @@ for multiplication order and [rank one](https://github.com/yuma-mizuno-lean/Mei/
 for the first cutoff with a nontrivial wall. This work is independent of
 the common-path approximation theorem.
 
+## Other gaps identified by the bump
+
+* **Completed reconstruction on a fixed sequence.** The upstream
+  `reconstruct_complex` and `reconstruct_level` give equalities at each cutoff.
+  Add a public computation rule for the entire bundled reconstruction, or
+  expose its definition. This would let Mei identify the indexed and bundled
+  diagrams without unfolding a private implementation. Test the rule by
+  transporting a common path and checking both distinguished degree points.
+  The indexed type itself can stay in Mei.
+* **Directed diagrams over a coefficient ring.** Tau Ceti's
+  [wall group](https://github.com/TauCetiProject/TauCeti/blob/9c8134de/TauCeti/Geometry/ScatteringDiagram/WallSpace/Group.lean)
+  uses rational scalars. Mei needs labels in the original completed group
+  over `R`. Pull the subgroup back along the completed restriction-of-scalars
+  equivalence. First prove the finite logarithm membership criterion. Then
+  show that the equivalence preserves the active indices at every cutoff,
+  followed by the ordered path product. These statements would allow reuse
+  of the rational diagram results while retaining the original label type.
+  Check a wall whose projection becomes trivial and a pair of successive
+  crossings whose labels do not commute.
+
+For each gap, first try the pinned public API. If it already gives the
+statement by specialization, switch the Mei consumer immediately. Propose
+an upstream lemma when the missing statement makes sense on Tau Ceti's own
+types. Keep conversions specific to Mei local.
+
 ## How to retire each Mei proof
 
 1. Check the [closed scattering diagram PRs](https://github.com/TauCetiProject/TauCeti/pulls?q=is%3Apr+state%3Aclosed+label%3Aroadmap%2FScatteringDiagrams)
