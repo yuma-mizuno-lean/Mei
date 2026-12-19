@@ -19,7 +19,7 @@ public section
 open TauCeti (WallComplement AdmissiblePLPath)
 open Set Mei.Convex
 
-variable {V ι : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
+variable {V ι : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
   {W : ι → Set V}
 
 namespace TauCeti.AdmissiblePLPath
@@ -54,7 +54,7 @@ theorem exists_forall₂_dist_lt [Finite ι] (hpoly : ∀ i, TauCeti.IsConvexPol
 
 /-- A closed vertex list can be approximated by an admissible loop, with its
 basepoint also allowed to move, even when there are no interior vertices. -/
-theorem exists_loop_forall₂_dist_lt [Finite ι]
+theorem exists_loop_forall₂_dist_lt [FiniteDimensional ℝ V] [Finite ι]
     (hpoly : ∀ i, TauCeti.IsConvexPolyhedron (W i))
     (hdim : ∀ i, Module.finrank ℝ (affineSpan ℝ (W i)).direction + 1 = Module.finrank ℝ V)
     (v : V) {l : List V} {ε : ℝ} (hε : 0 < ε) :
