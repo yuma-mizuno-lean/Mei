@@ -59,7 +59,7 @@ theorem C_dvd_of_C_dvd_one_add_T_mul [Ring R] {a : R} {p : R[T;T⁻¹]}
   rw [C_dvd_iff_dvd_coeff] at h ⊢
   have hcoeff (n : ℤ) : a ∣ p.coeff n + p.coeff (n - 1) := by
     have := h n
-    rwa [add_mul, one_mul, coeff_add, Finsupp.add_apply, T, coeff_single_mul_apply,
+    rwa [add_mul, one_mul, coeff_add, add_apply, T, coeff_single_mul_apply,
       one_mul, neg_add_eq_sub] at this
   obtain ⟨N, hN⟩ := p.coeff.support.bddBelow
   have hlow (n : ℤ) (hn : n < N) : p.coeff n = 0 :=

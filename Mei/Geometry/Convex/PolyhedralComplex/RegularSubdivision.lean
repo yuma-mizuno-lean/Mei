@@ -44,7 +44,7 @@ No ambient-coverage hypothesis is needed. -/
 theorem singularSupport_subset :
     singularSupport (fun P : D.walls => (P : Set V)) ⊆
       singularSupport (fun Q : C.walls => (Q : Set V)) :=
-  singularSupport_subset_of_wall_cover
+  TauCeti.singularSupport_subset_of_wall_cover
     (fun P => (D.isConvexPolyhedron (D.mem_cells_of_mem_walls P.property)).isClosed)
     hCD.exists_mem_walls_subset_affineSpan_eq
 

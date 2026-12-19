@@ -186,8 +186,8 @@ theorem filtration_ideal_le_comap_mapDomainAlgHom {R : Type*} [CommSemiring R]
     (T : PositiveDegreeMap d e)
     (hT : Q.map T.toAddMonoidHom ≤ Q') (k : ℕ) :
     (filtration (R := R) d Q).ideal (T.modulus k + 1) ≤
-      ((filtration e Q').ideal (k + 1)).comap (mapDomainAlgHom R R
-        ((AddSubmonoid.inclusion hT).comp (T.toAddMonoidHom.addSubmonoidMap Q))) := by
+      ((filtration (R := R) e Q').ideal (k + 1)).comap (mapDomainAlgHom R R
+        ((AddSubmonoid.inclusion hT).comp (T.toAddMonoidHom.addSubmonoidMap Q))).toRingHom := by
   intro a ha
   rw [filtration_ideal] at ha
   rw [Ideal.mem_comap, filtration_ideal]
@@ -210,8 +210,8 @@ filtration term: nonzero allowed degrees have nonzero images, hence positive deg
 theorem filtration_ideal_one_le_comap_mapDomainAlgHom {R : Type*} [CommSemiring R]
     (T : PositiveDegreeMap d e) (hT : Q.map T.toAddMonoidHom ≤ Q') :
     (filtration (R := R) d Q).ideal 1 ≤
-      ((filtration e Q').ideal 1).comap (mapDomainAlgHom R R
-        ((AddSubmonoid.inclusion hT).comp (T.toAddMonoidHom.addSubmonoidMap Q))) := by
+      ((filtration (R := R) e Q').ideal 1).comap (mapDomainAlgHom R R
+        ((AddSubmonoid.inclusion hT).comp (T.toAddMonoidHom.addSubmonoidMap Q))).toRingHom := by
   intro a ha
   rw [filtration_ideal] at ha
   rw [Ideal.mem_comap, filtration_ideal]

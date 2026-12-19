@@ -53,11 +53,11 @@ theorem C_root_X_pow_pow_mul_eq_zero_iff
       apply (AdjoinRoot.root_X_pow_pow_mul_eq_zero_iff _).mp
       have hcoeff := congrArg (fun q => q.coeff j) h
       simpa only [← single_eq_C, coeff_single_zero_mul, coeff_zero,
-        Finsupp.zero_apply] using hcoeff
+        zero_apply] using hcoeff
     · intro h
       apply LaurentPolynomial.ext
       intro j
-      simp only [← single_eq_C, coeff_single_zero_mul, coeff_zero, Finsupp.zero_apply]
+      simp only [← single_eq_C, coeff_single_zero_mul, coeff_zero, zero_apply]
       exact (AdjoinRoot.root_X_pow_pow_mul_eq_zero_iff _).mpr (h j)
   · have hn : (C (AdjoinRoot.root (Polynomial.X ^ n : Polynomial R)) :
         (AdjoinRoot (Polynomial.X ^ n : Polynomial R))[T;T⁻¹]) ^ n = 0 := by

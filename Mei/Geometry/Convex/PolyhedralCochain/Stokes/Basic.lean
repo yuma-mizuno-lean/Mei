@@ -6,7 +6,7 @@ Authors: Claude Code, Codex
 module
 
 public import Mei.Geometry.Convex.PolyhedralCochain.Boundary
-public import TauCeti.Geometry.Convex.PolyhedralCochain.Pairing.Basic
+public import TauCeti.Geometry.Convex.PolyhedralCochain.Stokes.Basic
 public import Mei.Geometry.Convex.PolyhedralCochain.Basic
 public import Mei.LinearAlgebra.Alternating.EdgeFrame
 
@@ -128,19 +128,6 @@ theorem sum_intersectionIndex_boundaryFacets_eq_sum_succAbove (σ : OrientedCell
         (by simpa using hτF)))]
   exact σ.intersectionIndex_boundaryFacet_eq_sum_succAbove hF hne hdim hb₀ hb₁ hpF hbl hql hqσ
     hqF hdisj
-
-/-- **Stokes formula for a test simplex missing the cell.** Both the intersection index with
-the signed facet sum and the signed sum over the faces vanish. -/
-theorem sum_intersectionIndex_boundaryFacets_eq_sum_succAbove_of_disjoint
-    (σ : OrientedCell h k) {v : Fin (k + 2) → V}
-    (hdisj : Disjoint (convexHull ℝ (range v)) σ.carrier) :
-    ∑ τ ∈ σ.boundaryFacets, τ.intersectionIndex v =
-      ∑ m : Fin (k + 2), (-1) ^ (m : ℕ) * σ.intersectionIndex (v ∘ m.succAbove) := by
-  rw [Finset.sum_eq_zero fun τ hτ => intersectionIndex_of_disjoint
-      (hdisj.mono_right (σ.carrier_subset_of_mem_boundaryFacets hτ)),
-    Finset.sum_eq_zero fun m _ => by
-      rw [intersectionIndex_of_disjoint
-        (hdisj.mono_left (convexHull_mono (range_comp_subset_range _ _))), mul_zero]]
 
 /-- A chord of a cell joining two parameter faces gives opposite signed intersection
 indices on those faces. Positive omitted barycentric coordinates determine the signs;

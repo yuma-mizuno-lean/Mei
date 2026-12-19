@@ -269,7 +269,8 @@ convergent product of their labels. -/
 def germLabel (θ v : V) (hθ : D.IsRegular θ) : d.completedBCHGroup ℒ :=
   ⟨fun k => D.combinedLabel k θ v (hθ.notMem_singularSupport k),
     (TauCeti.mem_completedGroup_iff _ _).mpr fun _ _ hkl =>
-      (d.bchTower_map_apply ℒ hkl _).trans (D.truncation_combinedLabel hkl θ v _ _)⟩
+      (d.bchTower_map_bchGroupMap ℒ hkl _).trans
+        (D.truncation_combinedLabel hkl θ v _ _)⟩
 
 /-- The finite-order projections of a germ label are the combined crossing labels. -/
 @[simp]
@@ -306,8 +307,9 @@ label in the wall group of a supported ray `w` and a normal `m`, then so does th
 `θ`, in every direction. -/
 theorem germLabel_mem_wallGroup (θ v : V) (hθ : D.IsRegular θ) {w : SupportedRay d}
     {m : Λ →+ ℤ}
-    (hw : ∀ (k : ℕ) (j : D.active k), θ ∈ (D.wall j).support → (D.wall j).label ∈ H.wallGroup w m) :
-    D.germLabel θ v hθ ∈ H.wallGroup w m := by
+    (hw : ∀ (k : ℕ) (j : D.active k), θ ∈ (D.wall j).support →
+      (D.wall j).label ∈ H.wallGroupOver w m) :
+    D.germLabel θ v hθ ∈ H.wallGroupOver w m := by
   refine (H.mem_wallGroup w m _).mpr fun k => ?_
   rw [projection_germLabel, combinedLabel_eq_noncommProd_incidentActive]
   refine (LieSubalgebra.mem_bchSubgroupOver _ _).mp

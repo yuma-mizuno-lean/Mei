@@ -143,7 +143,7 @@ theorem exists_projection_eq_of_logComponent_initialLabel_ne_zero (c : I.Variabl
 /-- Each ray factor is a wall-group label with the cylinder normal. -/
 @[simp high]
 theorem rayFactor_initialLabel_mem_wallGroup (c : I.Variable → R) (j : ι) (w : SupportedRay d) :
-    d.rayFactor ℒ (I.initialLabel c j) w ∈ (H).wallGroup w (I.wallNormal j) :=
+    d.rayFactor ℒ (I.initialLabel c j) w ∈ (H).wallGroupOver w (I.wallNormal j) :=
   rayFactor_completedBCHExp_completedTropicalTangentField_mem_wallGroup _ _ _ _ _
 
 /-- Nontangent rays have identity labels. -/
@@ -155,7 +155,7 @@ theorem rayFactor_initialLabel_eq_one (c : I.Variable → R) (j : ι) {w : Suppo
 /-- The ray factors of a fixed line commute. -/
 theorem commute_rayFactor_initialLabel (c : I.Variable → R) (j : ι) (v w : SupportedRay d) :
     Commute (d.rayFactor ℒ (I.initialLabel c j) v) (d.rayFactor ℒ (I.initialLabel c j) w) :=
-  (H).commute_of_mem_wallGroup (I.rayFactor_initialLabel_mem_wallGroup c j v)
+  (H).commute_of_mem_wallGroupOver (I.rayFactor_initialLabel_mem_wallGroup c j v)
     (I.rayFactor_initialLabel_mem_wallGroup c j w) one_ne_zero one_ne_zero rfl
 
 /-- A nontrivial ray label of the line `j` has a generator projecting to a positive rational

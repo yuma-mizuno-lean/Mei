@@ -79,7 +79,7 @@ theorem truncatedBCHAction_combinedLabel_mem_normalDegreeSubmodule_iff
       (congrArg AffineSubspace.direction
         (affineSpan_eq_of_notMem_singularSupport (W := walls k) hθ hbθ hj))
     have hg := (H.mem_wallGroup _ _ _).mp
-      ((H.wallGroup (D.wall b).ray (D.wall b).normal).zpow_mem (D.wall b).label_mem
+      ((H.wallGroupOver (D.wall b).ray (D.wall b).normal).zpow_mem (D.wall b).label_mem
         (if 0 < h.realCharacter (D.wall b).normal v then -1 else 1 : ℤ)) k
     rw [H.mem_truncatedRayLieSubalgebra] at hg
     obtain ⟨x, hx, he⟩ := hg

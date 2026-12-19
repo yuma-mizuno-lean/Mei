@@ -6,6 +6,7 @@ Authors: Codex
 module
 
 public import Mei.Algebra.Lie.BCH.Completion
+public import Mei.GroupTheory.CompletedGroup.Congr
 public import Mei.Algebra.Lie.BaseChange
 public import TauCeti.Algebra.Lie.Graded.BaseChange
 
@@ -21,7 +22,7 @@ products. Neither flatness nor freeness is required.
 
 The comparison uses `TauCeti.PositiveDegrees.truncatedBaseChangeEquiv`, based on
 Tau Ceti's `LieIdeal.quotientBaseChangeEquiv`, and the compatible-family maps
-`TauCeti.CompletedGroup.mapEquiv`. Rational scalars act on the left tensor factor,
+`TauCeti.CompletedGroup.congr`. Rational scalars act on the left tensor factor,
 retaining the existing tensor-product module structure.
 -/
 
@@ -126,18 +127,6 @@ theorem baseChangeGroupTowerIso_inv_app (k : ℕᵒᵖ) :
     ((d.baseChangeGroupTowerIso S ℒ).inv.app k).hom =
       (d.truncatedBaseChangeEquiv (S := S) ℒ k.unop).symm.toLieHom.bchGroupMap := (rfl)
 
--- The explicit identity comparison keeps the reindexed functor type in the term,
--- rather than relying on definitional equality when rewriting completion maps.
-private def baseChangeTowerMap :
-    (OrderHom.id : ℕ →o ℕ).toFunctor.op ⋙
-      d.bchTower (fun n => (ℒ n).baseChange S) ⟶ d.baseChangeGroupTower S ℒ :=
-  eqToHom (by rfl) ≫ (d.baseChangeGroupTowerIso S ℒ).hom
-
-private def baseChangeTowerInv :
-    (OrderHom.id : ℕ →o ℕ).toFunctor.op ⋙ d.baseChangeGroupTower S ℒ ⟶
-      d.bchTower (fun n => (ℒ n).baseChange S) :=
-  eqToHom (by rfl) ≫ (d.baseChangeGroupTowerIso S ℒ).inv
-
 /-- Completed scalar extension: extend each finite Lie quotient, then take the
 inverse limit of its BCH groups. -/
 abbrev completedBCHBaseChange := completedGroup (d.baseChangeGroupTower S ℒ)
@@ -146,18 +135,13 @@ abbrev completedBCHBaseChange := completedGroup (d.baseChangeGroupTower S ℒ)
 scalar extension formed from its finite quotients. -/
 def completedBCHBaseChangeEquiv :
     d.completedBCHGroup (fun n => (ℒ n).baseChange S) ≃* d.completedBCHBaseChange S ℒ :=
-  TauCeti.CompletedGroup.mapEquiv OrderHom.id OrderHom.id
-    (baseChangeTowerMap S d ℒ) (baseChangeTowerInv S d ℒ)
-    (fun k => ⟨k, le_rfl, le_rfl, by
-      have he := NatTrans.congr_app (d.baseChangeGroupTowerIso S ℒ).hom_inv_id (op k)
-      simp only [NatTrans.comp_app, NatTrans.id_app] at he
-      exact (congrArg (fun f => (d.bchTower (fun n => (ℒ n).baseChange S)).map
-        (homOfLE (le_refl k)).op ≫ f) he).trans (Category.comp_id _)⟩)
-    (fun k => ⟨k, le_rfl, le_rfl, by
-      have he := NatTrans.congr_app (d.baseChangeGroupTowerIso S ℒ).inv_hom_id (op k)
-      simp only [NatTrans.comp_app, NatTrans.id_app] at he
-      exact (congrArg (fun f => (d.baseChangeGroupTower S ℒ).map
-        (homOfLE (le_refl k)).op ≫ f) he).trans (Category.comp_id _)⟩)
+  TauCeti.CompletedGroup.congr
+    (fun k => ((d.baseChangeGroupTowerIso S ℒ).app (op k)).groupIsoToMulEquiv)
+    (by
+      apply TauCeti.CompletedGroup.isCompatible_iff.mpr
+      intro k l hkl x
+      exact (ConcreteCategory.congr_hom
+        ((d.baseChangeGroupTowerIso S ℒ).hom.naturality (homOfLE hkl).op) x).symm)
 
 /-- Projection of the comparison applies the finite quotient comparison at the
 same order. -/
@@ -167,8 +151,7 @@ theorem projection_completedBCHBaseChangeEquiv (k : ℕ)
     TauCeti.CompletedGroup.projection k (d.completedBCHBaseChangeEquiv S ℒ x) =
       (d.truncatedBaseChangeEquiv (S := S) ℒ k).toLieHom.bchGroupMap
         (TauCeti.CompletedGroup.projection k x) := by
-  rw [completedBCHBaseChangeEquiv, TauCeti.CompletedGroup.mapEquiv_apply,
-    TauCeti.CompletedGroup.projection_map]
+  rw [completedBCHBaseChangeEquiv, TauCeti.CompletedGroup.projection_congr]
   rfl
 
 /-- Projection of the inverse comparison uses the inverse finite quotient map. -/
@@ -178,8 +161,7 @@ theorem projection_completedBCHBaseChangeEquiv_symm (k : ℕ)
     TauCeti.CompletedGroup.projection k ((d.completedBCHBaseChangeEquiv S ℒ).symm x) =
       (d.truncatedBaseChangeEquiv (S := S) ℒ k).symm.toLieHom.bchGroupMap
         (TauCeti.CompletedGroup.projection k x) := by
-  rw [completedBCHBaseChangeEquiv, TauCeti.CompletedGroup.mapEquiv_symm_apply,
-    TauCeti.CompletedGroup.projection_map]
+  rw [completedBCHBaseChangeEquiv, TauCeti.CompletedGroup.projection_congr_symm]
   rfl
 
 /-- Completed scalar extension preserves and reflects every filtration order. -/
@@ -215,16 +197,8 @@ theorem hasFiniteSupport_completedBCHBaseChangeEquiv_iff
     (x : ι → d.completedBCHGroup (fun n => (ℒ n).baseChange S)) :
     TauCeti.CompletedGroup.HasFiniteSupport (fun i => d.completedBCHBaseChangeEquiv S ℒ (x i)) ↔
       TauCeti.CompletedGroup.HasFiniteSupport x := by
-  constructor
-  · intro hx
-    have h : TauCeti.CompletedGroup.HasFiniteSupport (fun i =>
-        (d.completedBCHBaseChangeEquiv S ℒ).symm (d.completedBCHBaseChangeEquiv S ℒ (x i))) := by
-      simpa only [completedBCHBaseChangeEquiv, TauCeti.CompletedGroup.mapEquiv_symm_apply] using
-        hx.map OrderHom.id (baseChangeTowerInv S d ℒ)
-    simpa only [MulEquiv.symm_apply_apply] using h
-  · intro hx
-    simpa only [completedBCHBaseChangeEquiv, TauCeti.CompletedGroup.mapEquiv_apply] using
-      hx.map OrderHom.id (baseChangeTowerMap S d ℒ)
+  unfold completedBCHBaseChangeEquiv
+  apply TauCeti.CompletedGroup.hasFiniteSupport_congr_iff
 
 /-- The completed scalar-extension comparison preserves convergent products
 with the smallest index leftmost. -/
@@ -235,7 +209,7 @@ theorem completedBCHBaseChangeEquiv_orderedProd [LinearOrder ι]
     d.completedBCHBaseChangeEquiv S ℒ (TauCeti.CompletedGroup.orderedProd x hx) =
       TauCeti.CompletedGroup.orderedProd (fun i => d.completedBCHBaseChangeEquiv S ℒ (x i))
         ((d.hasFiniteSupport_completedBCHBaseChangeEquiv_iff S ℒ x).mpr hx) := by
-  simpa only [completedBCHBaseChangeEquiv, TauCeti.CompletedGroup.mapEquiv_apply] using
-    TauCeti.CompletedGroup.map_orderedProd OrderHom.id (baseChangeTowerMap S d ℒ) x hx
+  unfold completedBCHBaseChangeEquiv
+  apply TauCeti.CompletedGroup.congr_orderedProd
 
 end TauCeti.PositiveDegrees

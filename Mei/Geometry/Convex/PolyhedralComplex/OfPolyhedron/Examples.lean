@@ -147,7 +147,7 @@ theorem isPolyhedralFace_rightRay_iff (a : ℝ) (F : Set (ℝ × ℝ)) :
   rw [isPolyhedralFace_iff, rightRay_eq_sweep]
   constructor
   · rintro ⟨hne, hexp⟩
-    obtain ⟨F₀, hF₀, hF₀exp, rfl | rfl⟩ := (Mei.Convex.isExposed_sweep_iff hn hne).mp hexp
+    obtain ⟨F₀, hF₀, hF₀exp, rfl | rfl⟩ := (Set.isExposed_sweep_iff hn hne).mp hexp
     · exact Or.inr (hF₀.subset_singleton_iff.mp hF₀exp.subset)
     · exact Or.inl (by rw [hF₀.subset_singleton_iff.mp hF₀exp.subset])
   · rintro (rfl | rfl)

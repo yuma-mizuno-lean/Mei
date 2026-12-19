@@ -83,11 +83,11 @@ theorem bends_extend_apply (β : FiniteAffineRay V P) (s t : ℝ) (w : V)
     (β.extend s t w hs ht).bends u =
       β.bends (u + (s + t)) + if u = -t then β.direction - w else 0 := by
   classical
-  rw [bends_extend, Finsupp.add_apply]
+  rw [bends_extend, add_apply]
   have he : u = (u + (s + t)) - (s + t) := by abel
   conv_lhs => arg 1; arg 2; rw [he]
   rw [Finsupp.mapDomain_apply_of_injective sub_left_injective]
-  simp only [Finsupp.single_apply, eq_comm]
+  simp only [Finsupp.single_apply]
 
 /-- Every actual extended bend is either a translated old bend or the new encounter.
 The new encounter is omitted from the support when its increment is zero. -/

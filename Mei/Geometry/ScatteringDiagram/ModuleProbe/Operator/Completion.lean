@@ -34,6 +34,7 @@ open TauCeti (PositiveDegrees IsPositiveGrading)
 
 open TauCeti (DirectedWallSpaces)
 
+open TauCeti (CommonWallComplement)
 open Mei.Convex
 
 namespace Mei.ModuleProbe
@@ -94,7 +95,7 @@ theorem projection_completedOperatorExtendedCoefficientField (x : B.Point) (k : 
     (F).projection k
         (completedOperatorExtendedCoefficientField d ℳ p ℒ W h h' P B hP hB hPB x a) =
       operatorExtendedCoefficientField d ℳ p ℒ W h h' P B k
-        ((B.consistent_iff.mp hB) k) (CommonWallComplement.projection k x) a := by
+        ((B.consistent_iff.mp hB) k) (CommonWallComplement.project x k) a := by
   simp only [completedOperatorExtendedCoefficientField, LinearMap.coe_mk,
     AddHom.coe_mk, PositiveDegrees.projection_completionCoefficientMap,
     projection_completedExtendedCoefficientField, operatorExtendedCoefficientField_apply]

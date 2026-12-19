@@ -92,7 +92,7 @@ variable [LieAlgebra ℚ L] [IsScalarTower ℚ R L]
 arbitrary completed shifted coefficient, without a finite logarithm hypothesis. -/
 theorem shiftedHomogeneousComponent_completedBCHAction_of_normal_eq_zero
     {w : SupportedRay d} {m : Λ →+ ℤ} {g : d.completedBCHGroup ℒ}
-    (hg : g ∈ H.wallGroup w m) {q : Γ} (hq : m (ρ q) = 0)
+    (hg : g ∈ H.wallGroupOver w m) {q : Γ} (hq : m (ρ q) = 0)
     (a : d.ShiftedCoefficients ℳ p) :
     d.shiftedHomogeneousComponent ℳ p q
         ((d.shiftedLieFiltration ℒ ℳ p).completedBCHAction d ℒ g a) =
@@ -120,7 +120,7 @@ of zero geometric direction under a completed wall action. The shift `p` is
 independent of both the input and the output degree. -/
 theorem shiftedHomogeneousComponent_completedBCHAction_eq_zero_of_direction_eq_zero
     {w : SupportedRay d} {m : Λ →+ ℤ} {g : d.completedBCHGroup ℒ}
-    (hg : g ∈ H.wallGroup w m) {r q : Γ} (hrq : r ≠ q) (hq : ρ q = 0)
+    (hg : g ∈ H.wallGroupOver w m) {r q : Γ} (hrq : r ≠ q) (hq : ρ q = 0)
     (a : shiftedSubmodule ℳ d.monoid p) (ha : (a : M) ∈ ℳ r) :
     d.shiftedHomogeneousComponent ℳ p q
         ((d.shiftedLieFiltration ℒ ℳ p).completedBCHAction d ℒ g

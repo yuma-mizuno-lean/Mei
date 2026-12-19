@@ -6,6 +6,7 @@ Authors: Codex
 module
 
 public import Mei.Geometry.ScatteringDiagram.DirectedDiagram.Basic
+public import TauCeti.Geometry.ScatteringDiagram.DirectedDiagram.Adapted
 public import Mei.Geometry.Convex.PolyhedralComplex.AmbientSubdivision
 public import TauCeti.Geometry.ScatteringDiagram.Path.WallCover
 
@@ -56,53 +57,40 @@ variable {Γ Λ R L V ι : Type*} [AddCommGroup Γ] [AddCommGroup Λ]
   {i : Λ →+ V} {h : TauCeti.Toric.IsIntegralLattice i}
   {H : DirectedWallSpaces ρ ℒ} (D : DirectedDiagram (d := d) h H ι)
 
-private def presentation (j : ι) : RationalAffinePolyhedron h :=
-  Classical.choose (isRationalNormalPolyhedron_iff.mp (D.wall j).rational_support)
+/-- Rational restriction does not change the active index set. -/
+theorem active_toTauCeti (k : ℕ) : D.toTauCeti.active k = D.active k := by
+  ext j
+  rw [TauCeti.DirectedDiagram.mem_active, mem_active]
+  exact not_congr (D.projection_toTauCeti_eq_one_iff k j)
 
-private theorem presentation_carrier (j : ι) :
-    (D.presentation j).carrier = (D.wall j).support :=
-  Classical.choose_spec (isRationalNormalPolyhedron_iff.mp (D.wall j).rational_support)
-
-/-- A full ambient complex adapted to the active supports at one cutoff. Each
-indexed support has a fixed presentation, used at every cutoff where it is active. -/
-def adaptedComplex (k : ℕ) : FinitePolyhedralComplex h :=
-  FinitePolyhedralComplex.ambientSubdivision (fun j : D.active k => D.presentation j.val)
+/-- The ambient subdivision of the active supports at one cutoff. -/
+@[expose]
+def adaptedComplex (k : ℕ) : FinitePolyhedralComplex h := D.toTauCeti.adaptedComplex k
 
 /-- The adapted complex covers the entire ambient space. -/
 @[simp]
 theorem support_adaptedComplex (k : ℕ) : (D.adaptedComplex k).support = univ := by
-  unfold adaptedComplex
-  exact FinitePolyhedralComplex.support_ambientSubdivision _
+  exact D.toTauCeti.support_adaptedComplex k
 
 /-- Every point of an active support lies on an adapted wall contained in that
 support, even when the point is on the support's relative boundary. -/
 theorem exists_mem_adaptedComplex_walls_subset (k : ℕ) (j : D.active k)
     {x : V} (hx : x ∈ (D.wall j).support) :
     ∃ Q ∈ (D.adaptedComplex k).walls, x ∈ Q ∧ Q ⊆ (D.wall j).support := by
-  have hdim : Module.finrank ℝ (affineSpan ℝ (D.presentation j.val).carrier).direction + 1 =
-      Module.finrank ℝ V := by
-    rw [D.presentation_carrier]
-    exact (D.wall j).finrank_direction_add_one
-  have hxP : x ∈ (D.presentation j.val).carrier := by
-    rw [D.presentation_carrier]
-    exact hx
-  have he := FinitePolyhedralComplex.exists_mem_ambientSubdivision_walls_subset
-    (fun a : D.active k => D.presentation a.val) j hdim hxP
-  rw [D.presentation_carrier] at he
-  exact he
+  let a : D.toTauCeti.active k := ⟨j, by rw [active_toTauCeti]; exact j.property⟩
+  obtain ⟨Q, hQ, hsub, -⟩ :=
+    D.toTauCeti.exists_mem_adaptedComplex_walls_subset_affineSpan_eq k a hx
+  exact ⟨Q, Q.property, hQ, hsub⟩
 
 /-- An active support is the union of the adapted walls contained in it. -/
 theorem support_eq_iUnion_adaptedComplex_walls (k : ℕ) (j : D.active k) :
     (D.wall j).support = ⋃ (Q : Set V) (_ : Q ∈ (D.adaptedComplex k).walls)
       (_ : Q ⊆ (D.wall j).support), Q := by
-  have hdim : Module.finrank ℝ (affineSpan ℝ (D.presentation j.val).carrier).direction + 1 =
-      Module.finrank ℝ V := by
-    rw [D.presentation_carrier]
-    exact (D.wall j).finrank_direction_add_one
-  have he := FinitePolyhedralComplex.carrier_eq_iUnion_ambientSubdivision_walls
-    (fun a : D.active k => D.presentation a.val) j hdim
-  rw [D.presentation_carrier] at he
-  exact he
+  ext x
+  simp only [mem_iUnion]
+  exact ⟨fun hx => by
+    obtain ⟨Q, hQ, hxQ, hs⟩ := D.exists_mem_adaptedComplex_walls_subset k j hx
+    exact ⟨Q, hQ, hs, hxQ⟩, fun ⟨_, _, hs, hx⟩ => hs hx⟩
 
 /-- On a cell's relative interior, meeting an active support is equivalent to
 containment of the whole closed cell in that support. -/
@@ -110,11 +98,8 @@ theorem mem_support_iff_of_mem_intrinsicInterior_adaptedComplex (k : ℕ)
     {Q : Set V} (hQ : Q ∈ (D.adaptedComplex k).cells) {x : V}
     (hx : x ∈ intrinsicInterior ℝ Q) (j : D.active k) :
     x ∈ (D.wall j).support ↔ Q ⊆ (D.wall j).support := by
-  rw [← D.presentation_carrier j.val]
-  constructor
-  · exact FinitePolyhedralComplex.subset_carrier_of_mem_intrinsicInterior_ambientSubdivision
-      _ hQ j hx
-  · exact fun hsub => hsub (intrinsicInterior_subset hx)
+  exact D.toTauCeti.mem_levelSupport_iff_of_mem_intrinsicInterior_adaptedComplex k hQ hx
+    ⟨j, by rw [active_toTauCeti]; exact j.property⟩
 
 /-- An adapted wall contained in an active support has its entire affine span. -/
 theorem affineSpan_eq_of_adaptedWall_subset {k : ℕ}
@@ -166,8 +151,7 @@ theorem realCharacter_normal_ne_zero_of_mem_intrinsicInterior_adaptedWall {k : �
 /-- Raising the cutoff gives a subdivision of the earlier adapted complex. -/
 theorem adaptedComplex_isSubdivision {k l : ℕ} (hkl : k ≤ l) :
     (D.adaptedComplex l).IsSubdivision (D.adaptedComplex k) :=
-  FinitePolyhedralComplex.ambientSubdivision_isSubdivision_comp
-    (fun j : D.active l => D.presentation j.val) (Set.inclusion (D.active_mono hkl))
+  D.toTauCeti.adaptedComplex_isSubdivision hkl
 
 /-- Near an adapted cell's relative interior, any active support meeting a
 sufficiently small ball contains the whole cell. This includes cell-boundary

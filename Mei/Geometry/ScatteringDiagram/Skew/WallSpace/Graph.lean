@@ -127,18 +127,18 @@ local notation "ℒ" => SkewLieAlgebra.positiveGrading
 same cutoff orders, retaining their primitive normals. -/
 @[simp]
 theorem map_principalGraphWallGroup (w : SupportedRay d) (m : Lpr →+ ℤ) :
-    ((D.principalWallSpaces (R := R) d).wallGroup w m).map
+    ((D.principalWallSpaces (R := R) d).wallGroupOver w m).map
         (d.graphBCHGroupEquiv ℒ D.principalCharacter.toAddMonoidHom).toMonoidHom =
-      (D.principalGraphWallSpaces d).wallGroup
+      (D.principalGraphWallSpaces d).wallGroupOver
         (w.swappedGraph D.principalCharacter.toAddMonoidHom) m := by
   exact DirectedWallSpaces.map_graph_wallGroup _ _ _ _ w m
 
 /-- Projected labels are also carried onto their graph-graded wall group.
 Projection does not discard labels whose spatial direction is zero. -/
 theorem map_projectedPrincipalGraphWallGroup (w : SupportedRay d) (m : M° →+ ℤ) :
-    ((D.projectedPrincipalWallSpaces (R := R) d).wallGroup w m).map
+    ((D.projectedPrincipalWallSpaces (R := R) d).wallGroupOver w m).map
         (d.graphBCHGroupEquiv ℒ D.principalCharacter.toAddMonoidHom).toMonoidHom =
-      (D.projectedPrincipalGraphWallSpaces d).wallGroup
+      (D.projectedPrincipalGraphWallSpaces d).wallGroupOver
         (w.swappedGraph D.principalCharacter.toAddMonoidHom) m := by
   rw [DirectedWallSpaces.mapTangent_wallGroup, D.projectedPrincipalWallSpaces_wallGroup,
     D.map_principalGraphWallGroup]
@@ -148,7 +148,7 @@ the graph image of the whole supported ray group. -/
 theorem map_completedRaySubgroup_eq_projectedPrincipalGraphWallGroup (w : SupportedRay d) :
     (d.completedRaySubgroup ℒ w).map
         (d.graphBCHGroupEquiv ℒ D.principalCharacter.toAddMonoidHom).toMonoidHom =
-      (D.projectedPrincipalGraphWallSpaces (R := R) d).wallGroup
+      (D.projectedPrincipalGraphWallSpaces (R := R) d).wallGroupOver
         (w.swappedGraph D.principalCharacter.toAddMonoidHom)
         (D.projectedPrincipalNormal w.generator).toAddMonoidHom := by
   rw [← D.map_projectedPrincipalGraphWallGroup,

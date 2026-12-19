@@ -11,26 +11,18 @@ public import TauCeti.Combinatorics.Quiver.Symmetric
 public import TauCeti.Combinatorics.Quiver.Vertices
 public import Mathlib.Data.List.Chain
 public import Mathlib.Data.Set.Finite.List
-public import Mathlib.Combinatorics.Quiver.Path.Weight
+public import TauCeti.Combinatorics.Quiver.Path.Weight
 public import Mathlib.Algebra.Group.Submonoid.Basic
 public import Mathlib.Algebra.BigOperators.Group.List.Basic
 
 /-!
-# Vertices and reversal of paths under prefunctors
+# Vertex lists and weights of quiver paths
 
-A prefunctor preserving reversal of edges also preserves reversal of paths.
-This extends Mathlib's `Prefunctor.MapReverse` API to `Prefunctor.mapPath`,
-so that geometric projections of polygonal paths can use the same reversal law.
-A prefunctor also applies its object map to the vertex list, allowing geometric
-paths to be compared after forgetting some of their admissibility conditions.
-Relations between consecutive vertices can be checked separately on each part
-of a concatenation, using Mathlib's `List.isChain_split` at the common endpoint.
 An initial segment of a vertex-and-edge sequence defines a path with its expected
 length, vertex list and ordered weight. Group-valued edge weights can be gauged
 at the vertices: if every gauged edge lies in a submonoid, so does the gauged
 weight of the entire path. Arrow weights agreeing at matching mapped endpoints
 compare paths in different quivers with the same mapped vertex list.
-Additive endpoint weights also distribute over subtraction.
 Four-edge grid loops have vertices among their four indexed corners.
 In a one-object quiver, a finite sequence of arrows defines a path (`Quiver.SingleObj.pathOfFn`).
 
@@ -41,13 +33,6 @@ The mapped-vertex weight comparison abstracts the path induction used in
 -/
 
 public section
-
-namespace Prefunctor
-
-variable {U V : Type*} [Quiver U] [Quiver V]
-  [Quiver.HasReverse U] [Quiver.HasReverse V]
-
-end Prefunctor
 
 namespace Quiver.Path
 
@@ -88,32 +73,6 @@ theorem weight_eq_of_map_vertices_eq
         have he := congrArg List.getLast? hpq.1
         simpa [List.getLast?_eq_some_getLast, p.vertices_ne_nil, q.vertices_ne_nil] using he
       rw [weight_cons, weight_cons, ih q hpq.1, hw e e' hz hpq.2]
-
-/-- Endpoint weights depend only on the mapped vertex list, even for paths in
-different quivers. No compatibility of the arrows or injectivity of the vertex
-maps is required. -/
-theorem addWeightOfEPs_eq_of_map_vertices_eq
-    {U W E : Type*} [Quiver U] [AddMonoid E]
-    {x y : V} {x' y' : U} (p : Path x y) (q : Path x' y')
-    (f : V → W) (g : U → W) (w : W → W → E)
-    (hpq : p.vertices.map f = q.vertices.map g) :
-    p.addWeightOfEPs (fun a b => w (f a) (f b)) =
-      q.addWeightOfEPs (fun a b => w (g a) (g b)) := by
-  unfold addWeightOfEPs
-  exact p.addWeight_eq_of_map_vertices_eq q f g _ _
-    (fun _ _ ha hb => by simp only [ha, hb]) hpq
-
-/-- Additive endpoint weights distribute over subtraction. -/
-@[simp]
-theorem addWeightOfEPs_sub {E : Type*} [AddCommGroup E]
-    {x y : V} (p : Path x y) (w w' : V → V → E) :
-    p.addWeightOfEPs (fun a b => w a b - w' a b) =
-      p.addWeightOfEPs w - p.addWeightOfEPs w' := by
-  induction p with
-  | nil => simp only [addWeightOfEPs_nil, sub_self]
-  | cons p e ih =>
-    simp only [addWeightOfEPs_cons, ih]
-    exact sub_add_sub_comm _ _ _ _
 
 /-- The path formed by the first `n` successive edges of a vertex sequence. -/
 def ofSeq (x : ℕ → V) (e : ∀ n, x n ⟶ x (n + 1)) : (n : ℕ) → Path (x 0) (x n)
@@ -199,14 +158,6 @@ theorem grid_cell_vertices_subset_range {m n : ℕ}
     congr 2
   · convert hc (0, 0) using 2
     congr 2
-
-/-- Reversing a path reverses its entire vertex list. -/
-@[simp]
-theorem vertices_reverse {x y : V} (p : Path x y) :
-    p.reverse.vertices = p.vertices.reverse := by
-  induction p with
-  | nil => simp
-  | cons p e ih => simp [Path.reverse, ih]
 
 end Quiver.Path
 

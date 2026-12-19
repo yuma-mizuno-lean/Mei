@@ -20,6 +20,7 @@ These are probe-derived parallel coefficients. Identification with sums of
 broken lines is a separate theorem.
 -/
 
+open TauCeti (CommonWallComplement)
 open TauCeti (WallComplement)
 
 public noncomputable section
@@ -217,13 +218,13 @@ def completedExtendedCoefficientField (hD : D.Consistent) (hBc : B.Consistent)
       (chargeZeroGradedLieHom_mem_wall d ℳ p ℒ H)).Equivalent
       (cylinderDiagram d ℳ p ℒ H h h' B)) (x : B.Point) : (F).completion :=
   ⟨fun k => extendedCoefficientField d ℳ p ℒ H h h' D B k.unop ((B.consistent_iff.mp hBc) k.unop)
-      (CommonWallComplement.projection k.unop x),
+      (CommonWallComplement.project x k.unop),
     ((F).mem_completionSubmodule_iff _).mpr fun k l hkl =>
       transition_extendedCoefficientField d ℳ p ℒ H h h' D B hkl
         ((B.consistent_iff.mp hBc) k) ((B.consistent_iff.mp hBc) l)
         ((D.consistent_iff.mp hD) (l + 1))
         ((DirectedDiagram.equivalent_iff _ _).mp hB l)
-        (CommonWallComplement.projection l x)⟩
+        (CommonWallComplement.project x l)⟩
 
 /-- The completed extension projects to its finite-order extension. -/
 @[simp]
@@ -233,7 +234,7 @@ theorem projection_completedExtendedCoefficientField (hD : D.Consistent) (hBc : 
       (cylinderDiagram d ℳ p ℒ H h h' B)) (x : B.Point) (k : ℕ) :
     (F).projection k (completedExtendedCoefficientField d ℳ p ℒ H h h' D B hD hBc hB x) =
       extendedCoefficientField d ℳ p ℒ H h h' D B k ((B.consistent_iff.mp hBc) k)
-        (CommonWallComplement.projection k x) := by
+        (CommonWallComplement.project x k) := by
   rw [completedExtendedCoefficientField, ModuleFiltration.projection_mk]
 
 /-- The completed extension agrees with the earlier generic-endpoint

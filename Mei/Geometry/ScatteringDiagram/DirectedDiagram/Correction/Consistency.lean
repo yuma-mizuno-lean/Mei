@@ -246,10 +246,10 @@ theorem levelConsistent_succ_of_closed_residual
       (by simpa only [D.vertices_restrictPathPrefunctor, D.restrictPathPrefunctor_obj_val,
         Prefunctor.vertices_mapPath, List.map_map, Function.comp_def,
         E.adaptedPathPrefunctor_obj_val] using hvD.trans hvE.symm)
-    have hA := qE.addWeightOfEPs_eq_of_map_vertices_eq q WallComplement.val WallComplement.val
-      (fun u v => OrientedCell.intersectionPairing (R := R) ![u, v] A) hvE
-    have hB := qD.addWeightOfEPs_eq_of_map_vertices_eq q WallComplement.val WallComplement.val
-      (fun u v => OrientedCell.intersectionPairing (R := R) ![u, v] B) hvD
+    have hA := Quiver.Path.addWeightOfEPs_eq_of_map_vertices_eq
+      (fun u v => OrientedCell.intersectionPairing (R := R) ![u, v] A) qE q hvE
+    have hB := Quiver.Path.addWeightOfEPs_eq_of_map_vertices_eq
+      (fun u v => OrientedCell.intersectionPairing (R := R) ![u, v] B) qD q hvD
     have hzero : q.addWeightOfEPs (fun u v => OrientedCell.intersectionPairing (R := R)
         ![u.val, v.val] (A - B)) = 0 := by
       -- Quotient invariance replaces the residual by the boundary of the chosen potential.

@@ -347,7 +347,7 @@ theorem label_mem_wallGroup_of_isGenericPoint (hD : Prod.det m₁ m₂ ≠ 0) (h
     {D : DirectedDiagram (d := ℕ²) h (tropicalVertexWallSpaces (R := R) ℕ² (coord m₁ m₂)) κ}
     {θ : ℝ × ℝ} (hθ : D.IsGenericPoint (line h m) θ) {k : ℕ} (j : D.active k)
     (hj : θ ∈ (D.wall j).support) :
-    (D.wall j).label ∈ (tropicalVertexWallSpaces (R := R) ℕ² (coord m₁ m₂)).wallGroup
+    (D.wall j).label ∈ (tropicalVertexWallSpaces (R := R) ℕ² (coord m₁ m₂)).wallGroupOver
       (coefficientRay hpq hp hq) (normal m) := by
   /- The wall spans the line, so its normal `μ` vanishes on `m` and is a nonzero multiple of
   `det(·, m)`. Its ray is then tangent to the line, hence the ray `(p, q)`. -/
@@ -369,7 +369,7 @@ theorem label_mem_wallGroup_of_isGenericPoint (hD : Prod.det m₁ m₂ ≠ 0) (h
     rw [hc, AddMonoidHom.smul_apply, smul_eq_mul] at hdir
     exact (mul_eq_zero.mp hdir).resolve_left hc0
   have hlabel := (D.wall j).label_mem
-  rwa [hray, hc, DirectedWallSpaces.wallGroup_rescale _ _ _ _ hc0] at hlabel
+  rwa [hray, hc, DirectedWallSpaces.wallGroupOver_rescale _ _ _ _ hc0] at hlabel
 
 
 /-- The spatial map of the lattice change fixes the origin. -/

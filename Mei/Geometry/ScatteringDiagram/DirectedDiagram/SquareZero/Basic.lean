@@ -268,7 +268,7 @@ variable [Algebra ℚ R] [LieAlgebra ℚ L] [IsScalarTower ℚ R L] [DecidableEq
   [GradedLieAlgebra ℒ] [IsPositiveGrading d ℒ]
 
 /-- The wall-group label `exp (t_j x_j)`. -/
-def label (j : Fin 2) : H.wallGroup (P.ray j) (P.normal j) :=
+def label (j : Fin 2) : H.wallGroupOver (P.ray j) (P.normal j) :=
   ⟨d.expToCompletion ℒ (P.scalar j • P.coeff j), H.expToCompletion_mem_wallGroup
     (H.wall_le_raySubmodule _ _ (P.degree_mem j) (Submodule.smul_mem _ _ (P.coeff_mem j)))⟩
 

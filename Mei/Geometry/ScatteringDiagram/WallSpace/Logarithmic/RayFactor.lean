@@ -123,7 +123,7 @@ theorem decompose_tropicalTangentField_apply (v : R[T]) (q : T) :
   | zero => simp
   | add a b ha hb =>
     simp only [map_add, DirectSum.decompose_add, DirectSum.add_apply, Submodule.coe_add, ha, hb,
-      coeff_add, Finsupp.add_apply, single_add]
+      coeff_add, add_apply, single_add]
   | single t c =>
     have ht := ((H).wall_le_piece _ _) (tropicalTangentField_single_mem_wall d ρ n t c)
     by_cases htq : t = q
@@ -264,7 +264,7 @@ normal `n`. For nontangent rays these wall groups are trivial. -/
 theorem rayFactor_completedBCHExp_completedTropicalTangentField_mem_wallGroup
     (u : (G).completion) (w : SupportedRay d) :
     d.rayFactor ℒ (d.completedBCHExp ℒ (completedTropicalTangentField d ρ χ u)) w ∈
-      (H).wallGroup w n :=
+      (H).wallGroupOver w n :=
   (H).rayFactor_mem_wallGroup fun q _ =>
     logComponent_completedBCHExp_completedTropicalTangentField_mem_wall d ρ n u q
 

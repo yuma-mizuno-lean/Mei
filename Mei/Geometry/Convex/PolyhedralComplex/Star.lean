@@ -9,6 +9,7 @@ public import Mei.Geometry.Convex.PolyhedralComplex.Joint
 public import Mei.Geometry.Convex.PolyhedralComplex.Pencil
 public import Mei.Geometry.Convex.PolyhedralComplex.TriangleReduction
 public import Mei.Geometry.Affine.Triangle.Transverse
+public import TauCeti.Analysis.Convex.Triangle
 public import Mei.Analysis.Convex.Intrinsic
 import Mathlib.Analysis.LocallyConvex.Separation
 
@@ -29,7 +30,7 @@ span, so it lies in an open half-space bounded by a hyperplane through `J`. Ther
 the walls form a pencil of hyperplanes through the affine span of `J`, and
 `FinitePolyhedralComplex.crossingWord_eq_of_pencil` shows that the triangle's word
 is trivial. If a wall contains `J`, a filled triangle meeting `J` with a non-complementary
-plane would meet `J` on an edge, by `Mei.Mei.exists_mem_segment_sub_mem_of_not_isCompl`,
+plane would meet `J` on an edge, by `Submodule.exists_mem_segment_sub_mem_of_not_isCompl`,
 contradicting admissibility of that edge. If no wall contains `J`, no wall meets
 `U`, so all crossing words in `U` are trivial.
 
@@ -113,26 +114,6 @@ theorem jointTriangleWords_subset_triangleWords (ν : C.walls → V →ₗ[ℝ] 
     hU (subset_convexHull ℝ _ (by simp)), hU (subset_convexHull ℝ _ (by simp)),
     hU (subset_convexHull ℝ _ (by simp)), rfl⟩
 
-/-- Words of the isolating triangular meridians, in `U`, of all joints of the complex. -/
-def jointMeridianWords (ν : C.walls → V →ₗ[ℝ] ℝ) (U : Set V) : Set (FreeGroup C.walls) :=
-  {g | ∃ J ∈ C.joints, g ∈ C.jointTriangleWords ν J U}
-
-@[simp]
-theorem mem_jointMeridianWords (ν : C.walls → V →ₗ[ℝ] ℝ) (U : Set V) (g : FreeGroup C.walls) :
-    g ∈ C.jointMeridianWords ν U ↔ ∃ J ∈ C.joints, g ∈ C.jointTriangleWords ν J U := Iff.rfl
-
-/-- Enlarging the region keeps every joint meridian. -/
-theorem jointMeridianWords_mono (ν : C.walls → V →ₗ[ℝ] ℝ) {U U' : Set V} (hUU' : U ⊆ U') :
-    C.jointMeridianWords ν U ⊆ C.jointMeridianWords ν U' := by
-  rintro g ⟨J, hJ, hg⟩
-  exact ⟨J, hJ, C.jointTriangleWords_mono ν J hUU' hg⟩
-
-/-- Joint meridians are triangular relations in the same region. -/
-theorem jointMeridianWords_subset_triangleWords (ν : C.walls → V →ₗ[ℝ] ℝ) (U : Set V) :
-    C.jointMeridianWords ν U ⊆ C.triangleWords ν U := by
-  rintro g ⟨J, -, hg⟩
-  exact C.jointTriangleWords_subset_triangleWords ν J U hg
-
 variable {C} {J U : Set V}
 
 /-- Near a joint contained in a wall, an admissible triangle whose filled triangle meets
@@ -148,7 +129,9 @@ private theorem isCompl_of_convexHull_inter_nonempty (hJ : J ∈ C.joints) (hU :
   obtain ⟨hJC, hdimJ⟩ := mem_cellsOfCodimension.mp hJ
   by_contra hcompl
   obtain ⟨w, hwΔ, hwJ⟩ := hmeet
-  obtain ⟨u, hu, hud⟩ := Mei.exists_mem_segment_sub_mem_of_not_isCompl hdimJ hwΔ hcompl
+  obtain ⟨u, hu, hud⟩ :=
+    Submodule.exists_mem_segment_sub_mem_of_not_isCompl _ hdimJ hwΔ hcompl
+  rw [mem_union, mem_union, or_assoc] at hu
   have huA : u ∈ affineSpan ℝ J := by
     simpa using AffineSubspace.vadd_mem_of_mem_direction hud (subset_affineSpan ℝ J hwJ)
   have hseg {a b : V} (ha : a ∈ U) (hb : b ∈ U) (hu : u ∈ segment ℝ a b) : u ∈ U :=

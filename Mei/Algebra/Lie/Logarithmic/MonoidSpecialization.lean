@@ -55,7 +55,7 @@ theorem filtration_ideal_le_comap_coefficientMonoidMap (k : ℕ) :
     TropicalVertexCoefficientAction.filtration_ideal,
     AddSubmonoid.monoidAlgebraIdeal_le_iff]
   intro n hn hd
-  simp only [Ideal.mem_comap, of'_apply, hf, map_one, one_mul,
+  simp only [Ideal.mem_comap, AlgHom.coe_toRingHom, of'_apply, hf, map_one, one_mul,
     AddSubmonoid.single_mem_monoidAlgebraIdeal_iff]
   exact Or.inr ⟨n, hn, hd, 0, by simp⟩
 

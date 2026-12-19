@@ -6,6 +6,7 @@ Authors: Codex
 module
 
 public import Mei.Geometry.ScatteringDiagram.DirectedWall.Basic
+public import TauCeti.Geometry.ScatteringDiagram.DirectedDiagram.Basic
 public import TauCeti.Geometry.ScatteringDiagram.Path.Product
 public import Mei.Geometry.Convex.Polyhedron.AdmissiblePath
 import Mei.GroupTheory.CompletedGroup.Basic
@@ -63,6 +64,20 @@ structure DirectedDiagram (ι : Type*) where
 namespace DirectedDiagram
 
 variable {h H} {ι : Type*} (D : DirectedDiagram (d := d) h H ι)
+
+/-- Scalar restriction preserves activity at each cutoff. -/
+theorem projection_toTauCeti_eq_one_iff (k : ℕ) (j : ι) :
+    projection k (D.wall j).toTauCeti.label = 1 ↔ projection k (D.wall j).label = 1 := by
+  change projection k ((d.completedBCHRestrictScalarsEquiv (R := ℚ) ℒ).symm _) = 1 ↔ _
+  rw [← d.projection_completedBCHRestrictScalarsEquiv_eq_one_iff (R := ℚ) ℒ k,
+    MulEquiv.apply_symm_apply]
+
+/-- The same indexed diagram with labels in Tau Ceti's rational BCH tower. -/
+@[expose]
+def toTauCeti : TauCeti.DirectedDiagram (d := d) h H ι where
+  wall j := (D.wall j).toTauCeti
+  finite_active k := (D.finite_active k).subset fun j hj =>
+    mt (D.projection_toTauCeti_eq_one_iff k j).mpr hj
 
 /-- Every finite indexed family is a directed diagram. -/
 def ofFinite [Finite ι] (W : ι → DirectedWall (d := d) h H) :

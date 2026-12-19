@@ -117,7 +117,7 @@ theorem principalBLMProjection_principalBLMInclusion (m : D.sublattice) :
 `w_i(x) = {e_i, φ x} + x_{c_i}`. -/
 def principalBLMExponent (i : B.unfrozenIndex) : Module.Dual ℤ Nᴮ :=
   D.principalCharacter ⟨B.basis i, B.basis_mem_unfrozen i⟩ ∘ₗ B.principalBLMProjection +
-    Finsupp.lapply (.inr i)
+    FunLike.evalLinearMap ℤ Nᴮ (.inr i)
 
 theorem principalBLMExponent_apply (i : B.unfrozenIndex) (x : Nᴮ) :
     B.principalBLMExponent i x =
@@ -278,10 +278,12 @@ def principalBLMForm : Nᴮ →ₗ[ℤ] Nᴮ →ₗ[ℤ] ℚ :=
   B.principalBLMScale ℓ • (D.form.compl₁₂ (D.sublattice.subtype ∘ₗ B.principalBLMProjection)
       (D.sublattice.subtype ∘ₗ B.principalBLMProjection) +
     ∑ i : B.unfrozenIndex, (B.multiplier i : ℚ) •
-      ((LinearMap.mul ℤ ℚ).compl₁₂ ((Algebra.linearMap ℤ ℚ) ∘ₗ Finsupp.lapply (.inl i))
-          ((Algebra.linearMap ℤ ℚ) ∘ₗ Finsupp.lapply (.inr i)) -
-        (LinearMap.mul ℤ ℚ).compl₁₂ ((Algebra.linearMap ℤ ℚ) ∘ₗ Finsupp.lapply (.inr i))
-          ((Algebra.linearMap ℤ ℚ) ∘ₗ Finsupp.lapply (.inl i))))
+      ((LinearMap.mul ℤ ℚ).compl₁₂
+          ((Algebra.linearMap ℤ ℚ) ∘ₗ FunLike.evalLinearMap ℤ Nᴮ (.inl i))
+          ((Algebra.linearMap ℤ ℚ) ∘ₗ FunLike.evalLinearMap ℤ Nᴮ (.inr i)) -
+        (LinearMap.mul ℤ ℚ).compl₁₂
+          ((Algebra.linearMap ℤ ℚ) ∘ₗ FunLike.evalLinearMap ℤ Nᴮ (.inr i))
+          ((Algebra.linearMap ℤ ℚ) ∘ₗ FunLike.evalLinearMap ℤ Nᴮ (.inl i))))
 
 theorem principalBLMForm_apply (x y : Nᴮ) :
     B.principalBLMForm ℓ x y = B.principalBLMScale ℓ *

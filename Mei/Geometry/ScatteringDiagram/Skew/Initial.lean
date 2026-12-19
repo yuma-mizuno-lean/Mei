@@ -108,7 +108,7 @@ local notation "𝓗" => D.principalGraphWallSpaces (R := R) 𝒅
 /-- The normalized polynomial label, on the principal graph grading.
 Its logarithm is `κ(eᵢ) ∑ⱼ [Tʲ](Euler⁻¹(log fᵢ)) X_(jeᵢ)`. -/
 def polynomialWallLabel (i : B.unfrozenIndex) :
-    (𝓗).wallGroup ((B.unfrozenBasis.positiveDegreesRay i).swappedGraph
+    (𝓗).wallGroupOver ((B.unfrozenBasis.positiveDegreesRay i).swappedGraph
       D.principalCharacter.toAddMonoidHom)
       (D.principalNormal (B.unfrozenBasis i)).toAddMonoidHom := by
   let w := B.unfrozenBasis.positiveDegreesRay i

@@ -40,7 +40,7 @@ open TauCeti (PositiveDegrees IsPositiveGrading)
 
 open Set Mei.Convex
 
-namespace Mei
+open Mei
 
 variable {N V R L : Type*} [AddCommGroup N]
   [NormedAddCommGroup V] [NormedSpace ℝ V]
@@ -50,7 +50,7 @@ variable {N V R L : Type*} [AddCommGroup N]
   {s : KSSpace h} {d : PositiveDegrees N} {ℒ : N → Submodule R L}
   [GradedLieAlgebra ℒ] [IsPositiveGrading d ℒ]
 
-namespace KSComplex
+namespace TauCeti.KSComplex
 
 variable {C C' : FinitePolyhedralComplex h} {k : ℕ}
   (D : KSComplex s d ℒ C k) (E : KSComplex s d ℒ C' k)
@@ -78,9 +78,9 @@ theorem label_eq_one_of_equivalent
   simpa only [toFiniteWallDiagram_label] using
     hDE.label_eq_one P hθP hθD hθE
 
-end KSComplex
+end TauCeti.KSComplex
 
-namespace CompletedDiagram
+namespace Mei.CompletedDiagram
 
 variable {C : ℕ → FinitePolyhedralComplex h} (D : CompletedDiagram s d ℒ C)
 
@@ -93,8 +93,9 @@ theorem truncation_label_eq {k l : ℕ} (hkl : k ≤ l)
     (hθQ_reg : θ ∉ singularSupport (fun S : (C l).walls => (S : Set V))) :
     (d.truncationMap ℒ hkl).bchGroupMap ((D.diagram l).label Q) =
       (D.diagram k).label P := by
-  simpa only [KSComplex.truncate_label] using
-    KSComplex.label_eq_of_equivalent _ _ (D.equivalent_truncate hkl)
+  simpa only [TauCeti.KSComplex.truncate_label, TauCeti.BCHGroup.truncationMap_eq_map,
+    LieHom.bchGroupMap_eq_map] using
+    TauCeti.KSComplex.label_eq_of_equivalent _ _ (D.equivalent_truncate hkl)
       Q P hθQ hθP hθQ_reg hθP_reg
 
 /-- If a regular point of a level-`l` wall lies on no wall of level `k ≤ l`,
@@ -104,8 +105,8 @@ theorem truncation_label_eq_one {k l : ℕ} (hkl : k ≤ l)
     (hθQ_reg : θ ∉ singularSupport (fun S : (C l).walls => (S : Set V)))
     (hθP : ∀ P : (C k).walls, θ ∉ (P : Set V)) :
     (d.truncationMap ℒ hkl).bchGroupMap ((D.diagram l).label Q) = 1 := by
-  simpa only [KSComplex.truncate_label] using
-    KSComplex.label_eq_one_of_equivalent _ _ (D.equivalent_truncate hkl) Q hθQ hθQ_reg hθP
+  simpa only [TauCeti.KSComplex.truncate_label, TauCeti.BCHGroup.truncationMap_eq_map,
+    LieHom.bchGroupMap_eq_map] using
+    TauCeti.KSComplex.label_eq_one_of_equivalent _ _ (D.equivalent_truncate hkl) Q hθQ hθQ_reg hθP
 
-end CompletedDiagram
-end Mei
+end Mei.CompletedDiagram

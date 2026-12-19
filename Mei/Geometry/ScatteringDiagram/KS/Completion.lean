@@ -6,6 +6,7 @@ Authors: Codex
 module
 
 public import Mei.Geometry.ScatteringDiagram.KS.Basic
+public import TauCeti.Geometry.ScatteringDiagram.KS.Completion
 public import Mei.Geometry.Convex.Polyhedron.CommonPath
 
 /-!
@@ -32,6 +33,10 @@ It uses `KSComplex`, `FiniteWallDiagram.pathProduct`,
 
 public section
 
+open TauCeti (CommonWallComplement)
+
+open TauCeti (KSComplex)
+
 open TauCeti (KSSpace)
 
 open TauCeti (FinitePolyhedralComplex)
@@ -43,6 +48,33 @@ open TauCeti (PositiveDegrees IsPositiveGrading)
 noncomputable section
 
 open Set Mei.Convex
+
+namespace TauCeti.KSComplex
+
+variable {N V R L : Type*} [AddCommGroup N]
+  [NormedAddCommGroup V] [NormedSpace ℝ V]
+  [CommRing R] [Algebra ℚ R] [LieRing L] [LieAlgebra R L]
+  [LieAlgebra ℚ L] [IsScalarTower ℚ R L] [DecidableEq N]
+  {i : (N →+ ℤ) →+ V} {h : TauCeti.Toric.IsIntegralLattice i}
+  {s : KSSpace h} {d : PositiveDegrees N} {ℒ : N → Submodule R L}
+  [GradedLieAlgebra ℒ] [IsPositiveGrading d ℒ]
+  {C : FinitePolyhedralComplex h} {k : ℕ} (D : KSComplex s d ℒ C k)
+
+/-- Forgetting the grading does not change the path product. -/
+theorem toFiniteWallDiagram_pathProduct
+    {x y : WallComplement (fun P : C.walls => (P : Set V))} (p : AdmissiblePLPath x y) :
+    D.toFiniteWallDiagram.pathProduct p = D.pathProduct p := by
+  rw [Mei.FiniteWallDiagram.pathProduct_def, pathProduct_def]
+  simp only [show D.toFiniteWallDiagram.label = D.label from funext D.toFiniteWallDiagram_label,
+    show D.toFiniteWallDiagram.normal = _ from funext D.toFiniteWallDiagram_normal]
+
+/-- Consistency of a finite KS complex can be checked after forgetting the grading. -/
+theorem consistent_toFiniteWallDiagram_iff :
+    D.toFiniteWallDiagram.Consistent ↔ D.IsConsistent := by
+  rw [Mei.FiniteWallDiagram.consistent_iff_loops, isConsistent_iff_pathProduct_eq_one]
+  simp only [toFiniteWallDiagram_pathProduct]
+
+end TauCeti.KSComplex
 
 namespace Mei
 
@@ -100,88 +132,62 @@ theorem exists_path (x y : Point C) : Nonempty (Quiver.Path x y) := by
     (fun k P => (C k).finrank_direction_add_one_of_mem_walls P.property) x y
   exact ⟨p⟩
 
+/-- Bundle the fixed sequence of complexes with its labellings for Tau Ceti. -/
+@[expose]
+def toTauCeti : TauCeti.CompletedDiagram s d ℒ where
+  complex := C
+  level := D.diagram
+  compatible k _ _ _ _ p q hpq := by
+    rw [TauCeti.KSComplex.pathProduct_truncate, TauCeti.BCHGroup.truncationMap_eq_map]
+    have he := D.compatible k p q hpq
+    rw [LieHom.bchGroupMap_eq_map, TauCeti.KSComplex.toFiniteWallDiagram_pathProduct,
+      TauCeti.KSComplex.toFiniteWallDiagram_pathProduct] at he
+    exact he
+
 /-- The degree point is allowed simultaneously at all cutoffs. -/
-def degreePoint : Point C :=
-  ⟨s.degreePoint d, fun k P => (D.diagram k).degreePoint_not_mem P⟩
+@[expose]
+def degreePoint : Point C := D.toTauCeti.degreePoint
 
 @[simp]
-theorem degreePoint_val : D.degreePoint.val = s.degreePoint d := (rfl)
+theorem degreePoint_val : D.degreePoint.val = s.degreePoint d := D.toTauCeti.degreePoint_val
 
 /-- The negative degree point is also allowed simultaneously at all cutoffs. -/
-def negDegreePoint : Point C :=
-  ⟨-s.degreePoint d, fun k P => (D.diagram k).neg_degreePoint_not_mem P⟩
+@[expose]
+def negDegreePoint : Point C := D.toTauCeti.negDegreePoint
 
 @[simp]
-theorem negDegreePoint_val : D.negDegreePoint.val = -s.degreePoint d := (rfl)
+theorem negDegreePoint_val : D.negDegreePoint.val = -s.degreePoint d :=
+  D.toTauCeti.negDegreePoint_val
 
 variable {x y z : Point C}
 
-/-- Products on an all-order path are compatible with every cutoff transition. -/
-theorem truncation_pathProduct (p : Quiver.Path x y) {k l : ℕ} (hkl : k ≤ l) :
-    (d.truncationMap ℒ hkl).bchGroupMap
-      ((D.diagram l).toFiniteWallDiagram.pathProduct
-        ((CommonWallComplement.projectionPrefunctor l).mapPath p)) =
-      (D.diagram k).toFiniteWallDiagram.pathProduct
-        ((CommonWallComplement.projectionPrefunctor k).mapPath p) := by
-  induction l with
-  | zero =>
-    obtain rfl : k = 0 := Nat.eq_zero_of_le_zero hkl
-    simp
-  | succ l ih =>
-    by_cases h : k ≤ l
-    · rw [← d.truncationMap_comp ℒ h (Nat.le_succ l), LieHom.bchGroupMap_comp,
-        MonoidHom.comp_apply]
-      have hs := D.compatible l
-        ((CommonWallComplement.projectionPrefunctor l).mapPath p)
-        ((CommonWallComplement.projectionPrefunctor (l + 1)).mapPath p)
-        ((CommonWallComplement.vertices_projection l p).trans
-          (CommonWallComplement.vertices_projection (l + 1) p).symm)
-      rw [hs, ih h]
-    · obtain rfl : k = l + 1 := by omega
-      simp
-
 /-- The complete path product, with the first crossing rightmost. -/
-def pathProduct (p : Quiver.Path x y) : d.completedBCHGroup ℒ :=
-  ⟨fun k => (D.diagram k).toFiniteWallDiagram.pathProduct
-      ((CommonWallComplement.projectionPrefunctor k).mapPath p),
-    (TauCeti.mem_completedGroup_iff _ _).mpr fun _ _ hkl =>
-      (d.bchTower_map_apply ℒ hkl _).trans (D.truncation_pathProduct p hkl)⟩
+def pathProduct (p : Quiver.Path x y) : d.completedBCHGroup ℒ := D.toTauCeti.pathProduct p
 
 /-- Projection recovers exactly the existing geometric finite-order product. -/
 @[simp]
 theorem projection_pathProduct (k : ℕ) (p : Quiver.Path x y) :
     TauCeti.CompletedGroup.projection k (D.pathProduct p) =
       (D.diagram k).toFiniteWallDiagram.pathProduct
-        ((CommonWallComplement.projectionPrefunctor k).mapPath p) := by
-  rw [TauCeti.CompletedGroup.projection_apply]
-  rfl
+        ((CommonWallComplement.projectPrefunctor k).mapPath p) := by
+  rw [TauCeti.KSComplex.toFiniteWallDiagram_pathProduct]
+  exact D.toTauCeti.projection_pathProduct k p
 
--- In the next three proofs, the final reflexivity computes the categorical
--- tower group operations as the concrete BCH group operations.
 @[simp]
-theorem pathProduct_nil : D.pathProduct (Quiver.Path.nil : Quiver.Path x x) = 1 := by
-  apply TauCeti.CompletedGroup.ext
-  intro k
-  simp
-  rfl
+theorem pathProduct_nil : D.pathProduct (Quiver.Path.nil : Quiver.Path x x) = 1 :=
+  D.toTauCeti.pathProduct_nil
 
 /-- Concatenation puts the later path's product on the left. -/
 @[simp]
 theorem pathProduct_comp (p : Quiver.Path x y) (q : Quiver.Path y z) :
-    D.pathProduct (p.comp q) = D.pathProduct q * D.pathProduct p := by
-  apply TauCeti.CompletedGroup.ext
-  intro k
-  simp
-  rfl
+    D.pathProduct (p.comp q) = D.pathProduct q * D.pathProduct p :=
+  D.toTauCeti.pathProduct_comp p q
 
 /-- Reversal inverts the complete path product. -/
 @[simp]
 theorem pathProduct_reverse (p : Quiver.Path x y) :
-    D.pathProduct p.reverse = (D.pathProduct p)⁻¹ := by
-  apply TauCeti.CompletedGroup.ext
-  intro k
-  simp
-  rfl
+    D.pathProduct p.reverse = (D.pathProduct p)⁻¹ :=
+  D.toTauCeti.pathProduct_reverse p
 
 /-- Consistency of a completed diagram is consistency at every finite order. -/
 def Consistent : Prop := ∀ k, (D.diagram k).toFiniteWallDiagram.Consistent
@@ -192,54 +198,51 @@ theorem consistent_iff : D.Consistent ↔
 
 variable {D}
 
+/-- Consistency of the same labellings on the bundled sequence. -/
+theorem Consistent.toTauCeti (hD : D.Consistent) : D.toTauCeti.IsConsistent :=
+  D.toTauCeti.isConsistent_iff.mpr fun k =>
+    (D.diagram k).consistent_toFiniteWallDiagram_iff.mp (hD k)
+
 /-- Finite-order consistency makes complete products depend only on endpoints. -/
 theorem Consistent.pathProduct_eq (hD : D.Consistent) (p q : Quiver.Path x y) :
     D.pathProduct p = D.pathProduct q := by
-  apply TauCeti.CompletedGroup.ext
-  intro k
-  simp only [projection_pathProduct]
-  exact (FiniteWallDiagram.consistent_def _).mp (hD k) _ _
+  exact hD.toTauCeti.pathProduct_eq p q
 
 variable (D)
 
 /-- Endpoint transport in a diagram consistent at every order. -/
-def transport (_hD : D.Consistent) (x y : Point C) : d.completedBCHGroup ℒ :=
-  D.pathProduct (exists_path x y).some
+@[expose]
+def transport (hD : D.Consistent) (x y : Point C) : d.completedBCHGroup ℒ :=
+  hD.toTauCeti.transport x y
 
 /-- Transport equals the complete product on any all-order admissible path. -/
 theorem transport_eq_pathProduct (hD : D.Consistent) (p : Quiver.Path x y) :
     D.transport hD x y = D.pathProduct p := by
-  rw [transport]
-  exact hD.pathProduct_eq _ p
+  exact (hD.toTauCeti.pathProduct_eq_transport p).symm
 
 /-- At a finite cutoff, transport can be computed with any admissible path,
 including one that is not admissible at the other orders. -/
 theorem projection_transport (hD : D.Consistent) (k : ℕ)
-    (p : AdmissiblePLPath (CommonWallComplement.projection k x)
-      (CommonWallComplement.projection k y)) :
+    (p : AdmissiblePLPath (CommonWallComplement.project x k)
+      (CommonWallComplement.project y k)) :
     TauCeti.CompletedGroup.projection k (D.transport hD x y) =
       (D.diagram k).toFiniteWallDiagram.pathProduct p := by
-  rw [transport, projection_pathProduct]
-  exact (FiniteWallDiagram.consistent_def _).mp (hD k) _ _
+  rw [TauCeti.KSComplex.toFiniteWallDiagram_pathProduct]
+  exact hD.toTauCeti.projection_transport k p
 
 @[simp]
 theorem transport_self (hD : D.Consistent) (x : Point C) : D.transport hD x x = 1 := by
-  rw [D.transport_eq_pathProduct hD Quiver.Path.nil, pathProduct_nil]
+  exact hD.toTauCeti.transport_self
 
 /-- Transport composes in traversal order. -/
 theorem transport_comp (hD : D.Consistent) (x y z : Point C) :
     D.transport hD x z = D.transport hD y z * D.transport hD x y := by
-  obtain ⟨p⟩ := exists_path x y
-  obtain ⟨q⟩ := exists_path y z
-  rw [D.transport_eq_pathProduct hD (p.comp q), pathProduct_comp,
-    D.transport_eq_pathProduct hD p, D.transport_eq_pathProduct hD q]
+  exact hD.toTauCeti.transport_mul_transport.symm
 
 /-- Interchanging the endpoints inverts transport. -/
 theorem transport_swap (hD : D.Consistent) (x y : Point C) :
     D.transport hD y x = (D.transport hD x y)⁻¹ := by
-  obtain ⟨p⟩ := exists_path x y
-  rw [D.transport_eq_pathProduct hD p.reverse, pathProduct_reverse,
-    D.transport_eq_pathProduct hD p]
+  exact hD.toTauCeti.transport_symm
 
 end CompletedDiagram
 end Mei

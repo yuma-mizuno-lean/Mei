@@ -90,7 +90,7 @@ theorem direction_backwardLimitRay (Q : V)
       v 0 + ∑ j : Fin n, if τ j.succ Q = 0 then Δ j else 0 := by
   classical
   simp only [backwardLimitRay, FiniteAffineRay.direction_ofNonposBends,
-    Finsupp.finsetSum_apply, Finsupp.single_apply]
+    sum_apply, Finsupp.single_apply, eq_comm]
 
 /-- The incoming direction is unchanged even if any number of encounters collapse. -/
 @[simp]
@@ -123,7 +123,7 @@ theorem mem_bends_support_backwardLimitRay_iff (Q : V)
   have he (ht : t ≠ 0) : (backwardLimitRay f c v Q hQ).bends t =
       ∑ j : Fin n, if τ j.succ Q = t then Δ j else 0 := by
     simp only [bends_backwardLimitRay, Finsupp.erase_ne ht,
-      Finsupp.finsetSum_apply, Finsupp.single_apply]
+      sum_apply, Finsupp.single_apply, eq_comm]
   constructor
   · intro ht
     have hneg := (backwardLimitRay f c v Q hQ).bend_neg t ht

@@ -7,7 +7,7 @@ module
 
 public import Mei.Geometry.ScatteringDiagram.DirectedDiagram.DefectCochain.Path
 import Mei.Geometry.Convex.PolyhedralCochain.Crossing
-import Mei.Geometry.Convex.PolyhedralCochain.ParameterSubdivision
+import TauCeti.Geometry.ScatteringDiagram.Path.Pairing
 
 /-!
 # Crossing defects along a given polygonal path
@@ -114,7 +114,9 @@ theorem log_inv_mul_levelPathProduct_mul_eq_neg_wallCrossingSum_defect
         ![u.val, v.val] (∑ W, Finsupp.single (σ W) (c W))) =
       -p.wallCrossingSum (fun W => h.realCharacter (cross W).normal) c := by
     intro x y p q hpq
-    rw [hpq.addWeightOfEPs_intersectionPairing_eq _ hsupport]
+    rw [hpq.addWeightOfEPs_intersectionPairing_eq _ (fun τ hτ => by
+      obtain ⟨W, rfl⟩ := hsupport τ hτ
+      exact Set.subset_iUnion (fun j => (σ j).carrier) W)]
     exact p.addWeightOfEPs_intersectionPairing_eq_neg_wallCrossingSum
       (fun W => h.realCharacter (cross W).normal) c (fun W _ v => (cross W).sign_normal v)
   rw [show (fun W => (σ W).carrier) =

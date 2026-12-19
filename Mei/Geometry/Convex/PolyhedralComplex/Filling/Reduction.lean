@@ -50,7 +50,7 @@ variable {N V : Type*} [AddCommGroup N] [NormedAddCommGroup V] [NormedSpace ℝ 
 higher strata and are transverse to every joint they meet. Triangles missing
 all joints may be degenerate. For a convex region their filled triangles remain
 in that region. -/
-def transverseTriangleWords (ν : C.walls → V →ₗ[ℝ] ℝ) (U : Set V) :
+def transverseTriangleWordsOfVertices (ν : C.walls → V →ₗ[ℝ] ℝ) (U : Set V) :
     Set (FreeGroup C.walls) :=
   {g | ∃ (x y z : WallComplement (fun P : C.walls => (P : Set V)))
     (e : x ⟶ y) (f : y ⟶ z) (r : z ⟶ x),
@@ -63,9 +63,9 @@ def transverseTriangleWords (ν : C.walls → V →ₗ[ℝ] ℝ) (U : Set V) :
 /-- Membership in the transverse triangular relations records the actual
 admissible edges and the avoidance and complementarity of their filling. -/
 @[simp]
-theorem mem_transverseTriangleWords (ν : C.walls → V →ₗ[ℝ] ℝ) (U : Set V)
+theorem mem_transverseTriangleWordsOfVertices (ν : C.walls → V →ₗ[ℝ] ℝ) (U : Set V)
     (g : FreeGroup C.walls) :
-    g ∈ C.transverseTriangleWords ν U ↔
+    g ∈ C.transverseTriangleWordsOfVertices ν U ↔
       ∃ (x y z : WallComplement (fun P : C.walls => (P : Set V)))
         (e : x ⟶ y) (f : y ⟶ z) (r : z ⟶ x),
         x.val ∈ U ∧ y.val ∈ U ∧ z.val ∈ U ∧
@@ -75,9 +75,9 @@ theorem mem_transverseTriangleWords (ν : C.walls → V →ₗ[ℝ] ℝ) (U : Se
         g = ((e.toPath.cons f).cons r).crossingWord ν := Iff.rfl
 
 /-- Transverse triangular relations are ordinary triangular relations. -/
-theorem transverseTriangleWords_subset_triangleWords
+theorem transverseTriangleWordsOfVertices_subset_triangleWords
     (ν : C.walls → V →ₗ[ℝ] ℝ) (U : Set V) :
-    C.transverseTriangleWords ν U ⊆ C.triangleWords ν U := by
+    C.transverseTriangleWordsOfVertices ν U ⊆ C.triangleWords ν U := by
   rintro g ⟨x, y, z, e, f, r, hx, hy, hz, -, -, he⟩
   exact (C.mem_triangleWords ν U g).mpr ⟨x, y, z, e, f, r, hx, hy, hz, he⟩
 end TauCeti.FinitePolyhedralComplex
@@ -97,7 +97,7 @@ theorem crossingWord_mem_normalClosure_transverse_triangles
     (ν : C.walls → V →ₗ[ℝ] ℝ)
     (hν : ∀ P, (ν P).ker = (affineSpan ℝ (P : Set V)).direction)
     {U : Set V} (hU : IsOpen U) (hp : ∀ u ∈ p.vertices, u.val ∈ U) :
-    p.crossingWord ν ∈ Subgroup.normalClosure (C.transverseTriangleWords ν U) := by
+    p.crossingWord ν ∈ Subgroup.normalClosure (C.transverseTriangleWordsOfVertices ν U) := by
   classical
   have := h.finiteDimensional
   let A := p.vertices.toFinset
@@ -130,7 +130,7 @@ theorem crossingWord_mem_normalClosure_transverse_triangles
     exact ⟨⟨(mem_admissiblePairs_iff _ _).mp (mem_iInter.mp hz.2 ⟨u, huA⟩).2⟩⟩
   let s := fun u hu => (hs u hu).some
   apply p.crossingWord_mem_of_triangles_mem ν hν _
-    (Subgroup.normalClosure_normal (s := C.transverseTriangleWords ν U)) z' s
+    (Subgroup.normalClosure_normal (s := C.transverseTriangleWordsOfVertices ν U)) z' s
   intro u hu v hv e
   have huA : u ∈ A := by simpa only [A, List.mem_toFinset] using hu
   have hvA : v ∈ A := by simpa only [A, List.mem_toFinset] using hv
@@ -149,14 +149,14 @@ variable {N V : Type*} [AddCommGroup N] [NormedAddCommGroup V] [NormedSpace ℝ 
 /-- For an ambient complex, transverse triangular fillings generate exactly
 the ordinary triangular relations. In a convex open set all fillings remain
 in that set, so local relations can be checked on these transverse fillings. -/
-theorem normalClosure_transverseTriangleWords_eq (C : FinitePolyhedralComplex h)
+theorem normalClosure_transverseTriangleWordsOfVertices_eq (C : FinitePolyhedralComplex h)
     (hC : C.support = Set.univ) (ν : C.walls → V →ₗ[ℝ] ℝ)
     (hν : ∀ P, (ν P).ker = (affineSpan ℝ (P : Set V)).direction)
     {U : Set V} (hU : IsOpen U) :
-    Subgroup.normalClosure (C.transverseTriangleWords ν U) =
+    Subgroup.normalClosure (C.transverseTriangleWordsOfVertices ν U) =
       Subgroup.normalClosure (C.triangleWords ν U) := by
   apply le_antisymm (Subgroup.normalClosure_mono
-    (C.transverseTriangleWords_subset_triangleWords ν U))
+    (C.transverseTriangleWordsOfVertices_subset_triangleWords ν U))
   apply Subgroup.normalClosure_le_normal
   intro g hg
   obtain ⟨x, y, z, e, f, r, hx, hy, hz, rfl⟩ := (C.mem_triangleWords ν U g).mp hg

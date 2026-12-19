@@ -30,6 +30,8 @@ ideal above order two vanishes.
 
 public section
 
+open TauCeti (CommonWallComplement)
+
 noncomputable section
 
 namespace Mei
@@ -47,28 +49,28 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] {i : ℤ →+ V}
 /-- The reconstructed diagrams of `exp X * exp Y` and `exp Y * exp X` in the
 completed Heisenberg BCH group are inequivalent over a nontrivial coefficient ring. -/
 theorem not_equivalent_reconstruct_heisenberg [Nontrivial R] :
-    ¬ (nonnegIntegers.reconstruct h (heisenbergGrading R)
+    ¬ (nonnegIntegers.reconstructOnDual h (heisenbergGrading R)
         (nonnegIntegers.expToCompletion (heisenbergGrading R) (heisenbergX R) *
           nonnegIntegers.expToCompletion (heisenbergGrading R) (heisenbergY R))).Equivalent
-      (nonnegIntegers.reconstruct h (heisenbergGrading R)
+      (nonnegIntegers.reconstructOnDual h (heisenbergGrading R)
         (nonnegIntegers.expToCompletion (heisenbergGrading R) (heisenbergY R) *
           nonnegIntegers.expToCompletion (heisenbergGrading R) (heisenbergX R))) := by
   intro hE
   apply expToCompletion_heisenbergX_mul_expToCompletion_heisenbergY_ne R
-  set D := nonnegIntegers.reconstruct h (heisenbergGrading R)
+  set D := nonnegIntegers.reconstructOnDual h (heisenbergGrading R)
     (nonnegIntegers.expToCompletion (heisenbergGrading R) (heisenbergX R) *
       nonnegIntegers.expToCompletion (heisenbergGrading R) (heisenbergY R))
-  set F := nonnegIntegers.reconstruct h (heisenbergGrading R)
+  set F := nonnegIntegers.reconstructOnDual h (heisenbergGrading R)
     (nonnegIntegers.expToCompletion (heisenbergGrading R) (heisenbergY R) *
       nonnegIntegers.expToCompletion (heisenbergGrading R) (heisenbergX R))
   -- The degree points depend only on the shared arrangements, not on the labels.
   have hx : F.degreePoint = D.degreePoint := CommonWallComplement.ext (by simp)
   have hy : F.negDegreePoint = D.negDegreePoint := CommonWallComplement.ext (by simp)
   obtain ⟨p⟩ := CompletedDiagram.exists_path D.degreePoint D.negDegreePoint
-  have hD := nonnegIntegers.transport_reconstruct h (heisenbergGrading R)
+  have hD := nonnegIntegers.transport_reconstructOnDual h (heisenbergGrading R)
     (nonnegIntegers.expToCompletion (heisenbergGrading R) (heisenbergX R) *
       nonnegIntegers.expToCompletion (heisenbergGrading R) (heisenbergY R))
-  have hF := nonnegIntegers.transport_reconstruct h (heisenbergGrading R)
+  have hF := nonnegIntegers.transport_reconstructOnDual h (heisenbergGrading R)
     (nonnegIntegers.expToCompletion (heisenbergGrading R) (heisenbergY R) *
       nonnegIntegers.expToCompletion (heisenbergGrading R) (heisenbergX R))
   rw [hx, hy, F.transport_eq_pathProduct _ p] at hF
@@ -79,11 +81,11 @@ theorem not_equivalent_reconstruct_heisenberg [Nontrivial R] :
 /-- After the quotient by the center, which is the truncation to order one, the
 reconstructed diagrams of `exp X * exp Y` and `exp Y * exp X` coincide. -/
 theorem mapDiagram_truncation_reconstruct_heisenberg :
-    (nonnegIntegers.reconstruct h (heisenbergGrading R)
+    (nonnegIntegers.reconstructOnDual h (heisenbergGrading R)
         (nonnegIntegers.expToCompletion (heisenbergGrading R) (heisenbergX R) *
           nonnegIntegers.expToCompletion (heisenbergGrading R) (heisenbergY R))).mapDiagram
         (GradedLieHom.truncation nonnegIntegers (heisenbergGrading R) 1) =
-      (nonnegIntegers.reconstruct h (heisenbergGrading R)
+      (nonnegIntegers.reconstructOnDual h (heisenbergGrading R)
         (nonnegIntegers.expToCompletion (heisenbergGrading R) (heisenbergY R) *
           nonnegIntegers.expToCompletion (heisenbergGrading R) (heisenbergX R))).mapDiagram
         (GradedLieHom.truncation nonnegIntegers (heisenbergGrading R) 1) := by

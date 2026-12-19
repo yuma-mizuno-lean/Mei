@@ -116,8 +116,8 @@ variable {Γ M Λ R L : Type*} [AddCommGroup Γ] [AddCommGroup M] [AddCommMonoid
 at the graph lift of the supported primitive ray. -/
 theorem graphBCHGroupEquiv_mem_wallGroup_iff (w : SupportedRay d) (m : Λ →+ ℤ)
     (g : d.completedBCHGroup ℒ) :
-    d.graphBCHGroupEquiv ℒ f g ∈ (H.graph f ρ' hρ).wallGroup (w.swappedGraph f) m ↔
-      g ∈ H.wallGroup w m := by
+    d.graphBCHGroupEquiv ℒ f g ∈ (H.graph f ρ' hρ).wallGroupOver (w.swappedGraph f) m ↔
+      g ∈ H.wallGroupOver w m := by
   constructor
   · intro hg
     have h := (graphProjectionGradedLieHom ℒ f d).completedMap_mem_wallGroup
@@ -140,8 +140,8 @@ theorem graphBCHGroupEquiv_mem_wallGroup_iff (w : SupportedRay d) (m : Λ →+ �
 /-- The graph comparison carries each completed wall subgroup onto the wall
 subgroup at its lifted ray, retaining the integral normal. -/
 theorem map_graph_wallGroup (w : SupportedRay d) (m : Λ →+ ℤ) :
-    (H.wallGroup w m).map (d.graphBCHGroupEquiv ℒ f : _ →* _) =
-      (H.graph f ρ' hρ).wallGroup (w.swappedGraph f) m := by
+    (H.wallGroupOver w m).map (d.graphBCHGroupEquiv ℒ f : _ →* _) =
+      (H.graph f ρ' hρ).wallGroupOver (w.swappedGraph f) m := by
   ext g
   rw [← MulEquiv.toMonoidHom_eq_coe, Subgroup.mem_map_equiv]
   simpa only [MulEquiv.apply_symm_apply] using
@@ -150,14 +150,14 @@ theorem map_graph_wallGroup (w : SupportedRay d) (m : Λ →+ ℤ) :
 
 /-- Restrict graph regrading to an equivalence of completed wall groups. -/
 def graphWallGroupEquiv (w : SupportedRay d) (m : Λ →+ ℤ) :
-    H.wallGroup w m ≃* (H.graph f ρ' hρ).wallGroup (w.swappedGraph f) m :=
-  ((d.graphBCHGroupEquiv ℒ f).subgroupMap (H.wallGroup w m)).trans
+    H.wallGroupOver w m ≃* (H.graph f ρ' hρ).wallGroupOver (w.swappedGraph f) m :=
+  ((d.graphBCHGroupEquiv ℒ f).subgroupMap (H.wallGroupOver w m)).trans
     (MulEquiv.subgroupCongr (H.map_graph_wallGroup f ρ' hρ w m))
 
 /-- On labels the wall-group comparison is the ambient graph comparison. -/
 @[simp]
 theorem coe_graphWallGroupEquiv_apply (w : SupportedRay d) (m : Λ →+ ℤ)
-    (g : H.wallGroup w m) :
+    (g : H.wallGroupOver w m) :
     (H.graphWallGroupEquiv f ρ' hρ w m g :
       (d.swappedGraph f).completedBCHGroup (graphGrading ℒ f)) =
       d.graphBCHGroupEquiv ℒ f g := (rfl)
@@ -165,7 +165,7 @@ theorem coe_graphWallGroupEquiv_apply (w : SupportedRay d) (m : Λ →+ ℤ)
 /-- The inverse wall-group comparison is the inverse ambient graph comparison. -/
 @[simp]
 theorem coe_graphWallGroupEquiv_symm_apply (w : SupportedRay d) (m : Λ →+ ℤ)
-    (g : (H.graph f ρ' hρ).wallGroup (w.swappedGraph f) m) :
+    (g : (H.graph f ρ' hρ).wallGroupOver (w.swappedGraph f) m) :
     ((H.graphWallGroupEquiv f ρ' hρ w m).symm g : d.completedBCHGroup ℒ) =
       (d.graphBCHGroupEquiv ℒ f).symm g := by
   apply (d.graphBCHGroupEquiv ℒ f).injective

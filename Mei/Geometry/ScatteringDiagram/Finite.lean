@@ -5,7 +5,7 @@ Authors: Codex
 -/
 module
 
-public import Mei.Geometry.Convex.PolyhedralComplex.Filling.Homotopy
+public import Mei.Geometry.Convex.PolyhedralComplex.Filling.Joint
 public import TauCeti.Geometry.ScatteringDiagram.Path.Product
 public import Mei.Geometry.Convex.Polyhedron.AdmissiblePath
 
@@ -21,8 +21,8 @@ Positive rescaling of normals, or reversing chosen normals while inverting their
 labels, preserves every path product. Consistency means endpoint independence;
 it is equivalent to triviality of all admissible loop products.
 It suffices to test three-edge loops: admissible spokes to a common apex reduce
-every polygonal loop to triangular relations. When the complex covers the ambient space,
-it suffices to test the isolating triangular meridians of its joints. If the labels kill the
+every polygonal loop to triangular relations. In fact, it suffices to test
+the isolating triangular meridians of its joints. If the labels kill the
 meridians of the joints in an open region, path products along paths homotopic in that
 region agree (`FiniteWallDiagram.pathProduct_eq_of_homotopy`).
 
@@ -352,37 +352,26 @@ theorem consistent_iff_triangles : D.Consistent ↔
     apply MonoidHom.mem_ker.mpr
     simpa only [pathProduct_def] using htri a b c e f r
 
-/-- For a complex covering the ambient space, a diagram is consistent exactly when its
+/-- A diagram is consistent exactly when its
 labels kill the words of the isolating triangular meridians of all joints. -/
-theorem consistent_iff_jointMeridianWords (hC : C.support = univ) :
+theorem consistent_iff_jointMeridianWords :
     D.Consistent ↔ ∀ g ∈ C.jointMeridianWords D.normal univ, FreeGroup.lift D.label g = 1 := by
-  constructor
-  · intro hD g hg
-    obtain ⟨x, y, z, e, f, r, hx, hy, hz, rfl⟩ :=
-      (C.mem_triangleWords D.normal univ g).mp
-        (C.jointMeridianWords_subset_triangleWords D.normal univ hg)
-    simpa only [pathProduct_def] using
-      D.consistent_iff_loops.mp hD x ((e.toPath.cons f).cons r)
-  · intro hmer
-    apply D.consistent_iff_loops.mpr
-    intro x p
-    rw [pathProduct_def, ← MonoidHom.mem_ker]
-    exact Subgroup.normalClosure_le_normal (N := (FreeGroup.lift D.label).ker)
-      (fun g hg => MonoidHom.mem_ker.mpr (hmer g hg))
-      (p.crossingWord_mem_normalClosure_jointMeridianWords hC D.normal D.ker_normal
-        isOpen_univ convex_univ (fun _ _ => mem_univ _))
+  rw [consistent_def]
+  simp only [pathProduct_def]
+  exact FinitePolyhedralComplex.lift_crossingWord_eq_iff_jointMeridianWords_subset_ker
+    (fun P => (D.ker_normal P).le) D.label
 
-/-- **Homotopy invariance of path products.** For a complex covering the ambient space, if the
+/-- **Homotopy invariance of path products.** If the
 labels kill the words of the joint meridians in an open region `U`, then admissible paths whose
 realizations are homotopic in `U` relative to their endpoints have the same path product. -/
-theorem pathProduct_eq_of_homotopy (hC : C.support = univ) {U : Set V} (hUo : IsOpen U)
+theorem pathProduct_eq_of_homotopy {U : Set V} (hUo : IsOpen U)
     (hmer : ∀ g ∈ C.jointMeridianWords D.normal U, FreeGroup.lift D.label g = 1)
     (p q : AdmissiblePLPath x y) (F : p.toContinuousPath.Homotopy q.toContinuousPath)
     (hF : ∀ z, F z ∈ U) : D.pathProduct p = D.pathProduct q := by
   have hmem := Subgroup.normalClosure_le_normal (N := (FreeGroup.lift D.label).ker)
     (fun g hg => MonoidHom.mem_ker.mpr (hmer g hg))
-    (p.inv_crossingWord_mul_crossingWord_mem_normalClosure_jointMeridianWords hC D.normal
-      D.ker_normal hUo q F hF)
+    (p.inv_crossingWord_mul_crossingWord_mem_normalClosure_jointMeridianWords
+      (fun P => (D.ker_normal P).le) q F hUo (Set.range_subset_iff.mpr hF))
   rw [MonoidHom.mem_ker, map_mul, map_inv, inv_mul_eq_one] at hmem
   simpa only [pathProduct_def] using hmem
 

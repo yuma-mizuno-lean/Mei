@@ -65,7 +65,7 @@ variable {Γ Λ R L V : Type*} [AddCommGroup Γ] [AddCommGroup Λ]
 /-- The full affine hyperplane `{x | ℓ x = c}`, `ℓ` the real extension of the integral normal,
 with a specified tangent ray and wall-group label. The offset `c` is an arbitrary real number. -/
 def ofAffineHyperplane (m : Λ →+ ℤ) (hm : m ≠ 0) (c : ℝ) (w : SupportedRay d)
-    (hw : m (ρ w.generator) = 0) (g : H.wallGroup w m) : DirectedWall (d := d) h H where
+    (hw : m (ρ w.generator) = 0) (g : H.wallGroupOver w m) : DirectedWall (d := d) h H where
   normal := m
   normal_ne_zero := hm
   ray := w
@@ -96,32 +96,32 @@ def ofAffineHyperplane (m : Λ →+ ℤ) (hm : m ≠ 0) (c : ℝ) (w : Supported
 /-- The normal of an affine hyperplane wall is the given integral normal. -/
 @[simp]
 theorem ofAffineHyperplane_normal (m : Λ →+ ℤ) (hm : m ≠ 0) (c : ℝ) (w : SupportedRay d)
-    (hw : m (ρ w.generator) = 0) (g : H.wallGroup w m) :
+    (hw : m (ρ w.generator) = 0) (g : H.wallGroupOver w m) :
     (ofAffineHyperplane h H m hm c w hw g).normal = m := (rfl)
 
 /-- The ray of an affine hyperplane wall is the given supported ray. -/
 @[simp]
 theorem ofAffineHyperplane_ray (m : Λ →+ ℤ) (hm : m ≠ 0) (c : ℝ) (w : SupportedRay d)
-    (hw : m (ρ w.generator) = 0) (g : H.wallGroup w m) :
+    (hw : m (ρ w.generator) = 0) (g : H.wallGroupOver w m) :
     (ofAffineHyperplane h H m hm c w hw g).ray = w := (rfl)
 
 /-- The support of an affine hyperplane wall is the level set `{ℓ = c}`. -/
 @[simp]
 theorem ofAffineHyperplane_support (m : Λ →+ ℤ) (hm : m ≠ 0) (c : ℝ) (w : SupportedRay d)
-    (hw : m (ρ w.generator) = 0) (g : H.wallGroup w m) :
+    (hw : m (ρ w.generator) = 0) (g : H.wallGroupOver w m) :
     (ofAffineHyperplane h H m hm c w hw g).support = {x | h.realCharacter m x = c} := (rfl)
 
 /-- The label of an affine hyperplane wall is the given wall-group label. -/
 @[simp]
 theorem ofAffineHyperplane_label (m : Λ →+ ℤ) (hm : m ≠ 0) (c : ℝ) (w : SupportedRay d)
-    (hw : m (ρ w.generator) = 0) (g : H.wallGroup w m) :
+    (hw : m (ρ w.generator) = 0) (g : H.wallGroupOver w m) :
     (ofAffineHyperplane h H m hm c w hw g).label = g := (rfl)
 
 /-- Full affine hyperplanes are incoming: their support is preserved by every tangent
 translation, including zero spatial directions. -/
 @[simp]
 theorem ofAffineHyperplane_incoming (m : Λ →+ ℤ) (hm : m ≠ 0) (c : ℝ) (w : SupportedRay d)
-    (hw : m (ρ w.generator) = 0) (g : H.wallGroup w m) :
+    (hw : m (ρ w.generator) = 0) (g : H.wallGroupOver w m) :
     (ofAffineHyperplane h H m hm c w hw g).Incoming := by
   rw [incoming_iff]
   intro x hx t _

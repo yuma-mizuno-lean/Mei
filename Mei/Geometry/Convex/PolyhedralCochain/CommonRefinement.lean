@@ -20,7 +20,7 @@ different tangent spaces.
 
 The construction combines `FinitePolyhedralComplex.ambientSubdivision` with
 `OrientedCell.subdivisionPieces`. The full-dimensional covering argument is
-`FinitePolyhedralComplex.exists_mem_cells_subset_finrank_eq_of_cover`:
+`FinitePolyhedralComplex.exists_mem_cells_subset_affineSpan_eq_of_cover`:
 lower-dimensional pieces cannot cover a relative open neighborhood, and
 closedness recovers boundary points. Cochain equality follows from the existing
 oriented subdivision relation. Coefficients on identical oriented pieces are

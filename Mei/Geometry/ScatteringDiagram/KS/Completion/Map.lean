@@ -11,7 +11,7 @@ public import Mei.Geometry.ScatteringDiagram.KS.Map
 /-!
 # Change of coefficients in completed KS diagrams
 
-A degree-preserving Lie homomorphism maps each finite level using `KSComplex.map`.
+A degree-preserving Lie homomorphism maps each finite level using `TauCeti.KSComplex.map`.
 The quotient-transition naturality square makes these levels compatible, even for
 nonstabilizing sequences of complexes and noninjective coefficient maps. Identity
 and composition commute with this construction. Completed geometric path products,
@@ -25,6 +25,10 @@ and the compatible-family construction of `CompletedDiagram`.
 -/
 
 public section
+
+open TauCeti (CommonWallComplement)
+
+open TauCeti (KSComplex)
 
 open TauCeti (KSSpace)
 
@@ -61,7 +65,7 @@ def mapDiagram (D : CompletedDiagram s d ℒ C)
     (f : GradedLieHom (PositiveDegreeMap.id d) ℒ ℳ) : CompletedDiagram s d ℳ C where
   diagram k := (D.diagram k).map f
   compatible k {_ _ _ _} p q hpq := by
-    simp only [KSComplex.pathProduct_map]
+    simp only [TauCeti.KSComplex.pathProduct_map]
     have hc := D.compatible k p q hpq
     have hn := DFunLike.congr_fun
       (congrArg LieHom.bchGroupMap
@@ -110,7 +114,7 @@ theorem mapDiagram_comp (D : CompletedDiagram s d ℒ C)
   apply CompletedDiagram.ext
   funext k
   simp only [mapDiagram_diagram]
-  rw [KSComplex.map_map]
+  rw [TauCeti.KSComplex.map_map]
   congr 1
   ext x
   simp [GradedLieHom.comp_apply, ← GradedLieHom.coe_toLieHom]
@@ -124,7 +128,7 @@ theorem pathProduct_mapDiagram (D : CompletedDiagram s d ℒ C)
   apply TauCeti.CompletedGroup.ext
   intro k
   rw [f.projection_completedMap_of_le_bchGroupMap k (a := k) (by simp)]
-  simp only [projection_pathProduct, mapDiagram_diagram, KSComplex.pathProduct_map]
+  simp only [projection_pathProduct, mapDiagram_diagram, TauCeti.KSComplex.pathProduct_map]
   -- The tower projections use the concrete BCH group operations.
   rfl
 
@@ -152,7 +156,7 @@ theorem Equivalent.mapDiagram {E : ℕ → FinitePolyhedralComplex h}
     (D.mapDiagram f).Equivalent (F.mapDiagram f) := by
   rw [equivalent_iff] at hDF ⊢
   intro k x y x' y' p q hpq
-  simp only [mapDiagram_diagram, KSComplex.pathProduct_map]
+  simp only [mapDiagram_diagram, TauCeti.KSComplex.pathProduct_map]
   rw [hDF k p q hpq]
 
 end CompletedDiagram

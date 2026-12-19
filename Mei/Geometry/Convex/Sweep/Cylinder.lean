@@ -145,7 +145,7 @@ theorem backwardRay_map_fst :
   · classical
     ext t
     simp only [FiniteAffineRay.bends_map_apply, bends_backwardRay,
-      Finset.sum_apply', AffineMap.fst_linear, LinearMap.fst_apply,
+      sum_apply, AffineMap.fst_linear, LinearMap.fst_apply,
       Prod.fst_sum, Finsupp.single_apply, backwardParameter_fst, apply_ite,
       Prod.fst_sub, Prod.fst_zero]
 
@@ -177,7 +177,7 @@ theorem backwardRay_map_snd_bends :
   classical
   ext t
   simp only [FiniteAffineRay.bends_map_apply, bends_backwardRay,
-    Finset.sum_apply', AffineMap.snd_linear, LinearMap.snd_apply,
+    sum_apply, AffineMap.snd_linear, LinearMap.snd_apply,
     Prod.snd_sum, Finsupp.single_apply, backwardParameter_fst, apply_ite,
     Prod.snd_sub, Prod.snd_zero]
 

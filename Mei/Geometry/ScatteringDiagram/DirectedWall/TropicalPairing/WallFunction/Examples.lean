@@ -250,7 +250,7 @@ theorem eq_diagonalRay_of_diagonalNormal_latticeCoord {w : SupportedRay ℕ²}
   have hpos : 0 < s * w.generator.1 := by
     have hmem := (Module.Basis.mem_positiveDegrees_monoid _ _).mp hsw 0
     have hne := w.generator_ne_zero
-    simp only [Module.Basis.finTwoProd, map_zsmul, Finsupp.smul_apply, smul_eq_mul] at hmem
+    simp only [Module.Basis.finTwoProd, map_zsmul, smul_apply, smul_eq_mul] at hmem
     rcases (mul_nonneg_iff_of_pos_left hs).mp hmem |>.lt_or_eq with h | h
     · exact mul_pos hs h
     · exact (hne (Prod.ext h.symm (hab ▸ h.symm))).elim

@@ -23,6 +23,8 @@ for finite conical scattering diagrams; no faithful coefficient action is needed
 
 public section
 
+open TauCeti (KSComplex)
+
 open TauCeti (KSSpace)
 
 open TauCeti (FinitePolyhedralComplex)
@@ -35,7 +37,9 @@ noncomputable section
 
 open Set Mei.Convex
 
-namespace Mei.KSComplex
+open Mei
+
+namespace TauCeti.KSComplex
 
 variable {N V R L L' L'' : Type*} [AddCommGroup N]
   [NormedAddCommGroup V] [NormedSpace ℝ V]
@@ -55,18 +59,16 @@ def map (D : KSComplex s d ℒ C k)
     (f : GradedLieHom (PositiveDegreeMap.id d) ℒ ℳ) : KSComplex s d ℳ C k where
   isConical := D.isConical
   degree := D.degree
-  degree_mem := D.degree_mem
-  degree_ne_zero := D.degree_ne_zero
-  evaluation_eq_zero := D.evaluation_eq_zero
+  normal_eq_zero := D.normal_eq_zero
   label P := (f.truncatedMap k (by simp)).bchGroupMap (D.label P)
   label_mem P := by
-    rw [LieSubalgebra.mem_bchSubgroupOver, LieHom.log_bchGroupMap]
+    rw [KSSpace.mem_labelSubgroup_iff_log_mem, LieHom.log_bchGroupMap]
     apply map_orthogonalLieSubalgebra_le (d.truncatedGrading ℒ k)
       (d.truncatedGrading ℳ k) (f.truncatedMap k (by simp))
       (fun n x hx => by simpa using f.truncatedMap_mem k (by simp) hx)
       (s.evaluation '' (P : Set V))
     exact ⟨TauCeti.BCHGroup.log (D.label P),
-      (LieSubalgebra.mem_bchSubgroupOver _ _).mp (D.label_mem P), rfl⟩
+      (LieSubalgebra.mem_bchSubgroupOver _ _).mp (D.label_mem_orthogonal P), rfl⟩
 
 /-- Coefficient change retains coorienting degrees. -/
 @[simp]
@@ -133,7 +135,8 @@ theorem truncate_map (D : KSComplex s d ℒ C l)
     (D.map f).truncate hkl = (D.truncate hkl).map f := by
   ext P
   · simp
-  · simp only [map_label, truncate_label, ← MonoidHom.comp_apply,
+  · simp only [map_label, truncate_label, BCHGroup.truncationMap_eq_map,
+      ← LieHom.bchGroupMap_eq_map, ← MonoidHom.comp_apply,
       ← LieHom.bchGroupMap_comp]
     -- Work at the explicit cutoffs rather than transporting quotient types
     -- along the propositional identity-modulus equations.
@@ -152,4 +155,4 @@ theorem pathProduct_map (D : KSComplex s d ℒ C k)
         (D.toFiniteWallDiagram.pathProduct p) := by
   rw [toFiniteWallDiagram_map, FiniteWallDiagram.pathProduct_relabel]
 
-end Mei.KSComplex
+end TauCeti.KSComplex

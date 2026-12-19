@@ -100,7 +100,7 @@ theorem realCharacter_swapImage_normal_swap (v : ℝ × ℝ) :
 /-- The wall on the line `{x = 0}` with normal `e₁*`, a given ray and a given label is
 carried to the wall on `{y = 0}` with normal `e₂*`, the same ray and the same label. -/
 theorem swapImage_ofAffineHyperplane_fst (hm : AddMonoidHom.fst ℤ ℤ ≠ 0) (w : SupportedRay d)
-    (hw : AddMonoidHom.fst ℤ ℤ (ρ w.generator) = 0) (g : H.wallGroup w (AddMonoidHom.fst ℤ ℤ)) :
+    (hw : AddMonoidHom.fst ℤ ℤ (ρ w.generator) = 0) (g : H.wallGroupOver w (AddMonoidHom.fst ℤ ℤ)) :
     (ofAffineHyperplane h H (AddMonoidHom.fst ℤ ℤ) hm 0 w hw g).swapImage.normal =
         AddMonoidHom.snd ℤ ℤ ∧
       (ofAffineHyperplane h H (AddMonoidHom.fst ℤ ℤ) hm 0 w hw g).swapImage.support =

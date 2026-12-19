@@ -70,7 +70,7 @@ theorem completedKernelEquiv_moduleWallGroupEquiv (q : Γ) (hq : q - p ∈ d.mon
 end Kernel
 
 variable {J : Type*} (s : Finset J) (q : J → Γ) (hq : ∀ j, q j - p ∈ d.monoid)
-  (g : ∀ j, (wallSpaces d ℳ p ℒ H).wallGroup (moduleRay d p (q j) (hq j)) probeNormal)
+  (g : ∀ j, (wallSpaces d ℳ p ℒ H).wallGroupOver (moduleRay d p (q j) (hq j)) probeNormal)
 
 /-- The completed coefficient of a finite signed family of module walls. Each
 homogeneous coefficient is included in the same completed shifted module before
@@ -116,7 +116,7 @@ actual module-wall labels, independently of any ordering of simultaneous walls. 
 theorem noncommProd_moduleWallLabels (ε : J → ℤ) :
     s.noncommProd (fun j => (g j : G) ^ ε j)
         (fun j _ l _ _ =>
-          ((wallSpaces d ℳ p ℒ H).commute_of_mem_wallGroup
+          ((wallSpaces d ℳ p ℒ H).commute_of_mem_wallGroupOver
             (g j).property (g l).property one_ne_zero one_ne_zero rfl).zpow_zpow (ε j) (ε l)) =
       ι (Multiplicative.ofAdd (combinedModuleCoefficient d ℳ p ℒ H s q hq g ε)) := by
   let a (j : J) := Multiplicative.ofAdd ((F).of

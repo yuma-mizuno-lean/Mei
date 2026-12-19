@@ -35,6 +35,10 @@ Tom Bridgeland, *Scattering diagrams, Hall algebras and stability conditions*,
 
 public section
 
+open TauCeti (CommonWallComplement)
+
+open TauCeti (KSComplex)
+
 open TauCeti (KSSpace)
 
 open TauCeti (FinitePolyhedralComplex)
@@ -67,7 +71,7 @@ theorem equivalent_truncate {k l : ℕ} (hkl : k ≤ l) :
   induction l with
   | zero =>
     obtain rfl : k = 0 := Nat.eq_zero_of_le_zero hkl
-    simp only [KSComplex.truncate_refl]
+    simp only [TauCeti.KSComplex.truncate_refl]
     exact FiniteWallDiagram.Equivalent.refl _
   | succ l ih =>
     by_cases hle : k ≤ l
@@ -75,14 +79,14 @@ theorem equivalent_truncate {k l : ℕ} (hkl : k ≤ l) :
           (D.diagram l).toFiniteWallDiagram := by
         rw [FiniteWallDiagram.equivalent_def]
         intro x y x' y' p q hpq
-        rw [KSComplex.toFiniteWallDiagram_truncate, FiniteWallDiagram.pathProduct_relabel]
+        rw [TauCeti.KSComplex.toFiniteWallDiagram_truncate, FiniteWallDiagram.pathProduct_relabel]
         exact D.compatible l q p hpq.symm
       have ht := hs.relabel (d.truncationMap ℒ hle).bchGroupMap
-      rw [← KSComplex.toFiniteWallDiagram_truncate,
-        ← KSComplex.toFiniteWallDiagram_truncate, KSComplex.truncate_truncate] at ht
+      rw [← TauCeti.KSComplex.toFiniteWallDiagram_truncate,
+        ← TauCeti.KSComplex.toFiniteWallDiagram_truncate, TauCeti.KSComplex.truncate_truncate] at ht
       exact ht.trans (ih hle)
     · obtain rfl : k = l + 1 := by omega
-      simp only [KSComplex.truncate_refl]
+      simp only [TauCeti.KSComplex.truncate_refl]
       exact FiniteWallDiagram.Equivalent.refl _
 
 /-- Completed diagrams are equivalent if their finite diagrams are equivalent
@@ -117,8 +121,8 @@ theorem Equivalent.pathProduct_eq (hDF : D.Equivalent F)
   intro k
   simp only [projection_pathProduct]
   apply (equivalent_iff D F).mp hDF k
-  exact (CommonWallComplement.vertices_projection k p).trans
-    (hpq.trans (CommonWallComplement.vertices_projection k q).symm)
+  exact (CommonWallComplement.vertices_projectPrefunctor k p).trans
+    (hpq.trans (CommonWallComplement.vertices_projectPrefunctor k q).symm)
 
 variable (D F)
 

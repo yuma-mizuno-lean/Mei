@@ -18,7 +18,7 @@ completed BCH element.
 
 Both statements combine the transport criterion
 `CompletedDiagram.equivalent_iff_transport_eq`, which holds for an arbitrary KS space,
-with `PositiveDegrees.consistent_reconstruct` and `PositiveDegrees.transport_reconstruct`.
+with `PositiveDegrees.consistent_reconstruct` and `PositiveDegrees.transport_reconstructOnDual`.
 This is the classification of consistent diagrams in
 Tom Bridgeland, *Scattering diagrams, Hall algebras and stability conditions*, §3,
 [arXiv:1603.00416](https://arxiv.org/abs/1603.00416).
@@ -53,19 +53,19 @@ variable {N V R L : Type*} [AddCommGroup N]
 /-- A consistent completed diagram is equivalent to the reconstruction of its transport
 from the positive degree point to the negative one. -/
 theorem equivalent_reconstruct_transport (hD : D.Consistent) :
-    D.Equivalent (d.reconstruct h ℒ (D.transport hD D.degreePoint D.negDegreePoint)) := by
+    D.Equivalent (d.reconstructOnDual h ℒ (D.transport hD D.degreePoint D.negDegreePoint)) := by
   let g := D.transport hD D.degreePoint D.negDegreePoint
   rw [D.equivalent_iff_transport_eq _ hD (d.consistent_reconstruct h ℒ g),
-    d.transport_reconstruct h ℒ g]
+    d.transport_reconstructOnDual h ℒ g]
 
 /-- Every consistent completed diagram is equivalent to the reconstruction of exactly
 one completed BCH group element. -/
 theorem existsUnique_equivalent_reconstruct (hD : D.Consistent) :
-    ∃! g : d.completedBCHGroup ℒ, D.Equivalent (d.reconstruct h ℒ g) := by
+    ∃! g : d.completedBCHGroup ℒ, D.Equivalent (d.reconstructOnDual h ℒ g) := by
   refine ⟨_, D.equivalent_reconstruct_transport hD,
-    fun g (hg : D.Equivalent (d.reconstruct h ℒ g)) => ?_⟩
+    fun g (hg : D.Equivalent (d.reconstructOnDual h ℒ g)) => ?_⟩
   rw [D.equivalent_iff_transport_eq _ hD (d.consistent_reconstruct h ℒ g),
-    d.transport_reconstruct h ℒ g] at hg
+    d.transport_reconstructOnDual h ℒ g] at hg
   exact hg.symm
 
 end CompletedDiagram

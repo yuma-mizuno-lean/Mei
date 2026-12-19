@@ -148,7 +148,7 @@ theorem not_exists_homotopy_squareLoop_nil :
       ∀ z, F z ∈ ({0}ᶜ : Set (ℝ × ℝ)) := by
   rintro ⟨F, hF⟩
   have hloop := (positiveHalfAxis h (Multiplicative.ofAdd (1 : ℤ))).pathProduct_eq_of_homotopy
-    (support_coordinateAxes h) isOpen_compl_singleton (by simp) _ _ F hF
+    isOpen_compl_singleton (by simp) _ _ F hF
   rw [pathProduct_positiveHalfAxis_squareLoop, pathProduct_nil, inv_eq_one] at hloop
   exact absurd hloop (by decide)
 

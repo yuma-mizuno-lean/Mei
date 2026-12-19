@@ -43,6 +43,8 @@ the escape step is `DirectedWall.wallCrossingSum_eq_zero_of_outgoing`.
 
 public section
 
+open TauCeti (CommonWallComplement)
+
 open TauCeti (WallComplement AdmissiblePLPath)
 
 open TauCeti (PositiveDegrees IsPositiveGrading)
@@ -212,11 +214,11 @@ theorem levelEquivalent_restrict_succ {s t : Set ι} {k : ℕ}
     (W := fun _ : Unit => fun j : F.active (k + 1) => (F.wall j).support)
     (fun _ j => (F.wall j).isConvexPolyhedron) (fun _ j => (F.wall j).finrank_direction_add_one)
     p q hpq
-  let r₀ := (CommonWallComplement.projectionPrefunctor ()).mapPath r
+  let r₀ := (CommonWallComplement.projectPrefunctor ()).mapPath r
   let r₁ := (F.restrictPathPrefunctor s (k + 1)).mapPath r₀
   let r₂ := (F.restrictPathPrefunctor t (k + 1)).mapPath r₀
   have hv₀ : r₀.vertices.map WallComplement.val = r.vertices.map CommonWallComplement.val :=
-    CommonWallComplement.vertices_projection () r
+    CommonWallComplement.vertices_projectPrefunctor () r
   have hP' := hP r₁ ((F.vertices_restrictPathPrefunctor s (k + 1) r₀).trans hv₀)
   have hQ' := hQ r₂ ((F.vertices_restrictPathPrefunctor t (k + 1) r₀).trans hv₀)
   rw [← hP', ← hQ', levelPathProduct_restrict_eq, levelPathProduct_restrict_eq]

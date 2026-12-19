@@ -145,7 +145,7 @@ theorem coe_doubleFirstPushforward_lieHom_single :
 
 section VerticalAxis
 
-variable (g : (tropicalVertexWallSpaces (R := ℚ) ℕ² ρ₀).wallGroup
+variable (g : (tropicalVertexWallSpaces (R := ℚ) ℕ² ρ₀).wallGroupOver
   (Module.Basis.positiveDegreesRay (Module.Basis.finTwoProd ℤ) 1) (AddMonoidHom.fst ℤ ℤ))
 
 /-- The vertical axis `{x = 0}` of `ℝ²` as a wall on the ray `e₂`, with normal `e₁*`. -/

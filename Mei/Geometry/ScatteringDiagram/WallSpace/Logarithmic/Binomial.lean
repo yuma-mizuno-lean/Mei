@@ -65,7 +65,7 @@ theorem binomialLabel_mem_completedRaySubgroup :
 include hw in
 /-- The binomial label `exp(log(1 + c z^n) ∂_μ)` is a wall label of every supported ray through
 `n`, with the normal `μ`. -/
-theorem binomialLabel_mem_wallGroup : binomialLabel d ρ μ hn hn0 hμ c ∈ (H).wallGroup w μ := by
+theorem binomialLabel_mem_wallGroup : binomialLabel d ρ μ hn hn0 hμ c ∈ (H).wallGroupOver w μ := by
   rw [← d.rayFactor_eq_self ℒ (binomialLabel_mem_completedRaySubgroup d ρ μ hn hn0 hμ c hw),
     binomialLabel_def]
   exact rayFactor_completedBCHExp_completedTropicalTangentField_mem_wallGroup d ρ μ _ w

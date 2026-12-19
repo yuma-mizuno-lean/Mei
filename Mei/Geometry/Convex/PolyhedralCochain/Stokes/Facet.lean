@@ -7,7 +7,7 @@ module
 
 public import Mei.Geometry.Convex.PolyhedralCochain.Stokes.Basic
 public import Mei.Geometry.Convex.Polyhedron.Face.Local
-public import Mei.Geometry.Affine.Simplex.Ray
+public import TauCeti.LinearAlgebra.AffineSpace.Simplex.Ray
 import Mathlib.Analysis.Convex.Combination
 
 /-!
@@ -133,61 +133,5 @@ theorem intersectionIndex_boundaryFacet_eq_sum_succAbove_of_halfspace
     exists_exit_of_facet_halfspace σ hdim l hFl s hpF hp hcompl hvertices hlocal
   exact σ.intersectionIndex_boundaryFacet_eq_sum_succAbove hF hne hdim
     hb₀ hb₁ hpF' hbj hqj hqσ hqF hdisj
-
-private theorem stokes_of_facet_halfspace (σ : OrientedCell h 1) {F : Set V}
-    (hF : IsExposed ℝ σ.carrier F)
-    (hdim : finrank ℝ (vectorSpan ℝ F) + 1 = finrank ℝ (vectorSpan ℝ σ.carrier))
-    {p : V} (hpF : p ∈ F) (s : Affine.Triangle ℝ V) (hp : p ∈ s.interior)
-    (hT : IsCompl (vectorSpan ℝ F) (vectorSpan ℝ (range s.points)))
-    (hv : ∀ j, s.points j ∉ σ.carrier)
-    (l : V →L[ℝ] ℝ) (hl : F = l.toExposed σ.carrier)
-    (hlocal : ∀ y ∈ convexHull ℝ (range s.points),
-      y ∈ σ.carrier ↔ y ∈ affineSpan ℝ σ.carrier ∧ l y ≤ l p)
-    (hother : ∀ τ ∈ σ.boundaryFacets, τ.carrier ≠ F →
-      Disjoint (convexHull ℝ (range s.points)) τ.carrier) :
-    (∑ τ ∈ σ.boundaryFacets, τ.intersectionIndex s.points) =
-      ∑ m : Fin 3, (-1 : ℤ) ^ (m : ℕ) * σ.intersectionIndex (s.points ∘ m.succAbove) := by
-  obtain ⟨b, j, q, hb₀, hb₁, hpF', hbj, hqj, hqσ, hqF, hdisj⟩ :=
-    exists_exit_of_facet_halfspace σ hdim l hl s hpF hp hT hv (by
-      ext y
-      constructor
-      · rintro ⟨hy, hyσ⟩
-        exact ⟨hy, (hlocal y hy).mp hyσ⟩
-      · rintro ⟨hy, hyσ⟩
-        exact ⟨hy, (hlocal y hy).mpr hyσ⟩)
-  exact σ.sum_intersectionIndex_boundaryFacets_eq_sum_succAbove hF ⟨p, hpF⟩ hdim
-    hb₀ hb₁ hpF' hbj hqj hqσ hqF hdisj hother
-
-/-- At a relative interior point of a wall facet there is a ball on which
-Stokes holds for every transverse triangle containing that point in its
-interior and whose vertices miss the wall. The signed facet
-sum and the signed edge sum use the same vertex order. -/
-theorem exists_ball_sum_intersectionIndex_boundaryFacets_eq_sum_succAbove_of_facet
-    (σ : OrientedCell h 1) {F : Set V} (hF : IsExposed ℝ σ.carrier F)
-    (hdim : finrank ℝ (vectorSpan ℝ F) + 1 = finrank ℝ (vectorSpan ℝ σ.carrier))
-    {p : V} (hp : p ∈ intrinsicInterior ℝ F) :
-    ∃ ε > 0, ∀ s : Affine.Triangle ℝ V, p ∈ s.interior →
-      IsCompl (affineSpan ℝ F).direction (vectorSpan ℝ (range s.points)) →
-      convexHull ℝ (range s.points) ⊆ Metric.ball p ε →
-      (∀ j, s.points j ∉ σ.carrier) →
-      (∑ τ ∈ σ.boundaryFacets, τ.intersectionIndex s.points) =
-        ∑ m : Fin 3, (-1 : ℤ) ^ (m : ℕ) * σ.intersectionIndex (s.points ∘ m.succAbove) := by
-  classical
-  have := h.finiteDimensional
-  have hpoly : TauCeti.IsConvexPolyhedron σ.carrier := σ.rational.isConvexPolyhedron
-  obtain ⟨l, ε, hε, hl, hlocal, -⟩ :=
-    hpoly.exists_ball_inter_eq_halfspace_of_facet hF hdim hp
-  obtain ⟨δ, hδ, hδball⟩ := σ.exists_ball_disjoint_other_boundaryFacets hF hdim hp
-  refine ⟨min ε δ, lt_min hε hδ, fun s hps hT hs hv => ?_⟩
-  apply stokes_of_facet_halfspace σ hF hdim (intrinsicInterior_subset hp) s hps
-    (by simpa only [direction_affineSpan] using hT) hv l hl
-  · intro y hy
-    have hyball := Metric.ball_subset_ball (min_le_left _ _) (hs hy)
-    have he := Set.ext_iff.mp hlocal y
-    exact ⟨fun hyσ => (he.mp ⟨hyball, hyσ⟩).2,
-      fun hyσ => (he.mpr ⟨hyball, hyσ⟩).2⟩
-  · intro τ hτ hτne
-    exact (hδball τ hτ hτne).mono_left
-      (hs.trans (Metric.ball_subset_ball (min_le_right _ _)))
 
 end TauCeti.OrientedCell

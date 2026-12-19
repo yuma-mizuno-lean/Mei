@@ -47,7 +47,7 @@ variable {N V Γ Λ R L M : Type*} [AddCommGroup N] [NormedAddCommGroup V] [Norm
   (H : DirectedWallSpaces ρ ℒ) (ℳ : Γ → Submodule R M) [DirectSum.Decomposition ℳ]
   [SetLike.GradedBracket ℒ ℳ] [IsWallAnnihilating H ℳ]
   (D : FiniteWallDiagram C (d.completedBCHGroup ℒ))
-  (hD : ∀ P, ∃ (w : SupportedRay d) (m : Λ →+ ℤ), D.label P ∈ H.wallGroup w m)
+  (hD : ∀ P, ∃ (w : SupportedRay d) (m : Λ →+ ℤ), D.label P ∈ H.wallGroupOver w m)
   (U : Opens C.regularSpace)
 
 include hD in

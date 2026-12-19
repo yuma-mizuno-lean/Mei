@@ -20,7 +20,7 @@ generator outside the shifted support, even if higher multiples are allowed.
 Every nonidentity probe wall label has either a lifted base ray and base normal,
 or an allowed charge-one ray and a nonzero multiple of the probe normal.
 These comparisons let combined probe wall labels be read as coefficients.
-They use `ModuleProbe.moduleRayGroupEquiv`, `DirectedWallSpaces.wallGroup`
+They use `ModuleProbe.moduleRayGroupEquiv`, `DirectedWallSpaces.wallGroupOver`
 and Mathlib's `MulEquiv.subgroupCongr`. The classification uses
 `DirectedWallSpaces.exists_mem_wall_ne_zero_of_mem_wallGroup`.
 The module probe follows Mandel,
@@ -75,7 +75,7 @@ base normal or on an allowed charge-one ray with a nonzero probe normal. -/
 theorem wallGroup_cases_of_ne_one {w : SupportedRay (positiveDegrees d p)}
     {m : (Λ × ℤ) →+ ℤ}
     {g : (positiveDegrees d p).completedBCHGroup (grading d ℳ p ℒ)}
-    (hg : g ∈ (wallSpaces d ℳ p ℒ H).wallGroup w m) (hne : g ≠ 1) :
+    (hg : g ∈ (wallSpaces d ℳ p ℒ H).wallGroupOver w m) (hne : g ≠ 1) :
     (∃ (v : SupportedRay d) (m₀ : Λ →+ ℤ),
       w = baseRay d p v ∧ m = baseNormal m₀) ∨
     (∃ (q : Γ) (hq : q - p ∈ d.monoid) (c : ℤ),
@@ -93,10 +93,10 @@ theorem wallGroup_cases_of_ne_one {w : SupportedRay (positiveDegrees d p)}
     exact Or.inr ⟨q, hq, c, hc, eq_moduleRay_of_mem_rayDegrees d p w hq hn, rfl⟩
 
 /-- At the probe normal, the charge-one wall group exhausts the ray group. Nonzero
-multiples of the normal reduce to this case by `DirectedWallSpaces.wallGroup_rescale`. -/
+multiples of the normal reduce to this case by `DirectedWallSpaces.wallGroupOver_rescale`. -/
 @[simp]
 theorem wallGroup_moduleRay (q : Γ) (hq : q - p ∈ d.monoid) :
-    (wallSpaces d ℳ p ℒ H).wallGroup (moduleRay d p q hq) probeNormal =
+    (wallSpaces d ℳ p ℒ H).wallGroupOver (moduleRay d p q hq) probeNormal =
       (positiveDegrees d p).completedRaySubgroup (grading d ℳ p ℒ) (moduleRay d p q hq) := by
   apply DirectedWallSpaces.wallGroup_eq_completedRaySubgroup
   have h := wallSubmodule_module d ℳ p ℒ H q 1 one_ne_zero
@@ -107,8 +107,8 @@ theorem wallGroup_moduleRay (q : Γ) (hq : q - p ∈ d.monoid) :
 theorem wallGroup_moduleRay_eq_bot_of_notMem_range (q : Γ) (hq : q - p ∈ d.monoid)
     (m : (Λ × ℤ) →+ ℤ)
     (hm : m ∉ Set.range (fun c : ℤ => c • (probeNormal : (Λ × ℤ) →+ ℤ))) :
-    (wallSpaces d ℳ p ℒ H).wallGroup (moduleRay d p q hq) m = ⊥ := by
-  apply DirectedWallSpaces.wallGroup_eq_bot_of_raySubmodule_eq_bot
+    (wallSpaces d ℳ p ℒ H).wallGroupOver (moduleRay d p q hq) m = ⊥ := by
+  apply DirectedWallSpaces.wallGroupOver_eq_bot_of_raySubmodule_eq_bot
   rw [raySubmodule_moduleRay, wallSpaces_wall]
   simp [wallSubmodule_def, hm]
 
@@ -116,7 +116,7 @@ theorem wallGroup_moduleRay_eq_bot_of_notMem_range (q : Γ) (hq : q - p ∈ d.mo
 theorem wallGroup_eq_bot_of_notMem (w : SupportedRay (positiveDegrees d p))
     {q : Γ} (hw : w.generator = (q, 1)) (hq : q - p ∉ d.monoid)
     (m : (Λ × ℤ) →+ ℤ) :
-    (wallSpaces d ℳ p ℒ H).wallGroup w m = ⊥ := by
+    (wallSpaces d ℳ p ℒ H).wallGroupOver w m = ⊥ := by
   apply le_antisymm _ bot_le
   exact ((wallSpaces d ℳ p ℒ H).wallGroup_le_completedRaySubgroup w m).trans
     (completedRaySubgroup_eq_bot_of_notMem d ℳ p ℒ w hw hq).le
@@ -125,7 +125,7 @@ theorem wallGroup_eq_bot_of_notMem (w : SupportedRay (positiveDegrees d p))
 coefficients. -/
 def moduleWallGroupEquiv (q : Γ) (hq : q - p ∈ d.monoid) :
     Multiplicative (shiftedGrading ℳ d.monoid p (q - p)) ≃*
-      (wallSpaces d ℳ p ℒ H).wallGroup (moduleRay d p q hq) probeNormal :=
+      (wallSpaces d ℳ p ℒ H).wallGroupOver (moduleRay d p q hq) probeNormal :=
   (moduleRayGroupEquiv d ℳ p ℒ q hq).trans
     (MulEquiv.subgroupCongr (wallGroup_moduleRay d ℳ p ℒ H q hq).symm)
 
@@ -142,7 +142,7 @@ theorem coe_moduleWallGroupEquiv (q : Γ) (hq : q - p ∈ d.monoid)
 /-- Recover a probe wall coefficient from its charge-one logarithmic component. -/
 @[simp]
 theorem coe_moduleWallGroupEquiv_symm (q : Γ) (hq : q - p ∈ d.monoid)
-    (g : (wallSpaces d ℳ p ℒ H).wallGroup (moduleRay d p q hq) probeNormal) :
+    (g : (wallSpaces d ℳ p ℒ H).wallGroupOver (moduleRay d p q hq) probeNormal) :
     (((moduleWallGroupEquiv d ℳ p ℒ H q hq).symm g).toAdd :
       shiftedSubmodule ℳ d.monoid p) =
       moduleCoefficientsEquiv d ℳ p

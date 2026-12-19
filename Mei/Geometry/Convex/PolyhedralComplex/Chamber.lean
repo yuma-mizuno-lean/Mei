@@ -5,6 +5,7 @@ Authors: Codex
 -/
 module
 
+public import TauCeti.Geometry.Convex.PolyhedralComplex.Chamber
 public import Mei.Geometry.Convex.PolyhedralComplex.Strata
 public import Mei.Geometry.Convex.Polyhedron.Face.Facet
 
@@ -53,14 +54,6 @@ theorem affineSpan_eq_top_of_mem_cellsOfCodimension_zero {P : Set V}
   apply (AffineSubspace.direction_eq_top_iff_of_nonempty
     ((C.nonempty P hPC).mono (subset_affineSpan ℝ P))).mp
   exact Submodule.eq_top_of_finrank_eq (by simpa using hdim)
-
-/-- A full-dimensional cell has nonempty ordinary interior. -/
-theorem interior_nonempty_of_mem_cellsOfCodimension_zero {P : Set V}
-    (hP : P ∈ C.cellsOfCodimension 0) : (interior P).Nonempty := by
-  have := h.finiteDimensional
-  exact (C.isConvexPolyhedron (mem_cellsOfCodimension.mp hP).1).convex
-    |>.interior_nonempty_iff_affineSpan_eq_top.mpr
-      (C.affineSpan_eq_top_of_mem_cellsOfCodimension_zero hP)
 
 /-- A full cell's interior misses every cell of positive codimension. -/
 theorem interior_subset_compl_support_codimensionAtLeast_one {P : Set V}

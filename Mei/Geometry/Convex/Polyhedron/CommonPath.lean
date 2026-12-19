@@ -6,6 +6,7 @@ Authors: Codex, Claude
 module
 
 public import Mei.Geometry.Convex.Polyhedron.SimultaneousPath
+public import TauCeti.Geometry.ScatteringDiagram.Path.Common
 
 /-!
 # Common admissible paths for wall families
@@ -18,9 +19,8 @@ transversality to intersections between different families is imposed.
 Projection to a family preserves vertices, concatenation and reversal. Reindexing
 selects any subfamily of admissibility conditions and commutes with projection. For
 countably many finite codimension-one polyhedral families, any two common
-allowed points are joined by such a path with two edges. This applies
-`dense_setOf_forall_admissiblePairs`, based on Mathlib's Baire theorem, to the
-existing `WallComplement.AdmissibleSegment` predicates. More generally, any
+allowed points are joined by such a path with two edges. This follows from
+`TauCeti.CommonWallComplement.exists_two_edges_in`. More generally, any
 nonempty finite list of interior vertices admits arbitrarily close common
 admissible paths with the same number of vertices and fixed endpoints. If the
 endpoints are free, they can also be moved off every wall while approximating
@@ -33,52 +33,15 @@ open TauCeti (WallComplement)
 
 open Set TauCeti.WallComplement
 
-namespace Mei.Convex
+open Mei.Convex
+
+namespace TauCeti.CommonWallComplement
 
 variable {V J : Type*} {I : J → Type*}
-  [NormedAddCommGroup V] [NormedSpace ℝ V]
-
-/-- A point allowed for every wall family. Edges are admissible in each family
-separately, rather than in their union. -/
-@[ext]
-structure CommonWallComplement (W : ∀ j, I j → Set V) where
-  /-- The common ambient point. -/
-  val : V
-  /-- The point lies on no wall in any family. -/
-  notMem : ∀ j i, val ∉ W j i
-
-namespace CommonWallComplement
-
-variable {W : ∀ j, I j → Set V}
-
-/-- View a common allowed point in one wall complement. -/
--- Endpoints must compute when restricting a projected path to a smaller family.
-@[expose]
-def projection (j : J) (x : CommonWallComplement W) : WallComplement (W j) :=
-  ⟨x.val, x.notMem j⟩
-
-omit [NormedAddCommGroup V] [NormedSpace ℝ V] in
-@[simp]
-theorem projection_val (j : J) (x : CommonWallComplement W) :
-    (projection j x).val = x.val := (rfl)
-
-/-- A common edge is one geometric segment admissible in every family. -/
-instance : Quiver (CommonWallComplement W) where
-  Hom x y := PLift (∀ j, WallComplement.AdmissibleSegment (projection j x) (projection j y))
-
-/-- Forget all admissibility conditions except those for the selected family. -/
--- Objects must compute to the projected endpoints in dependent path types.
-@[expose]
-def projectionPrefunctor (j : J) : CommonWallComplement W ⥤q WallComplement (W j) where
-  obj := projection j
-  map e := ⟨e.down j⟩
-
-@[simp]
-theorem projectionPrefunctor_obj (j : J) (x : CommonWallComplement W) :
-    (projectionPrefunctor j).obj x = projection j x := (rfl)
+  [NormedAddCommGroup V] [NormedSpace ℝ V] {W : ∀ j, I j → Set V}
 
 /-- Forget the families outside a chosen reindexing. The geometric vertices stay fixed. -/
--- Objects compute in dependent path types, as for `projectionPrefunctor`.
+-- Objects compute in dependent path types, as for `projectPrefunctor`.
 @[expose]
 def reindexPrefunctor {K : Type*} (a : K → J) :
     CommonWallComplement W ⥤q CommonWallComplement (fun k => W (a k)) where
@@ -101,27 +64,9 @@ theorem vertices_reindex {K : Type*} (a : K → J) {x y : CommonWallComplement W
 @[simp]
 theorem projection_reindex_mapPath {K : Type*} (a : K → J) (k : K)
     {x y : CommonWallComplement W} (p : Quiver.Path x y) :
-    (projectionPrefunctor k).mapPath ((reindexPrefunctor a).mapPath p) =
-      (projectionPrefunctor (a k)).mapPath p := by
-  exact (Prefunctor.mapPath_comp_apply (reindexPrefunctor a) (projectionPrefunctor k) p).symm
-
-/-- Reversal preserves simultaneous admissibility. -/
-instance : Quiver.HasInvolutiveReverse (CommonWallComplement W) where
-  reverse' e := ⟨fun j => (e.down j).symm⟩
-  inv' _ := PLift.ext (Subsingleton.elim _ _)
-
-/-- Projections preserve reversal of edges, hence also reversal of paths. -/
-instance (j : J) : (projectionPrefunctor (W := W) j).MapReverse where
-  map_reverse' _ := PLift.ext (Subsingleton.elim _ _)
-
-variable {x y : CommonWallComplement W}
-
-/-- Every projected path has precisely the original ambient vertex list. -/
-theorem vertices_projection (j : J) (p : Quiver.Path x y) :
-    ((projectionPrefunctor j).mapPath p).vertices.map WallComplement.val =
-      p.vertices.map CommonWallComplement.val := by
-  simp only [Prefunctor.vertices_mapPath, List.map_map, Function.comp_def,
-    projectionPrefunctor_obj, projection_val]
+    (projectPrefunctor k).mapPath ((reindexPrefunctor a).mapPath p) =
+      (projectPrefunctor (a k)).mapPath p := by
+  exact (Prefunctor.mapPath_comp_apply (reindexPrefunctor a) (projectPrefunctor k) p).symm
 
 /-- Reindexing preserves reversal of edges, hence also reversal of paths. -/
 instance {J' : Type*} (f : J' → J) : (reindexPrefunctor (W := W) f).MapReverse where
@@ -130,7 +75,7 @@ instance {J' : Type*} (f : J' → J) : (reindexPrefunctor (W := W) f).MapReverse
 /-- Any nonempty list of interior vertices can be approximated by a path
 admissible for countably many finite polyhedral wall families simultaneously.
 The endpoints stay fixed, and no extra vertices are inserted. -/
-theorem exists_forall₂_dist_lt [FiniteDimensional ℝ V] [Countable J]
+theorem exists_forall₂_dist_lt [Countable J]
     [∀ j, Finite (I j)]
     (hpoly : ∀ j i, TauCeti.IsConvexPolyhedron (W j i))
     (hdim : ∀ j i, Module.finrank ℝ (affineSpan ℝ (W j i)).direction + 1 =
@@ -142,17 +87,9 @@ theorem exists_forall₂_dist_lt [FiniteDimensional ℝ V] [Countable J]
   have hvertex (a b : CommonWallComplement W) (v : V) :
       ∃ z : CommonWallComplement W, dist v z.val < ε ∧ Nonempty (a ⟶ z) ∧
         Nonempty (z ⟶ b) := by
-    obtain ⟨z, hz, hseg⟩ :=
-      (dense_setOf_forall_admissiblePairs W hpoly hdim a.notMem b.notMem).inter_open_nonempty
-        (Metric.ball v ε) Metric.isOpen_ball (Metric.nonempty_ball.mpr hε)
-    have hzW : ∀ j i, z ∉ W j i := by
-      intro j
-      obtain ⟨_, hzj, _⟩ := mem_admissiblePairs.mp (hseg j).1
-      exact hzj
-    let c : CommonWallComplement W := ⟨z, hzW⟩
-    exact ⟨c, Metric.mem_ball'.mp hz,
-      ⟨⟨fun j => (mem_admissiblePairs_iff _ _).mp (hseg j).1⟩⟩,
-      ⟨⟨fun j => (mem_admissiblePairs_iff _ _).mp (hseg j).2⟩⟩⟩
+    obtain ⟨z, e, f, hz⟩ := exists_two_edges_in hpoly hdim a b Metric.isOpen_ball
+      (Metric.nonempty_ball.mpr hε : (Metric.ball v ε).Nonempty)
+    exact ⟨z, Metric.mem_ball'.mp hz, ⟨e⟩, ⟨f⟩⟩
   -- Choose the first free vertex near its prescribed value, then approximate the tail.
   induction l generalizing x with
   | nil => exact absurd rfl hl
@@ -215,17 +152,13 @@ theorem exists_forall₂_dist_lt_free_endpoints [FiniteDimensional ℝ V] [Count
 
 /-- Countably many finite polyhedral wall families admit a common two-edge path
 between any common allowed endpoints. -/
-theorem exists_length_eq_two [FiniteDimensional ℝ V] [Countable J]
+theorem exists_length_eq_two [Countable J]
     [∀ j, Finite (I j)]
     (hpoly : ∀ j i, TauCeti.IsConvexPolyhedron (W j i))
     (hdim : ∀ j i, Module.finrank ℝ (affineSpan ℝ (W j i)).direction + 1 =
       Module.finrank ℝ V)
     (x y : CommonWallComplement W) : ∃ p : Quiver.Path x y, p.length = 2 := by
-  obtain ⟨p, hp⟩ := exists_forall₂_dist_lt hpoly hdim
-    (List.cons_ne_nil (0 : V) []) zero_lt_one x y
-  refine ⟨p, ?_⟩
-  have hlen := hp.length_eq
-  simpa using hlen.symm
+  obtain ⟨z, e, f, -⟩ := exists_two_edges_in hpoly hdim x y isOpen_univ univ_nonempty
+  exact ⟨(Quiver.Path.nil.cons e).cons f, rfl⟩
 
-end CommonWallComplement
-end Mei.Convex
+end TauCeti.CommonWallComplement

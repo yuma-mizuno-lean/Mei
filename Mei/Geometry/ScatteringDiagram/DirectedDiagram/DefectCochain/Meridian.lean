@@ -6,7 +6,8 @@ Authors: Codex
 module
 
 public import Mei.Geometry.ScatteringDiagram.DirectedDiagram.DefectCochain.Transport
-public import Mei.Geometry.Convex.PolyhedralCochain.Stokes.Joint
+public import Mei.Geometry.Convex.PolyhedralCochain.Meridian
+public import TauCeti.Geometry.Convex.PolyhedralCochain.Stokes.Joint
 public import Mei.Geometry.Convex.PolyhedralComplex.Meridian
 public import Mei.Geometry.Convex.PolyhedralCochain.Crossing
 
@@ -21,7 +22,7 @@ transverse to that boundary presentation, so its pairing is independent of
 replacement by any equal cochain presentation transverse to the same test.
 
 This connects `DirectedDiagram.coe_loopObstruction_eq_neg_wallCrossingSum_defect`
-with `PolyhedralCochain.exists_ball_intersectionPairing_coboundaryPresentation_eq_sum_succAbove`
+with `exists_ball_isTransverse_and_intersectionPairing_coboundaryPresentation_eq_sum_succAbove`
 and `FinitePolyhedralComplex.exists_positive_isolating_joint_triangle`.
 The triangle boundary runs from vertex zero to one to two to zero; its middle
 parameter face has the opposite orientation. This is the meridian/Stokes
@@ -46,6 +47,9 @@ open TauCeti (DirectedWallSpaces)
 noncomputable section
 
 open Set Mei Mei.Convex TauCeti.WallComplement TauCeti.BCHGroup
+
+open TauCeti.PolyhedralCochain
+  (exists_ball_isTransverse_and_intersectionPairing_coboundaryPresentation_eq_sum_succAbove)
 
 namespace Mei.DirectedDiagram
 
@@ -108,7 +112,7 @@ theorem exists_joint_meridian_loopObstruction_eq_boundaryPairing
     exact C.mem_cells_of_mem_walls W.property
   -- Choose one triangle small enough for both Stokes and the prescribed bound.
   obtain ⟨r, hr, hstokes⟩ :=
-    PolyhedralCochain.exists_ball_intersectionPairing_coboundaryPresentation_eq_sum_succAbove
+    exists_ball_isTransverse_and_intersectionPairing_coboundaryPresentation_eq_sum_succAbove
       (R := R) C f hf J.property hq
   obtain ⟨s, x, p, hpos, hcenter, hvertices, hcompl, hball, hskeleton,
       hfront, hother, _, _⟩ :=
@@ -185,6 +189,6 @@ theorem exists_joint_meridian_loopObstruction_eq_boundaryPairing
     PolyhedralCochain.isTransverse_coboundaryPresentation C f hf s hcompl hfront hother, ?_⟩
   rw [heq, p.addWeightOfEPs_intersectionPairing_eq_sum_succAbove s.points hvertices]
   exact (hstokes s hqinterior hcompl
-    (hball.trans (Metric.ball_subset_ball (min_le_left _ _))) hv).symm
+    (hball.trans (Metric.ball_subset_ball (min_le_left _ _))) hv).2.symm
 
 end Mei.DirectedDiagram

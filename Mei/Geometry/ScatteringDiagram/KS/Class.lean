@@ -14,7 +14,7 @@ public import Mei.Geometry.ScatteringDiagram.KS.Completion.Map
 Consistent diagrams may have different finite complexes at every order. Their quotient
 identifies diagrams precisely when all finite common path products agree. Chamber
 transport is well defined on this quotient and, on the continuous-dual KS space,
-`PositiveDegrees.reconstructionEquiv` identifies it with the completed BCH group.
+`PositiveDegrees.indexedReconstructionEquiv` identifies it with the completed BCH group.
 The inverse sends an element to the class of its middle-factor reconstruction.
 
 This packages `CompletedDiagram.equivalent_iff_transport_eq` and
@@ -25,6 +25,8 @@ injective or surjective.
 -/
 
 public section
+
+open TauCeti (CommonWallComplement)
 
 open TauCeti (KSSpace)
 
@@ -211,35 +213,36 @@ variable {N V R : Type*} {L : Type u} [AddCommGroup N]
 
 /-- Consistent KS diagram classes are canonically the completed BCH group;
 the inverse is the class of the middle-factor reconstruction. -/
-def _root_.TauCeti.PositiveDegrees.reconstructionEquiv :
+def _root_.TauCeti.PositiveDegrees.indexedReconstructionEquiv :
     ConsistentDiagram.Class (s := KSSpace.continuousDual h) (d := d) (ℒ := ℒ) ≃
       d.completedBCHGroup ℒ where
   toFun := ConsistentDiagram.Class.chamberTransport
-  invFun g := (⟨_, d.reconstruct h ℒ g, d.consistent_reconstruct h ℒ g⟩ :
+  invFun g := (⟨_, d.reconstructOnDual h ℒ g, d.consistent_reconstruct h ℒ g⟩ :
     ConsistentDiagram (KSSpace.continuousDual h) d ℒ).toClass
   left_inv x := by
     apply ConsistentDiagram.Class.chamberTransport_injective
-    exact d.transport_reconstruct h ℒ x.chamberTransport
-  right_inv := d.transport_reconstruct h ℒ
+    exact d.transport_reconstructOnDual h ℒ x.chamberTransport
+  right_inv := d.transport_reconstructOnDual h ℒ
 
 /-- Reconstruction identifies a class with its chamber transport. -/
 @[simp]
-theorem _root_.TauCeti.PositiveDegrees.reconstructionEquiv_apply
+theorem _root_.TauCeti.PositiveDegrees.indexedReconstructionEquiv_apply
     (x : ConsistentDiagram.Class (s := KSSpace.continuousDual h) (d := d) (ℒ := ℒ)) :
-    d.reconstructionEquiv h ℒ x = x.chamberTransport := (rfl)
+    d.indexedReconstructionEquiv h ℒ x = x.chamberTransport := (rfl)
 
 /-- The inverse classification map is represented by the reconstructed diagram. -/
-theorem _root_.TauCeti.PositiveDegrees.reconstructionEquiv_symm_apply (g : d.completedBCHGroup ℒ) :
-    (d.reconstructionEquiv h ℒ).symm g =
-      (⟨_, d.reconstruct h ℒ g, d.consistent_reconstruct h ℒ g⟩ :
+theorem _root_.TauCeti.PositiveDegrees.indexedReconstructionEquiv_symm_apply
+    (g : d.completedBCHGroup ℒ) :
+    (d.indexedReconstructionEquiv h ℒ).symm g =
+      (⟨_, d.reconstructOnDual h ℒ g, d.consistent_reconstruct h ℒ g⟩ :
         ConsistentDiagram (KSSpace.continuousDual h) d ℒ).toClass := (rfl)
 
 /-- Classification respects every finite-order path computing chamber transport. -/
-theorem _root_.TauCeti.PositiveDegrees.projection_reconstructionEquiv_toClass
+theorem _root_.TauCeti.PositiveDegrees.projection_indexedReconstructionEquiv_toClass
     (D : ConsistentDiagram (KSSpace.continuousDual h) d ℒ) (k : ℕ)
-    (p : AdmissiblePLPath (CommonWallComplement.projection k D.diagram.degreePoint)
-      (CommonWallComplement.projection k D.diagram.negDegreePoint)) :
-    TauCeti.CompletedGroup.projection k (d.reconstructionEquiv h ℒ D.toClass) =
+    (p : AdmissiblePLPath (CommonWallComplement.project D.diagram.degreePoint k)
+      (CommonWallComplement.project D.diagram.negDegreePoint k)) :
+    TauCeti.CompletedGroup.projection k (d.indexedReconstructionEquiv h ℒ D.toClass) =
       (D.diagram.diagram k).toFiniteWallDiagram.pathProduct p :=
   D.diagram.projection_transport D.consistent k p
 

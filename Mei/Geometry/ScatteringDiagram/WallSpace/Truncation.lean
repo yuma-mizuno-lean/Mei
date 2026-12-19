@@ -5,7 +5,7 @@ Authors: Codex
 -/
 module
 
-public import TauCeti.Geometry.ScatteringDiagram.WallSpace.Map
+public import TauCeti.Geometry.ScatteringDiagram.WallSpace.Truncation
 public import Mei.Algebra.Lie.Graded.PositiveDegreeHom
 
 /-!
@@ -32,34 +32,12 @@ variable {Γ Λ R L : Type*} [AddCommMonoid Γ] [AddCommMonoid Λ]
   [DecidableEq Γ] [GradedLieAlgebra ℒ]
   (d : TauCeti.PositiveDegrees Γ) [TauCeti.IsPositiveGrading d ℒ]
 
-/-- Wall spaces at order `k` are the actual quotient images of the original spaces. -/
-def truncated (k : ℕ) : DirectedWallSpaces ρ (d.truncatedGrading ℒ k) :=
-  H.map (d.degreeIdeal ℒ k).mkQ (d.truncatedGrading ℒ k)
-    (by intro n; rw [TauCeti.PositiveDegrees.truncatedGrading_eq]; exact le_rfl)
-
-/-- Truncation takes each wall space to its image in the Lie quotient. -/
-@[simp]
-theorem truncated_wall (k : ℕ) (n : Γ) (m : Λ →+ ℤ) :
-    (H.truncated d k).wall n m =
-      (H.wall n m).map (d.degreeIdeal ℒ k).mkQ.toLinearMap := by
-  rw [truncated, map_wall]
-
 /-- The canonical graded quotient homomorphism preserves directed wall spaces. -/
 theorem truncation_mem_wall (k : ℕ) (n : Γ) (m : Λ →+ ℤ) (x : L)
     (hx : x ∈ H.wall n m) :
     TauCeti.GradedLieHom.truncation d ℒ k x ∈ (H.truncated d k).wall n m := by
-  rw [truncated_wall]
-  exact Submodule.mem_map.mpr ⟨x, hx, (TauCeti.GradedLieHom.truncation_apply k x).symm⟩
-
-/-- Every finite-order wall space maps onto its image at a lower cutoff. -/
-theorem map_truncationMap_wall {k l : ℕ} (h : k ≤ l) (n : Γ) (m : Λ →+ ℤ) :
-    ((H.truncated d l).wall n m).map (d.truncationMap ℒ h).toLinearMap =
-      (H.truncated d k).wall n m := by
-  have square : (d.truncationMap ℒ h).toLinearMap.comp
-      (d.degreeIdeal ℒ l).mkQ.toLinearMap = (d.degreeIdeal ℒ k).mkQ.toLinearMap := by
-    ext x
-    simp
-  rw [truncated_wall, ← Submodule.map_comp, square, truncated_wall]
+  rw [TauCeti.GradedLieHom.truncation_apply]
+  exact H.mkQ_mem_truncated_wall d k hx
 
 end TauCeti.DirectedWallSpaces
 

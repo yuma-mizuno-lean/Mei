@@ -41,25 +41,18 @@ BCH element; the other two factors are identities. -/
 theorem signFactorizationEquiv_symm_of_uniformSign (s : SignType)
     (hs : ∀ n, d.truncatedGrading ℒ k n ≠ ⊥ → SignType.sign (θ n) = s)
     (g : d.truncatedGroup ℒ k) (t : SignType) :
-    ((signFactorizationEquiv ℒ θ d k).symm g t : d.truncatedGroup ℒ k) =
+    ((signFactorizationEquiv d ℒ θ k).symm g t : d.truncatedGroup ℒ k) =
       if t = s then g else 1 := by
-  have hg : g ∈ (signSubalgebra (d.truncatedGrading ℒ k) θ s).bchSubgroupOver := by
-    rw [signSubalgebra_eq_top_of_sign_eq _ _ s hs, LieSubalgebra.mem_bchSubgroupOver]
-    exact LieSubalgebra.mem_top _
-  let a : ∀ t, (signSubalgebra (d.truncatedGrading ℒ k) θ t).bchSubgroupOver :=
-    fun t => if ht : t = s then ⟨g, by simpa only [ht] using hg⟩ else 1
-  have ha : (signFactorizationEquiv ℒ θ d k).symm g = a := by
-    apply (signFactorizationEquiv ℒ θ d k).symm_apply_eq.mpr
-    cases s <;> simp [signFactorizationEquiv_apply, a]
-  rw [ha]
-  by_cases ht : t = s <;> simp [a, ht]
+  apply d.signFactorizationEquiv_symm_of_mem ℒ θ _ t
+  rw [mem_truncatedSignSubgroup, signSubalgebra_eq_top_of_sign_eq _ _ s hs]
+  exact LieSubalgebra.mem_top _
 
 /-- If all nonzero allowed degrees have one sign, the factorization at every
 cutoff is concentrated in that sign. -/
 theorem signFactorizationEquiv_symm_of_uniformSign_monoid (s : SignType)
     (hs : ∀ n ∈ d.monoid, n ≠ 0 → SignType.sign (θ n) = s)
     (g : d.truncatedGroup ℒ k) (t : SignType) :
-    ((signFactorizationEquiv ℒ θ d k).symm g t : d.truncatedGroup ℒ k) =
+    ((signFactorizationEquiv d ℒ θ k).symm g t : d.truncatedGroup ℒ k) =
       if t = s then g else 1 := by
   apply signFactorizationEquiv_symm_of_uniformSign
   intro n hn

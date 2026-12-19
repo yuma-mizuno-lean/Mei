@@ -112,7 +112,7 @@ theorem completedThetaCoefficientsEquiv_of_theta (n w : ℤ) (i : ℤ × ℤ) :
   classical
   rw [completedThetaCoefficientsEquiv_of, ← laurentBasis_apply_eq_theta, Module.Basis.repr_self,
     Finsupp.single_apply]
-  split_ifs <;> simp
+  by_cases h : i = (n, w) <;> simp [h, eq_comm]
 
 /-- The power series images of the coefficients of a finite expansion are admissible. -/
 theorem repr_mem_restrictedThetaCoefficients (x : A) :

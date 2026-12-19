@@ -12,25 +12,12 @@ public import Mei.Analysis.Convex.Intrinsic
 public import Mei.Algebra.Lie.Graded.Sign.Basic
 
 /-!
-# Sign Lie algebras on bounded-degree arrangement cells
-
-At a fixed cutoff the three sign Lie subalgebras are constant on the relative
-interior of every degree-arrangement cell. Moreover, the zero-sign subalgebra at
-such a point is exactly the orthogonal Lie algebra of the entire closed cell.
-Consequently, pointwise sign factorizations can assign labels to cells without
-depending on a chosen relative interior point, and their middle factors lie in
-the required orthogonal wall-label group.
-
-This combines `TauCeti.PositiveDegrees.arrangementComplex`,
-`TauCeti.signSubalgebra`, and `Mei.orthogonalLieSubalgebra` using the relative-interior
-characterization of realized sign cells. Only degrees with a nonzero piece in
-the truncation matter; degrees above the cutoff impose no extra condition.
+# Sign Lie algebras on the dual KS arrangement
 -/
 
 public section
 
-open TauCeti.Convex (intrinsicInterior_closure_signCell
-  row_eq_zero_iff_forall_of_mem_intrinsicInterior)
+open TauCeti (orthogonalLieSubalgebra mem_orthogonalLieSubalgebra_iff)
 
 open TauCeti (signSubalgebra signSubalgebra_eq_of_sign_eq mem_signSubalgebra_iff)
 
@@ -40,32 +27,21 @@ namespace TauCeti.PositiveDegrees
 
 open Mei
 
-open Mei.Convex
-
 variable {N V : Type*} [AddCommGroup N] [NormedAddCommGroup V] [NormedSpace ℝ V]
   {i : N →+ V} (d : PositiveDegrees N) (h : TauCeti.Toric.IsIntegralLattice i)
   {k : ℕ} {P : Set (V →L[ℝ] ℝ)}
 
-/-- Every retained nonzero degree has constant sign on a cell's relative interior. -/
-theorem sign_eq_of_mem_intrinsicInterior_arrangementComplex
-    (hP : P ∈ (d.arrangementComplex h k).cells)
-    {θ φ : V →L[ℝ] ℝ} (hθ : θ ∈ intrinsicInterior ℝ P)
-    (hφ : φ ∈ intrinsicInterior ℝ P) {n : N} (hn : n ∈ d.cutoff k \ {0}) :
-    SignType.sign (θ (i n)) = SignType.sign (φ (i n)) := by
-  obtain ⟨σ, _, rfl⟩ := (d.mem_arrangementComplex_cells h k P).mp hP
-  rw [intrinsicInterior_closure_signCell] at hθ hφ
-  exact (TauCeti.Convex.mem_signCell.mp hθ ⟨n, hn⟩).trans
-    (TauCeti.Convex.mem_signCell.mp hφ ⟨n, hn⟩).symm
-
 /-- A retained degree annihilates a relative interior point exactly when it
 annihilates the entire arrangement cell. -/
 theorem eval_eq_zero_iff_forall_of_mem_intrinsicInterior_arrangementComplex
-    (hP : P ∈ (d.arrangementComplex h k).cells)
+    (hP : P ∈ (d.arrangementComplex h.continuousDual k).cells)
     {θ : V →L[ℝ] ℝ} (hθ : θ ∈ intrinsicInterior ℝ P)
     {n : N} (hn : n ∈ d.cutoff k \ {0}) :
     θ (i n) = 0 ↔ ∀ φ ∈ P, φ (i n) = 0 := by
-  obtain ⟨σ, _, rfl⟩ := (d.mem_arrangementComplex_cells h k P).mp hP
-  exact row_eq_zero_iff_forall_of_mem_intrinsicInterior hθ ⟨n, hn⟩
+  have he := d.realCharacter_eq_zero_iff_subset_ker_of_mem_intrinsicInterior_arrangementComplex
+    h.continuousDual hP hθ hn
+  rw [h.continuousDual_realCharacter_eval] at he
+  exact he
 
 variable {R L : Type*} [CommRing R] [LieRing L] [LieAlgebra R L]
   [DecidableEq N] (ℒ : N → Submodule R L) [GradedLieAlgebra ℒ]
@@ -74,20 +50,22 @@ variable {R L : Type*} [CommRing R] [LieRing L] [LieAlgebra R L]
 /-- The three finite sign Lie subalgebras are independent of the chosen relative
 interior point of a bounded-degree arrangement cell. -/
 theorem signSubalgebra_eq_of_mem_intrinsicInterior_arrangementComplex
-    (hP : P ∈ (d.arrangementComplex h k).cells)
+    (hP : P ∈ (d.arrangementComplex h.continuousDual k).cells)
     {θ φ : V →L[ℝ] ℝ} (hθ : θ ∈ intrinsicInterior ℝ P)
     (hφ : φ ∈ intrinsicInterior ℝ P) (s : SignType) :
     signSubalgebra (d.truncatedGrading ℒ k) (θ.toAddMonoidHom.comp i) s =
       signSubalgebra (d.truncatedGrading ℒ k) (φ.toAddMonoidHom.comp i) s := by
   apply signSubalgebra_eq_of_sign_eq
   intro n hn
-  exact d.sign_eq_of_mem_intrinsicInterior_arrangementComplex h hP hθ hφ
+  have he := d.sign_eq_of_mem_intrinsicInterior_arrangementComplex h.continuousDual hP hθ hφ
     (d.mem_cutoff_of_truncatedGrading_ne_bot ℒ hn)
+  rw [h.continuousDual_realCharacter_eval] at he
+  exact he
 
 /-- The middle sign algebra at a cell's relative interior point is precisely
 the finite orthogonal algebra of the whole cell. -/
 theorem signSubalgebra_zero_eq_orthogonalLieSubalgebra
-    (hP : P ∈ (d.arrangementComplex h k).cells)
+    (hP : P ∈ (d.arrangementComplex h.continuousDual k).cells)
     {θ : V →L[ℝ] ℝ} (hθ : θ ∈ intrinsicInterior ℝ P) :
     signSubalgebra (d.truncatedGrading ℒ k) (θ.toAddMonoidHom.comp i) 0 =
       orthogonalLieSubalgebra (d.truncatedGrading ℒ k)

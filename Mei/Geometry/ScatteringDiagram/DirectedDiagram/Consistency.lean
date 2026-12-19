@@ -30,6 +30,8 @@ applies to repeated and overlapping indexed walls with grouped coplanar crossing
 
 public section
 
+open TauCeti (CommonWallComplement)
+
 open TauCeti (WallComplement AdmissiblePLPath)
 
 open TauCeti (PositiveDegrees IsPositiveGrading)
@@ -177,8 +179,8 @@ theorem transport_eq_pathProduct (hD : D.Consistent) (p : Quiver.Path x y) :
 
 /-- Any finite-order path computes the corresponding projection of completed transport. -/
 theorem projection_transport (hD : D.Consistent) (k : ℕ)
-    (p : AdmissiblePLPath (CommonWallComplement.projection k x)
-      (CommonWallComplement.projection k y)) :
+    (p : AdmissiblePLPath (CommonWallComplement.project x k)
+      (CommonWallComplement.project y k)) :
     TauCeti.CompletedGroup.projection k (D.transport hD x y) = D.levelPathProduct k p := by
   rw [transport, projection_pathProduct]
   exact hD k _ p
@@ -187,10 +189,10 @@ theorem projection_transport (hD : D.Consistent) (k : ℕ)
 @[simp]
 theorem projection_transport_eq_levelTransport (hD : D.Consistent) (k : ℕ) :
     TauCeti.CompletedGroup.projection k (D.transport hD x y) =
-      D.levelTransport k ((D.consistent_iff.mp hD) k) (CommonWallComplement.projection k x)
-        (CommonWallComplement.projection k y) := by
+      D.levelTransport k ((D.consistent_iff.mp hD) k) (CommonWallComplement.project x k)
+        (CommonWallComplement.project y k) := by
   obtain ⟨p⟩ := D.exists_level_path k
-    (CommonWallComplement.projection k x) (CommonWallComplement.projection k y)
+    (CommonWallComplement.project x k) (CommonWallComplement.project y k)
   rw [D.projection_transport hD k p, D.levelTransport_eq_levelPathProduct (hD k) p]
 
 @[simp]

@@ -11,7 +11,7 @@ public import Mei.Geometry.ScatteringDiagram.Groupoid
 /-!
 # Transport of groupoid-labelled diagrams and joint meridians
 
-For a groupoid-labelled wall diagram on a complex covering the ambient space, the transport
+For a groupoid-labelled wall diagram on a finite polyhedral complex, the transport
 around an admissible loop is trivial as soon as the transport around the isolating triangular
 meridians of the joints is, and transport along admissible paths that are homotopic in an
 open region agrees as soon as the meridians of the joints in that region have trivial transport.
@@ -75,23 +75,22 @@ private theorem lift_label_eq_one_of_jointMeridiansTrivial {H : Type*} [Group H]
   rw [FiniteWallDiagram.pathProduct_def, GroupoidWallDiagram.toFiniteWallDiagram_normal] at h
   exact h.trans (SingleObj.id_as_one _ _)
 
-/-- **Homotopy invariance of transport.** For a complex covering the ambient space, if the
-transport around the isolating triangular meridians of the joints in an open region `U` is
-trivial, then admissible paths whose realizations are homotopic in `U` relative to their
-endpoints have the same transport. -/
-theorem transport_eq_of_homotopy (hC : C.support = univ) {U : Set V} (hUo : IsOpen U)
+/-- **Homotopy invariance of transport.** If the transport around the isolating
+triangular meridians of the joints in an open region `U` is trivial, then admissible paths
+whose realizations are homotopic in `U` relative to their endpoints have the same transport. -/
+theorem transport_eq_of_homotopy {U : Set V} (hUo : IsOpen U)
     (hD : D.JointMeridiansTrivial U) (p q : AdmissiblePLPath x y)
     (F : p.toContinuousPath.Homotopy q.toContinuousPath) (hF : ∀ z, F z ∈ U) :
     D.transport p = D.transport q := by
   obtain ⟨H, _, Φ, hΦ⟩ := Groupoid.exists_faithful_functor_singleObj G
   apply hΦ.map_injective
   rw [← pathProduct_map_toFiniteWallDiagram D Φ p, ← pathProduct_map_toFiniteWallDiagram D Φ q]
-  exact (D.map Φ).toFiniteWallDiagram.pathProduct_eq_of_homotopy hC hUo
+  exact (D.map Φ).toFiniteWallDiagram.pathProduct_eq_of_homotopy hUo
     (fun _ hg => lift_label_eq_one_of_jointMeridiansTrivial D hD Φ hg) p q F hF
 
-/-- For a complex covering the ambient space, the transport around every admissible loop is
+/-- The transport around every admissible loop is
 trivial exactly when the transport around the isolating triangular meridians of all joints is. -/
-theorem forall_transport_eq_id_iff_jointMeridiansTrivial (hC : C.support = univ) :
+theorem forall_transport_eq_id_iff_jointMeridiansTrivial :
     (∀ (x : WallComplement (fun P : C.walls => (P : Set V))) (p : AdmissiblePLPath x x),
       D.transport p = 𝟙 _) ↔ D.JointMeridiansTrivial univ := by
   constructor
@@ -100,7 +99,7 @@ theorem forall_transport_eq_id_iff_jointMeridiansTrivial (hC : C.support = univ)
   · intro hD x p
     obtain ⟨H, _, Φ, hΦ⟩ := Groupoid.exists_faithful_functor_singleObj G
     apply hΦ.map_injective
-    have hcons := ((D.map Φ).toFiniteWallDiagram.consistent_iff_jointMeridianWords hC).mpr
+    have hcons := ((D.map Φ).toFiniteWallDiagram.consistent_iff_jointMeridianWords).mpr
       (fun _ hg => lift_label_eq_one_of_jointMeridiansTrivial D hD Φ hg)
     rw [← pathProduct_map_toFiniteWallDiagram D Φ p,
       (D.map Φ).toFiniteWallDiagram.consistent_def.mp hcons p .nil,

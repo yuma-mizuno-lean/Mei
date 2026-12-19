@@ -29,6 +29,7 @@ Gross–Hacking–Keel–Kontsevich, *Canonical bases for cluster algebras*, §1
 (arXiv:1411.1394v2).
 -/
 
+open TauCeti (CommonWallComplement)
 open TauCeti (KSSpace)
 open TauCeti (WallComplement singularSupport)
 
@@ -40,7 +41,7 @@ open TauCeti (PositiveDegrees IsPositiveGrading)
 
 open Set Mei.Convex TauCeti.WallComplement
 
-namespace Mei
+open Mei
 
 variable {N V R L : Type*} [AddCommGroup N]
   [NormedAddCommGroup V] [NormedSpace ℝ V]
@@ -51,7 +52,7 @@ variable {N V R L : Type*} [AddCommGroup N]
   [GradedLieAlgebra ℒ] [IsPositiveGrading d ℒ]
   [Module.Free ℤ N]
 
-namespace KSComplex
+namespace TauCeti.KSComplex
 
 variable {C E : FinitePolyhedralComplex h} {k : ℕ}
   (D : KSComplex s d ℒ C k) (F : KSComplex s d ℒ E k)
@@ -165,9 +166,9 @@ private theorem pathProduct_toPath_eq_prod
     (fun t => (D.crossingFactor e t)⁻¹)
     (fun t _ ht => by rw [D.crossingFactor_of_notMem e (by simpa using ht), inv_one])
 
-end KSComplex
+end TauCeti.KSComplex
 
-namespace CompletedDiagram
+namespace Mei.CompletedDiagram
 
 variable {C E : ℕ → FinitePolyhedralComplex h}
   (D : CompletedDiagram s d ℒ C) (F : CompletedDiagram s d ℒ E)
@@ -177,7 +178,7 @@ private theorem projection_pathProduct_eq_weight (k : ℕ) {x y : Point C}
     (p : Quiver.Path x y) :
     TauCeti.CompletedGroup.projection k (D.pathProduct p) = MulOpposite.unop
       (p.weight fun e => MulOpposite.op ((D.diagram k).toFiniteWallDiagram.pathProduct
-        (((CommonWallComplement.projectionPrefunctor k).map e).toPath))) := by
+        (((CommonWallComplement.projectPrefunctor k).map e).toPath))) := by
   rw [projection_pathProduct]
   -- Tower operations and the concrete BCH operations are definitionally equal.
   induction p with
@@ -204,18 +205,18 @@ theorem equivalent_of_germLabel_eq
   intro k
   let wD {u v : Point C} (e : u ⟶ v) := MulOpposite.op
     ((D.diagram k).toFiniteWallDiagram.pathProduct
-      (((CommonWallComplement.projectionPrefunctor k).map e).toPath))
+      (((CommonWallComplement.projectPrefunctor k).map e).toPath))
   let wF {u v : Point E} (e : u ⟶ v) := MulOpposite.op
     ((F.diagram k).toFiniteWallDiagram.pathProduct
-      (((CommonWallComplement.projectionPrefunctor k).map e).toPath))
+      (((CommonWallComplement.projectPrefunctor k).map e).toPath))
   rw [D.projection_pathProduct_eq_weight k p, F.projection_pathProduct_eq_weight k q]
   apply congrArg MulOpposite.unop
   refine p.weight_eq_of_map_vertices_eq q CommonWallComplement.val CommonWallComplement.val
     wD wF ?_ hpq
   intro u v u' v' e e' hu hv
   apply congrArg MulOpposite.op
-  let a := (CommonWallComplement.projectionPrefunctor k).map e
-  let b := (CommonWallComplement.projectionPrefunctor k).map e'
+  let a := (CommonWallComplement.projectPrefunctor k).map e
+  let b := (CommonWallComplement.projectPrefunctor k).map e'
   let T := (orderedCrossingTimes a).toFinset ∪ (orderedCrossingTimes b).toFinset
   rw [(D.diagram k).pathProduct_toPath_eq_prod a T
       (fun t ht => Finset.mem_union_left _ (List.mem_toFinset.mpr ht)),
@@ -234,12 +235,12 @@ theorem equivalent_of_germLabel_eq
   have hregF (l : ℕ) := (e'.down l).regular t ht
   have hg := congrArg (TauCeti.CompletedGroup.projection k)
     (hlabel (AffineMap.lineMap u.val v.val t) hregD (by
-      simpa only [CommonWallComplement.projection_val, hu, hv] using hregF))
+      simpa only [CommonWallComplement.project_val, hu, hv] using hregF))
   -- Tower projections use the categorical carrier of the same concrete BCH quotient.
   convert hg using 1 <;> first
     | rfl
-    | (simp only [projection_germLabel, CommonWallComplement.projectionPrefunctor_obj,
-        CommonWallComplement.projection_val, hu, hv]; rfl)
+    | (simp only [projection_germLabel, CommonWallComplement.projectPrefunctor_obj,
+        CommonWallComplement.project_val, hu, hv]; rfl)
 
 /-- Equality of all common regular completed germs is
 equivalent to equality of path products at every finite order. -/
@@ -253,5 +254,4 @@ theorem equivalent_iff_germLabel_eq : D.Equivalent F ↔
     exact D.germLabel_eq_of_equivalent θ hD F hDF hF
   · exact D.equivalent_of_germLabel_eq F
 
-end CompletedDiagram
-end Mei
+end Mei.CompletedDiagram

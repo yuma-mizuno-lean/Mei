@@ -102,7 +102,7 @@ theorem existsUnique_extension_of_injective {G U : Opens X} (hGU : G ≤ U)
   have h := congrArg (F.presheaf.map (homOfLE (inf_le_left : N' y ⊓ G ≤ N' y)).op) (hg y)
   have h' : F.presheaf.map (homOfLE (inf_le_left.trans (le_iSup N' y))).op g =
       F.presheaf.map (homOfLE (inf_le_left : N' y ⊓ G ≤ N' y)).op (t' y) := by
-    simpa only [Opens.leSupr, ← Functor.map_comp_apply, ← op_comp, homOfLE_comp] using h
+    simpa only [Opens.leISup, ← Functor.map_comp_apply, ← op_comp, homOfLE_comp] using h
   simpa only [← Functor.map_comp_apply, ← op_comp, homOfLE_comp] using h'.trans (ht' y)
 
 end TopCat.Sheaf

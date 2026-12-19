@@ -98,7 +98,7 @@ theorem tensorFiltration_le_comap_map {C D : Type*} [Semiring C] [Semiring D]
       (tensorFiltration R K L k).comap (Algebra.TensorProduct.map f g) := by
   apply (tensorFiltration_le_iff R I J k _).mpr
   intro a b hab x hx y hy
-  rw [Ideal.mem_comap, Algebra.TensorProduct.map_tmul]
+  rw [Ideal.mem_comap, AlgHom.coe_toRingHom, Algebra.TensorProduct.map_tmul]
   exact tmul_mem_tensorFiltration R hab (hf a hx) (hg b hy)
 
 /-- Swapping the factors preserves total filtration order, even for arbitrary
@@ -110,19 +110,20 @@ theorem comm_mem_tensorFiltration (I : ℕ → Ideal A) (J : ℕ → Ideal B) (k
       (tensorFiltration R J I k).comap (Algebra.TensorProduct.comm R A B).toAlgHom := by
     apply (tensorFiltration_le_iff R I J k _).mpr
     intro a b hab x hx y hy
-    rw [Ideal.mem_comap, AlgEquiv.coe_toAlgHom, Algebra.TensorProduct.comm_tmul]
+    rw [Ideal.mem_comap, AlgHom.coe_toRingHom, AlgEquiv.coe_toAlgHom,
+      Algebra.TensorProduct.comm_tmul]
     exact tmul_mem_tensorFiltration R (by omega) hy hx
   exact h hx
 
 /-- The factor exchange identifies each total-degree tensor ideal exactly. -/
 @[simp]
 theorem tensorFiltration_comap_comm (I : ℕ → Ideal A) (J : ℕ → Ideal B) (k : ℕ) :
-    (tensorFiltration R J I k).comap (Algebra.TensorProduct.comm R A B).toAlgHom =
+    (tensorFiltration R J I k).comap (Algebra.TensorProduct.comm R A B) =
       tensorFiltration R I J k := by
   ext x
   constructor
   · intro hx
-    rw [Ideal.mem_comap, AlgEquiv.coe_toAlgHom] at hx
+    change Algebra.TensorProduct.comm R A B x ∈ tensorFiltration R J I k at hx
     have h := comm_mem_tensorFiltration R J I k hx
     rw [← Algebra.TensorProduct.comm_symm R A B] at h
     simpa only [AlgEquiv.symm_apply_apply] using h

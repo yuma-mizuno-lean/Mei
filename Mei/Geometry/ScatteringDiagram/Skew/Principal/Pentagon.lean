@@ -346,7 +346,7 @@ local notation "𝓗" => D.principalGraphWallSpaces (R := R) 𝒅
 /-- The principal image of the ray label of `-Li₂(-a_{i₁} a_{i₂} T)` at `e_{i₁} + e_{i₂}`, as a
 wall label on the principal graph ray through `r(e_{i₁} + e_{i₂})` with the principal normal of
 `e_{i₁} + e_{i₂}`. For `a = 1` it is the dilogarithm element `Ψ[e_{i₁} + e_{i₂}]`. -/
-def addLabel : (𝓗).wallGroup (hA.addRay.swappedGraph D.principalCharacter.toAddMonoidHom)
+def addLabel : (𝓗).wallGroupOver (hA.addRay.swappedGraph D.principalCharacter.toAddMonoidHom)
     (D.principalNormal (B.unfrozenBasis i₁ + B.unfrozenBasis i₂)).toAddMonoidHom :=
   ⟨(𝒅).graphBCHGroupEquiv ℒ D.principalCharacter.toAddMonoidHom
     (SkewLieAlgebra.rayExp (D.coefficientForm R) (D.isAlt_coefficientForm R)

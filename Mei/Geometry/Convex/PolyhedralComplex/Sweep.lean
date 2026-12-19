@@ -19,7 +19,7 @@ codimension `k` and the swept cells of codimension `k + 1`. Subdivision of the
 base induces subdivision of the prism. This supplies actual polyhedral
 subdivisions for descending geometric sweep operations through subdivision relations.
 
-The construction uses `IsExposed.exists_base_or_sweep` and
+The construction uses `IsExposed.exists_eq_base_or_sweep` and
 `IsExposed.sweep_of_transverse` from `Mei.Geometry.Convex.Sweep.Face`, together
 with the rational-normal sweep presentations in
 `Mei.Geometry.Convex.Polyhedron.Rational.Sweep`. Cells may be unbounded and have
@@ -74,7 +74,7 @@ def sweep (C : FinitePolyhedralComplex h) (n : N)
     rcases Finset.mem_union.mp hP with hP | hP
     · exact Finset.mem_union_left _ (C.face_closed P hP F (isPolyhedralFace_iff.mpr ⟨hFne, hF⟩))
     · obtain ⟨Q, hQ, rfl⟩ := Finset.mem_image.mp hP
-      obtain ⟨G, hGne, hG, he⟩ := hF.exists_base_or_sweep hFne
+      obtain ⟨G, hGne, hG, he⟩ := hF.exists_eq_base_or_sweep hFne
       have hGc := C.face_closed Q hQ G (isPolyhedralFace_iff.mpr ⟨hGne, hG⟩)
       rcases he with rfl | rfl
       · exact Finset.mem_union_left _ hGc

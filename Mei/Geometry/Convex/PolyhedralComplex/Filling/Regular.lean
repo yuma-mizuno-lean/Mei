@@ -5,7 +5,8 @@ Authors: Codex
 -/
 module
 
-public import Mei.Geometry.Convex.PolyhedralComplex.RegularTransport
+public import TauCeti.Geometry.ScatteringDiagram.Path.Crossing.Regular
+public import Mei.Geometry.Convex.PolyhedralComplex.CrossingWord
 public import Mei.Geometry.Convex.PolyhedralComplex.Filling.Local
 
 /-!
@@ -22,7 +23,7 @@ local compatibility needed to transport coefficients across regular wall points.
 open TauCeti (WallComplement singularSupport)
 
 
--- The proofs apply `FinitePolyhedralComplex.crossingWord_boundary_mem_of_cover` and
+-- The proofs apply `FinitePolyhedralComplex.crossingWord_boundary_mem_of_affine_cover` and
 -- `FinitePolyhedralComplex.crossingWord_triangle_mem_of_cover` with the trivial subgroup,
 -- covering the filling by the regular transport neighborhoods of
 -- `FinitePolyhedralComplex.exists_ball_crossingWord_eq`, in which admissible loops
@@ -58,12 +59,13 @@ theorem crossingWord_boundary_eq_one_of_regular_filling
     (hreg : ∀ z, f z ∉ singularSupport (fun P : C.walls => (P : Set V))) :
     ((((e₁ 0).toPath.cons (e₂ 1)).cons (Quiver.reverse (e₁ 1))).cons
       (Quiver.reverse (e₂ 0))).crossingWord ν = 1 := by
-  choose r hr hlocal using fun z => C.exists_ball_crossingWord_loop_eq_one ν hν (hreg z)
+  choose r hr hlocal using fun z =>
+    C.exists_ball_crossingWord_loop_eq_one ν (fun P => (hν P).le) (hreg z)
   rw [← Subgroup.mem_bot]
-  exact C.crossingWord_boundary_mem_of_cover ν hν ⊥ x e₁ e₂ f hf₁ hf₂
+  exact C.crossingWord_boundary_mem_of_affine_cover ν hν ⊥ x e₁ e₂ f hf₁ hf₂
     (fun z => Metric.ball (f z) (r z)) (fun _ => Metric.isOpen_ball)
     (fun z => ⟨z, Metric.mem_ball_self (hr z)⟩)
-    fun z y p hp => Subgroup.mem_bot.mpr (hlocal z y p hp)
+    fun z _ p hp => Subgroup.mem_bot.mpr (hlocal z p hp)
 
 /-- Two successive affine segments across a singularity-free filled triangle
 have the same crossing word as its third side. This is an equality in the free
@@ -80,11 +82,11 @@ theorem segmentCrossingWord_mul_eq_of_regular_triangle
       u ∉ singularSupport (fun P : C.walls => (P : Set V)) :=
     Set.disjoint_left.mp hreg hu
   choose r hr hlocal using fun u : convexHull ℝ {y.val, z.val, w.val} =>
-    C.exists_ball_crossingWord_loop_eq_one ν hν (hreg' u.val u.property)
-  have hmem := C.crossingWord_triangle_mem_of_cover ν hν ⊥ e g (Quiver.reverse d)
-    (fun u => Metric.ball u.val (r u)) (fun _ => Metric.isOpen_ball)
-    (fun u hu => mem_iUnion.mpr ⟨⟨u, hu⟩, Metric.mem_ball_self (hr _)⟩)
-    fun u a p hp => Subgroup.mem_bot.mpr (hlocal u a p hp)
+    C.exists_ball_crossingWord_loop_eq_one ν (fun P => (hν P).le) (hreg' u.val u.property)
+  have hmem := C.crossingWord_triangle_mem_of_cover ν (fun P => (hν P).le) ⊥ e g (Quiver.reverse d)
+    (fun u => Metric.ball u.val (r u))
+    (fun u hu => ⟨⟨u, hu⟩, Metric.ball_mem_nhds _ (hr _)⟩)
+    fun u _ p hp => Subgroup.mem_bot.mpr (hlocal u p hp)
   rw [Subgroup.mem_bot] at hmem
   simp only [Quiver.Path.crossingWord_cons, Quiver.Hom.toPath, Quiver.Path.crossingWord_nil,
     mul_one, C.segmentCrossingWord_reverse ν (fun P => (hν P).le)] at hmem

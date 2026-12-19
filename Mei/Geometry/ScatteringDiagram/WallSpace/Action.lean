@@ -209,7 +209,7 @@ variable [LieAlgebra ℚ L] [IsScalarTower ℚ R L]
 tangent to its normal. No separatedness assumption on the original module is needed. -/
 theorem completedBCHAction_of_eq_self_of_normal_eq_zero
     {w : SupportedRay d} {m : Λ →+ ℤ} {g : d.completedBCHGroup ℒ}
-    (hg : g ∈ H.wallGroup w m)
+    (hg : g ∈ H.wallGroupOver w m)
     {p : Γ} {a : M} (ha : a ∈ 𝒜 p) (hm : m (ρ p) = 0) :
     F.completedBCHAction d ℒ g (F.of a) = F.of a := by
   apply F.completion_ext
@@ -223,7 +223,7 @@ theorem completedBCHAction_of_eq_self_of_normal_eq_zero
 /-- Every ordinary wall label fixes homogeneous coefficients of zero geometric direction. -/
 theorem completedBCHAction_of_eq_self_of_direction_eq_zero
     {w : SupportedRay d} {m : Λ →+ ℤ} {g : d.completedBCHGroup ℒ}
-    (hg : g ∈ H.wallGroup w m)
+    (hg : g ∈ H.wallGroupOver w m)
     {p : Γ} {a : M} (ha : a ∈ 𝒜 p) (hp : ρ p = 0) :
     F.completedBCHAction d ℒ g (F.of a) = F.of a :=
   H.completedBCHAction_of_eq_self_of_normal_eq_zero 𝒜 F hg ha (by simp [hp])

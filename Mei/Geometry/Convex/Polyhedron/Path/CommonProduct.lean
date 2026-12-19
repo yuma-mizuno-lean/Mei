@@ -24,6 +24,8 @@ It combines `Quiver.Path.exists_pos_wallPathProduct_eq_of_forall₂_dist_lt` wit
 
 public section
 
+open TauCeti (CommonWallComplement)
+
 open TauCeti (WallComplement AdmissiblePLPath)
 
 noncomputable section
@@ -44,16 +46,12 @@ countable collection of finite wall families. Every realization of the new verti
 in either original family has that test's original product. Both endpoints may move. -/
 theorem exists_common_wallPathProduct_eq
     (hclosedW : ∀ i, IsClosed (W i))
-    (hdimW : ∀ i, Module.finrank ℝ (affineSpan ℝ (W i)).direction + 1 =
-      Module.finrank ℝ V)
     (ν : ι → V →ₗ[ℝ] ℝ)
     (hν : ∀ i, LinearMap.ker (ν i) = (affineSpan ℝ (W i)).direction)
     (label : ι → G)
     (commW : ∀ i j, affineSpan ℝ (W i) = affineSpan ℝ (W j) →
       Commute (label i) (label j))
     (hclosedU : ∀ i, IsClosed (U i))
-    (hdimU : ∀ i, Module.finrank ℝ (affineSpan ℝ (U i)).direction + 1 =
-      Module.finrank ℝ V)
     (μ : κ → V →ₗ[ℝ] ℝ)
     (hμ : ∀ i, LinearMap.ker (μ i) = (affineSpan ℝ (U i)).direction)
     (labelU : κ → H)
@@ -78,9 +76,9 @@ theorem exists_common_wallPathProduct_eq
   have hvpq : p'.vertices.map WallComplement.val = q'.vertices.map WallComplement.val := by
     rw [hvp, hvq, hx, hpq]
   obtain ⟨ε₁, hε₁, hp⟩ := p'.exists_pos_wallPathProduct_eq_of_forall₂_dist_lt
-    hclosedW hdimW ν hν label commW
+    hclosedW ν (fun i => (hν i).le) label commW
   obtain ⟨ε₂, hε₂, hq⟩ := q'.exists_pos_wallPathProduct_eq_of_forall₂_dist_lt
-    hclosedU hdimU μ hμ labelU commU
+    hclosedU μ (fun i => (hμ i).le) labelU commU
   have hv : p'.vertices.map WallComplement.val =
       x.val :: ((x.val :: p.vertices.dropLast.map WallComplement.val) ++ [y.val]) := by
     have hend := congrArg (List.map WallComplement.val) p.dropLast_append_end_eq

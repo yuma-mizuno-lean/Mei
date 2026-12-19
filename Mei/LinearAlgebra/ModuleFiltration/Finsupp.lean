@@ -19,7 +19,7 @@ where more basis vectors may appear as the cutoff increases.
 
 The construction uses `Finsupp.submodule`, `Finsupp.mapRange.linearMap`, and
 `LinearMap.quotKerEquivOfSurjective` for the finite quotients, and reads each completed
-coefficient with `ModuleFiltration.completionMap` of `Finsupp.lapply`. The inverse assembles
+coefficient with `ModuleFiltration.completionMap` of `FunLike.evalLinearMap`. The inverse assembles
 the finite coefficient vectors with `Finsupp.ofSupportFinite` and the universal
 property of `ModuleFiltration.completion`.
 -/
@@ -115,12 +115,13 @@ theorem mem_restrictedFamilies (x : ι → F.completion) :
       ∀ k, (Function.support fun i => F.projection k (x i)).Finite := Iff.rfl
 
 private theorem finsupp_le_comap_lapply (i : ι) (k : ℕ) :
-    (F.finsupp ι).submodule (id k + 1) ≤ (F.submodule (k + 1)).comap (Finsupp.lapply i) :=
+    (F.finsupp ι).submodule (id k + 1) ≤
+      (F.submodule (k + 1)).comap (FunLike.evalLinearMap R (ι →₀ M) i) :=
   fun _ hx => (F.mem_finsupp_submodule ι _ _).mp hx i
 
 /-- Read one completed coefficient from a completed direct sum. -/
 def completedCoefficient (i : ι) : (F.finsupp ι).completion →ₗ[R] F.completion :=
-  (F.finsupp ι).completionMap F (Finsupp.lapply i) id monotone_id
+  (F.finsupp ι).completionMap F (FunLike.evalLinearMap R (ι →₀ M) i) id monotone_id
     (F.finsupp_le_comap_lapply ι i)
 
 /-- Projecting a completed coefficient reads the corresponding finite coefficient. -/
@@ -200,7 +201,7 @@ theorem finsuppQuotientEquiv_projection_finsuppCompletionEquiv_symm
 @[simp]
 theorem completedCoefficient_of (x : ι →₀ M) (i : ι) :
     F.completedCoefficient ι i ((F.finsupp ι).of x) = F.of (x i) :=
-  (F.finsupp ι).completionMap_of F (Finsupp.lapply i) id monotone_id
+  (F.finsupp ι).completionMap_of F (FunLike.evalLinearMap R (ι →₀ M) i) id monotone_id
     (F.finsupp_le_comap_lapply ι i) x
 
 /-- The canonical images of the coefficients of a finite expansion are admissible. -/

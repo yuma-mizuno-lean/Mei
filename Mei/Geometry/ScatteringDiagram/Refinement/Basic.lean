@@ -108,7 +108,8 @@ theorem pathProduct_eq (hED : E.IsCompatibleRefinement D)
     (hpq : p.vertices.map WallComplement.val = q.vertices.map WallComplement.val) :
     E.pathProduct p = D.pathProduct q := by
   rw [pathProduct_def, pathProduct_def, Quiver.Path.crossingWord_coarsen hED.isSubdivision
-    E.normal D.normal E.ker_normal D.ker_normal p q hpq, hED.lift_label_wallCoarsening]
+    E.normal D.normal (fun Q => (E.ker_normal Q).le) (fun P => (D.ker_normal P).le) p q hpq,
+    hED.lift_label_wallCoarsening]
 
 /-- A compatible refinement is equivalent to the diagram it refines. -/
 theorem equivalent (hED : E.IsCompatibleRefinement D) : E.Equivalent D :=

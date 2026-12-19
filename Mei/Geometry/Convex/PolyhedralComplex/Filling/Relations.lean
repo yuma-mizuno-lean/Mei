@@ -6,7 +6,8 @@ Authors: Codex
 module
 
 public import Mei.Geometry.Convex.PolyhedralComplex.Grid
-public import Mei.Geometry.Convex.PolyhedralComplex.RegularTransport
+public import TauCeti.Geometry.ScatteringDiagram.Path.Crossing.Regular
+public import Mei.Geometry.Convex.PolyhedralComplex.CrossingWord
 public import Mei.Topology.ContinuousMap.Subdivision
 import Mei.Combinatorics.Quiver.Path
 
@@ -114,9 +115,9 @@ theorem exists_filling_grid_boundary_mem_normalClosure_jointNeighborhoodWords
         (hnext.notMem_of_mem_left θ.property)
       obtain ⟨r, hr, -, -, -, hinc⟩ := C.exists_ball_inter_support_codimensionGE_eq hJ.1 hJ.2
       exact ⟨r, hr, Or.inr ⟨J, hJ.1, hJ.2, hinc⟩⟩
-    · obtain ⟨r, hr, hword⟩ := C.exists_ball_crossingWord_eq ν hν
+    · obtain ⟨r, hr, hword⟩ := C.exists_ball_crossingWord_eq ν (fun P => (hν P).le)
         (fun hs => hθ (C.singularSupport_walls_subset_support_codimensionAtLeast hs))
-      exact ⟨r, hr, Or.inl hword⟩
+      exact ⟨r, hr, Or.inl (fun _ _ => hword)⟩
   choose r hr hmodel using hlocal
   obtain ⟨n, t, hn, ht0, htmono, ht1, -, -, ε, hε, hpatch⟩ :=
     f.exists_grid_subdivision_convexHull

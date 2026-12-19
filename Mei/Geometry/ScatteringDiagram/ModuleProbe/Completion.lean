@@ -62,7 +62,7 @@ private theorem moduleBCHComponent_compatible (k l : ℕ) (h : k ≤ l) :
         moduleBCHComponent d ℳ p ℒ k := by
   apply MonoidHom.ext
   intro a
-  refine ((positiveDegrees d p).bchTower_map_apply (grading d ℳ p ℒ) h
+  refine ((positiveDegrees d p).bchTower_map_bchGroupMap (grading d ℳ p ℒ) h
     (moduleBCHComponent d ℳ p ℒ l a)).trans ?_
   simp only [moduleBCHComponent_apply, LieHom.bchGroupMap_exp]
   rw [← LieHom.comp_apply, PositiveDegrees.truncationMap_comp,

@@ -10,10 +10,10 @@ public import Mei.Geometry.Affine.Span
 import Mei.Analysis.Convex.Intrinsic
 
 /-!
-# Singular support under wall covers and products
+# Singular support under tangential motion and products
 
 We use the TauCeti singular support of an indexed wall family. This file studies
-tangential motion near its complement and its behavior under covers and cylinders.
+tangential motion near its complement and its behavior under products with vector spaces.
 -/
 
 public section
@@ -52,34 +52,6 @@ theorem eventually_mem_iff_of_submodule_le_direction [Finite ι]
     exact iff_of_true hw hj
   · filter_upwards [ht.eventually ((hclosed j).isOpen_compl.mem_nhds hj)] with w hw
     exact iff_of_false hw hj
-
-/-- Covering closed walls by pieces with the same affine span introduces no
-new singular points in the coarse family. The fine family may have extra walls. -/
-theorem singularSupport_subset_of_wall_cover {κ : Type*} {W : ι → Set V} {W' : κ → Set V}
-    (hclosed : ∀ j, IsClosed (W j))
-    (hcover : ∀ j x, x ∈ W j → ∃ a, x ∈ W' a ∧ W' a ⊆ W j ∧
-      affineSpan ℝ (W' a) = affineSpan ℝ (W j)) :
-    singularSupport W ⊆ singularSupport W' := by
-  intro x hx
-  by_contra hregular
-  rcases mem_singularSupport.mp hx with ⟨j, hxj⟩ | ⟨j, l, hne, hxj, hxl⟩
-  · obtain ⟨a, hxa, hsub, hspan⟩ := hcover j x (intrinsicFrontier_subset (hclosed j) hxj)
-    have hint := mem_intrinsicInterior_of_notMem_singularSupport hxa hregular
-    have hi : x ∈ intrinsicInterior ℝ (W j) := by
-      rw [intrinsicInterior, hspan] at hint
-      exact image_mono (interior_mono (preimage_mono hsub)) hint
-    exact (intrinsicClosure_sdiff_intrinsicInterior (𝕜 := ℝ) (W j) ▸ hxj).2 hi
-  · obtain ⟨a, hxa, -, hspan⟩ := hcover j x hxj
-    obtain ⟨b, hxb, -, hspan'⟩ := hcover l x hxl
-    apply hregular
-    exact mem_singularSupport.mpr (Or.inr ⟨a, b, by rwa [hspan, hspan'], hxa, hxb⟩)
-
-/-- Transport singular support along an affine equivalence with the same index set. -/
-@[simp]
-theorem singularSupport_image {U : Type*} [NormedAddCommGroup U] [NormedSpace ℝ U]
-    (W : ι → Set V) (e : V ≃ᴬ[ℝ] U) :
-    singularSupport (fun i => e '' W i) = e '' singularSupport W :=
-  e.singularSupport_image (Equiv.refl ι) (fun _ => rfl)
 
 /-- A cylinder family has precisely the singularities of the original family.
 Empty members are allowed. -/

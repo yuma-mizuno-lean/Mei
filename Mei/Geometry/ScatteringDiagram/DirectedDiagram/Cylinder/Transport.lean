@@ -31,6 +31,8 @@ algebras*, §1 and Appendix B, arXiv:1411.1394v2.
 
 public section
 
+open TauCeti (CommonWallComplement)
+
 open TauCeti (WallComplement AdmissiblePLPath)
 
 open TauCeti (PositiveDegrees IsPositiveGrading)
@@ -222,16 +224,16 @@ theorem levelTransport_cylinder {k : ℕ} (hD : D.LevelConsistent k)
 def pathCylinderProjection : (D.cylinder h').Point ⥤q D.Point where
   obj x := ⟨x.val.1, fun k a ha => by
     have hx := ((D.levelCylinderProjection h' k).obj
-      (CommonWallComplement.projection k x)).notMem a
+      (CommonWallComplement.project x k)).notMem a
     exact hx (by simpa only [levelCylinderProjection_obj_val,
-      CommonWallComplement.projection_val] using ha)⟩
+      CommonWallComplement.project_val] using ha)⟩
   map {x y} a := ⟨fun k => by
     have hb := ((D.levelCylinderProjection h' k).map
-      ((CommonWallComplement.projectionPrefunctor k).map a)).down
+      ((CommonWallComplement.projectPrefunctor k).map a)).down
     -- Finite projection and all-order projection have the same spatial vertices.
     convert hb using 1 <;> apply WallComplement.ext <;>
-      simp only [levelCylinderProjection_obj_val, CommonWallComplement.projection_val,
-        CommonWallComplement.projectionPrefunctor_obj]⟩
+      simp only [levelCylinderProjection_obj_val, CommonWallComplement.project_val,
+        CommonWallComplement.projectPrefunctor_obj]⟩
 
 /-- All-order cylinder projection takes the first spatial coordinate. -/
 @[simp]
@@ -244,8 +246,8 @@ instance : (D.pathCylinderProjection h').MapReverse where
 
 /-- Forgetting unrestricted coordinates commutes with every finite cutoff. -/
 theorem pathCylinderProjection_comp_projection (k : ℕ) :
-    D.pathCylinderProjection h' ⋙q CommonWallComplement.projectionPrefunctor k =
-      CommonWallComplement.projectionPrefunctor k ⋙q D.levelCylinderProjection h' k := by
+    D.pathCylinderProjection h' ⋙q CommonWallComplement.projectPrefunctor k =
+      CommonWallComplement.projectPrefunctor k ⋙q D.levelCylinderProjection h' k := by
   refine Prefunctor.ext (fun x => ?_) (fun _ _ _ => PLift.ext (Subsingleton.elim _ _))
   apply WallComplement.ext
   simp

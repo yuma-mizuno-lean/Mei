@@ -407,7 +407,7 @@ example : ¬OneBending 5 3 1 1 3 := by
     · exact ⟨(0, 1), by rw [hbends]; simp, 1, by norm_num, by simp [β]⟩
     · exact ⟨(3, 2), by rw [hbends]; simp, 2, by norm_num, by simp [β]; norm_num⟩)
   have h₁ := congrArg (· (-1)) ht
-  simp only [hbends, Finsupp.add_apply, Finsupp.single_eq_same] at h₁
+  simp only [hbends, add_apply, Finsupp.single_eq_same] at h₁
   rw [Finsupp.single_eq_of_ne (by norm_num), add_zero] at h₁
   rcases eq_or_ne t (-1) with rfl | htm
   · rw [Finsupp.single_eq_same] at h₁

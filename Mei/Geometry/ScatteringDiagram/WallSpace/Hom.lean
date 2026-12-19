@@ -81,8 +81,8 @@ its original cutoff modulus. -/
 theorem completedMap_mem_wallGroup (f : GradedLieHom T ℒ ℳ)
     (hdegree : ∀ n ∈ w.rayDegrees, T n ∈ v.rayDegrees)
     (hwall : ∀ n ∈ w.rayDegrees, ∀ x ∈ H.wall n m, f x ∈ H'.wall (T n) m')
-    {g : d.completedBCHGroup ℒ} (hg : g ∈ H.wallGroup w m) :
-    f.completedMap g ∈ H'.wallGroup v m' := by
+    {g : d.completedBCHGroup ℒ} (hg : g ∈ H.wallGroupOver w m) :
+    f.completedMap g ∈ H'.wallGroupOver v m' := by
   apply (H'.mem_wallGroup v m' _).mpr
   intro k
   rw [projection_completedMap_bchGroupMap]
@@ -95,8 +95,8 @@ theorem completedMap_mem_wallGroup (f : GradedLieHom T ℒ ℳ)
 noncomputable def wallGroupMap (f : GradedLieHom T ℒ ℳ)
     (hdegree : ∀ n ∈ w.rayDegrees, T n ∈ v.rayDegrees)
     (hwall : ∀ n ∈ w.rayDegrees, ∀ x ∈ H.wall n m, f x ∈ H'.wall (T n) m') :
-    H.wallGroup w m →* H'.wallGroup v m' :=
-  (f.completedMap.domRestrict (H.wallGroup w m)).codRestrict (H'.wallGroup v m')
+    H.wallGroupOver w m →* H'.wallGroupOver v m' :=
+  (f.completedMap.domRestrict (H.wallGroupOver w m)).codRestrict (H'.wallGroupOver v m')
     (fun g => f.completedMap_mem_wallGroup hdegree hwall g.property)
 
 /-- The restricted wall-group map is the existing map on completed labels. -/
@@ -104,7 +104,7 @@ noncomputable def wallGroupMap (f : GradedLieHom T ℒ ℳ)
 theorem coe_wallGroupMap_apply (f : GradedLieHom T ℒ ℳ)
     (hdegree : ∀ n ∈ w.rayDegrees, T n ∈ v.rayDegrees)
     (hwall : ∀ n ∈ w.rayDegrees, ∀ x ∈ H.wall n m, f x ∈ H'.wall (T n) m')
-    (g : H.wallGroup w m) :
+    (g : H.wallGroupOver w m) :
     (f.wallGroupMap hdegree hwall g : e.completedBCHGroup ℳ) = f.completedMap g := (rfl)
 
 /-- The identity graded map restricts to the identity on every wall group. -/
@@ -114,7 +114,7 @@ theorem wallGroupMap_id :
       (m := m) (m' := m)
       (fun _ hn => by simpa only [PositiveDegreeMap.id_apply] using hn)
       (fun _ _ _ hx => by simpa only [id_apply, PositiveDegreeMap.id_apply] using hx) =
-      MonoidHom.id (H.wallGroup w m) := by
+      MonoidHom.id (H.wallGroupOver w m) := by
   ext g : 1
   apply Subtype.ext
   simp [wallGroupMap]
@@ -141,8 +141,8 @@ theorem wallGroupMap_comp (g : GradedLieHom U ℳ ℋ) (f : GradedLieHom T ℒ �
 the source ray. Only its actual allowed degrees enter the wall-preservation hypothesis. -/
 theorem completedMap_mem_wallGroup_map [Module.Free ℤ Γ'] (f : GradedLieHom T ℒ ℳ)
     (hwall : ∀ n ∈ w.rayDegrees, ∀ x ∈ H.wall n m, f x ∈ H'.wall (T n) m')
-    {g : d.completedBCHGroup ℒ} (hg : g ∈ H.wallGroup w m) :
-    f.completedMap g ∈ H'.wallGroup
+    {g : d.completedBCHGroup ℒ} (hg : g ∈ H.wallGroupOver w m) :
+    f.completedMap g ∈ H'.wallGroupOver
       (w.map T) m' := by
   exact f.completedMap_mem_wallGroup
     (fun _ hn => w.map_mem_rayDegrees T hn) hwall hg

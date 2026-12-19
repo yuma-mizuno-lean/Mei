@@ -146,7 +146,7 @@ theorem principalCoefficientPolynomialEquiv_principalCoefficientMap_letter (α :
     simp only [Prod.smul_mk] at h
     dsimp only
     rw [h, ← I.unfrozenBasis_principalBasis, map_nsmul, Basis.repr_self]
-    simp only [Finsupp.smul_apply, Finsupp.single_apply]
+    simp only [smul_apply, Finsupp.single_apply]
     split_ifs <;> simp
   · exact congrArg (fun p => single p (MvPolynomial.X α)) (congrArg Prod.fst hp)
 

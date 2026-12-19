@@ -7,6 +7,7 @@ module
 
 public import Mei.Algebra.Group.Hom.Int
 public import Mei.Geometry.ScatteringDiagram.WallSpace.Group
+public import TauCeti.Geometry.ScatteringDiagram.DirectedWall.Basic
 public import Mei.Geometry.Convex.Polyhedron.Rational
 public import TauCeti.Analysis.Convex.Recession.Basic
 public import Mei.Geometry.Toric.Algebraic.DualLattice
@@ -40,7 +41,7 @@ and express incomingness by membership of the positive projected degree in the s
 recession cone. This affine adaptation preserves incomingness under translation and
 includes zero projected degrees.
 
-The constructions use `TauCeti.DirectedWallSpaces.wallGroup`,
+The constructions use `TauCeti.DirectedWallSpaces.wallGroupOver`,
 `TauCeti.Toric.IsIntegralLattice.realCharacter` and Mathlib's
 `Module.Dual.finrank_ker_add_one_of_ne_zero`.
 -/
@@ -91,11 +92,25 @@ structure DirectedWall where
   /-- The completed wall label. -/
   label : d.completedBCHGroup ℒ
   /-- The label has logarithms in the supported-ray wall spaces at every order. -/
-  label_mem : label ∈ H.wallGroup ray normal
+  label_mem : label ∈ H.wallGroupOver ray normal
 
 namespace DirectedWall
 
 variable {h H} (W : DirectedWall (d := d) h H)
+
+/-- Restrict the label to rational scalars, preserving all the geometric data. -/
+@[expose]
+def toTauCeti : TauCeti.DirectedWall (d := d) h H where
+  normal := W.normal
+  normal_ne_zero := W.normal_ne_zero
+  ray := W.ray
+  normal_direction := W.normal_direction
+  support := W.support
+  support_nonempty := W.support_nonempty
+  rational_support := W.rational_support
+  direction_support := W.direction_support
+  label := (d.completedBCHRestrictScalarsEquiv (R := ℚ) ℒ).symm W.label
+  label_mem := (H.mem_wallGroupOver_iff _ _ _).mp W.label_mem
 
 /-- The support is a closed convex polyhedron on the existing polyhedral carrier. -/
 theorem isConvexPolyhedron : TauCeti.IsConvexPolyhedron W.support :=
@@ -103,15 +118,8 @@ theorem isConvexPolyhedron : TauCeti.IsConvexPolyhedron W.support :=
 
 /-- The nonzero normal makes the support a codimension-one polyhedron. -/
 theorem finrank_direction_add_one :
-    Module.finrank ℝ (affineSpan ℝ W.support).direction + 1 = Module.finrank ℝ V := by
-  let := h.finiteDimensional
-  rw [W.direction_support]
-  apply Module.Dual.finrank_ker_add_one_of_ne_zero
-  intro he
-  apply W.normal_ne_zero
-  ext n
-  have hn := DFunLike.congr_fun he (i n)
-  simpa using hn
+    Module.finrank ℝ (affineSpan ℝ W.support).direction + 1 = Module.finrank ℝ V :=
+  W.toTauCeti.finrank_direction_add_one
 
 /-- The spatial velocity, with the sign used for directed wall propagation. -/
 def direction : V := -i (ρ W.ray.generator)
@@ -136,19 +144,14 @@ theorem outgoing_iff : W.Outgoing ↔ i (ρ W.ray.generator) ∉ recessionCone �
 
 /-- The geometric degree direction lies in the direction of the supporting hyperplane. -/
 theorem geometricDirection_mem_direction_support :
-    i (ρ W.ray.generator) ∈ (affineSpan ℝ W.support).direction := by
-  rw [W.direction_support, LinearMap.mem_ker, h.realCharacter_apply, W.normal_direction]
-  simp
+    i (ρ W.ray.generator) ∈ (affineSpan ℝ W.support).direction :=
+  W.toTauCeti.geometricDirection_mem_direction_support
 
 /-- Every actual degree on the ray has the same incomingness test. -/
 theorem incoming_iff_of_mem_rayDegrees {n : Γ} (hn : n ∈ W.ray.rayDegrees) :
-    W.Incoming ↔ i (ρ n) ∈ recessionCone ℝ W.support := by
-  rw [SupportedRay.mem_rayDegrees] at hn
-  obtain ⟨a, ha, rfl⟩ := hn.2
-  have he : i (ρ (a • W.ray.generator)) = (a : ℝ) • i (ρ W.ray.generator) := by
-    simp only [map_zsmul, Int.cast_smul_eq_zsmul]
-  rw [he, (recessionCone ℝ W.support).smul_mem_iff (by exact_mod_cast ha)]
-  rfl
+    W.Incoming ↔ i (ρ n) ∈ recessionCone ℝ W.support :=
+  W.incoming_iff.trans (W.toTauCeti.incoming_iff.symm.trans
+    (W.toTauCeti.incoming_iff_of_mem_rayDegrees hn))
 
 /-- A wall with zero spatial degree direction is always incoming. -/
 theorem incoming_of_geometricDirection_eq_zero (hz : i (ρ W.ray.generator) = 0) :
@@ -163,11 +166,8 @@ theorem incoming_of_degreeDirection_eq_zero (hz : ρ W.ray.generator = 0) : W.In
 /-- The real normal takes a constant value along the support. -/
 theorem normal_apply_eq (D : DirectedWall (d := d) h H) {x y : V}
     (hx : x ∈ D.support) (hy : y ∈ D.support) :
-    h.realCharacter D.normal x = h.realCharacter D.normal y := by
-  have hm : x - y ∈ LinearMap.ker (h.realCharacter D.normal) := by
-    rw [← D.direction_support]
-    exact AffineSubspace.vsub_mem_direction (subset_affineSpan ℝ _ hx) (subset_affineSpan ℝ _ hy)
-  simpa only [LinearMap.mem_ker, map_sub, sub_eq_zero] using hm
+    h.realCharacter D.normal x = h.realCharacter D.normal y :=
+  D.toTauCeti.normal_apply_eq hx hy
 
 /-- The real height of the wall, computed from a point of its nonempty support.
 The result does not depend on the chosen point because the normal vanishes on
@@ -214,7 +214,7 @@ theorem commute_label_of_direction_eq (D E : DirectedWall (d := d) h H)
     (he : (affineSpan ℝ D.support).direction = (affineSpan ℝ E.support).direction) :
     Commute D.label E.label := by
   obtain ⟨c, e, hc, he, hn⟩ := exists_ne_zero_zsmul_eq_normal_of_direction_eq D E he
-  exact H.commute_of_mem_wallGroup D.label_mem E.label_mem hc he hn
+  exact H.commute_of_mem_wallGroupOver D.label_mem E.label_mem hc he hn
 
 /-- Labels of walls whose affine tangent hyperplanes have the same direction have
 commuting logarithms at every finite order. -/

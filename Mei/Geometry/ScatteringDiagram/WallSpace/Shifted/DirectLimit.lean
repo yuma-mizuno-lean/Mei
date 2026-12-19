@@ -49,7 +49,7 @@ variable {Γ Λ R L M : Type*} [AddCommGroup Γ] [AddCommMonoid Λ]
 /-- A wall label preserves every tangent component of an arbitrary global coefficient. -/
 theorem shiftedDirectLimitComponents_BCHAction_of_normal_eq_zero
     {w : SupportedRay d} {m : Λ →+ ℤ} {g : d.completedBCHGroup ℒ}
-    (hg : g ∈ H.wallGroup w m) {q : Γ} (hq : m (ρ q) = 0)
+    (hg : g ∈ H.wallGroupOver w m) {q : Γ} (hq : m (ρ q) = 0)
     (a : d.ShiftedDirectLimit ℳ) :
     d.shiftedDirectLimitComponents ℳ (d.shiftedDirectLimitBCHAction ℒ ℳ g a) q =
       d.shiftedDirectLimitComponents ℳ a q := by
@@ -64,7 +64,7 @@ theorem shiftedDirectLimitComponents_BCHAction_of_normal_eq_zero
 theorem shiftedDirectLimitBCHAction_of_eq_self_of_normal_eq_zero
     (p : Γ) (s : Multiset d.monoid) (hp : p - d.coefficientOrigin s ∈ d.monoid)
     {w : SupportedRay d} {m : Λ →+ ℤ} {g : d.completedBCHGroup ℒ}
-    (hg : g ∈ H.wallGroup w m) {r : Γ}
+    (hg : g ∈ H.wallGroupOver w m) {r : Γ}
     (a : shiftedSubmodule ℳ d.monoid p) (ha : (a : M) ∈ ℳ r) (hr : m (ρ r) = 0) :
     d.shiftedDirectLimitBCHAction ℒ ℳ g
       (d.toShiftedDirectLimitOfChart ℳ p s hp ((d.shiftedFiltration ℳ p).of a)) =
@@ -79,7 +79,7 @@ theorem shiftedDirectLimitBCHAction_of_eq_self_of_normal_eq_zero
 theorem shiftedDirectLimitBCHAction_of_eq_self_of_direction_eq_zero
     (p : Γ) (s : Multiset d.monoid) (hp : p - d.coefficientOrigin s ∈ d.monoid)
     {w : SupportedRay d} {m : Λ →+ ℤ} {g : d.completedBCHGroup ℒ}
-    (hg : g ∈ H.wallGroup w m) {r : Γ}
+    (hg : g ∈ H.wallGroupOver w m) {r : Γ}
     (a : shiftedSubmodule ℳ d.monoid p) (ha : (a : M) ∈ ℳ r) (hr : ρ r = 0) :
     d.shiftedDirectLimitBCHAction ℒ ℳ g
       (d.toShiftedDirectLimitOfChart ℳ p s hp ((d.shiftedFiltration ℳ p).of a)) =
@@ -89,7 +89,7 @@ theorem shiftedDirectLimitBCHAction_of_eq_self_of_direction_eq_zero
 /-- Ordinary wall labels fix every zero-direction coefficient. -/
 theorem smul_eq_self_of_mem_zeroDirectionCoefficients
     {w : SupportedRay d} {m : Λ →+ ℤ} {g : d.completedBCHGroup ℒ}
-    (hg : g ∈ H.wallGroup w m) {x : d.ShiftedDirectLimit ℳ}
+    (hg : g ∈ H.wallGroupOver w m) {x : d.ShiftedDirectLimit ℳ}
     (hx : x ∈ d.zeroDirectionCoefficients ρ ℳ) : g • x = x := by
   rw [TauCeti.PositiveDegrees.zeroDirectionCoefficients_def] at hx
   induction hx using Submodule.span_induction with
@@ -105,7 +105,7 @@ theorem smul_eq_self_of_mem_zeroDirectionCoefficients
 theorem shiftedDirectLimitComponents_BCHAction_eq_zero_of_direction_eq_zero
     (p : Γ) (s : Multiset d.monoid) (hp : p - d.coefficientOrigin s ∈ d.monoid)
     {w : SupportedRay d} {m : Λ →+ ℤ} {g : d.completedBCHGroup ℒ}
-    (hg : g ∈ H.wallGroup w m) {r q : Γ} (hrq : r ≠ q) (hq : ρ q = 0)
+    (hg : g ∈ H.wallGroupOver w m) {r q : Γ} (hrq : r ≠ q) (hq : ρ q = 0)
     (a : shiftedSubmodule ℳ d.monoid p) (ha : (a : M) ∈ ℳ r) :
     d.shiftedDirectLimitComponents ℳ
       (d.shiftedDirectLimitBCHAction ℒ ℳ g

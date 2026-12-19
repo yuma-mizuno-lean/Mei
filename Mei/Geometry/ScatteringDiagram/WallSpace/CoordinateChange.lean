@@ -140,8 +140,8 @@ private theorem completedMap_symm_comp (E : CoordinateChange (d := d) (e := e) H
 /-- Coordinate changes preserve and reflect completed wall-group membership. -/
 theorem completedMap_mem_wallGroup_iff (E : CoordinateChange (d := d) (e := e) H H')
     (w : SupportedRay d) (m : Λ →+ ℤ) (g : d.completedBCHGroup ℒ) :
-    E.gradedLieHom.completedMap g ∈ H'.wallGroup (E.rayEquiv w)
-      (m.comp E.tangentEquiv.symm) ↔ g ∈ H.wallGroup w m := by
+    E.gradedLieHom.completedMap g ∈ H'.wallGroupOver (E.rayEquiv w)
+      (m.comp E.tangentEquiv.symm) ↔ g ∈ H.wallGroupOver w m := by
   constructor
   · intro hg
     have h := E.symm.gradedLieHom.completedMap_mem_wallGroup
@@ -216,8 +216,8 @@ primitive ray and inverse-dual normal. -/
 @[simp]
 theorem map_wallGroup (E : CoordinateChange (d := d) (e := e) H H')
     (w : SupportedRay d) (m : Λ →+ ℤ) :
-    (H.wallGroup w m).map E.completedEquiv =
-      H'.wallGroup (E.rayEquiv w) (m.comp E.tangentEquiv.symm) := by
+    (H.wallGroupOver w m).map E.completedEquiv =
+      H'.wallGroupOver (E.rayEquiv w) (m.comp E.tangentEquiv.symm) := by
   ext g
   rw [← MulEquiv.toMonoidHom_eq_coe, Subgroup.mem_map_equiv]
   simpa only [← completedEquiv_apply, MulEquiv.apply_symm_apply] using
@@ -226,22 +226,22 @@ theorem map_wallGroup (E : CoordinateChange (d := d) (e := e) H H')
 /-- The induced isomorphism of completed wall groups, on their existing carriers. -/
 noncomputable def wallGroupEquiv (E : CoordinateChange (d := d) (e := e) H H')
     (w : SupportedRay d) (m : Λ →+ ℤ) :
-    H.wallGroup w m ≃*
-      H'.wallGroup (E.rayEquiv w) (m.comp E.tangentEquiv.symm) :=
-  (E.completedEquiv.subgroupMap (H.wallGroup w m)).trans
+    H.wallGroupOver w m ≃*
+      H'.wallGroupOver (E.rayEquiv w) (m.comp E.tangentEquiv.symm) :=
+  (E.completedEquiv.subgroupMap (H.wallGroupOver w m)).trans
     (MulEquiv.subgroupCongr (E.map_wallGroup w m))
 
 /-- The wall-group comparison is the restriction of the ambient completed map. -/
 @[simp]
 theorem coe_wallGroupEquiv_apply (E : CoordinateChange (d := d) (e := e) H H')
-    (w : SupportedRay d) (m : Λ →+ ℤ) (g : H.wallGroup w m) :
+    (w : SupportedRay d) (m : Λ →+ ℤ) (g : H.wallGroupOver w m) :
     (E.wallGroupEquiv w m g : e.completedBCHGroup ℳ) = E.completedEquiv g := (rfl)
 
 /-- The inverse wall-group comparison is the inverse ambient completed map. -/
 @[simp]
 theorem coe_wallGroupEquiv_symm_apply (E : CoordinateChange (d := d) (e := e) H H')
     (w : SupportedRay d) (m : Λ →+ ℤ)
-    (g : H'.wallGroup (E.rayEquiv w) (m.comp E.tangentEquiv.symm)) :
+    (g : H'.wallGroupOver (E.rayEquiv w) (m.comp E.tangentEquiv.symm)) :
     ((E.wallGroupEquiv w m).symm g : d.completedBCHGroup ℒ) = E.completedEquiv.symm g := by
   apply E.completedEquiv.injective
   rw [← coe_wallGroupEquiv_apply, MulEquiv.apply_symm_apply, MulEquiv.apply_symm_apply]
@@ -250,7 +250,7 @@ theorem coe_wallGroupEquiv_symm_apply (E : CoordinateChange (d := d) (e := e) H 
 change, in the ambient completed group. -/
 theorem coe_wallGroupEquiv_trans (E : CoordinateChange (d := d) (e := e) H H')
     (F : CoordinateChange (d := e) (e := p) H' H'')
-    (w : SupportedRay d) (m : Λ →+ ℤ) (g : H.wallGroup w m) :
+    (w : SupportedRay d) (m : Λ →+ ℤ) (g : H.wallGroupOver w m) :
     ((E.trans F).wallGroupEquiv w m g : p.completedBCHGroup ℋ) =
       (F.wallGroupEquiv (E.rayEquiv w) (m.comp E.tangentEquiv.symm)
         (E.wallGroupEquiv w m g) : p.completedBCHGroup ℋ) := by

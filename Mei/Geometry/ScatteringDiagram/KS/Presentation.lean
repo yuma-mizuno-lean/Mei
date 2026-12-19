@@ -40,6 +40,8 @@ The construction uses `FinitePolyhedralComplex.ambientSubdivision`,
 
 public section
 
+open TauCeti (KSComplex)
+
 open TauCeti (KSSpace)
 
 open TauCeti (FinitePolyhedralComplex)
@@ -192,7 +194,7 @@ of its subdividing complex. Extra cuts may introduce additional singular points.
 theorem singularSupport_active_subset (k : ℕ) :
     singularSupport (fun j : D.active k => (D.wall j).support) ⊆
       singularSupport (fun Q : (D.levelComplex k).walls => (Q : Set V)) :=
-  singularSupport_subset_of_wall_cover
+  TauCeti.singularSupport_subset_of_wall_cover
     (fun j : D.active k => (D.wall j).isConvexPolyhedron.isClosed) (D.wallCover k)
 
 /-- All indexed walls containing a wall of the order-`k` complex lie on one supported ray. -/
@@ -280,16 +282,17 @@ projected labels of all active indexed walls containing it, and is cooriented by
 their common ray. -/
 def toKSComplex (k : ℕ) : KSComplex s d ℒ (D.levelComplex k) k where
   isConical := D.isConical_levelComplex k
-  degree Q := (D.wallRay Q).rayDegrees_nonempty.some
-  degree_mem Q := (D.wallRay Q).rayDegrees_subset (D.wallRay Q).rayDegrees_nonempty.some_mem
-  degree_ne_zero Q :=
-    SupportedRay.ne_zero_of_mem_rayDegrees (D.wallRay Q).rayDegrees_nonempty.some_mem
-  evaluation_eq_zero Q θ hθ :=
-    (D.wall _).evaluation_eq_zero_of_mem_rayDegrees (D.wallRay Q).rayDegrees_nonempty.some_mem
+  degree Q := ⟨(D.wallRay Q).rayDegrees_nonempty.some,
+    (D.wallRay Q).rayDegrees_subset (D.wallRay Q).rayDegrees_nonempty.some_mem,
+    SupportedRay.ne_zero_of_mem_rayDegrees (D.wallRay Q).rayDegrees_nonempty.some_mem⟩
+  normal_eq_zero Q θ hθ := by
+    rw [KSSpace.normal_apply]
+    exact (D.wall _).evaluation_eq_zero_of_mem_rayDegrees (D.wallRay Q).rayDegrees_nonempty.some_mem
       ((D.exists_subset_support_of_mem_levelComplex_walls Q.property).choose_spec hθ)
   label Q := (D.wallIndices k Q).noncommProd (fun j => projection k (D.wall j).label)
     (D.wallIndices_pairwise_commute Q.property)
   label_mem Q := by
+    rw [TauCeti.KSComplex.labelSubgroup_eq_bchSubgroupOver]
     refine Subgroup.noncommProd_mem _ _ fun j hj => ?_
     obtain ⟨n, hn⟩ := (D.wall j).ray.rayDegrees_nonempty
     have hray : projection k (D.wall j).label ∈
@@ -311,14 +314,14 @@ theorem toKSComplex_label (k : ℕ) (Q : (D.levelComplex k).walls) :
 
 /-- Each wall is cooriented by a degree on its supported ray. -/
 theorem toKSComplex_degree_mem_rayDegrees (k : ℕ) (Q : (D.levelComplex k).walls) :
-    (D.toKSComplex k).degree Q ∈ (D.wallRay Q).rayDegrees :=
+    ((D.toKSComplex k).degree Q).val ∈ (D.wallRay Q).rayDegrees :=
   (D.wallRay Q).rayDegrees_nonempty.some_mem
 
 private theorem commute_toFiniteWallDiagram_label (k : ℕ) (Q Q' : (D.levelComplex k).walls)
     (hQQ' : affineSpan ℝ (Q : Set V) = affineSpan ℝ (Q' : Set V)) :
     Commute ((D.toKSComplex k).toFiniteWallDiagram.label Q)
       ((D.toKSComplex k).toFiniteWallDiagram.label Q') := by
-  simpa only [KSComplex.toFiniteWallDiagram_label] using
+  simpa only [TauCeti.KSComplex.toFiniteWallDiagram_label] using
     (D.toKSComplex k).commute_label_of_affineSpan_eq Q Q' hQQ'
 
 /-- An active indexed wall containing a wall of the order-`k` complex is crossed with the sign
@@ -380,7 +383,7 @@ private theorem crossingEventProduct_toKSComplex (k : ℕ)
       with hσ
     have hKS := (D.levelComplex k).signedCrossingEvent_eq_singleton
       (D.toKSComplex k).toFiniteWallDiagram.normal e ((mem_crossings _ _ _ _).mpr ⟨ht, hzQ⟩)
-    rw [KSComplex.toFiniteWallDiagram_normal, ← hσ] at hKS
+    rw [TauCeti.KSComplex.toFiniteWallDiagram_normal, ← hσ] at hKS
     have hpres := D.signedCrossingEvent_eq_map_wallIndices ht Q (hz ▸ hint)
     rw [← hx, ← hy] at hpres
     rw [crossingEventProduct_singleton _ _ _ e t _ hKS,
@@ -388,7 +391,7 @@ private theorem crossingEventProduct_toKSComplex (k : ℕ)
         (signedCrossingEvent_pairwise _ _ (D.activeLabels_commute k) e' t),
       Finset.noncommProd_congr hpres (fun _ _ => rfl)]
     refine Eq.trans ?_ (Finset.noncommProd_map _ _ _ _).symm
-    simp only [Function.Embedding.coeFn_mk, KSComplex.toFiniteWallDiagram_label,
+    simp only [Function.Embedding.coeFn_mk, TauCeti.KSComplex.toFiniteWallDiagram_label,
       toKSComplex_label, ← hσ]
     -- The common sign is `±1`; inversion distributes over the commuting labels.
     rcases (show σ = -1 ∨ σ = 1 by rw [hσ, crossingExponent]; split_ifs <;> simp) with hs | hs

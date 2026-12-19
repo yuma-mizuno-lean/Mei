@@ -147,7 +147,7 @@ theorem comap_idealOfVars_pow_principalCoefficientPolynomialEquiv (k : ℕ) :
   ext a
   rw [Ideal.mem_comap, MvPolynomial.mem_pow_idealOfVars_iff',
     D.mem_principalCoefficientFiltration_ideal_iff]
-  simp only [AlgEquiv.coe_toAlgHom]
+  simp only [AlgHom.coe_toRingHom, AlgEquiv.coe_toAlgHom]
   constructor
   · intro ha p hp
     let n : d.monoid := ⟨p.val.2, (D.mem_principalCoefficientMonoid d p.val).mp p.property⟩
@@ -155,7 +155,7 @@ theorem comap_idealOfVars_pow_principalCoefficientPolynomialEquiv (k : ℕ) :
     have hd : d.degree p.val.2 = ((e n).degree : ℤ) := he n
     have hn : (e n).degree < k := by omega
     have hz := congrArg (fun b : R[M] => b.coeff p.val.1) (ha (e n) hn)
-    simp only [coeff_principalCoefficientPolynomialEquiv, coeff_zero, Finsupp.zero_apply] at hz
+    simp only [coeff_principalCoefficientPolynomialEquiv, coeff_zero, zero_apply] at hz
     have hp' : (⟨(p.val.1, e.symm (e n)), by simp⟩ : Q) = p := by
       apply Subtype.ext
       simp [n]
@@ -164,7 +164,7 @@ theorem comap_idealOfVars_pow_principalCoefficientPolynomialEquiv (k : ℕ) :
   · intro ha n hn
     apply _root_.AddMonoidAlgebra.coeff_injective
     ext m
-    simp only [coeff_principalCoefficientPolynomialEquiv, coeff_zero, Finsupp.zero_apply]
+    simp only [coeff_principalCoefficientPolynomialEquiv, coeff_zero, zero_apply]
     by_contra h
     have hp : (k : ℤ) ≤ d.degree (e.symm n).val :=
       ha ⟨(m, e.symm n), by simp⟩ (Finsupp.mem_support_iff.mpr h)

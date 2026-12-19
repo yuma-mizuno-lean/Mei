@@ -5,7 +5,7 @@ Authors: Codex
 -/
 module
 
-public import TauCeti.Algebra.Lie.Graded.Supported
+public import TauCeti.Algebra.Lie.Graded.Orthogonal
 public import Mei.Algebra.Lie.Graded.Truncation.Transition
 public import Mei.Algebra.Lie.BCH.Subgroup
 public import Mathlib.Basic.Real.Basic
@@ -19,16 +19,14 @@ For a positive grading, the degree-zero piece already vanishes, so this is preci
 `g(σ) = ⨁_{n ∈ N⁺, σ ⊆ n⊥} g_n`. In any other model of the real dual, apply the
 construction to the evaluation image of the support.
 
-Componentwise membership shows that unions of supports give intersections of
-Lie subalgebras. Taking the finite degree quotient commutes with the construction,
-and its BCH subgroup maps onto the corresponding subgroup at every lower order.
-These are the finite-order label groups for conical scattering walls.
-
-This uses Mathlib's kernels, intersections and `LieSubalgebra.map`, together with
-`TauCeti.supportedLieSubalgebra` and the existing `LieSubalgebra.bchSubgroupOver`.
+This module adds functoriality under degree-preserving Lie maps and the BCH
+transition formula for arbitrary real dual supports.
 -/
 
 public section
+
+open TauCeti (orthogonalLieSubalgebra orthogonalLieSubalgebra_def
+  le_orthogonalLieSubalgebra)
 
 open TauCeti (PositiveDegrees IsPositiveGrading)
 
@@ -40,32 +38,6 @@ variable {N R L : Type*} [AddCommMonoid N] [CommRing R]
 section General
 
 variable (ℒ : N → Submodule R L) [SetLike.GradedBracket ℒ ℒ]
-
-/-- The Lie subalgebra supported on degrees annihilating every point of `σ`.
-No convexity or rationality assumption on the dual support is required. -/
-def orthogonalLieSubalgebra (σ : Set (N →+ ℝ)) : LieSubalgebra R L :=
-  TauCeti.supportedLieSubalgebra ℒ (⨅ θ ∈ σ, (AddMonoidHom.mker θ).toAddSubsemigroup)
-
-/-- Orthogonality selects the intersection of the evaluation kernels. -/
-theorem orthogonalLieSubalgebra_def (σ : Set (N →+ ℝ)) :
-    orthogonalLieSubalgebra ℒ σ =
-      TauCeti.supportedLieSubalgebra ℒ (⨅ θ ∈ σ, (AddMonoidHom.mker θ).toAddSubsemigroup) := (rfl)
-
-/-- Every piece annihilating the support is contained in its orthogonal Lie algebra. -/
-theorem le_orthogonalLieSubalgebra {σ : Set (N →+ ℝ)} {n : N}
-    (hn : ∀ θ ∈ σ, θ n = 0) : ℒ n ≤ (orthogonalLieSubalgebra ℒ σ).toSubmodule := by
-  apply TauCeti.le_supportedLieSubalgebra
-  simpa only [AddSubsemigroup.mem_iInf, AddSubmonoid.mem_toSubsemigroup,
-    AddMonoidHom.mem_mker] using hn
-
-/-- A larger dual support imposes more vanishing conditions on degrees. -/
-theorem orthogonalLieSubalgebra_antitone : Antitone (orthogonalLieSubalgebra ℒ) := by
-  intro σ τ hστ
-  apply TauCeti.supportedLieSubalgebra_mono
-  intro n hn
-  simp only [AddSubsemigroup.mem_iInf, AddSubmonoid.mem_toSubsemigroup,
-    AddMonoidHom.mem_mker] at hn ⊢
-  exact fun θ hθ => hn θ (hστ hθ)
 
 /-- A Lie homomorphism preserving homogeneous degrees preserves orthogonality
 to any dual support. Surjectivity on homogeneous pieces is not required. -/
@@ -83,68 +55,21 @@ theorem map_orthogonalLieSubalgebra_le {L' : Type*} [LieRing L'] [LieAlgebra R L
 
 variable [DecidableEq N] [DirectSum.Decomposition ℒ]
 
-/-- A component must vanish whenever one point of the support detects its degree. -/
+/-- Every degree has sign zero at the zero functional. -/
 @[simp]
-theorem mem_orthogonalLieSubalgebra_iff (σ : Set (N →+ ℝ)) (x : L) :
-    x ∈ orthogonalLieSubalgebra ℒ σ ↔
-      ∀ θ ∈ σ, ∀ n, θ n ≠ 0 → (DirectSum.decompose ℒ x n : L) = 0 := by
-  simp only [orthogonalLieSubalgebra_def, TauCeti.mem_supportedLieSubalgebra_iff,
-    AddSubsemigroup.mem_iInf, AddSubmonoid.mem_toSubsemigroup,
-    AddMonoidHom.mem_mker]
-  grind
-
-/-- The orthogonal Lie algebra is stable under homogeneous projections. -/
-theorem orthogonalLieSubalgebra_isHomogeneous (σ : Set (N →+ ℝ)) :
-    DirectSum.SetLike.IsHomogeneous ℒ (orthogonalLieSubalgebra ℒ σ) :=
-  TauCeti.isHomogeneous_supportedLieSubalgebra ℒ _
-
-/-- The empty support imposes no condition on the Lie algebra. -/
-@[simp]
-theorem orthogonalLieSubalgebra_empty : orthogonalLieSubalgebra ℒ ∅ = ⊤ := by
-  ext x
-  simp [mem_orthogonalLieSubalgebra_iff]
+theorem signSubalgebra_zero_zero :
+    TauCeti.signSubalgebra ℒ (0 : N →+ ℝ) 0 = ⊤ :=
+  TauCeti.signSubalgebra_eq_top_of_sign_eq ℒ _ _ (by simp)
 
 /-- The zero point imposes no condition on degrees. -/
-@[simp]
-theorem orthogonalLieSubalgebra_singleton_zero : orthogonalLieSubalgebra ℒ {0} = ⊤ := by
-  ext x
-  simp [mem_orthogonalLieSubalgebra_iff]
-
-/-- A union of dual supports gives the intersection of their Lie algebras. -/
-@[simp]
-theorem orthogonalLieSubalgebra_union (σ τ : Set (N →+ ℝ)) :
-    orthogonalLieSubalgebra ℒ (σ ∪ τ) =
-      orthogonalLieSubalgebra ℒ σ ⊓ orthogonalLieSubalgebra ℒ τ := by
-  ext x
-  simp only [LieSubalgebra.mem_inf, mem_orthogonalLieSubalgebra_iff, Set.mem_union]
-  grind
+theorem orthogonalLieSubalgebra_singleton_zero :
+    orthogonalLieSubalgebra ℒ ({0} : Set (N →+ ℝ)) = ⊤ := by
+  simp
 
 end General
 
 variable (ℒ : N → Submodule R L) [DecidableEq N] [GradedLieAlgebra ℒ]
   (d : PositiveDegrees N) [IsPositiveGrading d ℒ]
-
-/-- Every finite orthogonal element has a representative in the original orthogonal algebra. -/
-theorem map_orthogonalLieSubalgebra_mkQ (σ : Set (N →+ ℝ)) (k : ℕ) :
-    (orthogonalLieSubalgebra ℒ σ).map (d.degreeIdeal ℒ k).mkQ =
-      orthogonalLieSubalgebra (d.truncatedGrading ℒ k) σ := by
-  simp only [orthogonalLieSubalgebra_def]
-  apply LieSubalgebra.toSubmodule_injective
-  refine (congrArg LieSubalgebra.toSubmodule
-    (TauCeti.map_supportedLieSubalgebra ℒ (⨅ θ ∈ σ, (AddMonoidHom.mker θ).toAddSubsemigroup)
-      (d.degreeIdeal ℒ k).mkQ)).trans ?_
-  simp only [TauCeti.supportedLieSubalgebra_toSubmodule]
-  exact iSup_congr fun n => (d.truncatedGrading_eq ℒ k n).symm
-
-/-- Lowering the cutoff maps the finer orthogonal Lie algebra onto the coarser one. -/
-theorem map_orthogonalLieSubalgebra_truncationMap (σ : Set (N →+ ℝ))
-    {k l : ℕ} (h : k ≤ l) :
-    (orthogonalLieSubalgebra (d.truncatedGrading ℒ l) σ).map (d.truncationMap ℒ h) =
-      orthogonalLieSubalgebra (d.truncatedGrading ℒ k) σ := by
-  simp only [orthogonalLieSubalgebra_def]
-  simpa only [d.map_truncationMap_truncatedGrading ℒ h] using
-    TauCeti.map_supportedLieSubalgebra (d.truncatedGrading ℒ l)
-      (⨅ θ ∈ σ, (AddMonoidHom.mker θ).toAddSubsemigroup) (d.truncationMap ℒ h)
 
 variable [Algebra ℚ R] [LieAlgebra ℚ L] [IsScalarTower ℚ R L]
 
@@ -154,6 +79,6 @@ theorem map_bchSubgroup_orthogonalLieSubalgebra (σ : Set (N →+ ℝ))
     ((orthogonalLieSubalgebra (d.truncatedGrading ℒ l) σ).bchSubgroupOver).map
         (d.truncationMap ℒ h).bchGroupMap =
       (orthogonalLieSubalgebra (d.truncatedGrading ℒ k) σ).bchSubgroupOver := by
-  rw [← LieSubalgebra.bchSubgroup_map, map_orthogonalLieSubalgebra_truncationMap]
+  rw [← LieSubalgebra.bchSubgroup_map, d.map_truncationMap_orthogonalLieSubalgebra ℒ σ h]
 
 end Mei
