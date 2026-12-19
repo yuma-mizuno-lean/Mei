@@ -5,9 +5,9 @@ Authors: Codex
 -/
 module
 
-public import Mei.Geometry.ScatteringDiagram.DirectedDiagram.DefectCochain.Traversal
+public import Mei.Geometry.ScatteringDiagram.DirectedDiagram.DefectCochain.Segment
 public import Mei.Geometry.ScatteringDiagram.DirectedDiagram.Realization.Basic
-public import Mei.Geometry.Convex.PolyhedralComplex.SingleCrossing
+public import TauCeti.Geometry.ScatteringDiagram.Path.Crossing.SingleCrossing
 public import Mei.Geometry.Convex.PolyhedralCochain.LocalCrossing
 public import Mei.Geometry.ScatteringDiagram.DirectedDiagram.Obstruction.Basic
 public import Mei.Algebra.Lie.Graded.Truncation.Transition
@@ -23,7 +23,7 @@ the sum is the actual kernel-valued loop obstruction. The subdivision retains
 endpoints and crossing words; no higher-order consistency is required.
 
 The calculation combines `AdaptedWallCrossing.mem_interiors_of_crossings_singleton`,
-its label formula, `Quiver.Path.exists_subdivision_subsingleton_crossings`, and
+its label formula, `FinitePolyhedralComplex.exists_subdivision_subsingleton_crossings`, and
 `LieHom.logDefect_mul`. This is the transport side of the central obstruction
 argument in Mandel, *Scattering diagrams, theta functions, and refined tropical
 curve counts*, proof of Theorem 2.6. Comparison with pairings on the original
@@ -65,102 +65,6 @@ variable {Γ Λ R L V ι : Type*} [AddCommGroup Γ] [AddCommGroup Λ]
     x.val ∈ interior (P : Set V) →
     (d.truncationMap ℒ (Nat.le_succ k)).bchGroupMap (t P) = D.levelTransport k hk b x)
 
-private theorem positive_segment_log
-    {x y : WallComplement (fun W : (D.adaptedComplex (k + 1)).walls => (W : Set V))}
-    (e : x ⟶ y) (W : (D.adaptedComplex (k + 1)).walls) (a : ℝ)
-    (he : crossings x y = {(W, a)})
-    (hv : 0 < h.realCharacter (cross W).normal (y.val - x.val))
-    (P Q : (D.adaptedComplex (k + 1)).cellsOfCodimension 0)
-    (hx : x.val ∈ interior (P : Set V)) (hy : y.val ∈ interior (Q : Set V)) :
-    log ((t Q)⁻¹ *
-      D.levelPathProduct (k + 1) ((D.adaptedPathPrefunctor (k + 1)).map e).toPath * t P) =
-      ((cross W).defect hk b t ht : d.truncatedLie ℒ (k + 1)) := by
-  have he' : crossings x y = {(⟨(σ W).carrier, (hσ W).symm ▸ W.property⟩, a)} := by
-    simpa only [hσ W] using he
-  obtain ⟨hxm, hyp⟩ := (cross W).mem_interiors_of_crossings_singleton e a he' hv
-  have hP : P = (cross W).minus :=
-    (D.adaptedComplex (k + 1)).eq_of_mem_interior_cellsOfCodimension_zero hx hxm
-  have hQ : Q = (cross W).plus :=
-    (D.adaptedComplex (k + 1)).eq_of_mem_interior_cellsOfCodimension_zero hy hyp
-  rw [hP, hQ, (cross W).levelPathProduct_eq_label_of_crossings_singleton e a he' hv
-    ((D.adaptedPathPrefunctor (k + 1)).map e)
-    (D.adaptedPathPrefunctor_obj_val _ _) (D.adaptedPathPrefunctor_obj_val _ _),
-    AdaptedWallCrossing.coe_defect]
-
-/-- A segment meeting at most one adapted wall computes the pairing of the
-entire crossing-defect presentation using the lifts of its actual endpoint
-chambers. Negative crossings and wall-free segments are included. -/
-theorem log_levelPathProduct_eq_intersectionPairing_of_subsingleton
-    {x y : WallComplement (fun W : (D.adaptedComplex (k + 1)).walls => (W : Set V))}
-    (e : x ⟶ y) (he : (crossings x y).Subsingleton)
-    (P Q : (D.adaptedComplex (k + 1)).cellsOfCodimension 0)
-    (hx : x.val ∈ interior (P : Set V)) (hy : y.val ∈ interior (Q : Set V)) :
-    log ((t Q)⁻¹ *
-      D.levelPathProduct (k + 1) ((D.adaptedPathPrefunctor (k + 1)).map e).toPath * t P) =
-      ((OrientedCell.intersectionPairing (R := R) ![x.val, y.val]
-        (∑ W, Finsupp.single (σ W) ((cross W).defect hk b t ht)) :
-          (d.truncationMap ℒ (Nat.le_succ k)).ker) : d.truncatedLie ℒ (k + 1)) := by
-  classical
-  -- A wall-free segment stays in one chamber and pairs to zero.
-  rcases he.eq_empty_or_singleton with he | ⟨⟨W, a⟩, he⟩
-  · have hyP := (D.adaptedComplex (k + 1)).lineMap_mem_interior_of_crossings_eq_empty
-      P.property hx he 1 (by simp)
-    have hPQ : P = Q := by
-      exact (D.adaptedComplex (k + 1)).eq_of_mem_interior_cellsOfCodimension_zero
-        (by simpa only [AffineMap.lineMap_apply_one] using hyP) hy
-    subst Q
-    rw [D.levelPathProduct_toPath_eq_adaptedDiagram
-      (fun W => h.realCharacter (cross W).normal)
-      (fun W => by simpa only [hσ W] using (cross W).ker_normal),
-      FiniteWallDiagram.pathProduct_toPath_eq_one _ e he]
-    have hz : OrientedCell.intersectionPairing (R := R) ![x.val, y.val]
-        (∑ W, Finsupp.single (σ W) ((cross W).defect hk b t ht)) = 0 := by
-      rw [map_sum]
-      apply Finset.sum_eq_zero
-      intro W _
-      rw [OrientedCell.intersectionPairing_single,
-        OrientedCell.intersectionIndex_of_disjoint, zero_smul]
-      rw [Matrix.range_cons_cons_empty, convexHull_pair, segment_eq_image_lineMap]
-      apply disjoint_left.mpr
-      rintro z ⟨u, hu, rfl⟩ hz
-      have hm := (mem_crossings x y W u).mpr ⟨hu, (hσ W) ▸ hz⟩
-      simp only [he, mem_empty_iff_false] at hm
-    rw [hz]
-    simp only [mul_one, inv_mul_cancel, log_one, ZeroMemClass.coe_zero]
-  · have hm : (W, a) ∈ crossings x y := he ▸ mem_singleton _
-    have hn := (D.adaptedComplex (k + 1)).normal_velocity_ne_zero
-      (h.realCharacter (cross W).normal) e
-      (((D.adaptedComplex (k + 1)).mem_orderedCrossings e _).mpr hm)
-      (by simpa only [hσ W] using (cross W).ker_normal)
-    have hpair := PolyhedralCochain.intersectionPairing_eq_of_crossings_singleton
-      (R := R) σ hσ (fun W => (cross W).defect hk b t ht) he
-    -- Reverse negative crossings; positive crossings use the stored wall defect.
-    rcases lt_or_gt_of_ne hn with hv | hv
-    · have her : crossings y x = {(W, 1 - a)} := by
-        rw [crossings_swap, he, Set.image_singleton]
-      have hvr : 0 < h.realCharacter (cross W).normal (x.val - y.val) := by
-        simpa only [map_sub, neg_sub] using neg_pos.mpr hv
-      have hlog := positive_segment_log σ hσ cross hk b t ht
-        (Quiver.reverse e) W (1 - a) her hvr Q P hy hx
-      have hinv :
-          (t Q)⁻¹ *
-            D.levelPathProduct (k + 1) ((D.adaptedPathPrefunctor (k + 1)).map e).toPath *
-            t P =
-          ((t P)⁻¹ *
-            D.levelPathProduct (k + 1) ((D.adaptedPathPrefunctor (k + 1)).map
-              (Quiver.reverse e)).toPath * t Q)⁻¹ := by
-        rw [Prefunctor.map_reverse, ← Quiver.Path.reverse_toPath,
-          D.levelPathProduct_reverse]
-        group
-      rw [hinv, log_inv, hlog, hpair]
-      have hs := (cross W).sign_normal (y.val - x.val)
-      rw [sign_neg hv] at hs
-      simp only [← hs, SignType.coe_neg_one, neg_one_zsmul, LieSubmodule.coe_neg]
-    · rw [positive_segment_log σ hσ cross hk b t ht e W a he hv P Q hx hy, hpair]
-      have hs := (cross W).sign_normal (y.val - x.val)
-      rw [sign_pos hv] at hs
-      simp only [← hs, SignType.coe_one, one_smul]
-
 private theorem sum_pairings_of_single_crossings
     {x y : WallComplement (fun W : (D.adaptedComplex (k + 1)).walls => (W : Set V))}
     (p : AdmissiblePLPath x y)
@@ -196,8 +100,8 @@ private theorem sum_pairings_of_single_crossings
           ⟨(e.down.crossing_mem_intrinsicInterior ha.1 ha.2).1.2, le_rfl⟩)⟩
     obtain ⟨S, hz⟩ := hz
     refine ⟨S, hz, ?_⟩
-    have he := log_levelPathProduct_eq_intersectionPairing_of_subsingleton
-      σ hσ cross hk b t ht e hp'.2 Q S hy hz
+    have he := (intersectionPairing_eq_log_defect_of_subsingleton_crossings
+      σ hσ cross hk b t ht e hp'.2 Q S hy hz).symm
     let f := d.truncationMap ℒ (Nat.le_succ k)
     -- Both gauged transports are in the abelian successive truncation kernel.
     have hX : f.bchGroupMap
@@ -241,7 +145,8 @@ theorem exists_subdivision_log_levelPathProduct_eq_sum_intersectionPairing
         ((q.addWeightOfEPs (fun u v => OrientedCell.intersectionPairing (R := R)
           ![u.val, v.val] (∑ W, Finsupp.single (σ W) ((cross W).defect hk b t ht))) :
             (d.truncationMap ℒ (Nat.le_succ k)).ker) : d.truncatedLie ℒ (k + 1)) := by
-  obtain ⟨q, hpq, hq⟩ := p.exists_subdivision_subsingleton_crossings
+  obtain ⟨q, hpq, hq⟩ :=
+    (D.adaptedComplex (k + 1)).exists_subdivision_subsingleton_crossings p
   obtain ⟨Q', hy', hlog⟩ := sum_pairings_of_single_crossings σ hσ cross hk b t ht q hq P hx
   have hQ : Q' = Q :=
     (D.adaptedComplex (k + 1)).eq_of_mem_interior_cellsOfCodimension_zero hy' hy

@@ -70,7 +70,7 @@ section HalfLine
 
 variable {H : DirectedWallSpaces (AddMonoidHom.id (ℤ × ℤ)) ℒ}
   (h : IsIntegralLattice ((Int.castAddHom ℝ).prodMap (Int.castAddHom ℝ)))
-  (g : H.wallGroup horizontalRay (AddMonoidHom.snd ℤ ℤ))
+  (g : H.wallGroupOver horizontalRay (AddMonoidHom.snd ℤ ℤ))
 
 /-- The horizontal axis `{y = 0}` of `ℝ²` as a wall on the ray `e₁`, with normal `e₂*`. -/
 def horizontalAxis : DirectedWall (d := ℕ²) h H :=
@@ -152,7 +152,7 @@ theorem incoming_of_ray_eq_verticalRay (W : DirectedWall (d := ℕ²) h H)
     (hW : W.ray = verticalRay) : W.Incoming :=
   W.incoming_of_degreeDirection_eq_zero (by simp [hW])
 
-variable (g : H.wallGroup verticalRay (AddMonoidHom.id ℤ)) (c : ℝ)
+variable (g : H.wallGroupOver verticalRay (AddMonoidHom.id ℤ)) (c : ℝ)
 
 /-- The wall on the ray of `(0, 1)` supported on the hyperplane `{c}` of `ℝ` cut out by the
 normal `id : ℤ → ℤ`. -/

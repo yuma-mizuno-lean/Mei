@@ -43,7 +43,7 @@ variable {N V : Type*} [AddCommGroup N] [NormedAddCommGroup V] [NormedSpace ℝ 
 theorem IsSubdivision.forall_notMem_walls (hCD : C.IsSubdivision D) {x : V}
     (hx : ∀ Q : C.walls, x ∉ (Q : Set V)) (P : D.walls) : x ∉ (P : Set V) := by
   intro hxP
-  obtain ⟨Q, hQ, -, hxQ⟩ := hCD.exists_mem_walls_subset P.property hxP
+  obtain ⟨Q, hQ, -, hxQ⟩ := hCD.exists_mem_cellsOfCodimension_subset (k := 1) P.property hxP
   exact hx ⟨Q, hQ⟩ hxQ
 
 /-- The chamber of a coarser complex containing a chamber of its subdivision. -/
@@ -133,7 +133,7 @@ theorem IsSubdivision.restrictChamber_positiveChamber_eq_negativeChamber
   -- The relative interior of `Q` misses every wall of `D`.
   have hqD : ∀ P : D.walls, q ∉ (P : Set V) := by
     intro P hqP
-    obtain ⟨Q', hQ', hQ'P, hqQ'⟩ := hCD.exists_mem_walls_subset P.property hqP
+    obtain ⟨Q', hQ', hQ'P, hqQ'⟩ := hCD.exists_mem_cellsOfCodimension_subset (k := 1) P.property hqP
     exact hQ P ((C.subset_of_mem_intrinsicInterior hQC (C.mem_cells_of_mem_walls hQ') hq
       hqQ').trans hQ'P)
   have hopen : IsOpen {z : V | ∀ P : D.walls, z ∉ (P : Set V)} := by
@@ -209,7 +209,7 @@ theorem IsSubdivision.restrictChamber_crossingSource_eq_crossingTarget (hCD : C.
 same sign, if any. -/
 def coarsenLetter (D : FinitePolyhedralComplex h) (l : C.walls × Bool) :
     Option (D.walls × Bool) :=
-  (coarsenCrossing (D := D) (l.1, (0 : ℝ))).map fun b => (b.1, l.2)
+  (D.containingWall l.1).map (·, l.2)
 
 /-- A letter coarsens to a letter of a wall containing its wall, with the same sign. -/
 @[simp]
@@ -217,24 +217,16 @@ theorem coarsenLetter_eq_some {l : C.walls × Bool} {m : D.walls × Bool} :
     coarsenLetter D l = some m ↔ (l.1 : Set V) ⊆ m.1 ∧ l.2 = m.2 := by
   rw [coarsenLetter, Option.map_eq_some_iff]
   constructor
-  · rintro ⟨⟨P, t⟩, hb, rfl⟩
-    exact ⟨(coarsenCrossing_eq_some.mp hb).1, rfl⟩
+  · rintro ⟨P, hb, rfl⟩
+    exact ⟨containingWall_eq_some.mp hb, rfl⟩
   · rintro ⟨hQP, hs⟩
-    exact ⟨(m.1, 0), coarsenCrossing_eq_some.mpr ⟨hQP, rfl⟩, Prod.ext rfl hs⟩
+    exact ⟨m.1, containingWall_eq_some.mpr hQP, Prod.ext rfl hs⟩
 
 /-- A letter coarsens to nothing exactly when its wall lies in no wall of `D`. -/
 @[simp]
 theorem coarsenLetter_eq_none {l : C.walls × Bool} :
     coarsenLetter D l = none ↔ ∀ P : D.walls, ¬(l.1 : Set V) ⊆ P := by
-  cases hl : coarsenLetter D l with
-  | none =>
-    refine iff_of_true rfl fun P hP => ?_
-    have := (coarsenLetter_eq_some (D := D) (l := l) (m := (P, l.2))).mpr ⟨hP, rfl⟩
-    rw [hl] at this
-    exact absurd this (by simp)
-  | some m =>
-    refine iff_of_false (by simp) fun hall => ?_
-    exact hall m.1 (coarsenLetter_eq_some.mp hl).1
+  rw [coarsenLetter, Option.map_eq_none_iff, containingWall_eq_none]
 
 variable {x y : WallComplement (fun P : C.walls => (P : Set V))}
   {x' y' : WallComplement (fun P : D.walls => (P : Set V))}
@@ -253,18 +245,12 @@ theorem segmentCrossingLetters_coarsen (hCD : C.IsSubdivision D)
     orderedCrossings_coarsen hCD e e' hx hy, List.map_filterMap, List.filterMap_map]
   refine List.filterMap_congr rfl fun a _ => ?_
   rw [Function.comp_apply]
-  cases hf : coarsenCrossing (D := D) a with
-  | none =>
-    have hQ : ∀ P : D.walls, ¬(a.1 : Set V) ⊆ P := fun P hP => by
-      simpa [hf] using (coarsenCrossing_eq_some (b := (P, a.2))).mpr ⟨hP, rfl⟩
-    exact (coarsenLetter_eq_none.mpr hQ).symm
+  cases hf : D.containingWall a.1 with
+  | none => simp [coarsenLetter, hf]
   | some b =>
-    obtain ⟨hQP, -⟩ := coarsenCrossing_eq_some.mp hf
-    obtain ⟨c, hc, hcν⟩ := hνμ a.1 b.1 hQP
-    have hsign : (0 < μ b.1 (y'.val - x'.val)) ↔ 0 < ν a.1 (y.val - x.val) := by
-      rw [hv, hcν, LinearMap.smul_apply, smul_eq_mul, mul_pos_iff_of_pos_left hc]
-    simp only [Option.map_some, hsign]
-    exact (coarsenLetter_eq_some.mpr ⟨hQP, rfl⟩ : coarsenLetter D (a.1, _) = _).symm
+    obtain ⟨c, hc, hcν⟩ := hνμ a.1 b (containingWall_eq_some.mp hf)
+    simp [coarsenLetter, hf, hv, hcν, mul_pos_iff_of_pos_left hc]
+
 end TauCeti.FinitePolyhedralComplex
 namespace Quiver.Path
 

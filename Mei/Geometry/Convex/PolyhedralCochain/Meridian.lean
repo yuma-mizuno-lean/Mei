@@ -6,7 +6,7 @@ Authors: Codex
 module
 
 public import Mei.Geometry.Convex.PolyhedralCochain.Incidence
-public import TauCeti.Geometry.Convex.PolyhedralCochain.Pairing.Basic
+public import TauCeti.Geometry.Convex.PolyhedralCochain.Stokes.Basic
 public import Mei.Geometry.Convex.PolyhedralCochain.Basic
 
 /-!
@@ -84,35 +84,6 @@ theorem isTransverse_coboundaryPresentation (C : FinitePolyhedralComplex h)
   exact τ.isTransverse_of_isolating_simplex C
     (mem_cellsOfCodimension_of_mem_support_coboundaryPresentation (R := R) C f hfold hτ)
     s hc hf ho
-
-/-- Pairing a signed boundary with an isolating test retains precisely the
-incidences on the isolated cell. The conormal signs are evaluated on
-the test frame, with no determinant magnitude or merging of parent indices.
-The test may be degenerate; transversality is supplied separately by
-`isTransverse_coboundaryPresentation` for complementary simplices. -/
-theorem intersectionPairing_coboundaryPresentation_eq_sum_incident
-    (C : FinitePolyhedralComplex h) (f : OrientedCell h k →₀ E)
-    (hf : ∀ σ ∈ f.support, σ.carrier ∈ C.cells)
-    {J : Set V} {v : Fin (k + 2) → V} (hmeet : (convexHull ℝ (range v) ∩ J).Nonempty)
-    (ho : ∀ Q ∈ C.cellsOfCodimension (k + 1), Q ≠ J →
-      Disjoint (convexHull ℝ (range v)) Q) :
-    OrientedCell.intersectionPairing (R := R) v (coboundaryPresentation (R := R) f) =
-      ∑ σ ∈ f.support, ∑ τ ∈ σ.boundaryFacets with τ.carrier = J,
-        (τ.orientation.evalSign (fun j : Fin (k + 1) => v j.succ - v 0) : ℤ) • f σ := by
-  classical
-  conv_lhs => rw [← Finsupp.sum_single f]
-  simp only [Finsupp.sum, map_sum, coboundaryPresentation_single,
-    OrientedCell.intersectionPairing_single]
-  apply Finset.sum_congr rfl
-  intro σ hσ
-  rw [Finset.sum_filter]
-  apply Finset.sum_congr rfl
-  intro τ hτ
-  by_cases he : τ.carrier = J
-  · rw [ite_eq_left he, OrientedCell.intersectionIndex_of_nonempty (he ▸ hmeet)]
-  · rw [ite_eq_right he, OrientedCell.intersectionIndex_of_disjoint
-      (ho τ.carrier (σ.mem_cellsOfCodimension_of_mem_boundaryFacets C (hf σ hσ) hτ) he),
-      zero_smul]
 
 end PolyhedralCochain
 

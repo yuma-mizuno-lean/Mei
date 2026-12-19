@@ -69,7 +69,7 @@ structure IsRayFactorPresentation {μ : ι → Λ →+ ℤ}
 
 variable (h) (μ : ι → Λ →+ ℤ) (hμ : ∀ j, μ j ≠ 0) (a : ι → ℝ)
   (g : ι → d.completedBCHGroup (tropicalVertexGrading (R := R) d ρ))
-  (hg : ∀ j w, d.rayFactor _ (g j) w ∈ (tropicalVertexWallSpaces d ρ).wallGroup w (μ j))
+  (hg : ∀ j w, d.rayFactor _ (g j) w ∈ (tropicalVertexWallSpaces d ρ).wallGroupOver w (μ j))
   (hfin : TauCeti.CompletedGroup.HasFiniteSupport
     fun x : Σ j, {w : SupportedRay d // μ j (ρ w.generator) = 0} =>
       d.rayFactor (tropicalVertexGrading (R := R) d ρ) (g x.1) x.2.val)

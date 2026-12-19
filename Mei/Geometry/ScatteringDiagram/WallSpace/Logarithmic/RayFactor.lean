@@ -264,7 +264,7 @@ normal `n`. For nontangent rays these wall groups are trivial. -/
 theorem rayFactor_completedBCHExp_completedTropicalTangentField_mem_wallGroup
     (u : (G).completion) (w : SupportedRay d) :
     d.rayFactor ℒ (d.completedBCHExp ℒ (completedTropicalTangentField d ρ χ u)) w ∈
-      (H).wallGroup w n :=
+      (H).wallGroupOver w n :=
   (H).rayFactor_mem_wallGroup fun q _ =>
     logComponent_completedBCHExp_completedTropicalTangentField_mem_wall d ρ n u q
 

@@ -85,7 +85,7 @@ theorem commute_incomingDiagram_label_of_form_eq_zero (j j' : I.IncomingIndex)
   by_cases hj' : (𝒅).rayFactor ℒ (I.initialLabel (R := R) j'.1) j'.2.val = 1
   · rw [hj']
     exact Commute.one_right _
-  refine (H).commute_of_mem_wallGroup_of_apply_eq_zero ?_ ?_
+  refine (H).commute_of_mem_wallGroupOver_of_apply_eq_zero ?_ ?_
     (I.rayFactor_initialLabel_mem_wallGroup j.1 j.2.val)
     (I.rayFactor_initialLabel_mem_wallGroup j'.1 j'.2.val)
   · simpa using I.generator_apply_eq_zero_of_form_eq_zero

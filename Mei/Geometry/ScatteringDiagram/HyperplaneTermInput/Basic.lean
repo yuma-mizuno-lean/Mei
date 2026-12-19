@@ -163,7 +163,7 @@ theorem label_def (c : E → R) (i : ι) :
 
 /-- The ray factors of the label are wall labels with the hyperplane normal. -/
 theorem rayFactor_label_mem_wallGroup (c : E → R) (i : ι) (w : SupportedRay d) :
-    d.rayFactor ℒ (I.label c i) w ∈ (H).wallGroup w (I.normal i) :=
+    d.rayFactor ℒ (I.label c i) w ∈ (H).wallGroupOver w (I.normal i) :=
   rayFactor_completedBCHExp_completedTropicalTangentField_mem_wallGroup _ _ _ _ _
 
 /-- With finitely many terms, only finitely many ray factors of the labels survive each cutoff. -/

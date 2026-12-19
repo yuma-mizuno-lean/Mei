@@ -266,7 +266,7 @@ theorem full (x : Σ j, {w : SupportedRay d // μ j (ρ w.generator) = 0}) :
 
 /-- The binomial label of `1 + c₁ c₂ z^{n₁ + n₂}` with the normal `μ₁ + μ₂`, as a wall label of
 the ray through `n₁ + n₂`. -/
-def outgoingLabel : (H).wallGroup hD.addRay (μ j₁ + μ j₂) :=
+def outgoingLabel : (H).wallGroupOver hD.addRay (μ j₁ + μ j₂) :=
   ⟨binomialLabel d ρ (μ j₁ + μ j₂) hD.add_mem_monoid hD.add_ne_zero hD.apply_add_add (c₁ * c₂),
     binomialLabel_mem_wallGroup d ρ _ _ _ _ _ hD.mem_addRay_rayDegrees⟩
 

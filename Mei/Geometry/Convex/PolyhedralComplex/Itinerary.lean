@@ -6,7 +6,8 @@ Authors: Claude
 module
 
 public import Mei.Geometry.Convex.PolyhedralComplex.SideChamber
-public import Mei.Geometry.Convex.PolyhedralComplex.SingleCrossing
+public import Mei.Geometry.Convex.PolyhedralComplex.CrossingWord
+public import TauCeti.Geometry.ScatteringDiagram.Path.Crossing.SingleCrossing
 import Mei.Combinatorics.Quiver.Path
 
 /-!
@@ -31,7 +32,7 @@ therefore be composed along admissible paths.
 
 The crossing list uses Mathlib's `Quiver.Path.weight` in the free monoid of signed walls.
 The chain property is checked on a subdivision into segments with at most one crossing
-(`Quiver.Path.exists_subdivision_subsingleton_crossings`), using the incident chambers
+(`FinitePolyhedralComplex.exists_subdivision_subsingleton_crossings`), using the incident chambers
 of `FinitePolyhedralComplex.chamber_eq_of_crossings_eq_singleton`. Subdivision
 invariance follows the list-level formula `FinitePolyhedralComplex.orderedCrossings_subdivide`.
 -/
@@ -301,7 +302,7 @@ to the chamber of its end. -/
 theorem isCrossingChain_crossingLetters (p : AdmissiblePLPath x y) (ν : C.walls → V →ₗ[ℝ] ℝ)
     (hν : ∀ P, LinearMap.ker (ν P) = (affineSpan ℝ (P : Set V)).direction) :
     C.IsCrossingChain ν hν (chamber x) (chamber y) (p.crossingLetters ν) := by
-  obtain ⟨q, hq, hsmall⟩ := p.exists_subdivision_subsingleton_crossings
+  obtain ⟨q, hq, hsmall⟩ := C.exists_subdivision_subsingleton_crossings p
   rw [← hq.crossingLetters_eq ν]
   clear hq p
   induction q with

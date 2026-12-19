@@ -22,7 +22,7 @@ relative interior meets the original cell's relative interior has a unique
 distinct parent inducing the opposite signed facet.
 
 The covering and incidence arguments use
-`FinitePolyhedralComplex.IsSubdivision.exists_mem_cells_subset_finrank_eq` and
+`FinitePolyhedralComplex.IsSubdivision.exists_mem_cells_subset_affineSpan_eq` and
 `FinitePolyhedralComplex.subset_of_mem_intrinsicInterior`. The orientation comparison
 uses `OrientedCell.boundaryFacet_orientation_eq_of_subset`. Internal incidence uses
 `FinitePolyhedralComplex.eventually_subset_of_mem_intrinsicInterior`: a short ray beyond an

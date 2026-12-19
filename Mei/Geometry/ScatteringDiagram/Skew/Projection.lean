@@ -100,8 +100,8 @@ variable [DecidableEq D.unfrozen]
 In particular this comparison does not discard labels with zero spatial direction. -/
 @[simp↓]
 theorem projectedPrincipalWallSpaces_wallGroup (w : SupportedRay d) (m : M° →+ ℤ) :
-    (D.projectedPrincipalWallSpaces (R := R) d).wallGroup w m =
-      (D.principalWallSpaces d).wallGroup w (m.comp (AddMonoidHom.fst M° D.unfrozen)) := by
+    (D.projectedPrincipalWallSpaces (R := R) d).wallGroupOver w m =
+      (D.principalWallSpaces d).wallGroupOver w (m.comp (AddMonoidHom.fst M° D.unfrozen)) := by
   ext g
   simp only [DirectedWallSpaces.mem_wallGroup,
     DirectedWallSpaces.mem_truncatedRayLieSubalgebra, DirectedWallSpaces.raySubmodule_def,
@@ -110,7 +110,7 @@ theorem projectedPrincipalWallSpaces_wallGroup (w : SupportedRay d) (m : M° →
 /-- At the normalized projected normal `κ(n)⟨n,-⟩` of a supported primitive generator, the
 projected wall group is the whole supported ray group, including at radical degrees. -/
 theorem projectedPrincipalWallSpaces_wallGroup_eq_completedRaySubgroup (w : SupportedRay d) :
-    (D.projectedPrincipalWallSpaces (R := R) d).wallGroup w
+    (D.projectedPrincipalWallSpaces (R := R) d).wallGroupOver w
         (D.projectedPrincipalNormal w.generator).toAddMonoidHom = d.completedRaySubgroup ℒ w := by
   rw [projectedPrincipalWallSpaces_wallGroup, projectedPrincipalNormal_comp_fst,
     principalWallSpaces_wallGroup_eq_completedRaySubgroup]

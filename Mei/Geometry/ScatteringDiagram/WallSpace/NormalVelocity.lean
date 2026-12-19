@@ -222,7 +222,7 @@ theorem normal_eq_of_decompose_truncatedBCHAction_ne_zero
 projection, for arbitrary completed inputs rather than only original coefficients. -/
 theorem projection_completedBCHAction_mem_normalDegreeSubmodule_iff
     {w : SupportedRay d} {m : Λ →+ ℤ} {g : d.completedBCHGroup ℒ}
-    (hg : g ∈ H.wallGroup w m) (k : ℕ) (c : ℤ) (a : F.completion) :
+    (hg : g ∈ H.wallGroupOver w m) (k : ℕ) (c : ℤ) (a : F.completion) :
     F.projection k (F.completedBCHAction d ℒ g a) ∈
       (normalDegreeSubmodule ρ 𝒜 m c).map (F.submodule (k + 1)).mkQ ↔
     F.projection k a ∈

@@ -293,7 +293,7 @@ end Regular
 section AffineHyperplane
 
 variable {D : DirectedDiagram (d := d) h H ι} [Unique ι] {m : Λ →+ ℤ} (hm : m ≠ 0) (c : ℝ)
-  {w : SupportedRay d} (hw : m (ρ w.generator) = 0) (g : H.wallGroup w m)
+  {w : SupportedRay d} (hw : m (ρ w.generator) = 0) (g : H.wallGroupOver w m)
   (hD : ∀ j, D.wall j = DirectedWall.ofAffineHyperplane h H m hm c w hw g)
 
 include hD in

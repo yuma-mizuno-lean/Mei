@@ -395,7 +395,7 @@ end Action
 does not belong to the positive monoid. -/
 @[simp high]
 theorem rayFactor_initialLabel_mem_wallGroup (i : B.unfrozenIndex) (w : SupportedRay 𝒅) :
-    (𝒅).rayFactor ℒ (I.initialLabel (R := R) i) w ∈ (H).wallGroup w (I.alphabetNormal i) :=
+    (𝒅).rayFactor ℒ (I.initialLabel (R := R) i) w ∈ (H).wallGroupOver w (I.alphabetNormal i) :=
   rayFactor_completedBCHExp_completedTropicalTangentField_mem_wallGroup _ _ _ _ _
 
 /-- Nontangent rays have identity labels and can be omitted from the diagram. -/
@@ -433,7 +433,7 @@ theorem generator_apply_eq_zero_of_form_eq_zero {i : B.unfrozenIndex} {a : N}
 theorem commute_rayFactor_initialLabel (i : B.unfrozenIndex) (v w : SupportedRay 𝒅) :
     Commute ((𝒅).rayFactor ℒ (I.initialLabel (R := R) i) v)
       ((𝒅).rayFactor ℒ (I.initialLabel (R := R) i) w) :=
-  (H).commute_of_mem_wallGroup (I.rayFactor_initialLabel_mem_wallGroup i v)
+  (H).commute_of_mem_wallGroupOver (I.rayFactor_initialLabel_mem_wallGroup i v)
     (I.rayFactor_initialLabel_mem_wallGroup i w) one_ne_zero one_ne_zero rfl
 
 /-- The walls are indexed by the original unfrozen index and a tangent supported

@@ -6,7 +6,7 @@ Authors: Codex
 module
 
 public import Mei.Geometry.Convex.PolyhedralCochain.Stokes.Endpoint
-public import Mei.Geometry.Convex.PolyhedralCochain.ParameterSubdivision
+public import TauCeti.Geometry.ScatteringDiagram.Path.Pairing
 public import Mei.Geometry.Convex.PolyhedralCochain.Crossing
 import Mei.Topology.Order.LocalRelation
 import Mathlib.Topology.Algebra.Module.Cardinality

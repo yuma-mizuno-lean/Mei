@@ -88,7 +88,7 @@ variable [Algebra ℚ R] [LieAlgebra ℚ L] [IsScalarTower ℚ R L]
 of the same completed BCH group, with its original cutoff projections. -/
 @[simp]
 theorem mapTangent_wallGroup (w : SupportedRay d) (m : Λ' →+ ℤ) :
-    (H.mapTangent π).wallGroup w m = H.wallGroup w (m.comp π) := by
+    (H.mapTangent π).wallGroupOver w m = H.wallGroupOver w (m.comp π) := by
   ext g
   simp only [mem_wallGroup, mapTangent_truncatedRayLieSubalgebra]
 

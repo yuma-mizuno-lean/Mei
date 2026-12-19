@@ -40,7 +40,7 @@ local notation "ℒ" => SkewLieAlgebra.positiveGrading
 /-- At its normalized principal normal, the whole supported skew ray group
 is available as a wall group. No saturation of the positive monoid is required. -/
 theorem principalWallSpaces_wallGroup_eq_completedRaySubgroup (w : SupportedRay d) :
-    (D.principalWallSpaces (R := R) d).wallGroup w
+    (D.principalWallSpaces (R := R) d).wallGroupOver w
         (D.principalNormal w.generator).toAddMonoidHom = d.completedRaySubgroup ℒ w := by
   apply DirectedWallSpaces.wallGroup_eq_completedRaySubgroup
   rw [DirectedWallSpaces.raySubmodule_def, TauCeti.rayLieSubalgebra_toSubmodule]
@@ -56,7 +56,7 @@ theorem rayExp_mem_principalWallGroup {w : SupportedRay d} {n : D.unfrozen}
     (hn : n ∈ w.rayDegrees) (f : PowerSeries R) :
     SkewLieAlgebra.rayExp (D.coefficientForm R) (D.isAlt_coefficientForm R)
         (w.rayDegrees_subset hn) (SupportedRay.ne_zero_of_mem_rayDegrees hn) f ∈
-      (D.principalWallSpaces d).wallGroup w
+      (D.principalWallSpaces d).wallGroupOver w
         (D.principalNormal w.generator).toAddMonoidHom := by
   rw [D.principalWallSpaces_wallGroup_eq_completedRaySubgroup]
   exact SkewLieAlgebra.rayExp_mem_completedRaySubgroup _ _ _ _ hn f

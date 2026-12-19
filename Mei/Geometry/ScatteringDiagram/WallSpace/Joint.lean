@@ -159,7 +159,7 @@ variable [Algebra ℚ R] [LieAlgebra ℚ L] [IsScalarTower ℚ R L]
 /-- At every finite order, a completed wall label whose normal annihilates `W` lies in the
 exponential subgroup of the truncated joint subalgebra. -/
 theorem projection_mem_bchSubgroup_jointSubalgebra {w : SupportedRay d} {m : Λ →+ ℤ}
-    {g : d.completedBCHGroup ℒ} (hg : g ∈ H.wallGroup w m) (hm : ∀ v ∈ W, m v = 0) (k : ℕ) :
+    {g : d.completedBCHGroup ℒ} (hg : g ∈ H.wallGroupOver w m) (hm : ∀ v ∈ W, m v = 0) (k : ℕ) :
     TauCeti.CompletedGroup.projection k g ∈ ((H.truncated d k).jointSubalgebra W).bchSubgroupOver :=
   (LieSubalgebra.bchSubgroup_le_bchSubgroup.mpr
     (H.truncatedRayLieSubalgebra_le_jointSubalgebra hm w k))

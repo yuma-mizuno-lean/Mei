@@ -22,7 +22,7 @@ converse of `Mei.logComponent_completedBCHExp_completedTropicalTangentField_mem_
 `f = exp(u)`, which is congruent to one, `g = exp(log(f) ∂_n)` is the function-wall label of `f`
 (`Mei.exists_eq_completedBCHExp_completedTropicalTangentField_completedLog`).
 
-Every element of a tropical vertex wall group `(tropicalVertexWallSpaces d ρ).wallGroup w n`
+Every element of a tropical vertex wall group `(tropicalVertexWallSpaces d ρ).wallGroupOver w n`
 satisfies the hypothesis
 (`Mei.logComponent_mem_tropicalVertexWallSpaces_wall_of_mem_wallGroup`). So every tropical vertex
 wall label, and every product of wall labels on one supported ray with one normal, is the
@@ -227,7 +227,7 @@ local notation "H" => tropicalVertexWallSpaces (R := R) d ρ
 /-- The logarithmic coefficients of an element of a tropical vertex wall group lie in the wall
 spaces of their degrees and of its normal. -/
 theorem logComponent_mem_tropicalVertexWallSpaces_wall_of_mem_wallGroup {w : SupportedRay d}
-    {g : d.completedBCHGroup ℒ} (hg : g ∈ (H).wallGroup w n) (q : Γ) :
+    {g : d.completedBCHGroup ℒ} (hg : g ∈ (H).wallGroupOver w n) (q : Γ) :
     (d.logComponent ℒ g q : tropicalVertexLieAlgebra d ρ) ∈ (H).wall q n := by
   obtain ⟨y, hy, he⟩ := ((H).mem_truncatedRayLieSubalgebra w n _ _).mp
     (((H).mem_wallGroup w n g).mp hg (d.degree q).toNat)
@@ -240,7 +240,7 @@ normal `n`, for instance the label of a tropical vertex wall or a product of lab
 one supported ray with normal `n`, is the function-wall label `exp(log(f) ∂_n)` of a completed
 tangent series `f` congruent to one. -/
 theorem exists_eq_completedBCHExp_completedTropicalTangentField_completedLog_of_mem_wallGroup
-    {w : SupportedRay d} {g : d.completedBCHGroup ℒ} (hg : g ∈ (H).wallGroup w n) :
+    {w : SupportedRay d} {g : d.completedBCHGroup ℒ} (hg : g ∈ (H).wallGroupOver w n) :
     ∃ f : {u : (G).completion // u - 1 ∈ (G).completionIdeal 1},
       d.completedBCHExp ℒ (completedTropicalTangentField d ρ χ ((G).completedLog f)) = g :=
   exists_eq_completedBCHExp_completedTropicalTangentField_completedLog

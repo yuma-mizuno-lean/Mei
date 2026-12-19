@@ -6,7 +6,8 @@ Authors: Codex
 module
 
 public import Mei.Geometry.Convex.PolyhedralCochain.Reconstruction
-public import Mei.Geometry.Convex.PolyhedralCochain.Stokes.Joint
+public import Mei.Geometry.Convex.PolyhedralCochain.Meridian
+public import TauCeti.Geometry.Convex.PolyhedralCochain.Stokes.Joint
 
 /-!
 # Assembling local Stokes identities into a cochain identity
@@ -23,7 +24,7 @@ combining all coincident signed facets. The comparison permits arbitrary module
 coefficients, real offsets, unbounded cells and lineality.
 
 The local input is
-`PolyhedralCochain.exists_ball_intersectionPairing_coboundaryPresentation_eq_sum_succAbove`.
+`exists_ball_isTransverse_and_intersectionPairing_coboundaryPresentation_eq_sum_succAbove`.
 `FinitePolyhedralComplex.exists_ball_inter_support_codimensionGE_eq` separates the joint tests, and
 `PolyhedralCochain.coboundary_eq_sum_mk_iff_isolating_pairings` assembles them.
 -/
@@ -73,8 +74,8 @@ theorem exists_radii_coboundary_eq_sum_mk_iff_edge_pairings
               (τ J).intersectionIndex (s J).points • c J) := by
   classical
   choose δ hδ hstokes using fun J : C.joints =>
-    exists_ball_intersectionPairing_coboundaryPresentation_eq_sum_succAbove (R := R)
-      C f hf J.property (hq J)
+    exists_ball_isTransverse_and_intersectionPairing_coboundaryPresentation_eq_sum_succAbove
+      (R := R) C f hf J.property (hq J)
   choose r hr _ hfront hother _ using fun J : C.joints =>
     C.exists_ball_inter_support_codimensionGE_eq J.property (hq J)
   refine ⟨fun J => min (δ J) (r J), fun J => lt_min (hδ J) (hr J),
@@ -99,7 +100,7 @@ theorem exists_radii_coboundary_eq_sum_mk_iff_edge_pairings
     (fun J => (s J).points) ht hm ho c]
   apply forall_congr'
   intro J
-  rw [hstokes J (s J) (hqs J) (hc J)
-    ((hs J).trans (Metric.ball_subset_ball (min_le_left _ _))) (hv J)]
+  rw [(hstokes J (s J) (hqs J) (hc J)
+    ((hs J).trans (Metric.ball_subset_ball (min_le_left _ _))) (hv J)).2]
 
 end TauCeti.PolyhedralCochain

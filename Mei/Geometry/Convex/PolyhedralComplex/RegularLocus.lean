@@ -43,15 +43,14 @@ points on its boundary strata. -/
 theorem exists_mem_cellsOfCodimension_zero (hC : C.support = Set.univ) (x : V) :
     ∃ P ∈ C.cellsOfCodimension 0, x ∈ P := by
   -- The full-dimensional covering uses
-  -- `FinitePolyhedralComplex.exists_mem_cells_subset_finrank_eq_of_cover`.
+  -- `FinitePolyhedralComplex.exists_mem_cells_subset_affineSpan_eq_of_cover`.
   have := h.finiteDimensional
-  obtain ⟨P, hP, -, hxP, hdim⟩ := C.exists_mem_cells_subset_finrank_eq_of_cover (P := Set.univ)
+  obtain ⟨P, hP, -, hxP, hdim⟩ := C.exists_mem_cells_subset_affineSpan_eq_of_cover (P := Set.univ)
     convex_univ (fun y _ => by
       obtain ⟨Q, hQ, hyQ⟩ := mem_support.mp (hC ▸ mem_univ y)
       exact ⟨Q, hQ, subset_univ Q, hyQ⟩) (mem_univ x)
   refine ⟨P, mem_cellsOfCodimension.mpr ⟨hP, ?_⟩, hxP⟩
-  rw [AffineSubspace.span_univ ℝ V V, AffineSubspace.direction_top, finrank_top] at hdim
-  simpa only [add_zero] using hdim
+  rw [hdim, AffineSubspace.span_univ ℝ V V, AffineSubspace.direction_top, finrank_top, add_zero]
 
 /-- In an ambient complex, the walls cover the entire positive-codimension
 skeleton, including cells of smaller dimension. -/
