@@ -48,7 +48,7 @@ def exponentOverlapEquiv :
   refine (DoubleQuot.quotQuotEquivQuotSupₐ R _ _).symm.trans
     (Ideal.quotientEquivAlg _ _ (smoothingSpecializationEquiv R t) ?_)
   simp only [Ideal.map_span, Set.image_insert_eq, Set.image_singleton,
-    RingHom.coe_coe, Ideal.Quotient.mkₐ_eq_mk]
+    RingHom.coe_coe]
   simp only [map_pow, smoothingSpecializationEquiv_mk]
   simp
 

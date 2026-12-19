@@ -25,7 +25,7 @@ contained in the base direction.
 This is the generator identity for the sweep homotopy used to cancel closed
 polyhedral obstructions. The coboundary here is `OrientedCell.cellCoboundary`;
 descent of the source coboundary through subdivision is a separate statement.
-The argument assembles `Convex.isExposed_sweep_codimension_one_iff`,
+The argument assembles `Set.isExposed_sweep_codimension_one_iff`,
 `OrientedCell.boundaryFacet_sweep_base` and `OrientedCell.boundaryFacet_sweep_side`.
 Unbounded cells and lineality are allowed.
 -/
@@ -61,7 +61,7 @@ theorem boundaryFacets_sweep (σ : OrientedCell h (k + 1)) (n : N)
   constructor
   · intro hτ
     obtain ⟨G, hG, hne, hdim, rfl⟩ := ((σ.sweep n hn).mem_boundaryFacets τ).mp hτ
-    have hclass := (Convex.isExposed_sweep_codimension_one_iff σ.nonempty hnP hne).mp
+    have hclass := (Set.isExposed_sweep_codimension_one_iff σ.nonempty hnP hne).mp
       ⟨by simpa only [sweep_carrier] using hG,
         by rw [σ.sweep_carrier n hn] at hdim; exact hdim⟩
     rcases hclass with rfl | ⟨F, hFne, hF, hdimF, rfl⟩

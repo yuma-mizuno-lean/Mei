@@ -83,7 +83,7 @@ theorem pow_dvd_repr_inl_of_mem_span_pair {z : NodeAlgebra R t}
     t ^ (k + 1 - n) ∣ (normalFormBasis t).repr z (.inl n) := by
   obtain ⟨c, d, rfl⟩ := Ideal.mem_span_pair.mp hz
   rw [normalFormBasis_repr_inl, map_add (leftLaurentMap t), map_mul, map_mul,
-    leftLaurentMap_coord_zero_pow, leftLaurentMap_coord_one_pow, coeff_add, Finsupp.add_apply,
+    leftLaurentMap_coord_zero_pow, leftLaurentMap_coord_one_pow, coeff_add, add_apply,
     coeff_mul_single_apply, coeff_mul_single_apply]
   refine dvd_add ?_ (Dvd.dvd.mul_left (pow_dvd_pow t (Nat.sub_le _ _)) _)
   rcases le_or_gt n k with hn | hn
@@ -99,7 +99,7 @@ theorem pow_dvd_repr_inr_of_mem_span_pair {z : NodeAlgebra R t}
     t ^ (k - d) ∣ (normalFormBasis t).repr z (.inr d) := by
   obtain ⟨c, e, rfl⟩ := Ideal.mem_span_pair.mp hz
   rw [normalFormBasis_repr_inr, map_add (rightLaurentMap t), map_mul, map_mul,
-    rightLaurentMap_coord_zero_pow, rightLaurentMap_coord_one_pow, coeff_add, Finsupp.add_apply,
+    rightLaurentMap_coord_zero_pow, rightLaurentMap_coord_one_pow, coeff_add, add_apply,
     coeff_mul_single_apply, coeff_mul_single_apply]
   refine dvd_add (Dvd.dvd.mul_left (pow_dvd_pow t (by omega)) _) ?_
   rcases le_or_gt k d with hd | hd
@@ -411,7 +411,7 @@ theorem toSlabAlgebra_injective (ht : t ^ (k + 1) = 0) :
         congrArg (fun p : slabAlgebra t f k => (p : LeftChamber t k × RightChamber t k).2) hz)
   apply (normalFormBasis (t * f)).repr.injective
   ext i
-  rw [map_zero, Finsupp.zero_apply]
+  rw [map_zero, zero_apply]
   cases i with
   | inl n =>
     have h := ((mem_span_coord_one_pow_iff ht).mp h₁).1 n
@@ -450,7 +450,7 @@ theorem toSlabAlgebra_surjective (ht : t ^ (k + 1) = 0)
       (f ^ m • (leftGluingNumerator t f k u - f ^ (k + 1) • v)) i =
         f ^ m * (Sum.elim (fun n => f ^ (k + 1 + n)) (fun d => f ^ (k - d)) i *
           (normalFormBasis t).repr u i - f ^ (k + 1) * (normalFormBasis t).repr v i) := by
-    rw [map_smul, map_sub, map_smul, Finsupp.smul_apply, Finsupp.sub_apply, Finsupp.smul_apply,
+    rw [map_smul, map_sub, map_smul, smul_apply, sub_apply, smul_apply,
       repr_leftGluingNumerator, smul_eq_mul, smul_eq_mul]
   have hX (n : ℕ) : t ^ (k + 1 - n) ∣
       f ^ n * (normalFormBasis t).repr u (.inl n) - (normalFormBasis t).repr v (.inl n) := by
@@ -478,13 +478,13 @@ theorem toSlabAlgebra_surjective (ht : t ^ (k + 1) = 0)
   refine ⟨p, Subtype.ext (Prod.ext ?_ ?_)⟩
   · rw [coe_toSlabAlgebra, Ideal.Quotient.eq, mem_span_coord_one_pow_iff ht]
     refine ⟨fun n => ?_, fun d => ?_⟩
-    · rw [map_sub, Finsupp.sub_apply, repr_scaleCoordOne, Sum.elim_inl, one_mul, hpl, sub_self]
-    · rw [map_sub, Finsupp.sub_apply, repr_scaleCoordOne, Sum.elim_inr, hpr, ← dvd_neg, neg_sub]
+    · rw [map_sub, sub_apply, repr_scaleCoordOne, Sum.elim_inl, one_mul, hpl, sub_self]
+    · rw [map_sub, sub_apply, repr_scaleCoordOne, Sum.elim_inr, hpr, ← dvd_neg, neg_sub]
       exact hY d
   · rw [coe_toSlabAlgebra, Ideal.Quotient.eq, mem_span_coord_zero_pow_iff ht]
     refine ⟨fun d => ?_, fun n => ?_⟩
-    · rw [map_sub, Finsupp.sub_apply, repr_scaleCoordZero, Sum.elim_inr, one_mul, hpr, sub_self]
-    · rw [map_sub, Finsupp.sub_apply, repr_scaleCoordZero, Sum.elim_inl, hpl]
+    · rw [map_sub, sub_apply, repr_scaleCoordZero, Sum.elim_inr, one_mul, hpr, sub_self]
+    · rw [map_sub, sub_apply, repr_scaleCoordZero, Sum.elim_inl, hpl]
       exact hX n
 
 /-- **The slab algebra of a node.** If `t^(k+1) = 0` and `f` is a nonzerodivisor modulo every

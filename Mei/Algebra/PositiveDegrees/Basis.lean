@@ -46,7 +46,7 @@ theorem zsmul_mem_positiveDegrees_monoid (j : ι) {a : ℤ} (ha : 0 ≤ a) :
   classical
   rw [mem_positiveDegrees_monoid]
   intro i
-  rw [map_zsmul, repr_self, Finsupp.smul_apply, smul_eq_mul, Finsupp.single_apply]
+  rw [map_zsmul, repr_self, smul_apply, smul_eq_mul, Finsupp.single_apply]
   split_ifs <;> simp [ha]
 
 /-- For the standard basis of `ℤ × ℤ`, the allowed exponents are the pairs with nonnegative
@@ -81,7 +81,7 @@ theorem nsmulSaturated_positiveDegrees_monoid : b.positiveDegrees.monoid.NSMulSa
     apply (b.mem_positiveDegrees_monoid n).mpr
     intro c
     have hc := (b.mem_positiveDegrees_monoid _).mp hn c
-    simp only [map_nsmul, Finsupp.smul_apply, nsmul_eq_mul] at hc
+    simp only [map_nsmul, smul_apply, nsmul_eq_mul] at hc
     exact nonneg_of_mul_nonneg_right hc (by exact_mod_cast Nat.pos_of_ne_zero ha)
 
 section MonomialWeight
@@ -103,7 +103,7 @@ theorem monomialWeight_add {n m : N} (hn : n ∈ b.positiveDegrees.monoid)
     (hm : m ∈ b.positiveDegrees.monoid) :
     b.monomialWeight a (n + m) = b.monomialWeight a n * b.monomialWeight a m := by
   simp only [monomialWeight_def, ← Finset.prod_mul_distrib, ← pow_add, map_add,
-    Finsupp.add_apply, Int.toNat_add ((b.mem_positiveDegrees_monoid _).mp hn _)
+    add_apply, Int.toNat_add ((b.mem_positiveDegrees_monoid _).mp hn _)
       ((b.mem_positiveDegrees_monoid _).mp hm _)]
 
 /-- The monomial weight of a basis vector `bⱼ` is `aⱼ`. -/

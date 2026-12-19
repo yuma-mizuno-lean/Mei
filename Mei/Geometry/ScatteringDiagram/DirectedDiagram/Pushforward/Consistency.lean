@@ -25,6 +25,8 @@ counts*, [arXiv:1503.06183v5](https://arxiv.org/abs/1503.06183v5), Example 2.1(i
 
 public section
 
+open TauCeti (CommonWallComplement)
+
 open TauCeti (WallComplement AdmissiblePLPath)
 
 open TauCeti (PositiveDegrees IsPositiveGrading)
@@ -149,15 +151,15 @@ theorem LevelEquivalent.pushforward {k a : ℕ} (ha : P.degreeMap.modulus k ≤ 
     · exact ((F.pushforward P).wall c).finrank_direction_add_one
   obtain ⟨b, c, r, hP, hQ⟩ := (D.pushforward P).exists_common_levelPathProduct_eq
     (F.pushforward P) k k hpoly hdim p q hpq
-  let r₀ := (CommonWallComplement.projectionPrefunctor ()).mapPath r
+  let r₀ := (CommonWallComplement.projectPrefunctor ()).mapPath r
   let r₁ := (WallComplement.restrictPrefunctor (W ()) Sum.inl).mapPath r₀
   let r₂ := (WallComplement.restrictPrefunctor (W ()) Sum.inr).mapPath r₀
   have hv₁ : r₁.vertices.map WallComplement.val = r.vertices.map CommonWallComplement.val :=
     (WallComplement.vertices_restrictPrefunctor _ _ _).trans
-      (CommonWallComplement.vertices_projection () r)
+      (CommonWallComplement.vertices_projectPrefunctor () r)
   have hv₂ : r₂.vertices.map WallComplement.val = r.vertices.map CommonWallComplement.val :=
     (WallComplement.vertices_restrictPrefunctor _ _ _).trans
-      (CommonWallComplement.vertices_projection () r)
+      (CommonWallComplement.vertices_projectPrefunctor () r)
   have hP' := hP _ ((WallComplement.vertices_restrictPrefunctor _
     (Set.inclusion (D.active_pushforward_subset P k ha)) r₁).trans hv₁)
   have hQ' := hQ _ ((WallComplement.vertices_restrictPrefunctor _

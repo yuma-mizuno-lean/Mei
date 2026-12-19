@@ -11,16 +11,10 @@ public import Mei.Analysis.Convex.Exposed
 import Mathlib.Tactic.Linarith
 
 /-!
-# Exposed faces of transverse sweeps
+# Exposed faces of a sweep with a prescribed height
 
-Every nonempty exposed subset of a negative-ray sweep is either an exposed
-subset of the base or the sweep of such a subset. For a transverse base both
-possibilities are exposed: a normalized height adjusts an exposing functional
-to vanish, or to be strictly positive, on the sweeping vector.
-
-These are unsigned prism statements. No orientation, cochain relation, or
-boundary operator is introduced here. The base may be unbounded and have
-lineality; the exposed-subset classification does not require convexity.
+A normalized continuous height function gives the two face constructions
+without assuming that the ambient space is finite-dimensional.
 -/
 
 public section
@@ -40,34 +34,6 @@ theorem nonneg_apply_of_toExposed_sweep_nonempty (l : V →L[ℝ] ℝ) {P : Set 
   linarith
 
 end ContinuousLinearMap
-
-namespace IsExposed
-
-variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
-  {P G : Set V} {n : V}
-
-/-- Every nonempty exposed subset of a negative-ray sweep is an exposed
-subset of the base or the sweep of one. This direction needs no transversality. -/
-theorem exists_base_or_sweep (hG : IsExposed ℝ (Set.sweep ℝ P n) G) (hne : G.Nonempty) :
-    ∃ F : Set V, F.Nonempty ∧ IsExposed ℝ P F ∧ (G = F ∨ G = Set.sweep ℝ F n) := by
-  obtain ⟨l, hl⟩ := hG hne
-  -- IsExposed stores a set-builder equality; name it to use the toExposed sweep lemmas.
-  change G = l.toExposed (Set.sweep ℝ P n) at hl
-  have hm : (l.toExposed (Set.sweep ℝ P n)).Nonempty := hl ▸ hne
-  have hn := l.nonneg_apply_of_toExposed_sweep_nonempty hm
-  rcases eq_or_lt_of_le hn with hn | hn
-  · have he : G = Set.sweep ℝ (l.toExposed P) n :=
-      hl.trans (l.toExposed_sweep_of_eq_zero P hn.symm)
-    have hF : (l.toExposed P).Nonempty := by
-      obtain ⟨y, hy⟩ := hne
-      rw [he] at hy
-      obtain ⟨x, hx, _, _, _⟩ := Set.mem_sweep_iff_exists.mp hy
-      exact ⟨x, hx⟩
-    exact ⟨l.toExposed P, hF, ContinuousLinearMap.toExposed.isExposed, Or.inr he⟩
-  · have he : G = l.toExposed P := hl.trans (l.toExposed_sweep_of_pos P hn)
-    exact ⟨l.toExposed P, he ▸ hne, ContinuousLinearMap.toExposed.isExposed, Or.inl he⟩
-
-end IsExposed
 
 namespace IsExposed
 
@@ -111,52 +77,4 @@ theorem sweep_of_height (hF : IsExposed ℝ P F) (f : V →L[ℝ] ℝ) (c : ℝ)
   change Set.sweep ℝ F n = k.toExposed (Set.sweep ℝ P n)
   rw [k.toExposed_sweep_of_eq_zero P hkn, hk]
 
-variable [FiniteDimensional ℝ V]
-
 end IsExposed
-
-namespace Mei.Convex
-
-variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
-  {P G : Set V} {n : V}
-
-/-- The nonempty exposed subsets of a transverse sweep are exactly its base
-faces and the sweeps of base faces. No convexity or closedness is required. -/
-theorem isExposed_sweep_iff (hn : n ∉ vectorSpan ℝ P) (hG : G.Nonempty) :
-    IsExposed ℝ (Set.sweep ℝ P n) G ↔
-      ∃ F : Set V, F.Nonempty ∧ IsExposed ℝ P F ∧ (G = F ∨ G = Set.sweep ℝ F n) := by
-  constructor
-  · exact fun hex => hex.exists_base_or_sweep hG
-  · rintro ⟨F, _, hF, rfl | rfl⟩
-    · exact hF.in_sweep_of_transverse hn
-    · exact hF.sweep_of_transverse hn
-
-/-- The codimension-one nonempty exposed subsets of a transverse sweep are
-exactly the base and sweeps of codimension-one exposed subsets of the base.
-Dimensions are relative to the affine direction, so lineality is allowed. -/
-theorem isExposed_sweep_codimension_one_iff (hP : P.Nonempty)
-    (hn : n ∉ vectorSpan ℝ P) (hG : G.Nonempty) :
-    (IsExposed ℝ (Set.sweep ℝ P n) G ∧
-      Module.finrank ℝ (vectorSpan ℝ G) + 1 =
-        Module.finrank ℝ (vectorSpan ℝ (Set.sweep ℝ P n))) ↔
-    G = P ∨ ∃ F : Set V, F.Nonempty ∧ IsExposed ℝ P F ∧
-      Module.finrank ℝ (vectorSpan ℝ F) + 1 = Module.finrank ℝ (vectorSpan ℝ P) ∧
-      G = Set.sweep ℝ F n := by
-  have hdimP := Set.finrank_vectorSpan_sweep (𝕜 := ℝ) hP hn
-  constructor
-  · rintro ⟨hex, hdim⟩
-    obtain ⟨F, hFne, hF, rfl | rfl⟩ := hex.exists_base_or_sweep hG
-    · left
-      rw [hdimP] at hdim
-      exact hF.eq_of_finrank_vectorSpan_eq hFne (Nat.add_right_cancel hdim)
-    · right
-      have hnF : n ∉ vectorSpan ℝ F := fun hn' => hn (vectorSpan_mono ℝ hF.subset hn')
-      rw [Set.finrank_vectorSpan_sweep (𝕜 := ℝ) hFne hnF, hdimP] at hdim
-      exact ⟨F, hFne, hF, Nat.add_right_cancel hdim, rfl⟩
-  · rintro (rfl | ⟨F, hFne, hF, hdim, rfl⟩)
-    · exact ⟨(IsExposed.refl _).in_sweep_of_transverse hn, hdimP.symm⟩
-    · have hnF : n ∉ vectorSpan ℝ F := fun hn' => hn (vectorSpan_mono ℝ hF.subset hn')
-      refine ⟨hF.sweep_of_transverse hn, ?_⟩
-      rw [Set.finrank_vectorSpan_sweep (𝕜 := ℝ) hFne hnF, hdimP, hdim]
-
-end Mei.Convex

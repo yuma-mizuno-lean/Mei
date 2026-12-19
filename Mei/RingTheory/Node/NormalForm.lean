@@ -86,9 +86,9 @@ private theorem rightLaurentMap_normalMonomial (i : ℕ ⊕ ℕ) :
 
 private def normalCoeff (i : ℕ ⊕ ℕ) : NodeAlgebra R a →ₗ[R] R :=
   match i with
-  | .inl n => ((Finsupp.lapply (n : ℤ)).comp (coeffLinearEquiv R).toLinearMap).comp
+  | .inl n => ((FunLike.evalLinearMap _ _ (n : ℤ)).comp (coeffLinearEquiv R).toLinearMap).comp
       (leftLaurentMap a).toLinearMap
-  | .inr n => ((Finsupp.lapply (n + 1 : ℤ)).comp (coeffLinearEquiv R).toLinearMap).comp
+  | .inr n => ((FunLike.evalLinearMap _ _ (n + 1 : ℤ)).comp (coeffLinearEquiv R).toLinearMap).comp
       (rightLaurentMap a).toLinearMap
 
 private theorem normalCoeff_normalMonomial (i j : ℕ ⊕ ℕ) :
@@ -189,7 +189,7 @@ private theorem normalFormBasis_repr_eq (z : NodeAlgebra R a) (i : ℕ ⊕ ℕ) 
     ext k
     have hj : normalFormBasis a j = normalMonomial a j := Basis.mk_apply _ _ _
     rw [hj, normalCoeff_normalMonomial]
-    simp [Finsupp.single_apply]
+    simp [Finsupp.single_apply, eq_comm]
 
 /-- The first chamber's coefficient of `T^n` recovers the coefficient of `X^n`. -/
 @[simp]
@@ -211,9 +211,10 @@ theorem coeff_leftLaurentMap_neg_succ (z : NodeAlgebra R a) (n : ℕ) :
     (leftLaurentMap a z).coeff (-(n + 1 : ℤ)) =
       a ^ (n + 1) * (normalFormBasis a).repr z (.inr n) := by
   have h := (normalFormBasis a).ext
-    (f₁ := (Finsupp.lapply (-(n + 1 : ℤ))).comp
+    (f₁ := (FunLike.evalLinearMap _ _ (-(n + 1 : ℤ))).comp
       ((coeffLinearEquiv R).toLinearMap.comp (leftLaurentMap a).toLinearMap))
-    (f₂ := a ^ (n + 1) • (Finsupp.lapply (.inr n)).comp (normalFormBasis a).repr.toLinearMap)
+    (f₂ := a ^ (n + 1) •
+      (FunLike.evalLinearMap _ _ (.inr n)).comp (normalFormBasis a).repr.toLinearMap)
     fun i => by
       simp only [LinearMap.comp_apply, LinearMap.smul_apply, LinearEquiv.coe_toLinearMap,
         Basis.repr_self]
@@ -233,9 +234,9 @@ theorem coeff_rightLaurentMap_neg (z : NodeAlgebra R a) (n : ℕ) :
     (rightLaurentMap a z).coeff (-(n : ℤ)) =
       a ^ n * (normalFormBasis a).repr z (.inl n) := by
   have h := (normalFormBasis a).ext
-    (f₁ := (Finsupp.lapply (-(n : ℤ))).comp
+    (f₁ := (FunLike.evalLinearMap _ _ (-(n : ℤ))).comp
       ((coeffLinearEquiv R).toLinearMap.comp (rightLaurentMap a).toLinearMap))
-    (f₂ := a ^ n • (Finsupp.lapply (.inl n)).comp (normalFormBasis a).repr.toLinearMap)
+    (f₂ := a ^ n • (FunLike.evalLinearMap _ _ (.inl n)).comp (normalFormBasis a).repr.toLinearMap)
     fun i => by
       simp only [LinearMap.comp_apply, LinearMap.smul_apply, LinearEquiv.coe_toLinearMap,
         Basis.repr_self]

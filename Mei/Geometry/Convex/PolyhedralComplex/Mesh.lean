@@ -7,7 +7,8 @@ module
 
 public import Mei.Analysis.Convex.SquareMesh
 public import Mei.Geometry.Convex.PolyhedralComplex.Slice
-public import Mei.Geometry.Convex.PolyhedralComplex.RegularTransport
+public import TauCeti.Geometry.ScatteringDiagram.Path.Crossing.Regular
+public import Mei.Geometry.Convex.PolyhedralComplex.CrossingWord
 
 /-!
 # Meshes in regular and isolating joint neighborhoods
@@ -68,9 +69,9 @@ theorem exists_ball_crossingWord_eq_or_isolating_joint (C : FinitePolyhedralComp
     obtain ⟨r, hr, hisolate, hincident⟩ := C.exists_ball_inter_slice_support_eq_singleton
       A hJ hxJ hxA (htrans J hJ (intrinsicInterior_subset hxJ))
     exact ⟨r, hr, Or.inr ⟨J, hJ, hxJ, hisolate, hincident⟩⟩
-  · obtain ⟨r, hr, hword⟩ := C.exists_ball_crossingWord_eq ν hν
+  · obtain ⟨r, hr, hword⟩ := C.exists_ball_crossingWord_eq ν (fun P => (hν P).le)
       (fun hs => hx (C.singularSupport_walls_subset_support_codimensionAtLeast hs))
-    exact ⟨r, hr, Or.inl hword⟩
+    exact ⟨r, hr, Or.inl (fun _ _ => hword)⟩
 
 /-- Subdivide a continuous square into finitely many uniform cells contained
 in regular or isolating joint balls. The same positive tolerance works for

@@ -31,6 +31,7 @@ and module-completion APIs. The geometric interpretation follows Mandel,
 
 public noncomputable section
 
+open TauCeti (CommonWallComplement)
 open TauCeti (ExceptionalArrangement)
 
 open TauCeti (PositiveDegrees IsPositiveGrading)
@@ -84,7 +85,7 @@ theorem exists_completedWallEventEvaluation_of_eq
       (cylinderDiagram d ℳ p ℒ H h h' B))
     {X : Type*} (point : X → B.Point)
     (hvalue : ∀ Q k, extendedCoefficientField d ℳ p ℒ H h h' D B k
-      ((B.consistent_iff.mp hBc) k) (CommonWallComplement.projection k (point Q)) =
+      ((B.consistent_iff.mp hBc) k) (CommonWallComplement.project (point Q) k) =
         evaluation k (point Q).val) :
     ∃ Θ : X → (F).completion,
       (∀ Q k l (hkl : k ≤ l), (F).transition hkl
@@ -102,7 +103,7 @@ theorem exists_completedWallEventEvaluation_of_eq
       ((B.consistent_iff.mp hBc) k) ((B.consistent_iff.mp hBc) l)
       ((D.consistent_iff.mp hD) (l + 1))
       ((DirectedDiagram.equivalent_iff _ _).mp hB l)
-      (CommonWallComplement.projection l (point Q))
+      (CommonWallComplement.project (point Q) l)
   let Θ (Q : X) : (F).completion :=
     ⟨fun k => evaluation k.unop (point Q).val,
       ((F).mem_completionSubmodule_iff _).mpr (hcompatible Q)⟩
@@ -170,7 +171,7 @@ theorem exists_completedWallEventEvaluation
   let point (Q : Ω) : B.Point := ⟨Q.val, hallowed Q⟩
   have hvalue (Q : Ω) (k : ℕ) :
       extendedCoefficientField d ℳ p ℒ H h h' D B k (hBk k)
-        (CommonWallComplement.projection k (point Q)) = evaluation k Q.val :=
+        (CommonWallComplement.project (point Q) k) = evaluation k Q.val :=
     heq Q k
   obtain ⟨Θ, hcompatible, hprojection, hunique, hcompleted, htransport⟩ :=
     exists_completedWallEventEvaluation_of_eq d ℳ p ℒ H h h' B b D hBc hD hB point hvalue

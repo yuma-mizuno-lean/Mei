@@ -30,6 +30,8 @@ ideal above order two vanishes.
 
 public section
 
+open TauCeti (CommonWallComplement)
+
 noncomputable section
 
 namespace Mei

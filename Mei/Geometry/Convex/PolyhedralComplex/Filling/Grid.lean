@@ -6,7 +6,8 @@ Authors: Codex
 module
 
 public import Mei.Topology.ContinuousMap.Subdivision
-public import Mei.Geometry.Convex.PolyhedralComplex.RegularTransport
+public import TauCeti.Geometry.ScatteringDiagram.Path.Crossing.Regular
+public import Mei.Geometry.Convex.PolyhedralComplex.CrossingWord
 public import Mei.Geometry.Convex.PolyhedralComplex.Slice
 
 /-!
@@ -90,9 +91,9 @@ theorem exists_subordinate_filling_grid (C : FinitePolyhedralComplex h)
         hJ.1 hJ.2 (hA θ.property)
         (htrans J hJ.1 ⟨θ.val, θ.property, intrinsicInterior_subset hJ.2⟩)
       exact ⟨r, hr, Or.inr ⟨J, hJ.1, hJ.2, heq, hinc⟩⟩
-    · obtain ⟨r, hr, hword⟩ := C.exists_ball_crossingWord_eq ν hν
+    · obtain ⟨r, hr, hword⟩ := C.exists_ball_crossingWord_eq ν (fun P => (hν P).le)
         (fun hs => hθ (C.singularSupport_walls_subset_support_codimensionAtLeast hs))
-      exact ⟨r, hr, Or.inl hword⟩
+      exact ⟨r, hr, Or.inl (fun _ _ => hword)⟩
   choose r hr hmodel using hlocal
   -- A Lebesgue number selects one model per grid cell, with room to perturb.
   obtain ⟨n, t, hn, ht0, hmono, ht1, -, -, ε, hε, hgrid⟩ :=

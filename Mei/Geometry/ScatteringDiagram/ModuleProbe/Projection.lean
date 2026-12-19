@@ -196,7 +196,8 @@ private theorem baseProjectionComponent_compatible (k l : ℕ) (h : k ≤ l) :
     ((d.bchTower ℒ).map (CategoryTheory.homOfLE h).op).hom.comp
       (baseProjectionComponent d ℳ p ℒ l) = baseProjectionComponent d ℳ p ℒ k := by
   ext g
-  refine (d.bchTower_map_apply ℒ h (baseProjectionComponent d ℳ p ℒ l g)).trans ?_
+  refine (d.bchTower_map_bchGroupMap ℒ h
+    (baseProjectionComponent d ℳ p ℒ l g)).trans ?_
   have hs : (d.truncationMap ℒ h).comp (baseQuotientProjection d ℳ p ℒ l) =
       (baseQuotientProjection d ℳ p ℒ k).comp
         ((positiveDegrees d p).truncationMap (grading d ℳ p ℒ) h) := by

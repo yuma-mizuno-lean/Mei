@@ -38,6 +38,7 @@ open TauCeti (PositiveDegrees IsPositiveGrading)
 
 open TauCeti (DirectedWallSpaces)
 
+open TauCeti (CommonWallComplement)
 open Mei.Convex
 
 namespace Mei.ModuleProbe
@@ -132,7 +133,7 @@ theorem completedCoefficientField_eq_completedBCHAction_pathProduct {κ : Type*}
     B.projection_pathProduct]
   exact coefficientField_eq_truncatedBCHAction_levelPathProduct d ℳ p ℒ H h h' D B k
     ((D.consistent_iff.mp hD) (k + 1)) ((DirectedDiagram.equivalent_iff _ _).mp hB k)
-    ((CommonWallComplement.projectionPrefunctor k).mapPath γ) (hx k) (hy k)
+    ((CommonWallComplement.projectPrefunctor k).mapPath γ) (hx k) (hy k)
 
 /-- For outgoing completions of a base input and its probe input, the completed
 endpoint field is transported by the base completion's endpoint transport.

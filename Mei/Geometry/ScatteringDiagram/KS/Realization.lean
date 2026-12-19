@@ -24,12 +24,14 @@ This supplies finite ray representatives for the comparison of cone complexes an
 presentations in Gross–Hacking–Keel–Kontsevich, *Canonical bases for cluster algebras*, §1.1
 (arXiv:1411.1394v2), and Bridgeland, *Scattering diagrams, Hall algebras and stability
 conditions*, §§2–3 (arXiv:1603.00416v4). The central formal inputs are
-`KSComplex.label_mem_bchSubgroup_rayLieSubalgebra`,
+`TauCeti.KSComplex.label_mem_bchSubgroup_rayLieSubalgebra`,
 `PositiveDegrees.exists_completedRaySubgroup_projection_eq`,
 `FiniteWallDiagram.pathProduct_rescale` and `Quiver.Path.wallPathProduct_restrict`.
 -/
 
 public section
+
+open TauCeti (KSComplex)
 
 open TauCeti (KSSpace)
 
@@ -45,7 +47,9 @@ noncomputable section
 
 open Set Mei.Convex TauCeti.WallComplement
 
-namespace Mei.KSComplex
+open Mei
+
+namespace TauCeti.KSComplex
 
 variable {N V R L : Type*} [AddCommGroup N]
   [NormedAddCommGroup V] [NormedSpace ℝ V]
@@ -234,4 +238,4 @@ theorem toKSComplex_indexedPresentation_equivalent [TauCeti.IsAbelianRays d ℒ]
   simpa only [Prefunctor.vertices_mapPath, List.map_map, Function.comp_def,
     IndexedWallPresentation.pathPrefunctor_obj_val] using hpq.symm
 
-end Mei.KSComplex
+end TauCeti.KSComplex

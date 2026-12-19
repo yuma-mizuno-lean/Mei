@@ -30,6 +30,8 @@ assembling these local formulas along an entire path.
 
 public section
 
+open TauCeti (KSComplex)
+
 open TauCeti (KSSpace)
 
 open TauCeti (FinitePolyhedralComplex)
@@ -69,9 +71,9 @@ private theorem pathProduct_reconstructFinite_toPath_of_signs
         SignType.sign (y.val (i ((d.reconstructFinite h ℒ g).degree P)))
       else SignType.sign (θ (i n))) :
     (d.reconstructFinite h ℒ g).toFiniteWallDiagram.pathProduct e.toPath =
-      ((signFactorizationEquiv ℒ (y.val.toAddMonoidHom.comp i) d k).symm g .neg :
+      ((signFactorizationEquiv d ℒ (y.val.toAddMonoidHom.comp i) k).symm g .neg :
         d.truncatedGroup ℒ k) *
-      ((signFactorizationEquiv ℒ (x.val.toAddMonoidHom.comp i) d k).symm g .neg :
+      ((signFactorizationEquiv d ℒ (x.val.toAddMonoidHom.comp i) k).symm g .neg :
         d.truncatedGroup ℒ k)⁻¹ := by
   let D := d.reconstructFinite h ℒ g
   have ht : (P, t) ∈ WallComplement.crossings x y :=
@@ -84,9 +86,9 @@ private theorem pathProduct_reconstructFinite_toPath_of_signs
       add_apply, smul_apply, sub_apply, smul_eq_mul] using D.evaluation_eq_zero P _ htP
   simp only [FiniteWallDiagram.pathProduct_toPath, he, List.reverse_singleton,
     List.map_singleton, List.prod_singleton]
-  rw [KSComplex.toFiniteWallDiagram_normal, KSSpace.normal_apply,
+  rw [TauCeti.KSComplex.toFiniteWallDiagram_normal, KSSpace.normal_apply,
     KSSpace.continuousDual_evaluation, sub_apply,
-    KSComplex.toFiniteWallDiagram_label, d.reconstructFinite_label h ℒ g P hθP]
+    TauCeti.KSComplex.toFiniteWallDiagram_label, d.reconstructFinite_label h ℒ g P hθP]
   -- Split the geometric zero condition before rewriting composed evaluations:
   -- the conditional's decidability argument otherwise retains the opaque composition.
   have hsign (φ : V →L[ℝ] ℝ)
@@ -113,27 +115,27 @@ private theorem pathProduct_reconstructFinite_toPath_of_signs
     have hypos : 0 < y.val (i (D.degree P)) := by nlinarith [htO.2]
     dsimp only [D] at hxneg hypos
     have hr := d.signFactorizationEquiv_neg_mul_inv_eq_middle ℒ
-      (θ.toAddMonoidHom.comp i) (y.val.toAddMonoidHom.comp i) k
-      (x.val.toAddMonoidHom.comp i)
+      (θ := θ.toAddMonoidHom.comp i) (φ := y.val.toAddMonoidHom.comp i)
+      (ψ := x.val.toAddMonoidHom.comp i) g
       (hsign y.val hy .pos (by simpa only [SignType.pos_eq_one] using sign_pos hypos))
-      (hsign x.val hx .neg (by simpa only [SignType.neg_eq_neg_one] using sign_neg hxneg)) g
+      (hsign x.val hx .neg (by simpa only [SignType.neg_eq_neg_one] using sign_neg hxneg))
     simpa using congrArg Inv.inv hr.symm
   · have hvne := (d.arrangementComplex h k).normal_velocity_ne_zero
       ((KSSpace.continuousDual h).normal (D.degree P)) e
       (a := (P, t)) (by simp [he]) (D.ker_normal P)
     have hvneg : y.val (i (D.degree P)) - x.val (i (D.degree P)) < 0 := by
       have hvne' : y.val (i (D.degree P)) - x.val (i (D.degree P)) ≠ 0 := by
-        simpa only [KSComplex.toFiniteWallDiagram_normal, KSSpace.normal_apply,
+        simpa only [TauCeti.KSComplex.toFiniteWallDiagram_normal, KSSpace.normal_apply,
           KSSpace.continuousDual_evaluation, sub_apply] using hvne
       exact lt_of_le_of_ne (not_lt.mp hv) hvne'
     have hxpos : 0 < x.val (i (D.degree P)) := by nlinarith [htO.1]
     have hyneg : y.val (i (D.degree P)) < 0 := by nlinarith [htO.2]
     dsimp only [D] at hxpos hyneg
     exact (d.signFactorizationEquiv_neg_mul_inv_eq_middle ℒ
-      (θ.toAddMonoidHom.comp i) (x.val.toAddMonoidHom.comp i) k
-      (y.val.toAddMonoidHom.comp i)
+      (θ := θ.toAddMonoidHom.comp i) (φ := x.val.toAddMonoidHom.comp i)
+      (ψ := y.val.toAddMonoidHom.comp i) g
       (hsign x.val hx .pos (by simpa only [SignType.pos_eq_one] using sign_pos hxpos))
-      (hsign y.val hy .neg (by simpa only [SignType.neg_eq_neg_one] using sign_neg hyneg)) g).symm
+      (hsign y.val hy .neg (by simpa only [SignType.neg_eq_neg_one] using sign_neg hyneg))).symm
 
 /-- A regular reconstructed wall has a neighborhood where every admissible
 segment crossing it computes the quotient of the endpoint negative factors.
@@ -148,14 +150,14 @@ theorem exists_radius_pathProduct_reconstructFinite_toPath
       (e : x ⟶ y), dist x.val θ < ε → dist y.val θ < ε →
       (∃ t, (P, t) ∈ WallComplement.crossings x y) →
       (d.reconstructFinite h ℒ g).toFiniteWallDiagram.pathProduct e.toPath =
-        ((signFactorizationEquiv ℒ (y.val.toAddMonoidHom.comp i) d k).symm g .neg :
+        ((signFactorizationEquiv d ℒ (y.val.toAddMonoidHom.comp i) k).symm g .neg :
           d.truncatedGroup ℒ k) *
-        ((signFactorizationEquiv ℒ (x.val.toAddMonoidHom.comp i) d k).symm g .neg :
+        ((signFactorizationEquiv d ℒ (x.val.toAddMonoidHom.comp i) k).symm g .neg :
           d.truncatedGroup ℒ k)⁻¹ := by
   have hθint := mem_intrinsicInterior_of_notMem_singularSupport hθP hθ
   let D := d.reconstructFinite h ℒ (1 : d.truncatedGroup ℒ k)
   have hs := d.eventually_sign_eq_of_mem_intrinsicInterior_wall h P.property
-    (D.degree_mem P) (D.degree_ne_zero P)
+    (D.degree P).property.1 (D.degree P).property.2
     (fun φ hφ => by simpa only [KSSpace.continuousDual_evaluation] using
       D.evaluation_eq_zero P φ hφ) hθint
   have hc := (d.arrangementComplex h k).eventually_orderedCrossings_eq_singleton hθP hθ

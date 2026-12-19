@@ -96,7 +96,7 @@ theorem coeff_nsmul_of_toCompletion_eq_completedAeval
   rw [projection_toCompletion, projection_completedAeval_of_val_eq_toCompletion_single hx,
     Ideal.Quotient.eq] at hmem
   have h0 := P.coeff_eq_zero_of_mem_monoidAlgebraIdeal hδ (hF _ hmem) (p := i • m) (by omega)
-  rw [coeff_sub, Finsupp.sub_apply, sub_eq_zero, coeff_sum, Finset.sum_apply',
+  rw [coeff_sub, sub_apply, sub_eq_zero, coeff_sum, sum_apply,
     Finset.sum_eq_single_of_mem i (Finset.mem_range_succ_iff.mpr hi)] at h0
   · simpa using h0
   · intro j _ hj

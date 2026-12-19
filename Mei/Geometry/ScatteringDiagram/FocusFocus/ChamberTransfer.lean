@@ -135,7 +135,7 @@ theorem chamberCorrespondence_transfer_single (q : exponentMonoid)
   rw [coe_decompose_truncatedExponentChamberGrade, AlgEquiv.symm_apply_apply,
     coe_decompose_exponentOrderGrade_mk]
   congr 2
-  simp only [coeff_sum, Finset.sum_apply', coeff_single, Finsupp.single_apply]
+  simp only [coeff_sum, sum_apply, coeff_single, Finsupp.single_apply]
   rw [Finset.sum_eq_single j]
   · simp
   · intro a _ haj
@@ -144,7 +144,7 @@ theorem chamberCorrespondence_transfer_single (q : exponentMonoid)
       have := congrArg (fun r : exponentMonoid => r.val.2.1) h
       simp only [AddSubmonoid.coe_add, coe_tangentDegree, Prod.snd_add, Prod.fst_add] at this
       exact haj (by omega)
-    simp [hne]
+    simp [hne.symm]
   · intro hj
     have hlt : (-q.val.1).toNat < j := by
       simp only [Finset.mem_range, not_lt] at hj
@@ -171,7 +171,7 @@ theorem chamberCorrespondence_symm_transfer_single (q : exponentMonoid)
   rw [coe_decompose_truncatedExponentChamberGrade, AlgEquiv.symm_apply_apply,
     coe_decompose_exponentOrderGrade_mk]
   congr 2
-  simp only [coeff_sum, Finset.sum_apply', coeff_single, Finsupp.single_apply]
+  simp only [coeff_sum, sum_apply, coeff_single, Finsupp.single_apply]
   rw [Finset.sum_eq_single j]
   · simp
   · intro a _ haj
@@ -180,7 +180,7 @@ theorem chamberCorrespondence_symm_transfer_single (q : exponentMonoid)
       have := congrArg (fun r : exponentMonoid => r.val.2.1) h
       simp only [AddSubmonoid.coe_add, coe_tangentDegree, Prod.snd_add, Prod.fst_add] at this
       exact haj (by omega)
-    simp [hne]
+    simp [hne.symm]
   · intro hj
     have hlt : q.val.1.toNat < j := by
       simp only [Finset.mem_range, not_lt] at hj

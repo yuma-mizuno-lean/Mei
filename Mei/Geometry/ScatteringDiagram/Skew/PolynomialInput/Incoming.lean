@@ -243,14 +243,15 @@ private theorem coeff_logTwo_letter_add_letter {s t : Fin (I.multiplicity i)} (h
       single (I.tangentLetter (R := R) i r + I.tangentLetter i r') (1 : R) := by
     simp [sq, variableSum, Finset.sum_mul_sum, single_mul_single]
   have h1 : (variableSum (R := R) I i).coeff (I.tangentLetter i s + I.tangentLetter i t) = 0 := by
-    rw [variableSum, coeff_sum, Finsupp.finsetSum_apply]
+    rw [variableSum, coeff_sum, sum_apply]
     exact Finset.sum_eq_zero fun r _ => by
       rw [coeff_single, Finsupp.single_apply]
-      simp [I.tangentLetter_ne_add i r s t]
+      simp [(I.tangentLetter_ne_add i r s t).symm]
   have h2 : (variableSum (R := R) I i ^ 2).coeff
       (I.tangentLetter i s + I.tangentLetter i t) = 2 := by
     rw [hsq]
-    simp only [coeff_sum, coeff_single, Finsupp.finsetSum_apply, Finsupp.single_apply,
+    simp only [coeff_sum, coeff_single, sum_apply, Finsupp.single_apply,
+      eq_comm (a := I.tangentLetter (R := R) i s + I.tangentLetter i t),
       tangentLetter_add_tangentLetter_eq_iff]
     rw [← Finset.sum_product' (f := fun r r' =>
       if r = s ∧ r' = t ∨ r = t ∧ r' = s then (1 : R) else 0), Finset.sum_boole]
@@ -260,7 +261,7 @@ private theorem coeff_logTwo_letter_add_letter {s t : Fin (I.multiplicity i)} (h
       simp
     rw [this, Finset.card_pair (by simp [hst])]
     norm_num
-  rw [coeff_add, Finsupp.add_apply, coeff_smul, Finsupp.smul_apply, h1, h2, zero_add]
+  rw [coeff_add, add_apply, coeff_smul, smul_apply, h1, h2, zero_add]
   rw [show (2 : R) = (2 : ℚ) • (1 : R) by rw [Algebra.smul_def, map_ofNat, mul_one], smul_smul]
   norm_num
 

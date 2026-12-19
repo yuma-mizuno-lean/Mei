@@ -269,7 +269,8 @@ convergent product of their labels. -/
 def germLabel (θ v : V) (hθ : D.IsRegular θ) : d.completedBCHGroup ℒ :=
   ⟨fun k => D.combinedLabel k θ v (hθ.notMem_singularSupport k),
     (TauCeti.mem_completedGroup_iff _ _).mpr fun _ _ hkl =>
-      (d.bchTower_map_apply ℒ hkl _).trans (D.truncation_combinedLabel hkl θ v _ _)⟩
+      (d.bchTower_map_bchGroupMap ℒ hkl _).trans
+        (D.truncation_combinedLabel hkl θ v _ _)⟩
 
 /-- The finite-order projections of a germ label are the combined crossing labels. -/
 @[simp]

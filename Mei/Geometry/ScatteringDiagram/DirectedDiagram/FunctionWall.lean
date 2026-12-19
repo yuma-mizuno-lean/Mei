@@ -213,7 +213,7 @@ of its walls, whose order-`k` projection is the group label. -/
 def label (g : κ) : d.completedBCHGroup ℒ :=
   ⟨fun k => G.groupLabel g k,
     (TauCeti.mem_completedGroup_iff _ _).mpr fun _ _ hkl =>
-      (d.bchTower_map_apply ℒ hkl _).trans (G.map_groupLabel g hkl)⟩
+      (d.bchTower_map_bchGroupMap ℒ hkl _).trans (G.map_groupLabel g hkl)⟩
 
 /-- The finite-order projections of the completed group label are the group labels. -/
 @[simp]

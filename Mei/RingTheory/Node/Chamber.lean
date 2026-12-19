@@ -80,7 +80,7 @@ theorem rightChamberLaurentMap_injective (ht : t ^ (k + 1) = 0)
   refine ⟨fun d => by simp [hz], fun n => ?_⟩
   apply hann n
   have h := congrArg (fun p : R[T;T⁻¹] => p.coeff (-(n : ℤ))) hz
-  simpa only [coeff_rightLaurentMap_neg, AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply] using h
+  simpa only [coeff_rightLaurentMap_neg, AddMonoidAlgebra.coeff_zero, zero_apply] using h
 
 section Comparison
 

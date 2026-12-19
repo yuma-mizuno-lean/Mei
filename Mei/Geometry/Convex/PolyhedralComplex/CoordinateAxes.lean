@@ -6,7 +6,7 @@ Authors: Claude
 module
 
 public import Mei.Geometry.Convex.PolyhedralComplex.AmbientSubdivision
-public import Mei.Geometry.Convex.PolyhedralComplex.Star
+public import Mei.Geometry.Convex.PolyhedralComplex.Filling.Joint
 public import Mei.Geometry.Convex.Polyhedron.AdmissiblePath
 public import Mei.Analysis.Convex.Sign
 public import Mei.LinearAlgebra.AffineSpace.Ordered
@@ -428,9 +428,8 @@ theorem jointMeridianWords_coordinateAxes_compl_zero
     (ν : (coordinateAxes h).walls → ℝ × ℝ →ₗ[ℝ] ℝ) :
     (coordinateAxes h).jointMeridianWords ν ({0}ᶜ : Set (ℝ × ℝ)) = ∅ := by
   refine eq_empty_of_forall_notMem fun g hg => ?_
-  obtain ⟨J, -, hJ⟩ := ((coordinateAxes h).mem_jointMeridianWords ν _ g).mp hg
-  obtain ⟨x, y, z, e, f, r, q, -, -, hU, -, hinter, -⟩ :=
-    ((coordinateAxes h).mem_jointTriangleWords ν J _ g).mp hJ
+  obtain ⟨J, x, y, z, e, f, r, hm, hU, -⟩ := (coordinateAxes h).mem_jointMeridianWords.mp hg
+  obtain ⟨q, -, -, hinter⟩ := hm.inter_skeleton
   have hq : q ∈ convexHull ℝ {x.val, y.val, z.val} ∩
       ((coordinateAxes h).codimensionGE 2).support := by
     rw [hinter]

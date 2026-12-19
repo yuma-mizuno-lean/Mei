@@ -18,13 +18,16 @@ can differ: the image presentation discards inactive supports before subdivision
 mapping a KS complex retains its geometry. The resulting completed diagrams are equivalent.
 
 The argument combines `IndexedWallPresentation.pathProduct_toKSComplex` with
-`IndexedWallPresentation.levelPathProduct_mapPathPrefunctor` and `KSComplex.pathProduct_map`.
+`IndexedWallPresentation.levelPathProduct_mapPathPrefunctor` and
+`TauCeti.KSComplex.pathProduct_map`.
 This is the coefficient compatibility of the abelian-ray description in
 Gross–Hacking–Keel–Kontsevich, *Canonical bases for cluster algebras*, §1.1
 (arXiv:1411.1394v2).
 -/
 
 public section
+
+open TauCeti (KSComplex)
 
 open TauCeti (KSSpace)
 
@@ -83,7 +86,7 @@ theorem toCompletedDiagram_map_equivalent :
   rw [CompletedDiagram.equivalent_iff]
   intro k x y x' y' p q hpq
   simp only [toCompletedDiagram_diagram, CompletedDiagram.mapDiagram_diagram,
-    KSComplex.pathProduct_map]
+    TauCeti.KSComplex.pathProduct_map]
   exact D.pathProduct_toKSComplex_map f k q p hpq.symm
 
 end Mei.IndexedWallPresentation

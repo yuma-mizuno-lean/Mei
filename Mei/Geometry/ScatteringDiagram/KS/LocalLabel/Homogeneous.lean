@@ -26,7 +26,7 @@ identity. The complexes need neither stabilize nor refine each other. These
 are degreewise local recovery statements; comparison of products of the
 resulting walls is a further step.
 
-The construction reuses `KSComplex.indexedWall`, `IndexedWall.homogeneousFactor`,
+The construction reuses `TauCeti.KSComplex.indexedWall`, `IndexedWall.homogeneousFactor`,
 `PositiveDegrees.logComponent` and `CompletedDiagram.germLabel`. It follows the
 homogeneous indexed-wall description in Gross–Hacking–Keel–Kontsevich,
 *Canonical bases for cluster algebras*, §1.1 (arXiv:1411.1394v2), and the
@@ -148,7 +148,7 @@ theorem homogeneousFactor_germLabel_eq_one_of_notMem (n : N)
     (hP : ∀ P : (C (d.degree n).toNat).walls, θ ∉ (P : Set V)) :
     d.homogeneousFactor ℒ (D.germLabel θ hθ) n = 1 := by
   have hg : TauCeti.CompletedGroup.projection (d.degree n).toNat (D.germLabel θ hθ) = 1 := by
-    rw [projection_germLabel, KSComplex.localLabel_of_notMem _ θ (hθ _) hP,
+    rw [projection_germLabel, TauCeti.KSComplex.localLabel_of_notMem _ θ (hθ _) hP,
       d.groupTower_obj_one ℒ]
   rw [PositiveDegrees.homogeneousFactor_def,
     d.logComponent_eq_zero_of_projection_eq_one ℒ (Int.self_le_toNat _) hg,

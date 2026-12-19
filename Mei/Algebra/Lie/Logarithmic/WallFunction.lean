@@ -322,7 +322,7 @@ theorem quotientExpLieAction_tropicalTangentField (k : ℕ) (u : R[T]) (hu : u �
   have hn : IsNilpotent x := by
     refine ⟨k + 1, ?_⟩
     rw [← map_pow, Ideal.Quotient.eq_zero_iff_mem]
-    simpa only [Nat.mul_one] using (F).pow_mem
+    simpa only [Nat.mul_one, AlgHom.coe_toRingHom] using (F).pow_mem
       (filtration_ideal_le_comap_tropicalTangentInclusion d ρ m Q Fact.out 1 hu) (k + 1)
   have ha : D (Ideal.Quotient.mk _ (single p r)) =
       m (ρ p) • Ideal.Quotient.mk _ (single p r) := by

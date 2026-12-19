@@ -129,6 +129,20 @@ variable [CommRing R]
 open TauCeti
 open scoped Mei.NodeAlgebra
 
+private def quotientEquivOfSurjective {A B C : Type*} [CommRing A] [CommRing B]
+    [CommRing C] [Algebra R A] [Algebra R B] [Algebra R C]
+    (e : A ≃ₐ[R] B) (f : B →ₐ[R] C) (hf : Function.Surjective f) (I : Ideal A)
+    (h : RingHom.ker f.toRingHom = I.map (e : A →+* B)) : (A ⧸ I) ≃ₐ[R] C :=
+  (Ideal.quotientEquivAlg I (RingHom.ker f.toRingHom) e h).trans
+    (Ideal.quotientKerAlgEquivOfSurjective hf)
+
+private theorem quotientEquivOfSurjective_mk {A B C : Type*} [CommRing A] [CommRing B]
+    [CommRing C] [Algebra R A] [Algebra R B] [Algebra R C]
+    (e : A ≃ₐ[R] B) (f : B →ₐ[R] C) (hf : Function.Surjective f) (I : Ideal A)
+    (h : RingHom.ker f.toRingHom = I.map (e : A →+* B)) (a : A) :
+    quotientEquivOfSurjective R e f hf I h (Ideal.Quotient.mk I a) = f (e a) :=
+  (rfl)
+
 /-- Specializing the smoothing monomial to `t` gives the nodal algebra
 `R[w,w⁻¹][x,y]/(xy-t)`. -/
 def smoothingSpecializationEquiv (t : R) :
@@ -141,15 +155,16 @@ def smoothingSpecializationEquiv (t : R) :
   have hf : Function.Surjective f := by
     simpa only [f, AlgHom.coe_restrictScalars'] using NodeAlgebra.mk_surjective
       (_root_.LaurentPolynomial.C t)
-  refine (Ideal.quotientEquivAlg
-    (Ideal.span {(single smoothingDegree (1 : R) - single 0 t)})
-    (RingHom.ker f)
-    (exponentPolynomialEquiv R) ?_).trans
-      (Ideal.quotientKerAlgEquivOfSurjective hf)
-  dsimp only [f]
-  rw [AlgHom.ker_coe, AlgHom.coe_restrictScalars, NodeAlgebra.ker_mk]
-  simp [Ideal.map_span, Set.image_singleton,
-    MvPolynomial.X, MvPolynomial.monomial_mul_monomial]
+  have hker : RingHom.ker f.toRingHom =
+      Ideal.map (exponentPolynomialEquiv R : AddMonoidAlgebra R exponentMonoid →+*
+        MvPolynomial (Fin 2) R[T;T⁻¹])
+        (Ideal.span {single smoothingDegree 1 - single 0 t}) := by
+    change RingHom.ker (NodeAlgebra.mk (_root_.LaurentPolynomial.C t) :
+      MvPolynomial (Fin 2) R[T;T⁻¹] →+* NodeAlgebra R[T;T⁻¹] (_root_.LaurentPolynomial.C t)) = _
+    rw [NodeAlgebra.ker_mk, Ideal.map_span, Set.image_singleton]
+    change _ = Ideal.span {exponentPolynomialEquiv R (single smoothingDegree 1 - single 0 t)}
+    simp [MvPolynomial.X, MvPolynomial.monomial_mul_monomial]
+  exact quotientEquivOfSurjective R (exponentPolynomialEquiv R) f hf _ hker
 
 /-- Specialization on a monoid-algebra representative is the polynomial dictionary
 followed by the nodal quotient map. -/
@@ -158,9 +173,8 @@ theorem smoothingSpecializationEquiv_mk (t : R)
     (a : AddMonoidAlgebra R exponentMonoid) :
     smoothingSpecializationEquiv R t (Ideal.Quotient.mk _ a) =
       NodeAlgebra.mk (_root_.LaurentPolynomial.C t) (exponentPolynomialEquiv R a) := by
-  simp only [smoothingSpecializationEquiv, AlgEquiv.trans_apply,
-    Ideal.quotientEquivAlg_mk, Ideal.quotientKerAlgEquivOfSurjective_mk,
-    AlgHom.restrictScalars_apply]
+  rw [smoothingSpecializationEquiv, quotientEquivOfSurjective_mk]
+  rfl
 
 /-- The inverse dictionary lifts any polynomial representative of a nodal element. -/
 @[simp]
@@ -202,8 +216,7 @@ def exponentChamberEquiv (t : R) (k : ℕ) (i : Fin 2) :
     Ideal.span {(single (![xDegree, yDegree] i) 1) ^ (k + 1)}
   refine (DoubleQuot.quotQuotEquivQuotSupₐ R I J).symm.trans
     (Ideal.quotientEquivAlg _ _ (smoothingSpecializationEquiv R t) ?_)
-  simp only [J, Ideal.map_span, Set.image_singleton, RingHom.coe_coe,
-    Ideal.Quotient.mkₐ_eq_mk]
+  simp only [J, Ideal.map_span, Set.image_singleton, RingHom.coe_coe]
   simp only [I, map_pow, smoothingSpecializationEquiv_mk]
   fin_cases i <;> simp
 
@@ -242,8 +255,8 @@ def upperQuotient (I : Ideal (AddMonoidAlgebra R exponentMonoid))
   Ideal.quotientEquivAlg _ _ (domCongr R R upperMonoid) <| by
     refine ((Ideal.map_comap_of_equiv (domCongr R R upperMonoid).toRingEquiv).trans
       (Ideal.ext fun a => ?_)).symm
-    rw [Ideal.mem_comap, ← hI, AlgEquiv.toRingEquiv_symm, AlgEquiv.coe_toRingEquiv,
-      AlgEquiv.apply_symm_apply]
+    change (domCongr R R upperMonoid).symm a ∈ I ↔ a ∈ I
+    rw [← hI, AlgEquiv.apply_symm_apply]
 
 /-- The descended shear acts on every representative by the exponent shear. -/
 @[simp]

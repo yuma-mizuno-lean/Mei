@@ -29,6 +29,8 @@ indexed walls preserves finite-order equivalence by
 
 public section
 
+open TauCeti (CommonWallComplement)
+
 open TauCeti.CompletedGroup (projection)
 
 open TauCeti (WallComplement AdmissiblePLPath)
@@ -241,9 +243,9 @@ theorem LevelEquivalent.restrict_union {s t u : Set ι} {k : ℕ}
     (W := fun _ : Unit => fun j : F.active k => (F.wall j).support)
     (fun _ j => (F.wall j).isConvexPolyhedron)
     (fun _ j => (F.wall j).finrank_direction_add_one) p q hpq
-  let r₀ := (CommonWallComplement.projectionPrefunctor ()).mapPath r
+  let r₀ := (CommonWallComplement.projectPrefunctor ()).mapPath r
   have hv : r₀.vertices.map WallComplement.val = r.vertices.map CommonWallComplement.val :=
-    CommonWallComplement.vertices_projection () r
+    CommonWallComplement.vertices_projectPrefunctor () r
   exact (hp _ ((F.vertices_restrictPathPrefunctor (s ∪ u) k r₀).trans hv)).symm.trans
     ((levelPathProduct_restrict_union hst hsu htu r₀).trans
       (hq _ ((F.vertices_restrictPathPrefunctor (t ∪ u) k r₀).trans hv)))

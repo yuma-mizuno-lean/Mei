@@ -47,27 +47,27 @@ theorem truncatedMap_signFactorizationEquiv_symm
     (f : GradedLieHom (PositiveDegreeMap.id d) ℒ ℳ) (θ : N →+ A)
     (k : ℕ) (g : d.truncatedGroup ℒ k) (s : SignType) :
     (f.truncatedMap k (by simp)).bchGroupMap
-        ((PositiveDegrees.signFactorizationEquiv ℒ θ d k).symm g s :
+        ((PositiveDegrees.signFactorizationEquiv d ℒ θ k).symm g s :
           d.truncatedGroup ℒ k) =
-      ((PositiveDegrees.signFactorizationEquiv ℳ θ d k).symm
+      ((PositiveDegrees.signFactorizationEquiv d ℳ θ k).symm
         ((f.truncatedMap k (by simp)).bchGroupMap g) s : d.truncatedGroup ℳ k) := by
   let F : d.truncatedGroup ℒ k →* d.truncatedGroup ℳ k :=
     (f.truncatedMap k (by simp)).bchGroupMap
-  let a := (PositiveDegrees.signFactorizationEquiv ℒ θ d k).symm g
+  let a := (PositiveDegrees.signFactorizationEquiv d ℒ θ k).symm g
   have hf (n) (x) (hx : x ∈ d.truncatedGrading ℒ k n) :
       f.truncatedMap k (by simp) x ∈ d.truncatedGrading ℳ k n := by
     simpa only [PositiveDegreeMap.id_apply] using f.truncatedMap_mem k (by simp) hx
-  let b : ∀ t, (signSubalgebra (d.truncatedGrading ℳ k) θ t).bchSubgroupOver :=
+  let b : ∀ t, d.truncatedSignSubgroup ℳ θ k t :=
     fun t => ⟨F (a t), by
-      rw [LieSubalgebra.mem_bchSubgroupOver, LieHom.log_bchGroupMap]
+      rw [PositiveDegrees.mem_truncatedSignSubgroup, LieHom.log_bchGroupMap]
       exact map_mem_signSubalgebra (d.truncatedGrading ℒ k) θ
         (d.truncatedGrading ℳ k) (f.truncatedMap k (by simp)).toLinearMap.toAddMonoidHom
-        hf ((LieSubalgebra.mem_bchSubgroupOver _ _).mp (a t).property)⟩
-  have hb : PositiveDegrees.signFactorizationEquiv ℳ θ d k b = F g := by
+        hf ((d.mem_truncatedSignSubgroup ℒ θ).mp (a t).property)⟩
+  have hb : PositiveDegrees.signFactorizationEquiv d ℳ θ k b = F g := by
     rw [PositiveDegrees.signFactorizationEquiv_apply]
     simpa only [b, ← map_mul, PositiveDegrees.signFactorizationEquiv_apply] using
-      congrArg F ((PositiveDegrees.signFactorizationEquiv ℒ θ d k).apply_symm_apply g)
+      congrArg F ((PositiveDegrees.signFactorizationEquiv d ℒ θ k).apply_symm_apply g)
   exact congrArg (fun c => (c s : d.truncatedGroup ℳ k))
-    ((PositiveDegrees.signFactorizationEquiv ℳ θ d k).eq_symm_apply.mpr hb)
+    ((PositiveDegrees.signFactorizationEquiv d ℳ θ k).eq_symm_apply.mpr hb)
 
 end TauCeti.GradedLieHom

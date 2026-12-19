@@ -26,6 +26,8 @@ No local finiteness of the union of the active supports is required.
 
 public section
 
+open TauCeti (CommonWallComplement)
+
 open TauCeti (WallComplement AdmissiblePLPath)
 
 open TauCeti (PositiveDegrees IsPositiveGrading)
@@ -66,9 +68,8 @@ theorem exists_pos_levelPathProduct_eq_of_forall₂_dist_lt (k : ℕ)
   obtain ⟨ε, hε, hp⟩ := p.exists_pos_wallPathProduct_eq_of_forall₂_dist_lt
     (G := d.truncatedGroup ℒ k)
     (fun j : D.active k => (D.wall j).isConvexPolyhedron.isClosed)
-    (fun j => (D.wall j).finrank_direction_add_one)
     (fun j => h.realCharacter (D.wall j).normal)
-    (fun j => (D.wall j).direction_support.symm)
+    (fun j => (D.wall j).direction_support.symm.le)
     (fun j => TauCeti.CompletedGroup.projection k (D.wall j).label) (D.activeLabels_commute k)
   refine ⟨ε, hε, fun q hq => ?_⟩
   rw [D.levelPathProduct_eq_wallPathProduct k q (D.activeLabels_commute k),
@@ -224,12 +225,10 @@ theorem exists_common_levelPathProduct_eq (k l : ℕ)
   let := h.finiteDimensional
   obtain ⟨a, b, r, hP, hQ⟩ := p.exists_common_wallPathProduct_eq
     (fun j : D.active k => (D.wall j).isConvexPolyhedron.isClosed)
-    (fun j => (D.wall j).finrank_direction_add_one)
     (fun j => h.realCharacter (D.wall j).normal)
     (fun j => (D.wall j).direction_support.symm)
     (fun j => TauCeti.CompletedGroup.projection k (D.wall j).label) (D.activeLabels_commute k)
     (fun j : F.active l => (F.wall j).isConvexPolyhedron.isClosed)
-    (fun j => (F.wall j).finrank_direction_add_one)
     (fun j => h.realCharacter (F.wall j).normal)
     (fun j => (F.wall j).direction_support.symm)
     (fun j => TauCeti.CompletedGroup.projection l (F.wall j).label) (F.activeLabels_commute l)
@@ -281,20 +280,20 @@ theorem LevelEquivalent.trans {k : ℕ} (hDE : D.LevelEquivalent E k)
     hpoly hdim p q hpq
   -- Project the new path to all three families and recover the two test products.
   let r₁ := (WallComplement.restrictPrefunctor (W (some false)) ULift.up).mapPath
-    ((CommonWallComplement.projectionPrefunctor (some false)).mapPath r)
+    ((CommonWallComplement.projectPrefunctor (some false)).mapPath r)
   let r₂ := (WallComplement.restrictPrefunctor (W none) ULift.up).mapPath
-    ((CommonWallComplement.projectionPrefunctor none).mapPath r)
+    ((CommonWallComplement.projectPrefunctor none).mapPath r)
   let r₃ := (WallComplement.restrictPrefunctor (W (some true)) ULift.up).mapPath
-    ((CommonWallComplement.projectionPrefunctor (some true)).mapPath r)
+    ((CommonWallComplement.projectPrefunctor (some true)).mapPath r)
   have hv₁ : r₁.vertices.map WallComplement.val = r.vertices.map CommonWallComplement.val :=
     (WallComplement.vertices_restrictPrefunctor _ _ _).trans
-      (CommonWallComplement.vertices_projection (some false) r)
+      (CommonWallComplement.vertices_projectPrefunctor (some false) r)
   have hv₂ : r₂.vertices.map WallComplement.val = r.vertices.map CommonWallComplement.val :=
     (WallComplement.vertices_restrictPrefunctor _ _ _).trans
-      (CommonWallComplement.vertices_projection none r)
+      (CommonWallComplement.vertices_projectPrefunctor none r)
   have hv₃ : r₃.vertices.map WallComplement.val = r.vertices.map CommonWallComplement.val :=
     (WallComplement.vertices_restrictPrefunctor _ _ _).trans
-      (CommonWallComplement.vertices_projection (some true) r)
+      (CommonWallComplement.vertices_projectPrefunctor (some true) r)
   calc
     D.levelPathProduct k p = D.levelPathProduct k r₁ := (hP r₁ hv₁).symm
     _ = E.levelPathProduct k r₂ := hDE r₁ r₂ (hv₁.trans hv₂.symm)
@@ -334,7 +333,7 @@ theorem Equivalent.pathProduct_eq (hDE : D.Equivalent E)
   intro k
   simp only [projection_pathProduct]
   apply hDE k
-  exact (CommonWallComplement.vertices_projection k p).trans
-    (hpq.trans (CommonWallComplement.vertices_projection k q).symm)
+  exact (CommonWallComplement.vertices_projectPrefunctor k p).trans
+    (hpq.trans (CommonWallComplement.vertices_projectPrefunctor k q).symm)
 
 end Mei.DirectedDiagram

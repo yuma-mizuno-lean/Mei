@@ -31,6 +31,8 @@ diagrams, theta functions, and refined tropical curve counts*,
 
 public section
 
+open TauCeti (CommonWallComplement)
+
 open TauCeti (WallComplement AdmissiblePLPath)
 
 open TauCeti (PositiveDegrees IsPositiveGrading)
@@ -217,8 +219,8 @@ theorem levelPathProduct_pushforward (k : ℕ) {a : ℕ} (ha : P.degreeMap.modul
 def pointPushforward (x : D.Point) : (D.pushforward P).Point :=
   ⟨P.spatialMap x.val, fun k j => by
     have hx := ((D.levelPathPushforward P k le_rfl).obj
-      (CommonWallComplement.projection (P.degreeMap.modulus k) x)).notMem j
-    simpa only [levelPathPushforward_obj_val, CommonWallComplement.projection_val] using hx⟩
+      (CommonWallComplement.project x (P.degreeMap.modulus k))).notMem j
+    simpa only [levelPathPushforward_obj_val, CommonWallComplement.project_val] using hx⟩
 
 /-- A pushed point is the spatial image of the original point. -/
 @[simp]
@@ -228,12 +230,12 @@ theorem pointPushforward_val (x : D.Point) :
 /-- Projecting a pushed point agrees with pushing its projection from the source cutoff
 selected by the modulus. -/
 theorem projection_pointPushforward (k : ℕ) (x : D.Point) :
-    CommonWallComplement.projection k (D.pointPushforward P x) =
+    CommonWallComplement.project (D.pointPushforward P x) k =
       (D.levelPathPushforward P k le_rfl).obj
-        (CommonWallComplement.projection (P.degreeMap.modulus k) x) := by
+        (CommonWallComplement.project x (P.degreeMap.modulus k)) := by
   apply WallComplement.ext
-  rw [levelPathPushforward_obj_val, CommonWallComplement.projection_val,
-    CommonWallComplement.projection_val, pointPushforward_val]
+  rw [levelPathPushforward_obj_val, CommonWallComplement.project_val,
+    CommonWallComplement.project_val, pointPushforward_val]
 
 /-- Push a common all-order path forward. Each target admissibility condition uses the
 source condition at its prescribed cutoff modulus. -/
@@ -242,7 +244,7 @@ def pathPushforward : D.Point ⥤q (D.pushforward P).Point where
   map {x y} a := ⟨fun k => by
     rw [projection_pointPushforward, projection_pointPushforward]
     exact ((D.levelPathPushforward P k le_rfl).map
-      ((CommonWallComplement.projectionPrefunctor (P.degreeMap.modulus k)).map a)).down⟩
+      ((CommonWallComplement.projectPrefunctor (P.degreeMap.modulus k)).map a)).down⟩
 
 /-- All-order allowed points move by the spatial affine equivalence. -/
 @[simp]
@@ -256,8 +258,8 @@ instance : (D.pathPushforward P).MapReverse where
 /-- Projecting a pushed common path agrees with pushing its projection from the source
 cutoff selected by the modulus. -/
 theorem pathPushforward_comp_projection (k : ℕ) :
-    D.pathPushforward P ⋙q CommonWallComplement.projectionPrefunctor k =
-      CommonWallComplement.projectionPrefunctor (P.degreeMap.modulus k) ⋙q
+    D.pathPushforward P ⋙q CommonWallComplement.projectPrefunctor k =
+      CommonWallComplement.projectPrefunctor (P.degreeMap.modulus k) ⋙q
         D.levelPathPushforward P k le_rfl := by
   refine Prefunctor.ext (fun x => ?_) (fun _ _ _ => PLift.ext (Subsingleton.elim _ _))
   apply WallComplement.ext
@@ -279,7 +281,7 @@ theorem pathProduct_pushforward {x y : D.Point} (p : Quiver.Path x y) :
   simp only [Prefunctor.mapPath_comp_apply] at hp
   rw [projection_pathProduct, P.lieHom.projection_completedMap_bchGroupMap, projection_pathProduct]
   exact hp.trans (D.levelPathProduct_pushforward P k le_rfl
-    ((CommonWallComplement.projectionPrefunctor (P.degreeMap.modulus k)).mapPath p))
+    ((CommonWallComplement.projectPrefunctor (P.degreeMap.modulus k)).mapPath p))
 
 section Composition
 

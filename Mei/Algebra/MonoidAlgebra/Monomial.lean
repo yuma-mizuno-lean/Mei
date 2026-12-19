@@ -33,7 +33,7 @@ def monomialPresentation : Mei.MonomialPresentation (grade R : Γ → Submodule 
   grade_eq_span p := by
     ext x
     rw [mem_grade_iff', Submodule.mem_span_singleton]
-    simp [basis_apply, LinearMap.mem_range, smul_single, eq_comm]
+    simp [basis_apply, smul_single, eq_comm]
 
 /-- The presentation uses the existing exponent basis and its coordinates. -/
 @[simp]

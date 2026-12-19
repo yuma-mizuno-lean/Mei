@@ -72,7 +72,7 @@ def precomp (f : C(A, X)) (g : C(B, A)) :
     apply Subtype.ext
     apply ContinuousMap.ext
     intro b
-    simp only [SubMulAction.val_smul, ContinuousMap.comp_apply, ContinuousMap.smul_apply, id_eq]
+    simp only [SubMulAction.val_smul, ContinuousMap.comp_apply, smul_apply, id_eq]
 
 /-- Precomposition evaluates the original lifted map at the new parameter. -/
 @[simp]
@@ -150,7 +150,7 @@ theorem liftEquiv_smul (f : C(A, X)) (a : A) (g : deck p) (F : coveringLifts p f
     hp.liftEquiv f a (g • F) = g • hp.liftEquiv f a F := by
   apply Subtype.ext
   simp only [liftEquiv_apply_val, fiber_smul_val, SubMulAction.val_smul,
-    ContinuousMap.smul_apply]
+    smul_apply]
 
 /-- Changing the chosen fiber point by a deck transformation changes the whole lift. -/
 @[simp]

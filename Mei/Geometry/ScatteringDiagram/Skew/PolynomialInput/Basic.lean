@@ -222,8 +222,8 @@ theorem coeff_initialFunction_letter (R : Type*) [Semiring R] (i : B.unfrozenInd
       if α.1 = i then 1 else 0 := by
   have hinj := (PositiveDegrees.linearIndependent_letter I.letterExponent).injective
   simp only [initialFunction, AddMonoidAlgebra.coeff_add, AddMonoidAlgebra.coeff_sum,
-    AddMonoidAlgebra.one_def, AddMonoidAlgebra.coeff_single, Finsupp.add_apply,
-    Finsupp.finsetSum_apply, Finsupp.single_eq_of_ne (PositiveDegrees.letter_ne_zero _ α), zero_add]
+    AddMonoidAlgebra.one_def, AddMonoidAlgebra.coeff_single, add_apply,
+    sum_apply, Finsupp.single_eq_of_ne (PositiveDegrees.letter_ne_zero _ α), zero_add]
   obtain ⟨j, s⟩ := α
   by_cases hji : j = i
   · subst hji

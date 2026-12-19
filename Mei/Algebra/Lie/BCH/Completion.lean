@@ -72,8 +72,8 @@ theorem _root_.TauCeti.PositiveDegrees.groupTower_map_hom {k l : ℕᵒᵖ} (f :
     LieHom.bchGroupMap_eq_map]
   rfl
 
-/-- A tower arrow acts by the BCH homomorphism of its Lie truncation. -/
-theorem _root_.TauCeti.PositiveDegrees.bchTower_map_apply {k l : ℕ} (h : k ≤ l)
+/-- The transition of the BCH tower expressed over the original coefficient ring. -/
+theorem _root_.TauCeti.PositiveDegrees.bchTower_map_bchGroupMap {k l : ℕ} (h : k ≤ l)
     (g : d.truncatedGroup ℒ l) :
     (d.bchTower ℒ).map (homOfLE h).op g = (d.truncationMap ℒ h).bchGroupMap g :=
   DFunLike.congr_fun (d.groupTower_map_hom ℒ (homOfLE h).op) g

@@ -62,8 +62,8 @@ theorem realCharacter_pos (hσ : IsLatticeRational i σ) (hi : IsIntegralLattice
     | smul a y _ hy =>
       rcases hy with rfl | hy
       · simp
-      rcases a.property.eq_or_lt with ha | ha
-      · have ha0 : a = 0 := Subtype.ext ha.symm
+      rcases a.val_nonneg.eq_or_lt with ha | ha
+      · have ha0 : a = 0 := Nonneg.ext ha.symm
         simp [ha0]
       · right
         simpa only [map_smul, ← Nonneg.coe_smul, smul_eq_mul] using mul_pos ha hy

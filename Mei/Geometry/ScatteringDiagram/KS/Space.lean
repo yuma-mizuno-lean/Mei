@@ -64,7 +64,7 @@ theorem continuousDual_evaluation {W : Type*} [NormedAddCommGroup W] [NormedSpac
   simp [continuousDual, evaluation_apply_eq_realCharacter]
 
 /-- The negated degree point is negative on every nonzero allowed degree. -/
-theorem evaluation_neg_degreePoint_neg (d : PositiveDegrees N) {n : N}
+theorem evaluation_neg_degreePoint_neg_of_mem_monoid (d : PositiveDegrees N) {n : N}
     (hn : n ∈ d.monoid) (hn0 : n ≠ 0) : s.evaluation (-s.degreePoint d) n < 0 := by
   rw [map_neg, AddMonoidHom.neg_apply, ← s.normal_apply]
   exact neg_neg_of_pos (s.normal_degreePoint_pos d hn hn0)

@@ -24,6 +24,8 @@ This is the reconstruction of Tom Bridgeland,
 
 public section
 
+open TauCeti (CommonWallComplement)
+
 open TauCeti (KSSpace)
 
 open TauCeti (PositiveDegrees IsPositiveGrading)
@@ -46,7 +48,7 @@ variable {N V R L : Type*} [AddCommGroup N]
 
 /-- The completed KS diagram reconstructed from a completed BCH group element. -/
 def reconstruct (g : d.completedBCHGroup ℒ) :
-    CompletedDiagram (KSSpace.continuousDual h) d ℒ (fun k => d.arrangementComplex h k) where
+    Mei.CompletedDiagram (KSSpace.continuousDual h) d ℒ (fun k => d.arrangementComplex h k) where
   diagram k := d.reconstructFinite h ℒ (TauCeti.CompletedGroup.projection k g)
   compatible := by
     intro k x y x' y' p q hv
@@ -62,11 +64,14 @@ def reconstruct (g : d.completedBCHGroup ℒ) :
     change (d.truncationMap ℒ (Nat.le_succ k)).bchGroupMap
       ((d.reconstructFinite h ℒ b).toFiniteWallDiagram.pathProduct q) =
       (d.reconstructFinite h ℒ a).toFiniteWallDiagram.pathProduct p
-    rw [d.pathProduct_reconstructFinite h ℒ b q, map_mul, map_inv,
+    have hmap : (d.truncationMap ℒ (Nat.le_succ k)).bchGroupMap =
+        BCHGroup.truncationMap d ℒ (Nat.le_succ k) := by
+      rw [BCHGroup.truncationMap_eq_map, LieHom.bchGroupMap_eq_map]
+    rw [d.pathProduct_reconstructFinite h ℒ b q, hmap, map_mul, map_inv,
       truncationMap_signFactorizationEquiv_symm, truncationMap_signFactorizationEquiv_symm]
     have hg : (d.truncationMap ℒ (Nat.le_succ k)).bchGroupMap b = a :=
       d.bchGroupMap_projection ℒ (Nat.le_succ k) g
-    rw [hg, d.pathProduct_reconstructFinite h ℒ a p, hx, hy]
+    rw [← hmap, hg, d.pathProduct_reconstructFinite h ℒ a p, hx, hy]
 
 /-- At each order, completed reconstruction is the existing finite reconstruction
 of the projected group element. -/
@@ -78,7 +83,7 @@ theorem reconstruct_diagram (g : d.completedBCHGroup ℒ) (k : ℕ) :
 /-- The reconstructed completed diagram is consistent at every finite order. -/
 theorem consistent_reconstruct (g : d.completedBCHGroup ℒ) :
     (d.reconstruct h ℒ g).Consistent := by
-  rw [CompletedDiagram.consistent_iff]
+  rw [Mei.CompletedDiagram.consistent_iff]
   intro k
   rw [reconstruct_diagram]
   exact d.consistent_reconstructFinite h ℒ (TauCeti.CompletedGroup.projection k g)
@@ -87,26 +92,26 @@ theorem consistent_reconstruct (g : d.completedBCHGroup ℒ) :
 in the reconstructed diagram is its original completed BCH group element.
 Finite generation of the positive monoid is not needed. -/
 theorem transport_reconstruct_of_mem_chambers (g : d.completedBCHGroup ℒ)
-    (x y : CompletedDiagram.Point (fun k => d.arrangementComplex h k))
+    (x y : Mei.CompletedDiagram.Point (fun k => d.arrangementComplex h k))
     (hx : x.val ∈ d.monoid.positiveChamber i)
     (hy : y.val ∈ d.monoid.negativeChamber i) :
     (d.reconstruct h ℒ g).transport (d.consistent_reconstruct h ℒ g) x y = g := by
   let D := d.reconstruct h ℒ g
-  obtain ⟨p⟩ := CompletedDiagram.exists_path x y
+  obtain ⟨p⟩ := Mei.CompletedDiagram.exists_path x y
   rw [D.transport_eq_pathProduct (d.consistent_reconstruct h ℒ g) p]
   apply TauCeti.CompletedGroup.ext
   intro k
-  rw [CompletedDiagram.projection_pathProduct]
+  rw [Mei.CompletedDiagram.projection_pathProduct]
   let a : d.truncatedGroup ℒ k := TauCeti.CompletedGroup.projection k g
   -- Projection selects the finite diagram of this concrete truncated element.
   change (d.reconstructFinite h ℒ a).toFiniteWallDiagram.pathProduct
-    ((CommonWallComplement.projectionPrefunctor k).mapPath p) = a
+    ((CommonWallComplement.projectPrefunctor k).mapPath p) = a
   rw [d.pathProduct_reconstructFinite]
   -- Common-path projection retains the same underlying dual endpoints.
   change
-    ((signFactorizationEquiv ℒ (y.val.toAddMonoidHom.comp i) d k).symm a .neg :
+    ((signFactorizationEquiv d ℒ (y.val.toAddMonoidHom.comp i) k).symm a .neg :
       d.truncatedGroup ℒ k) *
-    ((signFactorizationEquiv ℒ (x.val.toAddMonoidHom.comp i) d k).symm a .neg :
+    ((signFactorizationEquiv d ℒ (x.val.toAddMonoidHom.comp i) k).symm a .neg :
       d.truncatedGroup ℒ k)⁻¹ = a
   rw [d.signFactorizationEquiv_symm_of_mem_negativeChamber i ℒ hy,
     d.signFactorizationEquiv_symm_of_mem_positiveChamber i ℒ hx]
@@ -120,20 +125,20 @@ theorem transport_reconstruct (g : d.completedBCHGroup ℒ) :
   apply d.transport_reconstruct_of_mem_chambers h ℒ g
   · rw [AddSubmonoid.mem_positiveChamber]
     intro n hn hn0
-    rw [CompletedDiagram.degreePoint_val, ← KSSpace.continuousDual_evaluation h,
+    rw [Mei.CompletedDiagram.degreePoint_val, ← KSSpace.continuousDual_evaluation h,
       ← KSSpace.normal_apply]
     exact KSSpace.normal_degreePoint_pos _ d hn hn0
   · rw [AddSubmonoid.mem_negativeChamber]
     intro n hn hn0
-    rw [CompletedDiagram.negDegreePoint_val, ← KSSpace.continuousDual_evaluation h]
-    exact KSSpace.evaluation_neg_degreePoint_neg _ d hn hn0
+    rw [Mei.CompletedDiagram.negDegreePoint_val, ← KSSpace.continuousDual_evaluation h]
+    exact KSSpace.evaluation_neg_degreePoint_neg_of_mem_monoid _ d hn hn0
 
 /-- Distinct completed BCH elements reconstruct to distinct completed diagrams. -/
 theorem reconstruct_injective : Function.Injective (d.reconstruct h ℒ) := by
   intro g g' he
   have he' :
       (⟨d.reconstruct h ℒ g, d.consistent_reconstruct h ℒ g⟩ :
-        {D : CompletedDiagram (KSSpace.continuousDual h) d ℒ
+        {D : Mei.CompletedDiagram (KSSpace.continuousDual h) d ℒ
           (fun k => d.arrangementComplex h k) // D.Consistent}) =
       ⟨d.reconstruct h ℒ g', d.consistent_reconstruct h ℒ g'⟩ := Subtype.ext he
   -- Package each diagram with consistency so transport rewrites dependently.

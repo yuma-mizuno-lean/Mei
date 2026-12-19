@@ -55,7 +55,7 @@ theorem map_eq_straight_iff (β : FiniteAffineRay V P) (f : P →ᵃ[ℝ] Q) :
     β.map f = straight (f β.endpoint) (f.linear β.direction) ↔
       ∀ t, f.linear (β.bends t) = 0 := by
   rw [← endpoint_map, ← direction_map, eq_straight_iff, Finsupp.ext_iff]
-  simp only [bends_map_apply, Finsupp.zero_apply]
+  simp only [bends_map_apply, zero_apply]
 
 /-- An affine image is straight if its linear part kills every direction increment.
 It suffices to check the finitely many actual bends. -/

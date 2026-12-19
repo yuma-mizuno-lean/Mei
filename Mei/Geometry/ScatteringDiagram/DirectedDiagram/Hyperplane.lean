@@ -38,6 +38,8 @@ by the active labels (`Subgroup.isMulCommutative_closure`).
 
 public section
 
+open TauCeti (CommonWallComplement)
+
 open TauCeti (WallComplement AdmissiblePLPath singularSupport mem_singularSupport)
 
 open TauCeti (PositiveDegrees IsPositiveGrading SupportedRay)
@@ -84,8 +86,8 @@ theorem transport_of_isEmpty [IsEmpty ι] (x y : D.Point) :
     D.transport D.consistent_of_isEmpty x y = 1 := by
   apply TauCeti.CompletedGroup.ext
   intro k
-  obtain ⟨p⟩ := D.exists_level_path k (CommonWallComplement.projection k x)
-    (CommonWallComplement.projection k y)
+  obtain ⟨p⟩ := D.exists_level_path k (CommonWallComplement.project x k)
+    (CommonWallComplement.project y k)
   rw [D.projection_transport D.consistent_of_isEmpty k p]
   exact (D.levelPathProduct_of_isEmpty_active k p).trans (map_one _).symm
 
@@ -189,8 +191,8 @@ theorem not_equivalent_of_isEmpty_of_support_eq {κ : Type*} [IsEmpty κ]
     by_contra hcon
     exact hθ (TauCeti.CompletedGroup.ext fun k => by
       rw [not_not.mp fun hne => hcon ⟨k, hne⟩, map_one])
-  obtain ⟨p⟩ := D.exists_level_path k (CommonWallComplement.projection k xD)
-    (CommonWallComplement.projection k yD)
+  obtain ⟨p⟩ := D.exists_level_path k (CommonWallComplement.project xD k)
+    (CommonWallComplement.project yD k)
   have hproj := D.projection_transport (D.consistent_of_support_eq hD c hW) k p
   rw [htrans, map_one, D.levelPathProduct_eq_zpow_of_support_eq hD c hW k p] at hproj
   have hxc : c < c + 1 := by linarith

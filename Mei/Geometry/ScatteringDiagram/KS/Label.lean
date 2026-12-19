@@ -6,8 +6,6 @@ Authors: Codex
 module
 
 public import Mei.Geometry.ScatteringDiagram.KS.Transport
-public import Mei.Geometry.ScatteringDiagram.Germ
-public import Mei.Algebra.Lie.BCH.Sign.WallCrossing
 
 /-!
 # Recovering wall labels from chamber transport
@@ -18,19 +16,16 @@ chamber transport. The complexes may vary arbitrarily with the cutoff. No
 finite generation, saturation or genericity with respect to the degree
 hyperplanes is required.
 
-A short segment through the wall in the degree direction crosses only that
-wall. Its product is the wall label in the positive-to-negative direction.
-The endpoint formula `CompletedDiagram.pathProduct_eq_signFactorizationEquiv_symm_neg_mul_inv`
-and the algebraic identity
-`PositiveDegrees.signFactorizationEquiv_neg_mul_inv_eq_middle` identify that
-product with the middle factor. The geometric input is
-`FiniteWallDiagram.eventually_exists_pathProduct_eq_label`.
+Regularity puts the point in the relative interior of its wall. Apply
+`TauCeti.KSComplex.IsConsistent.label_eq_middle_sign_factor` after projecting transport.
 This is the local label recovery in Tom Bridgeland,
 *Scattering diagrams, Hall algebras and stability conditions*, §3.4,
 [arXiv:1603.00416](https://arxiv.org/abs/1603.00416).
 -/
 
 public section
+
+open TauCeti (KSComplex)
 
 open TauCeti (KSSpace)
 
@@ -44,7 +39,7 @@ open TauCeti (PositiveDegrees IsPositiveGrading)
 
 noncomputable section
 
-open Set Filter Topology Mei.Convex
+open Set
 
 namespace Mei.CompletedDiagram
 
@@ -65,26 +60,12 @@ theorem label_eq_signFactorizationEquiv_symm_zero (hD : D.Consistent) (k : ℕ)
     (P : (C k).walls) {θ : V} (hθP : θ ∈ (P : Set V))
     (hθ : θ ∉ singularSupport (fun Q : (C k).walls => (Q : Set V))) :
     (D.diagram k).label P =
-      ((signFactorizationEquiv ℒ (s.evaluation θ) d k).symm
+      ((signFactorizationEquiv d ℒ (s.evaluation θ) k).symm
         (projection k (D.transport hD D.degreePoint D.negDegreePoint)) .zero :
           d.truncatedGroup ℒ k) := by
-  have hs := s.eventually_sign_evaluation_add_smul_degreePoint d k θ
-  have hn : Tendsto (fun a : ℝ => -a) (𝓝 0) (𝓝 0) := by
-    simpa using continuous_neg.tendsto (0 : ℝ)
-  have hshort := (D.diagram k).toFiniteWallDiagram.eventually_exists_pathProduct_eq_label
-    P hθP hθ ((D.diagram k).toFiniteWallDiagram_normal_degreePoint_pos P)
-  have hapos : ∀ᶠ a : ℝ in 𝓝[>] 0, 0 < a := self_mem_nhdsWithin
-  obtain ⟨a, ha, ⟨x, y, e, hx, hy, he⟩, hpos, hneg⟩ :=
-    (hapos.and
-      (hshort.and ((hs.filter_mono nhdsWithin_le_nhds).and
-        ((hn.eventually hs).filter_mono nhdsWithin_le_nhds)))).exists
-  simp only [KSComplex.toFiniteWallDiagram_label] at he
-  rw [← he, D.pathProduct_eq_signFactorizationEquiv_symm_neg_mul_inv hD k e.toPath]
-  apply d.signFactorizationEquiv_neg_mul_inv_eq_middle ℒ (s.evaluation θ)
-    (s.evaluation x.val) k (s.evaluation y.val)
-  · intro n hn
-    simpa [hx, sign_pos ha] using hpos n hn
-  · intro n hn
-    simpa [hy, sub_eq_add_neg, sign_neg (neg_neg_of_pos ha)] using hneg n hn
+  have he := hD.toTauCeti.level_label_eq_projection_middle_sign_factor (k := k) P
+    (TauCeti.mem_intrinsicInterior_of_notMem_singularSupport (i := P) hθP hθ)
+  rw [TauCeti.PositiveDegrees.projection_completedSignFactorizationEquiv_symm] at he
+  exact he
 
 end Mei.CompletedDiagram

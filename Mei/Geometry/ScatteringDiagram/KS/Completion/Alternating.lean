@@ -34,6 +34,8 @@ cutoff diagrams is `FiniteWallDiagram.IsCompatibleRefinement.pathProduct_eq`.
 
 public section
 
+open TauCeti (KSComplex orthogonalLieSubalgebra orthogonalLieSubalgebra_antitone)
+
 open TauCeti (KSSpace)
 
 open TauCeti (FinitePolyhedralComplex)
@@ -145,27 +147,28 @@ def stageKS (hb : b ∈ d.monoid) (hb0 : b ≠ 0) (ha : a ∈ d.monoid) (ha0 : a
     ∀ t : Bool, KSComplex (KSSpace.continuousDual h) d ℒ (stageComplex h a b t) k
   | true =>
     { isConical := isConical_hyperplaneComplex _
-      degree _ := b
-      degree_mem _ := hb
-      degree_ne_zero _ := hb0
-      evaluation_eq_zero P θ hθ := by
+      degree _ := ⟨b, hb, hb0⟩
+      normal_eq_zero P θ hθ := by
+        rw [KSSpace.normal_apply]
         simpa [eq_ker_of_mem_stageComplex_true_walls P.property] using hθ
       label _ := g
       label_mem P := by
+        rw [TauCeti.KSComplex.labelSubgroup_eq_bchSubgroupOver]
         rw [eq_ker_of_mem_stageComplex_true_walls P.property]
         exact hg }
   | false =>
     { isConical := isConical_hyperplanePairComplex _ _
-      degree Q := if (Q : Set (W →L[ℝ] ℝ)) ⊆ {θ | θ (j b) = 0} then b else a
-      degree_mem _ := by split_ifs <;> assumption
-      degree_ne_zero _ := by split_ifs <;> assumption
-      evaluation_eq_zero Q θ hθ := by
+      degree Q := if (Q : Set (W →L[ℝ] ℝ)) ⊆ {θ | θ (j b) = 0} then
+        ⟨b, hb, hb0⟩ else ⟨a, ha, ha0⟩
+      normal_eq_zero Q θ hθ := by
+        rw [KSSpace.normal_apply]
         by_cases hQ : (Q : Set (W →L[ℝ] ℝ)) ⊆ {θ | θ (j b) = 0}
         · simpa [hQ] using hQ hθ
         · have hQa := (subset_ker_of_mem_stageComplex_false_walls Q.property).resolve_left hQ
           simpa [hQ] using hQa hθ
       label Q := if (Q : Set (W →L[ℝ] ℝ)) ⊆ {θ | θ (j b) = 0} then g else 1
       label_mem Q := by
+        rw [TauCeti.KSComplex.labelSubgroup_eq_bchSubgroupOver]
         by_cases hQ : (Q : Set (W →L[ℝ] ℝ)) ⊆ {θ | θ (j b) = 0}
         · simp only [hQ, ↓reduceIte]
           exact (LieSubalgebra.bchSubgroup_le_bchSubgroup.mpr
@@ -184,7 +187,7 @@ theorem stageKS_true_label (P : (stageComplex h a b true).walls) :
 /-- At the one-hyperplane stage the wall is cooriented by `b`. -/
 @[simp]
 theorem stageKS_true_degree (P : (stageComplex h a b true).walls) :
-    (stageKS hb hb0 ha ha0 g hg true).degree P = b := (rfl)
+    ((stageKS hb hb0 ha ha0 g hg true).degree P).val = b := (rfl)
 
 /-- At the two-hyperplane stage, a wall inside `ker (evaluation at b)` carries `g`. -/
 @[simp]
@@ -207,7 +210,7 @@ theorem stageKS_false_label_of_not_subset
 @[simp]
 theorem stageKS_false_degree_of_subset {Q : (stageComplex h a b false).walls}
     (hQ : (Q : Set (W →L[ℝ] ℝ)) ⊆ {θ | θ (j b) = 0}) :
-    (stageKS hb hb0 ha ha0 g hg false).degree Q = b := by
+    ((stageKS hb hb0 ha ha0 g hg false).degree Q).val = b := by
   classical
   simp [stageKS, hQ]
 
@@ -217,7 +220,7 @@ by `a`. -/
 theorem stageKS_false_degree_of_not_subset
     {Q : (stageComplex h a b false).walls}
     (hQ : ¬(Q : Set (W →L[ℝ] ℝ)) ⊆ {θ | θ (j b) = 0}) :
-    (stageKS hb hb0 ha ha0 g hg false).degree Q = a := by
+    ((stageKS hb hb0 ha ha0 g hg false).degree Q).val = a := by
   classical
   simp [stageKS, hQ]
 

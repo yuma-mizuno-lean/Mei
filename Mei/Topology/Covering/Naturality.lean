@@ -120,7 +120,7 @@ theorem mapLifts_smul (φ : deck p → deck q)
   apply Subtype.ext
   apply ContinuousMap.ext
   intro a
-  simp only [mapLifts_apply, SubMulAction.val_smul, ContinuousMap.smul_apply]
+  simp only [mapLifts_apply, SubMulAction.val_smul, smul_apply]
   exact hu g (F.val a)
 
 variable [SimplyConnectedSpace A] [LocallyPathConnectedSpace A]

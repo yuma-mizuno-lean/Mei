@@ -45,11 +45,11 @@ theorem exponentCorrespondence_transfer_binomial (hw : w ≠ 0) (j : ℕ) :
     exponentCorrespondence_liftLeft, AlgHom.toLinearMap_apply,
     exponentRightMap_exponentIncomingLift_binomial, coe_decompose_grade]
   congr 1
-  simp only [coeff_sum, Finset.sum_apply', coeff_single, Finsupp.single_apply]
+  simp only [coeff_sum, sum_apply, coeff_single, Finsupp.single_apply]
   rw [Finset.sum_eq_single j]
   · simp
   · intro a _ haj
-    simp [hw, haj]
+    simp [hw, Ne.symm haj]
   · intro hj
     simp only [Finset.mem_range, not_lt] at hj
     simp [Nat.choose_eq_zero_of_lt (by omega : n < j)]
@@ -80,7 +80,7 @@ theorem exponentCorrespondence_transfer_ne_zero_iff (hw : w ≠ 0) (q : ℤ × �
       apply Subtype.ext
       rw [he, hz, single_zero]
       rfl
-    simp only [coeff_sum, Finset.sum_apply'] at hc
+    simp only [coeff_sum, sum_apply] at hc
     obtain ⟨j, hj, hjc⟩ := Finset.exists_ne_zero_of_sum_ne_zero hc
     have hq : q = (-(n : ℤ), b + j * w) := by
       by_contra hq

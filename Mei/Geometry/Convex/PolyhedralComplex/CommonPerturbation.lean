@@ -5,7 +5,9 @@ Authors: Codex
 -/
 module
 
-public import Mei.Geometry.Convex.PolyhedralComplex.Perturbation
+public import Mei.Geometry.Convex.PolyhedralComplex.CrossingWord
+public import Mei.Geometry.Convex.Polyhedron.Perturbation
+public import TauCeti.Geometry.ScatteringDiagram.Path.Crossing.Perturbation
 
 /-!
 # Common paths preserving prescribed crossing words
@@ -34,7 +36,7 @@ noncomputable section
 
 open Set Mei.Convex
 
-namespace Mei.Convex.CommonWallComplement
+namespace TauCeti.CommonWallComplement
 
 variable {N V J K : Type*} [AddCommGroup N]
   [NormedAddCommGroup V] [NormedSpace ℝ V]
@@ -75,12 +77,12 @@ fixing the endpoints and preserving the crossing words in finitely many selected
 complexes. The prescribed list has at least one interior vertex. -/
 theorem exists_forall₂_dist_lt_crossingWord_eq
     {l : List V} (hl : l ≠ []) {ε : ℝ} (hε : 0 < ε)
-    (p : ∀ k, AdmissiblePLPath (projection (a k) x) (projection (a k) y))
+    (p : ∀ k, AdmissiblePLPath (project x (a k)) (project y (a k)))
     (hp : ∀ k, (p k).vertices.map WallComplement.val = x.val :: (l ++ [y.val])) :
     ∃ q : Quiver.Path x y,
       List.Forall₂ (fun u v => dist u v < ε) (x.val :: (l ++ [y.val]))
         (q.vertices.map CommonWallComplement.val) ∧
-      ∀ k, ((projectionPrefunctor (a k)).mapPath q).crossingWord (ν k) =
+      ∀ k, ((projectPrefunctor (a k)).mapPath q).crossingWord (ν k) =
         (p k).crossingWord (ν k) := by
   have := h.finiteDimensional
   apply exists_forall₂_dist_lt_forall
@@ -89,7 +91,8 @@ theorem exists_forall₂_dist_lt_crossingWord_eq
     (fun j P => (C j).finrank_direction_add_one_of_mem_walls P.property) a hl hε
     (fun k q => q.crossingWord (ν k) = (p k).crossingWord (ν k))
   intro k
-  obtain ⟨r, hr, hword⟩ := (p k).exists_pos_crossingWord_eq_of_forall₂_dist_lt (ν k) (hν k)
+  obtain ⟨r, hr, hword⟩ := (p k).exists_pos_crossingWord_eq_of_forall₂_dist_lt (ν k)
+      (fun P => (hν k P).le)
   refine ⟨r, hr, fun q hq => hword q ?_⟩
   rwa [hp k]
 
@@ -98,20 +101,20 @@ has a common replacement admissible for countably many complexes and retaining
 every prescribed crossing word. Stationary segments allow the original paths
 to have zero or one edge. -/
 theorem exists_crossingWord_eq
-    (p : ∀ k, AdmissiblePLPath (projection (a k) x) (projection (a k) y))
+    (p : ∀ k, AdmissiblePLPath (project x (a k)) (project y (a k)))
     (k₀ : K)
     (hp : ∀ k, (p k).vertices.map WallComplement.val =
       (p k₀).vertices.map WallComplement.val) :
     ∃ q : Quiver.Path x y, ∀ k,
-      ((projectionPrefunctor (a k)).mapPath q).crossingWord (ν k) =
+      ((projectPrefunctor (a k)).mapPath q).crossingWord (ν k) =
         (p k).crossingWord (ν k) := by
   choose padded hvertices hword using fun k => exists_padded_testPath (ν k) (p k)
   let l := x.val :: (p k₀).vertices.dropLast.map WallComplement.val
   have hv (k : K) : (padded k).vertices.map WallComplement.val =
       x.val :: (l ++ [y.val]) := by
     have hend := congrArg (List.map WallComplement.val) (p k₀).dropLast_append_end_eq
-    simp only [List.map_append, List.map_singleton, projection_val] at hend
-    simp only [hvertices, projection_val, hp k, l, List.cons_append, hend]
+    simp only [List.map_append, List.map_singleton, project_val] at hend
+    simp only [hvertices, project_val, hp k, l, List.cons_append, hend]
   obtain ⟨q, _, hq⟩ := exists_forall₂_dist_lt_crossingWord_eq C a ν hν
     (List.cons_ne_nil _ _) zero_lt_one padded hv
   exact ⟨q, fun k => (hq k).trans (hword k)⟩
@@ -126,13 +129,14 @@ private theorem exists_free_endpoints_crossingWord_eq
     (hp : ∀ k, (p k).vertices.map WallComplement.val = u :: (l ++ [v])) :
     ∃ (x' y' : CommonWallComplement (fun j => fun P : (C j).walls => (P : Set V)))
       (q : Quiver.Path x' y'), ∀ k,
-        ((projectionPrefunctor (a k)).mapPath q).crossingWord (ν k) =
+        ((projectPrefunctor (a k)).mapPath q).crossingWord (ν k) =
           (p k).crossingWord (ν k) := by
   classical
   let := Fintype.ofFinite K
   let := h.finiteDimensional
   choose r hr hword using fun k =>
-    (p k).exists_pos_crossingWord_eq_of_forall₂_dist_lt (ν k) (hν k)
+    (p k).exists_pos_crossingWord_eq_of_forall₂_dist_lt (ν k)
+      (fun P => (hν k P).le)
   let radius : Option K → ℝ := fun k => k.elim 1 r
   let δ := Finset.univ.inf' (Finset.univ_nonempty : (Finset.univ : Finset (Option K)).Nonempty)
     radius
@@ -148,7 +152,7 @@ private theorem exists_free_endpoints_crossingWord_eq
     (fun j P => (C j).finrank_direction_add_one_of_mem_walls P.property) u v hl hδ
   refine ⟨x', y', q, fun k => ?_⟩
   apply hword k
-  rw [hp k, vertices_projection (a k) q]
+  rw [hp k, vertices_projectPrefunctor (a k) q]
   exact hq.imp (fun _ _ huv => huv.trans_le
     (Finset.inf'_le radius (Finset.mem_univ (some k))))
 
@@ -162,7 +166,7 @@ theorem exists_free_endpoints_crossingWord_eq_of_vertices_eq
       (p k₀).vertices.map WallComplement.val) :
     ∃ (x' y' : CommonWallComplement (fun j => fun P : (C j).walls => (P : Set V)))
       (q : Quiver.Path x' y'), ∀ k,
-        ((projectionPrefunctor (a k)).mapPath q).crossingWord (ν k) =
+        ((projectPrefunctor (a k)).mapPath q).crossingWord (ν k) =
           (p k).crossingWord (ν k) := by
   choose padded hvertices hword using fun k => exists_padded_testPath (ν k) (p k)
   have hx (k : K) : (x₀ k).val = (x₀ k₀).val := by
@@ -178,4 +182,4 @@ theorem exists_free_endpoints_crossingWord_eq_of_vertices_eq
     (List.cons_ne_nil _ _) hv
   exact ⟨x', y', q, fun k => (hq k).trans (hword k)⟩
 
-end Mei.Convex.CommonWallComplement
+end TauCeti.CommonWallComplement

@@ -26,6 +26,8 @@ No stabilization of the active supports or local finiteness of all walls is requ
 
 public section
 
+open TauCeti (CommonWallComplement)
+
 open TauCeti (WallComplement AdmissiblePLPath)
 
 open TauCeti (PositiveDegrees IsPositiveGrading)
@@ -76,8 +78,8 @@ private theorem projection_path_restrict {x y : D.Point} (p : Quiver.Path x y)
     {k l : ℕ} (hkl : k ≤ l) :
     (WallComplement.restrictPrefunctor (fun j : D.active l => (D.wall j).support)
       (Set.inclusion (D.active_mono hkl))).mapPath
-        ((CommonWallComplement.projectionPrefunctor l).mapPath p) =
-      (CommonWallComplement.projectionPrefunctor k).mapPath p := by
+        ((CommonWallComplement.projectPrefunctor l).mapPath p) =
+      (CommonWallComplement.projectPrefunctor k).mapPath p := by
   induction p with
   | nil => rfl
   | cons p e ih =>
@@ -101,10 +103,10 @@ variable {x y z : D.Point}
 /-- The finite-order products of an all-order path form a compatible family. -/
 theorem truncation_pathProduct (p : Quiver.Path x y) {k l : ℕ} (hkl : k ≤ l) :
     (d.truncationMap ℒ hkl).bchGroupMap
-      (D.levelPathProduct l ((CommonWallComplement.projectionPrefunctor l).mapPath p)) =
-        D.levelPathProduct k ((CommonWallComplement.projectionPrefunctor k).mapPath p) := by
+      (D.levelPathProduct l ((CommonWallComplement.projectPrefunctor l).mapPath p)) =
+        D.levelPathProduct k ((CommonWallComplement.projectPrefunctor k).mapPath p) := by
   have hp := D.truncation_levelPathProduct hkl
-    ((CommonWallComplement.projectionPrefunctor l).mapPath p)
+    ((CommonWallComplement.projectPrefunctor l).mapPath p)
   rw [projection_path_restrict p hkl] at hp
   convert hp using 1
   -- Rewriting the path leaves the categorical and concrete quotient-group presentations.
@@ -112,15 +114,16 @@ theorem truncation_pathProduct (p : Quiver.Path x y) {k l : ℕ} (hkl : k ≤ l)
 
 /-- The completed product of the finite active-wall transports along one all-order path. -/
 def pathProduct (p : Quiver.Path x y) : d.completedBCHGroup ℒ :=
-  ⟨fun k => D.levelPathProduct k ((CommonWallComplement.projectionPrefunctor k).mapPath p),
+  ⟨fun k => D.levelPathProduct k ((CommonWallComplement.projectPrefunctor k).mapPath p),
     (TauCeti.mem_completedGroup_iff _ _).mpr (fun _ _ hkl =>
-      (d.bchTower_map_apply ℒ hkl _).trans (D.truncation_pathProduct p hkl))⟩
+      (d.bchTower_map_bchGroupMap ℒ hkl _).trans
+        (D.truncation_pathProduct p hkl))⟩
 
 /-- Projection of the completed product recovers its actual finite geometric transport. -/
 @[simp]
 theorem projection_pathProduct (k : ℕ) (p : Quiver.Path x y) :
     TauCeti.CompletedGroup.projection k (D.pathProduct p) =
-      D.levelPathProduct k ((CommonWallComplement.projectionPrefunctor k).mapPath p) := by
+      D.levelPathProduct k ((CommonWallComplement.projectPrefunctor k).mapPath p) := by
   rw [TauCeti.CompletedGroup.projection_apply]
   rfl
 

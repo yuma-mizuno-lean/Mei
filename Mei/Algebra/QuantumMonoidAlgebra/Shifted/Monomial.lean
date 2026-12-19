@@ -56,8 +56,8 @@ theorem smul_shiftedMonomial_mem_shiftedFiltration_iff (n : d.monoid) (r : R) (k
         simpa only [Submodule.coe_smul, ZeroMemClass.coe_zero, hx] using
           congrArg (fun z : grade q β (p + n) => (z : QuantumMonoidAlgebra q β)) he
       have hc := congrArg (fun z : QuantumMonoidAlgebra q β => (basis q β).repr z (p + n)) he'
-      simpa only [← basis_apply, _root_.map_smul, Module.Basis.repr_self, Finsupp.smul_apply,
-        Finsupp.single_eq_same, smul_eq_mul, mul_one, map_zero, Finsupp.zero_apply] using hc
+      simpa only [← basis_apply, _root_.map_smul, Module.Basis.repr_self, smul_apply,
+        Finsupp.single_eq_same, smul_eq_mul, mul_one, map_zero, zero_apply] using hc
     · rintro rfl
       simp
   have hi : shiftedInclusion (grade q β) d.monoid p n x =

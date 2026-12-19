@@ -47,9 +47,9 @@ theorem pathProduct_reconstructFinite (g : d.truncatedGroup ℒ k)
       (fun P : (d.arrangementComplex h k).walls => (P : Set (V →L[ℝ] ℝ)))}
     (p : AdmissiblePLPath x y) :
     (d.reconstructFinite h ℒ g).toFiniteWallDiagram.pathProduct p =
-      ((signFactorizationEquiv ℒ (y.val.toAddMonoidHom.comp i) d k).symm g .neg :
+      ((signFactorizationEquiv d ℒ (y.val.toAddMonoidHom.comp i) k).symm g .neg :
         d.truncatedGroup ℒ k) *
-      ((signFactorizationEquiv ℒ (x.val.toAddMonoidHom.comp i) d k).symm g .neg :
+      ((signFactorizationEquiv d ℒ (x.val.toAddMonoidHom.comp i) k).symm g .neg :
         d.truncatedGroup ℒ k)⁻¹ := by
   exact (d.reconstructFinite h ℒ g).toFiniteWallDiagram.pathProduct_eq_mul_inv_of_local
     (fun θ hθ => d.eventually_signFactor_eq_of_notMem_arrangementComplex_walls h ℒ hθ g .neg)

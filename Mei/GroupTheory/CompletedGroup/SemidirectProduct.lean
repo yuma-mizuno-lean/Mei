@@ -44,10 +44,8 @@ variable [Monoid H]
 
 /-- The compatible levelwise automorphisms give an action on the completed group. -/
 def action : H →* MulAut (completedGroup F) where
-  toFun h := congr (NatIso.ofComponents (fun j => (φ j h).toGrpIso) (by
-    intro j l f
-    ext x
-    exact (hφ f h x).symm))
+  toFun h := congr (F := F) (G := F) (fun k => φ (op k) h)
+    (isCompatible_iff.mpr fun _ _ hkl x => hφ (homOfLE hkl).op h x)
   map_one' := by
     apply MulEquiv.ext
     intro x
@@ -65,7 +63,7 @@ def action : H →* MulAut (completedGroup F) where
 @[simp]
 theorem projection_action (h : H) (x : completedGroup F) (k : ℕ) :
     projection k (action φ hφ h x) = φ (op k) h (projection k x) := by
-  exact projection_congr _ k x
+  exact projection_congr _ _ k x
 
 end Action
 

@@ -50,7 +50,7 @@ variable {N V R : Type*} {L L' : Type u} [AddCommGroup N]
 theorem mapDiagram_reconstruct (f : GradedLieHom (PositiveDegreeMap.id d) ℒ ℳ)
     (g : d.completedBCHGroup ℒ) :
     (d.reconstruct h ℒ g).mapDiagram f = d.reconstruct h ℳ (f.completedMap g) := by
-  apply CompletedDiagram.ext
+  apply Mei.CompletedDiagram.ext
   funext k
   rw [CompletedDiagram.mapDiagram_diagram, reconstruct_diagram, reconstruct_diagram,
     f.projection_completedMap_of_le_bchGroupMap k (a := k) (by simp)]

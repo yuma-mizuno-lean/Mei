@@ -37,7 +37,7 @@ def overlapLift (x y : A) (hxy : x * y = algebraMap R A t)
     (hx : x ^ (k + 1) = 0) (hy : y ^ (k + 1) = 0) : Overlap t k →ₐ[R] A :=
   Ideal.Quotient.liftₐ _ (lift t x y hxy) fun z hz => by
     have hle : Ideal.span {coord t 0 ^ (k + 1), coord t 1 ^ (k + 1)} ≤
-        RingHom.ker (lift t x y hxy) := by
+        RingHom.ker (lift t x y hxy).toRingHom := by
       rw [Ideal.span_le, Set.insert_subset_iff, Set.singleton_subset_iff]
       constructor <;> simp [RingHom.mem_ker, hx, hy]
     exact RingHom.mem_ker.mp (hle hz)
@@ -75,7 +75,7 @@ private theorem twistOverlapLift_eq_zero (φ : Overlap t k →ₐ[R] A) (u : Aˣ
     ∀ z ∈ Ideal.span {coord t 0 ^ (k + 1), coord t 1 ^ (k + 1)},
       twistOverlapLift t k φ u z = 0 := by
   have hker : Ideal.span {coord t 0 ^ (k + 1), coord t 1 ^ (k + 1)} ≤
-      RingHom.ker (twistOverlapLift t k φ u) := by
+      RingHom.ker (twistOverlapLift t k φ u).toRingHom := by
     apply Ideal.span_le.mpr
     intro z hz
     rcases Set.mem_insert_iff.mp hz with rfl | hz

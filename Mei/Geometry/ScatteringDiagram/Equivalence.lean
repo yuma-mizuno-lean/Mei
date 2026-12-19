@@ -28,6 +28,8 @@ their closedness.
 
 public section
 
+open TauCeti (CommonWallComplement)
+
 open TauCeti (FinitePolyhedralComplex)
 
 open TauCeti (WallComplement AdmissiblePLPath)
@@ -49,7 +51,8 @@ theorem pathProduct_eq_of_vertices_eq (D : FiniteWallDiagram C H)
     (p : AdmissiblePLPath x y) (q : AdmissiblePLPath x' y')
     (hpq : p.vertices.map WallComplement.val = q.vertices.map WallComplement.val) :
     D.pathProduct p = D.pathProduct q := by
-  obtain ⟨ε, hε, hp⟩ := p.exists_pos_crossingWord_eq_of_forall₂_dist_lt D.normal D.ker_normal
+  obtain ⟨ε, hε, hp⟩ := p.exists_pos_crossingWord_eq_of_forall₂_dist_lt D.normal
+          (fun P => (D.ker_normal P).le)
   have hnear : List.Forall₂ (fun a b => dist a b < ε)
       (p.vertices.map WallComplement.val) (q.vertices.map WallComplement.val) := by
     rw [hpq]
@@ -131,15 +134,15 @@ theorem Equivalent.trans (hDE : D.Equivalent E) (hEF : E.Equivalent F) :
     CommonWallComplement.exists_free_endpoints_crossingWord_eq_of_vertices_eq
       A some ν hν tests false htests
   -- The three indices compute to the original complexes.
-  let r₁ := (CommonWallComplement.projectionPrefunctor (some false)).mapPath r
-  let r₂ := (CommonWallComplement.projectionPrefunctor none).mapPath r
-  let r₃ := (CommonWallComplement.projectionPrefunctor (some true)).mapPath r
+  let r₁ := (CommonWallComplement.projectPrefunctor (some false)).mapPath r
+  let r₂ := (CommonWallComplement.projectPrefunctor none).mapPath r
+  let r₃ := (CommonWallComplement.projectPrefunctor (some true)).mapPath r
   have hv₁ : r₁.vertices.map WallComplement.val = r.vertices.map CommonWallComplement.val :=
-    CommonWallComplement.vertices_projection (some false) r
+    CommonWallComplement.vertices_projectPrefunctor (some false) r
   have hv₂ : r₂.vertices.map WallComplement.val = r.vertices.map CommonWallComplement.val :=
-    CommonWallComplement.vertices_projection none r
+    CommonWallComplement.vertices_projectPrefunctor none r
   have hv₃ : r₃.vertices.map WallComplement.val = r.vertices.map CommonWallComplement.val :=
-    CommonWallComplement.vertices_projection (some true) r
+    CommonWallComplement.vertices_projectPrefunctor (some true) r
   have hp' : r₁.crossingWord D.normal = p.crossingWord D.normal := hr false
   have hq' : r₃.crossingWord F.normal = q.crossingWord F.normal := hr true
   calc
@@ -174,7 +177,8 @@ theorem Equivalent.consistent (hDE : D.Equivalent E) (hc : D.Consistent) : E.Con
     | @cons z _ p f =>
       let loop := (p.cons f).cons e
       obtain ⟨ε, hε, hp⟩ :=
-        loop.exists_pos_crossingWord_eq_of_forall₂_dist_lt E.normal E.ker_normal
+        loop.exists_pos_crossingWord_eq_of_forall₂_dist_lt E.normal
+          (fun P => (E.ker_normal P).le)
       obtain ⟨l, hl⟩ := List.head?_eq_some_iff.mp p.vertices_head?
       have hv : loop.vertices.map WallComplement.val =
           x.val :: ((l.map WallComplement.val ++ [y.val]) ++ [x.val]) := by

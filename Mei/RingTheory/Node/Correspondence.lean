@@ -51,7 +51,7 @@ Coordinate `0` lifts from the left chamber and coordinate `1` from the right. -/
 def incomingLift (i : Fin 2) (n : {n : ℤ | 0 ≤ n}) :
     grade R n.val →ₗ[R] NodeAlgebra R a :=
   (LinearMap.toSpanSingleton R _ (coord a i ^ n.val.toNat)).comp
-    (((Finsupp.lapply n.val).comp (coeffLinearEquiv R).toLinearMap).comp
+    (((FunLike.evalLinearMap _ _ n.val).comp (coeffLinearEquiv R).toLinearMap).comp
       (grade R n.val).subtype)
 
 /-- An incoming lift multiplies the coordinate power by the input coefficient. -/
@@ -60,10 +60,10 @@ theorem incomingLift_apply (i : Fin 2) (n : {n : ℤ | 0 ≤ n}) (u : grade R n.
 
 @[simp]
 theorem incomingLift_C_mul_T (i : Fin 2) (n : ℕ) (c : R) :
-    incomingLift a i (Nat.cast n : Nonneg ℤ)
+    incomingLift a i ⟨n, Int.natCast_nonneg n⟩
       ⟨C c * T n, by rw [← single_eq_C_mul_T]; exact single_mem_grade _ _⟩ =
         c • coord a i ^ n := by
-  simp only [incomingLift_apply, Nonneg.coe_natCast, ← single_eq_C_mul_T,
+  simp only [incomingLift_apply, ← single_eq_C_mul_T,
     coeff_single, Finsupp.single_eq_same, Int.toNat_natCast]
 
 /-- The left incoming lift is a section of the left chamber map. -/

@@ -5,7 +5,8 @@ Authors: Codex
 -/
 module
 
-public import Mei.Algebra.Lie.BCH.Sign.Completion
+public import Mei.Algebra.Lie.BCH.Sign.Basic
+public import TauCeti.Algebra.Lie.Graded.Sign.Completion
 
 /-!
 # Completed sign factors under regrading
@@ -81,9 +82,9 @@ theorem truncatedMap_mem_signSubgroup {a k : ℕ} (h : T.modulus k ≤ a)
 /-- The completed map takes each pulled-back sign subgroup into the corresponding
 target sign subgroup, with no injectivity assumption on the degree map. -/
 theorem completedMap_mem_signSubgroup {s : SignType} {g : d.completedBCHGroup ℒ}
-    (hg : g ∈ completedSignSubgroup ℒ (φ.comp T.toAddMonoidHom) d s) :
-    f.completedMap g ∈ completedSignSubgroup ℳ φ e s := by
-  rw [mem_completedSignSubgroup] at hg ⊢
+    (hg : g ∈ completedSignSubgroup d ℒ (φ.comp T.toAddMonoidHom) s) :
+    f.completedMap g ∈ completedSignSubgroup e ℳ φ s := by
+  simp only [mem_completedSignSubgroup, truncatedSignSubgroup_eq_bchSubgroupOver] at hg ⊢
   intro k
   rw [projection_completedMap_bchGroupMap]
   exact f.truncatedMap_mem_signSubgroup φ le_rfl (hg (T.modulus k))
@@ -94,18 +95,18 @@ factors, when the source character is the pullback of the target character. -/
 theorem completedMap_completedSignFactorizationEquiv_symm
     (g : d.completedBCHGroup ℒ) (s : SignType) :
     f.completedMap
-        ((completedSignFactorizationEquiv ℒ (φ.comp T.toAddMonoidHom) d).symm g s :
+        ((completedSignFactorizationEquiv d ℒ (φ.comp T.toAddMonoidHom)).symm g s :
           d.completedBCHGroup ℒ) =
-      ((completedSignFactorizationEquiv ℳ φ e).symm (f.completedMap g) s :
+      ((completedSignFactorizationEquiv e ℳ φ).symm (f.completedMap g) s :
         e.completedBCHGroup ℳ) := by
-  let a := (completedSignFactorizationEquiv ℒ (φ.comp T.toAddMonoidHom) d).symm g
-  let b : ∀ t, completedSignSubgroup ℳ φ e t :=
+  let a := (completedSignFactorizationEquiv d ℒ (φ.comp T.toAddMonoidHom)).symm g
+  let b : ∀ t, completedSignSubgroup e ℳ φ t :=
     fun t => ⟨f.completedMap (a t), f.completedMap_mem_signSubgroup φ (a t).property⟩
-  have hb : completedSignFactorizationEquiv ℳ φ e b = f.completedMap g := by
+  have hb : completedSignFactorizationEquiv e ℳ φ b = f.completedMap g := by
     simpa only [completedSignFactorizationEquiv_apply, b, map_mul] using
       congrArg f.completedMap
-        ((completedSignFactorizationEquiv ℒ (φ.comp T.toAddMonoidHom) d).apply_symm_apply g)
+        ((completedSignFactorizationEquiv d ℒ (φ.comp T.toAddMonoidHom)).apply_symm_apply g)
   exact congrArg (fun c => (c s : e.completedBCHGroup ℳ))
-    ((completedSignFactorizationEquiv ℳ φ e).eq_symm_apply.mpr hb)
+    ((completedSignFactorizationEquiv e ℳ φ).eq_symm_apply.mpr hb)
 
 end TauCeti.GradedLieHom

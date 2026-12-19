@@ -67,7 +67,7 @@ theorem toFinsupp_weightMap (x : SkewLieAlgebra β hβ) (n : Γ) :
     split_ifs with h
     · rw [h]
     · rw [mul_zero]
-  | ha x y hx hy => simp only [map_add, Finsupp.add_apply, hx, hy, mul_add]
+  | ha x y hx hy => simp only [map_add, add_apply, hx, hy, mul_add]
 
 /-- A skew Lie element is the sum of its homogeneous components over its support. -/
 theorem sum_single_toFinsupp (x : SkewLieAlgebra β hβ) :

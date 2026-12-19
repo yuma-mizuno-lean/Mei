@@ -31,6 +31,7 @@ and refined tropical curve counts*, §3.3.3 (arXiv:1503.06183v5).
 
 public noncomputable section
 
+open TauCeti (CommonWallComplement)
 open TauCeti (PositiveDegrees IsPositiveGrading)
 
 open TauCeti (DirectedWallSpaces)
@@ -106,11 +107,11 @@ theorem exists_completedWallEventEvaluation_on_stableLocus
   let point (Q : Ω) : B.Point := ⟨Q.val, fun k => (hstable Q k).1⟩
   have hvalue (Q : Ω) (k : ℕ) :
       extendedCoefficientField d ℳ p ℒ H h h' D B k (hBk k)
-        (CommonWallComplement.projection k (point Q)) =
+        (CommonWallComplement.project (point Q) k) =
       cutoffWallEventEvaluation d ℳ p ℒ H h B k k (Nat.le_refl k) (b k) univ Q.val :=
     extendedCoefficientField_eq_cutoffWallEventEvaluation_of_eventually_eq
       d ℳ p ℒ H h h' D₀ a D B hinitial k (hBk k) (hDk k) (hBk' k)
-      (hout k) (b k) (hb k) (CommonWallComplement.projection k (point Q)) (hstable Q k).2
+      (hout k) (b k) (hb k) (CommonWallComplement.project (point Q) k) (hstable Q k).2
   obtain ⟨Θ, _, hprojection, hunique, hcompleted, htransport⟩ :=
     exists_completedWallEventEvaluation_of_eq d ℳ p ℒ H h h' B b D hBc hD hB point hvalue
   exact ⟨point, Θ, fun _ => rfl, hprojection, hunique, hcompleted, htransport⟩

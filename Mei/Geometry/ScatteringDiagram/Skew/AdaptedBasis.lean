@@ -184,8 +184,10 @@ theorem coe_unfrozenBasis (i : B.unfrozenIndex) : (B.unfrozenBasis i : N) = B.ba
 theorem unfrozenBasis_repr (n : D.unfrozen) (i : B.unfrozenIndex) :
     B.unfrozenBasis.repr n i = B.basis.repr n i := by
   classical
-  have h : (Finsupp.lapply i ∘ₗ B.unfrozenBasis.repr.toLinearMap : D.unfrozen →ₗ[ℤ] ℤ) =
-      Finsupp.lapply (i : ι) ∘ₗ B.basis.repr.toLinearMap ∘ₗ D.unfrozen.subtype := by
+  have h : FunLike.evalLinearMap ℤ (B.unfrozenIndex →₀ ℤ) i ∘ₗ
+      B.unfrozenBasis.repr.toLinearMap =
+      FunLike.evalLinearMap ℤ (ι →₀ ℤ) (i : ι) ∘ₗ
+        B.basis.repr.toLinearMap ∘ₗ D.unfrozen.subtype := by
     refine B.unfrozenBasis.ext fun j => ?_
     simp [Finsupp.single_apply]
   exact LinearMap.congr_fun h n
@@ -305,7 +307,7 @@ def ofBasis (hm : ∀ i, 0 < m i) (hf : f.IsAlt)
       rw [SetLike.mem_coe, Basis.mem_span_image, Finsupp.support_subset_iff] at hcS
       have h := hcS j hj
       simp only [map_sum, map_zsmul, map_nsmul, Basis.repr_self, Finsupp.smul_single,
-        Finsupp.finsetSum_apply] at h
+        sum_apply] at h
       rw [Finset.sum_eq_single_of_mem j (Finset.mem_univ j)
         (fun c _ hc => Finsupp.single_eq_of_ne' hc), Finsupp.single_eq_same] at h
       simpa [(hm j).ne'] using h

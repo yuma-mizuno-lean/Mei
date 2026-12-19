@@ -34,15 +34,18 @@ commutation is `TauCeti.BCHGroup.commute_of_lie_log_eq_zero`.
 
 public section
 
+open TauCeti (KSComplex orthogonalLieSubalgebra orthogonalLieSubalgebra_def
+  le_orthogonalLieSubalgebra)
+
 open TauCeti (KSSpace)
 
 open TauCeti (FinitePolyhedralComplex)
 
 open TauCeti (PositiveDegrees IsPositiveGrading SupportedRay)
 
-namespace Mei
+open Mei
 
-namespace KSSpace
+namespace Mei.KSSpace
 
 variable {N V : Type*} [AddCommGroup N] [AddCommGroup V] [Module ℝ V]
   {i : (N →+ ℤ) →+ V} {h : TauCeti.Toric.IsIntegralLattice i} (s : KSSpace h)
@@ -138,9 +141,9 @@ theorem _root_.TauCeti.KSSpace.commute_of_mem_bchSubgroup
   exact TauCeti.BCHGroup.commute_of_lie_log_eq_zero
     (lie_eq_zero_of_mem_rayLieSubalgebra ℒ hg hg')
 
-end KSSpace
+end Mei.KSSpace
 
-namespace KSComplex
+namespace TauCeti.KSComplex
 
 variable {N V R L : Type*} [AddCommGroup N]
   [NormedAddCommGroup V] [NormedSpace ℝ V]
@@ -153,26 +156,26 @@ variable {N V R L : Type*} [AddCommGroup N]
 
 /-- The supported primitive ray of the coorienting degree of a KS wall. -/
 noncomputable def wallRay [Module.Free ℤ N] (P : C.walls) : SupportedRay d :=
-  (d.exists_supportedRay (D.degree_mem P) (D.degree_ne_zero P)).choose
+  (d.exists_supportedRay (D.degree P).property.1 (D.degree P).property.2).choose
 
 /-- The original coorienting degree is an actual degree of its supported ray. -/
 theorem degree_mem_wallRay [Module.Free ℤ N] (P : C.walls) :
-    D.degree P ∈ (D.wallRay P).rayDegrees :=
-  (d.exists_supportedRay (D.degree_mem P) (D.degree_ne_zero P)).choose_spec
+    (D.degree P).val ∈ (D.wallRay P).rayDegrees :=
+  (d.exists_supportedRay (D.degree P).property.1 (D.degree P).property.2).choose_spec
 
 /-- The Lie algebra orthogonal to a wall of a KS complex is the Lie algebra of the supported ray
 of its coorienting degree, for every positive grading. -/
 theorem orthogonalLieSubalgebra_eq_rayLieSubalgebra [Module.Free ℤ N]
     {R' L' : Type*} [CommRing R'] [LieRing L'] [LieAlgebra R' L']
     (ℳ : N → Submodule R' L') [SetLike.GradedBracket ℳ ℳ] [IsPositiveGrading d ℳ]
-    (P : C.walls) {w : SupportedRay d} (hw : D.degree P ∈ w.rayDegrees) :
+    (P : C.walls) {w : SupportedRay d} (hw : (D.degree P).val ∈ w.rayDegrees) :
     orthogonalLieSubalgebra ℳ (s.evaluation '' (P : Set V)) = TauCeti.rayLieSubalgebra ℳ w :=
   s.orthogonalLieSubalgebra_eq_rayLieSubalgebra ℳ hw (D.evaluation_eq_zero P)
     (by rw [D.ker_normal P, direction_affineSpan])
 
 /-- The label group of a wall is the finite supported-ray group of its coorienting degree. -/
 theorem bchSubgroup_orthogonalLieSubalgebra_eq [Module.Free ℤ N] (P : C.walls)
-    {w : SupportedRay d} (hw : D.degree P ∈ w.rayDegrees) :
+    {w : SupportedRay d} (hw : (D.degree P).val ∈ w.rayDegrees) :
     (orthogonalLieSubalgebra (d.truncatedGrading ℒ k) (s.evaluation '' (P : Set
       V))).bchSubgroupOver =
       (TauCeti.rayLieSubalgebra (d.truncatedGrading ℒ k) w).bchSubgroupOver := by
@@ -180,9 +183,9 @@ theorem bchSubgroup_orthogonalLieSubalgebra_eq [Module.Free ℤ N] (P : C.walls)
 
 /-- Every wall label lies in the finite supported-ray group of its coorienting degree. -/
 theorem label_mem_bchSubgroup_rayLieSubalgebra [Module.Free ℤ N] (P : C.walls)
-    {w : SupportedRay d} (hw : D.degree P ∈ w.rayDegrees) :
+    {w : SupportedRay d} (hw : (D.degree P).val ∈ w.rayDegrees) :
     D.label P ∈ (TauCeti.rayLieSubalgebra (d.truncatedGrading ℒ k) w).bchSubgroupOver :=
-  D.bchSubgroup_orthogonalLieSubalgebra_eq P hw ▸ D.label_mem P
+  D.bchSubgroup_orthogonalLieSubalgebra_eq P hw ▸ D.label_mem_orthogonal P
 
 /-- Equal nonidentity wall labels have coorientations with the same sign on
 every vector, even when the walls belong to different complexes. -/
@@ -209,22 +212,23 @@ theorem commute_of_mem_bchSubgroup [Module.Free ℤ N] [TauCeti.IsAbelianRays d 
     (hg' : g' ∈ (orthogonalLieSubalgebra (d.truncatedGrading ℒ k)
       (s.evaluation '' (P : Set V))).bchSubgroupOver) :
     Commute g g' :=
-  s.commute_of_mem_bchSubgroup (d.truncatedGrading ℒ k) (D.degree_mem P) (D.degree_ne_zero P)
+  s.commute_of_mem_bchSubgroup (d.truncatedGrading ℒ k)
+    (D.degree P).property.1 (D.degree P).property.2
     (D.evaluation_eq_zero P) (by rw [D.ker_normal P, direction_affineSpan]) hg hg'
 
 /-- With abelian rays, the labels of two KS complexes on a common wall commute, so coincident
 walls can be merged without choosing an order. -/
 theorem commute_label [Module.Free ℤ N] [TauCeti.IsAbelianRays d ℒ]
     (D E : KSComplex s d ℒ C k) (P : C.walls) : Commute (D.label P) (E.label P) :=
-  D.commute_of_mem_bchSubgroup P (D.label_mem P) (E.label_mem P)
+  D.commute_of_mem_bchSubgroup P (D.label_mem_orthogonal P) (E.label_mem_orthogonal P)
 
 /-- With abelian rays, wall labels of a KS complex commute when their walls have the same
 affine span. -/
 theorem commute_label_of_affineSpan_eq [Module.Free ℤ N] [TauCeti.IsAbelianRays d ℒ]
     (P P' : C.walls) (hPP' : affineSpan ℝ (P : Set V) = affineSpan ℝ (P' : Set V)) :
     Commute (D.label P) (D.label P') := by
-  obtain ⟨w, hw⟩ := d.exists_supportedRay (D.degree_mem P) (D.degree_ne_zero P)
-  obtain ⟨w', hw'⟩ := d.exists_supportedRay (D.degree_mem P') (D.degree_ne_zero P')
+  obtain ⟨w, hw⟩ := d.exists_supportedRay (D.degree P).property.1 (D.degree P).property.2
+  obtain ⟨w', hw'⟩ := d.exists_supportedRay ((D.degree P').property.1) ((D.degree P').property.2)
   obtain rfl : w = w' := s.eq_of_mem_rayDegrees_of_ker_normal_le hw hw'
     (by rw [D.ker_normal P, D.ker_normal P', hPP'])
   have hg := D.label_mem_bchSubgroup_rayLieSubalgebra P hw
@@ -233,6 +237,4 @@ theorem commute_label_of_affineSpan_eq [Module.Free ℤ N] [TauCeti.IsAbelianRay
   exact TauCeti.BCHGroup.commute_of_lie_log_eq_zero
     (lie_eq_zero_of_mem_rayLieSubalgebra (d.truncatedGrading ℒ k) hg hg')
 
-end KSComplex
-
-end Mei
+end TauCeti.KSComplex

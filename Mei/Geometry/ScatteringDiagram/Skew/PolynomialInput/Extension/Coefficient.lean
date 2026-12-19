@@ -93,7 +93,7 @@ theorem degree_principalBLMExtensionLift_letter (α : E) :
   rw [principalBLMExtensionLift_letter, map_nsmul]
   rw [principalEmbedding_apply, PositiveDegrees.swappedGraph_degree,
     Basis.positiveDegrees_degree, Basis.repr_self]
-  simp only [Finsupp.single_apply, Fintype.sum_ite_eq, nsmul_eq_mul, mul_one,
+  simp only [Finsupp.single_apply, Fintype.sum_ite_eq', nsmul_eq_mul, mul_one,
     Nat.cast_add, Nat.cast_one]
 
 /-- The extension alphabet maps to the original principal positive degrees

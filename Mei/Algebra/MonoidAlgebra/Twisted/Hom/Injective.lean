@@ -37,13 +37,13 @@ theorem repr_map_of_injOn (P : Set G) (hf : Set.InjOn f P)
   conv_lhs => rw [← (basis R G α).linearCombination_repr x, Finsupp.linearCombination_apply]
   simp only [Finsupp.sum, map_sum, map_smul, basis_apply, map_of]
   simp only [← basis_apply, _root_.map_smul, Module.Basis.repr_self,
-    Finset.sum_apply', Finsupp.smul_apply, Finsupp.single_apply, smul_eq_mul,
+    sum_apply, smul_apply, Finsupp.single_apply, smul_eq_mul,
     mul_ite, mul_one, mul_zero]
   have hS : (((basis R G α).repr x).support : Set G) ⊆ P := by
     intro j hj
     exact hx j (Finsupp.mem_support_iff.mp hj)
   have hcoeff := congrArg φ (Finsupp.mapDomain_apply' P ((basis R G α).repr x) hS hf hg)
-  simpa only [Finsupp.mapDomain, Finsupp.sum, Finset.sum_apply', Finsupp.single_apply,
+  simpa only [Finsupp.mapDomain, Finsupp.sum, sum_apply, Finsupp.single_apply,
     map_sum, apply_ite, map_zero] using hcoeff
 
 end Mei.TwistedMonoidAlgebra

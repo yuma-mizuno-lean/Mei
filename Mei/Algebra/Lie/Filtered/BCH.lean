@@ -116,7 +116,8 @@ private theorem truncatedBCHAction_compatible {k l : ℕ} (h : k ≤ l)
       F.truncatedBCHAction d ℒ k ((d.bchTower ℒ).map (CategoryTheory.homOfLE h).op g)
         (F.transition h a) := by
   exact (F.transition_truncatedBCHAction d ℒ h g a).trans
-    (congrArg (fun z => F.truncatedBCHAction d ℒ k z _) (d.bchTower_map_apply ℒ h g).symm)
+    (congrArg (fun z => F.truncatedBCHAction d ℒ k z _)
+      (d.bchTower_map_bchGroupMap ℒ h g).symm)
 
 /-- The completed BCH group acts linearly on the completion of a filtered Lie module. -/
 noncomputable def completedBCHAction :

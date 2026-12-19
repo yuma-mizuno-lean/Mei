@@ -280,7 +280,7 @@ theorem principalRealization_coeff (f : D.unfrozen →₀ R) (n : D.unfrozen) :
   induction f using Finsupp.induction_linear with
   | zero => simp
   | add f g hf hg =>
-    simp only [map_add, Finsupp.add_apply, hf, hg, add_smul]
+    simp only [map_add, add_apply, hf, hg, add_smul]
   | single m c =>
     by_cases h : m = n
     · subst m; simp
@@ -299,7 +299,7 @@ theorem principalRealization_eq_zero_iff [Module.Free ℤ N] (f : D.unfrozen →
     · have he := congrArg
         (fun x => toFinsupp (AddMonoidHom.id Lpr) x (D.principalEmbedding n)) hf
       simp only [principalEmbedding_apply, principalRealization_coeff, map_zero,
-        Finsupp.zero_apply] at he
+        zero_apply] at he
       simpa [hn] using (D.smul_principalEvaluation_eq_zero_iff hn (f n)).mp he
   · intro hf
     rw [hf, principalRealization_single, principalField_zero, smul_zero]

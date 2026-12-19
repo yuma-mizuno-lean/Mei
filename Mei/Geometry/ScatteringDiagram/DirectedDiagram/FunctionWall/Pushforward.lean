@@ -222,7 +222,7 @@ theorem IsCrossingGerm.pushforward {g : κ} {k a : ℕ} (ha : P.degreeMap.modulu
         P.spatialMap '' TauCeti.singularSupport
           (fun j : (D.pushforward P).active k => (D.wall j).support) := by
       simp only [pushforward_wall_support]
-      exact Convex.singularSupport_image _ _
+      exact P.spatialMap.singularSupport_image (Equiv.refl _) (fun _ => rfl)
     rw [hs, P.spatialMap.injective.mem_set_image] at hθ
     exact hG.notMem_singularSupport (TauCeti.singularSupport_comp_subset _
       (Set.inclusion (D.active_pushforward_subset P k ha)) hθ)
@@ -508,8 +508,9 @@ theorem IsPositiveWallRepresentative.pushforward_ofTropicalPairing
   have hφ (x : (F).completion) : φ.completionMap x =
       (F).mapCompletionₐ F' (mapDomainAlgHom R R θ) p.degreeMap.modulus
         p.degreeMap.monotone_modulus hψ x := by
-    rw [φ.completionMap_eq_mapCompletion p.degreeMap.modulus p.degreeMap.monotone_modulus hψ,
-      ← AlgFiltration.coe_mapCompletionₐ, AlgHom.coe_toRingHom]
+    rw [φ.completionMap_eq_mapCompletion p.degreeMap.modulus p.degreeMap.monotone_modulus hψ]
+    exact DFunLike.congr_fun ((F).coe_mapCompletionₐ F' (mapDomainAlgHom R R θ)
+      p.degreeMap.modulus p.degreeMap.monotone_modulus hψ).symm x
   have hlie : (DirectedWall.Pushforward.ofTropicalPairing (h := h) (h' := h') p ν hν A hA hνA
       ).lieHom.completedMap = p.tropicalVertexGradedLieHom.completedMap :=
     GradedLieHom.completedMap_eq_of_toLieHom_eq _ _ (LieHom.ext fun x =>

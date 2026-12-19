@@ -177,7 +177,7 @@ theorem isPositive_completedAeval_single_iff [Semiring S]
         ← hδz] at this
       push_cast at this
       omega
-    have hinj : ∀ j, j • q = i • q ↔ j = i := by
+    have hinj : ∀ j, i • q = j • q ↔ i = j := by
       intro j
       refine ⟨fun h => ?_, fun h => h ▸ rfl⟩
       have h₂ := congrArg (fun x : Q => d.degree x.val.2) h
@@ -185,8 +185,8 @@ theorem isPositive_completedAeval_single_iff [Semiring S]
         ← hδz] at h₂
       exact_mod_cast (Int.eq_of_mul_eq_mul_right (by omega) h₂)
     have hi : i ∈ Finset.range (i * δ + 1) := Finset.mem_range.mpr (by nlinarith)
-    rw [coeff_sub, Finsupp.sub_apply, sub_eq_zero, coeff_sum, Finset.sum_apply'] at hcoeff
-    simp only [coeff_single, Finsupp.single_apply, hinj, Finset.sum_ite_eq', hi,
+    rw [coeff_sub, sub_apply, sub_eq_zero, coeff_sum, sum_apply] at hcoeff
+    simp only [coeff_single, Finsupp.single_apply, hinj, Finset.sum_ite_eq, hi,
       ite_true] at hcoeff
     obtain ⟨a, rfl⟩ := RingHom.mem_rangeS.mp ha
     rw [coeff_mapRingHom] at hcoeff

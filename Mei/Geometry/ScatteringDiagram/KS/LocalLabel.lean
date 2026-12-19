@@ -22,7 +22,7 @@ These pointwise labels supply the coefficients of local wall germs when comparin
 indexed ray presentations with completed cone diagrams. No common neighborhood on which
 all finite complexes are constant is asserted.
 
-The construction uses `KSComplex.label_eq_of_equivalent`,
+The construction uses `TauCeti.KSComplex.label_eq_of_equivalent`,
 `CompletedDiagram.equivalent_truncate`, and the compatible-family carrier
 `TauCeti.completedGroup`. The conventions follow Bridgeland, *Scattering diagrams, Hall
 algebras and stability conditions*, Definition 2.3 and §§2.9–2.11
@@ -41,7 +41,7 @@ open TauCeti (PositiveDegrees IsPositiveGrading SupportedRay)
 
 open Set Mei.Convex
 
-namespace Mei
+open Mei
 
 variable {N V R L : Type*} [AddCommGroup N]
   [NormedAddCommGroup V] [NormedSpace ℝ V]
@@ -51,7 +51,7 @@ variable {N V R L : Type*} [AddCommGroup N]
   {s : KSSpace h} {d : PositiveDegrees N} {ℒ : N → Submodule R L}
   [GradedLieAlgebra ℒ] [IsPositiveGrading d ℒ]
 
-namespace KSComplex
+namespace TauCeti.KSComplex
 
 variable {C C' : FinitePolyhedralComplex h} {k : ℕ}
   (D : KSComplex s d ℒ C k) (E : KSComplex s d ℒ C' k)
@@ -112,13 +112,14 @@ theorem localLabel_truncate {l : ℕ} (hkl : l ≤ k) :
   classical
   by_cases hP : ∃ P : C.walls, θ ∈ (P : Set V)
   · obtain ⟨P, hP⟩ := hP
-    simp only [localLabel_of_mem _ θ hθ P hP, truncate_label]
+    simp only [localLabel_of_mem _ θ hθ P hP, truncate_label,
+      BCHGroup.truncationMap_eq_map, LieHom.bchGroupMap_eq_map]
   · have hP' : ∀ P : C.walls, θ ∉ (P : Set V) := by simpa using hP
     simp [localLabel_of_notMem, hP']
 
-end KSComplex
+end TauCeti.KSComplex
 
-namespace CompletedDiagram
+namespace Mei.CompletedDiagram
 
 variable {C E : ℕ → FinitePolyhedralComplex h}
   (D : CompletedDiagram s d ℒ C)
@@ -129,7 +130,7 @@ which the point lies on no wall. -/
 theorem truncation_localLabel {k l : ℕ} (hkl : k ≤ l) :
     (d.truncationMap ℒ hkl).bchGroupMap ((D.diagram l).localLabel θ (hθ l)) =
       (D.diagram k).localLabel θ (hθ k) := by
-  rw [← KSComplex.localLabel_truncate]
+  rw [← TauCeti.KSComplex.localLabel_truncate]
   exact ((D.diagram l).truncate hkl).localLabel_eq_of_equivalent (D.diagram k)
     θ (hθ l) (D.equivalent_truncate hkl) (hθ k)
 
@@ -138,7 +139,8 @@ coorientation is the one positive on the degree point. -/
 def germLabel : d.completedBCHGroup ℒ :=
   ⟨fun k => (D.diagram k).localLabel θ (hθ k),
     (TauCeti.mem_completedGroup_iff _ _).mpr fun _ _ hkl =>
-      (d.bchTower_map_apply ℒ hkl _).trans (D.truncation_localLabel θ hθ hkl)⟩
+      (d.bchTower_map_bchGroupMap ℒ hkl _).trans
+        (D.truncation_localLabel θ hθ hkl)⟩
 
 /-- Each projection is the actual local label of the finite complex. -/
 @[simp]
@@ -152,7 +154,7 @@ theorem projection_germLabel (k : ℕ) :
 theorem projection_germLabel_of_mem (k : ℕ) (P : (C k).walls)
     (hP : θ ∈ (P : Set V)) :
     TauCeti.CompletedGroup.projection k (D.germLabel θ hθ) = (D.diagram k).label P := by
-  rw [projection_germLabel, KSComplex.localLabel_of_mem _ θ (hθ k) P hP]
+  rw [projection_germLabel, TauCeti.KSComplex.localLabel_of_mem _ θ (hθ k) P hP]
 
 /-- The completed germ is trivial exactly when all finite local labels are trivial. -/
 @[simp]
@@ -202,7 +204,7 @@ theorem existsUnique_germLabel_mem_completedRaySubgroup [Module.Free ℤ N]
   obtain ⟨P, hP⟩ : ∃ P : (C k).walls, θ ∈ (P : Set V) := by
     by_contra! he
     apply hk
-    rw [projection_germLabel, KSComplex.localLabel_of_notMem _ θ (hθ k) he]
+    rw [projection_germLabel, TauCeti.KSComplex.localLabel_of_notMem _ θ (hθ k) he]
     rfl
   refine ⟨(D.diagram k).wallRay P, ?_⟩
   rw [projection_germLabel_of_mem _ θ hθ k P hP]
@@ -244,6 +246,4 @@ theorem germLabel_mem_completedRaySubgroup [Module.Free ℤ N]
         ((D.diagram k).degree_mem_wallRay P))
   exact heq ▸ hw
 
-end CompletedDiagram
-
-end Mei
+end Mei.CompletedDiagram

@@ -54,7 +54,7 @@ to exponent `q`. The same map describes either crossing orientation. -/
 def slabComponentMap (a : R[M]) (p : {p : ℤ × M | 0 ≤ p.1}) (q : ℤ × M) :
     Module.End R R :=
   if q.1 = -p.val.1 then
-    ((Finsupp.lapply q.2).comp (coeffLinearEquiv R).toLinearMap).comp
+    ((FunLike.evalLinearMap _ _ q.2).comp (coeffLinearEquiv R).toLinearMap).comp
       ((LinearMap.mulRight R (a ^ p.val.1.toNat)).comp (lsingle p.val.2))
   else 0
 

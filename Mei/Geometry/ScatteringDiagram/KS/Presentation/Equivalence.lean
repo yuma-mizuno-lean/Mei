@@ -30,6 +30,8 @@ stability conditions*, Definition 2.3 (arXiv:1603.00416v4).
 
 public section
 
+open TauCeti (CommonWallComplement)
+
 open TauCeti (KSSpace)
 
 open TauCeti (FinitePolyhedralComplex)
@@ -90,12 +92,10 @@ theorem exists_common_toKSComplex_pathProduct_eq (k : ℕ)
     fun b => if b then E.levelComplex k else D.levelComplex k
   obtain ⟨a, b, r, hP, hQ⟩ := p.exists_common_wallPathProduct_eq
     (fun j : D.active k => (D.wall j).isConvexPolyhedron.isClosed)
-    (fun j => (D.wall j).finrank_direction_add_one)
     (fun j => s.normal (D.wall j).ray.generator)
     (fun j => (D.wall j).direction_support.symm)
     (fun j => TauCeti.CompletedGroup.projection k (D.wall j).label) (D.activeLabels_commute k)
     (fun j : E.active k => (E.wall j).isConvexPolyhedron.isClosed)
-    (fun j => (E.wall j).finrank_direction_add_one)
     (fun j => s.normal (E.wall j).ray.generator)
     (fun j => (E.wall j).direction_support.symm)
     (fun j => TauCeti.CompletedGroup.projection k (E.wall j).label) (E.activeLabels_commute k)
@@ -105,19 +105,19 @@ theorem exists_common_toKSComplex_pathProduct_eq (k : ℕ)
   -- Fix the endpoint types before elaborating products, so unification does not
   -- unfold the hidden wall inventories of the two finite complexes.
   let aD : WallComplement (fun Q : (D.levelComplex k).walls => (Q : Set V)) :=
-    CommonWallComplement.projection false a
+    CommonWallComplement.project a false
   let bD : WallComplement (fun Q : (D.levelComplex k).walls => (Q : Set V)) :=
-    CommonWallComplement.projection false b
+    CommonWallComplement.project b false
   let aE : WallComplement (fun Q : (E.levelComplex k).walls => (Q : Set V)) :=
-    CommonWallComplement.projection true a
+    CommonWallComplement.project a true
   let bE : WallComplement (fun Q : (E.levelComplex k).walls => (Q : Set V)) :=
-    CommonWallComplement.projection true b
-  let p' : AdmissiblePLPath aD bD := (CommonWallComplement.projectionPrefunctor false).mapPath r
-  let q' : AdmissiblePLPath aE bE := (CommonWallComplement.projectionPrefunctor true).mapPath r
+    CommonWallComplement.project b true
+  let p' : AdmissiblePLPath aD bD := (CommonWallComplement.projectPrefunctor false).mapPath r
+  let q' : AdmissiblePLPath aE bE := (CommonWallComplement.projectPrefunctor true).mapPath r
   have hvP : p'.vertices.map WallComplement.val = r.vertices.map CommonWallComplement.val :=
-    CommonWallComplement.vertices_projection false r
+    CommonWallComplement.vertices_projectPrefunctor false r
   have hvQ : q'.vertices.map WallComplement.val = r.vertices.map CommonWallComplement.val :=
-    CommonWallComplement.vertices_projection true r
+    CommonWallComplement.vertices_projectPrefunctor true r
   refine ⟨_, _, _, _, p', q', hvP.trans hvQ.symm, ?_, ?_⟩
   · rw [D.pathProduct_toKSComplex_eq_levelPathProduct_mapPath]
     rw [D.levelPathProduct_eq_wallPathProduct k _ (D.activeLabels_commute k),

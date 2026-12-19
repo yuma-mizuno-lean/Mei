@@ -26,6 +26,8 @@ injective or surjective.
 
 public section
 
+open TauCeti (CommonWallComplement)
+
 open TauCeti (KSSpace)
 
 open TauCeti (FinitePolyhedralComplex)
@@ -237,8 +239,8 @@ theorem _root_.TauCeti.PositiveDegrees.reconstructionEquiv_symm_apply (g : d.com
 /-- Classification respects every finite-order path computing chamber transport. -/
 theorem _root_.TauCeti.PositiveDegrees.projection_reconstructionEquiv_toClass
     (D : ConsistentDiagram (KSSpace.continuousDual h) d ℒ) (k : ℕ)
-    (p : AdmissiblePLPath (CommonWallComplement.projection k D.diagram.degreePoint)
-      (CommonWallComplement.projection k D.diagram.negDegreePoint)) :
+    (p : AdmissiblePLPath (CommonWallComplement.project D.diagram.degreePoint k)
+      (CommonWallComplement.project D.diagram.negDegreePoint k)) :
     TauCeti.CompletedGroup.projection k (d.reconstructionEquiv h ℒ D.toClass) =
       (D.diagram.diagram k).toFiniteWallDiagram.pathProduct p :=
   D.diagram.projection_transport D.consistent k p

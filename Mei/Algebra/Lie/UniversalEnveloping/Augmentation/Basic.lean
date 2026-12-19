@@ -102,7 +102,7 @@ theorem map_mem_augmentation_pow (f : UniversalEnvelopingAlgebra R L →ₐ[R] A
           exact hf x
         exact hgen hv
       have hu' : f u ∈ I ^ k := ih hu
-      simpa only [Ideal.mem_comap, map_mul, Submodule.pow_succ] using
+      simpa only [Ideal.mem_comap, AlgHom.coe_toRingHom, map_mul, Submodule.pow_succ] using
         Ideal.mul_mem_mul hu' hv'
   exact h n ha
 

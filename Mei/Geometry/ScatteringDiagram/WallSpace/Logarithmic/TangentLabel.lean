@@ -72,10 +72,10 @@ def tangentSeriesTruncation (c : T → R) (k : ℕ) : R[T] :=
 theorem coeff_tangentSeriesTruncation_of_le (c : T → R) {k : ℕ} {t : T} (ht : (t : Γ) ≠ 0)
     (htk : d.degree t ≤ k) : (tangentSeriesTruncation d ρ n c k).coeff t = c t := by
   classical
-  rw [tangentSeriesTruncation, coeff_sum, Finset.sum_apply', Finset.sum_eq_single_of_mem t
+  rw [tangentSeriesTruncation, coeff_sum, sum_apply, Finset.sum_eq_single_of_mem t
     ((finite_tangentCutoff (R := R) d ρ n k).mem_toFinset.mpr ⟨ht, htk⟩) fun s _ hst => by
       rw [coeff_single, Finsupp.single_apply, ite_eq_right_iff]
-      exact fun h => (hst h).elim, coeff_single, Finsupp.single_apply, ite_eq_left_iff]
+      exact fun h => (hst h.symm).elim, coeff_single, Finsupp.single_apply, ite_eq_left_iff]
   exact fun h => (h rfl).elim
 
 /-- Truncations lie in the first filtration ideal: nonzero allowed degrees are positive. -/

@@ -29,6 +29,8 @@ the truncation matter; degrees above the cutoff impose no extra condition.
 
 public section
 
+open TauCeti (orthogonalLieSubalgebra mem_orthogonalLieSubalgebra_iff)
+
 open TauCeti.Convex (intrinsicInterior_closure_signCell
   row_eq_zero_iff_forall_of_mem_intrinsicInterior)
 

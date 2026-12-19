@@ -6,11 +6,12 @@ Authors: Codex
 module
 
 public import Mei.Geometry.Convex.PolyhedralComplex.Filling.Joint
+public import Mei.Geometry.Convex.PolyhedralComplex.Filling.Local
 
 /-!
 # Meridian relations for continuous fillings in open regions
 
-For a finite polyhedral complex covering its ambient space, a continuous square
+For a finite polyhedral complex, a continuous square
 with admissible affine sides has boundary word in the normal closure of the
 joint meridians in any open region containing the filling. The region need not
 be convex or simply connected. The filling may pass through joints and through
@@ -20,7 +21,7 @@ This is the continuous-filling relation needed to compare polygonal transports
 in an open region. It keeps the actual boundary edges fixed. We use
 `Quiver.Path.crossingWord_mem_normalClosure_jointMeridianWords` in small convex
 balls contained in the region, and assemble those local relations using
-`FinitePolyhedralComplex.crossingWord_boundary_mem_of_cover`. The latter
+`FinitePolyhedralComplex.crossingWord_boundary_mem_of_affine_cover`. The latter
 perturbs only interior vertices of a subdivision of the filling.
 -/
 
@@ -35,11 +36,11 @@ namespace TauCeti.FinitePolyhedralComplex
 
 variable {N V : Type*} [AddCommGroup N] [NormedAddCommGroup V] [NormedSpace ℝ V]
   {i : N →+ V} {h : TauCeti.Toric.IsIntegralLattice i}
-  (C : FinitePolyhedralComplex h) (hC : C.support = Set.univ)
+  (C : FinitePolyhedralComplex h)
   (ν : C.walls → V →ₗ[ℝ] ℝ)
   (hν : ∀ P, (ν P).ker = (affineSpan ℝ (P : Set V)).direction)
 
-include hC hν
+include hν
 
 /-- A continuous square filled inside an open region gives a relation generated
 by the joint meridians in that region. Its affine admissible boundary is fixed,
@@ -62,12 +63,12 @@ theorem crossingWord_boundary_mem_normalClosure_jointMeridianWords
         Subgroup.normalClosure (C.jointMeridianWords ν U) := by
   -- Small balls admit the convex-region meridian theorem, even at higher strata.
   choose r hr hrU using fun z => Metric.isOpen_iff.mp hU (f z) (hfU z)
-  apply C.crossingWord_boundary_mem_of_cover ν hν _ x e₁ e₂ f hf₁ hf₂
+  apply C.crossingWord_boundary_mem_of_affine_cover ν hν _ x e₁ e₂ f hf₁ hf₂
     (fun z => Metric.ball (f z) (r z)) (fun _ => Metric.isOpen_ball)
     (fun z => ⟨z, Metric.mem_ball_self (hr z)⟩)
   intro z y p hp
-  exact Subgroup.normalClosure_mono (C.jointMeridianWords_mono ν (hrU z))
-    (p.crossingWord_mem_normalClosure_jointMeridianWords hC ν hν
+  exact Subgroup.normalClosure_mono (C.jointMeridianWords_mono (hrU z))
+    (p.crossingWord_mem_normalClosure_jointMeridianWords (fun P => (hν P).le)
       Metric.isOpen_ball (convex_ball _ _) hp)
 
 /-- Killing the meridians in a region makes the two boundary routes of every
@@ -92,7 +93,7 @@ theorem map_crossingWord_routes_eq_of_filling
       φ (((e₂ 0).toPath.cons (e₁ 1)).crossingWord ν) := by
   have hm := Subgroup.normalClosure_le_normal
     (N := φ.ker) (fun g hg => MonoidHom.mem_ker.mpr (hφ g hg))
-    (C.crossingWord_boundary_mem_normalClosure_jointMeridianWords hC ν hν
+    (C.crossingWord_boundary_mem_normalClosure_jointMeridianWords ν hν
       hU x e₁ e₂ f hf₁ hf₂ hfU)
   have he := MonoidHom.mem_ker.mp hm
   simp only [Quiver.Path.crossingWord_cons, Quiver.Hom.toPath,

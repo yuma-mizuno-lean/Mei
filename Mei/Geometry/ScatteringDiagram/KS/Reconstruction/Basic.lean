@@ -32,6 +32,8 @@ and `Reconstruction.Completion`. The finite construction follows Tom Bridgeland,
 
 public section
 
+open TauCeti (KSComplex orthogonalLieSubalgebra)
+
 open TauCeti (KSSpace)
 
 open TauCeti (signSubalgebra signSubalgebra_eq_of_sign_eq)
@@ -60,9 +62,9 @@ theorem signFactor_eq_of_mem_intrinsicInterior_arrangementComplex
     {P : Set (V →L[ℝ] ℝ)} (hP : P ∈ (d.arrangementComplex h k).cells)
     {θ φ : V →L[ℝ] ℝ} (hθ : θ ∈ intrinsicInterior ℝ P)
     (hφ : φ ∈ intrinsicInterior ℝ P) (g : d.truncatedGroup ℒ k) (s : SignType) :
-    ((signFactorizationEquiv ℒ (θ.toAddMonoidHom.comp i) d k).symm g s :
+    ((signFactorizationEquiv d ℒ (θ.toAddMonoidHom.comp i) k).symm g s :
         d.truncatedGroup ℒ k) =
-      ((signFactorizationEquiv ℒ (φ.toAddMonoidHom.comp i) d k).symm g s :
+      ((signFactorizationEquiv d ℒ (φ.toAddMonoidHom.comp i) k).symm g s :
         d.truncatedGroup ℒ k) :=
   signFactorizationEquiv_symm_eq_of_signSubalgebra_eq ℒ _ d _ k
     (d.signSubalgebra_eq_of_mem_intrinsicInterior_arrangementComplex h ℒ hP hθ hφ) g s
@@ -71,9 +73,9 @@ theorem signFactor_eq_of_mem_intrinsicInterior_arrangementComplex
 theorem eventually_signFactor_eq_of_notMem_arrangementComplex_walls {θ : V →L[ℝ] ℝ}
     (hθ : ∀ P : (d.arrangementComplex h k).walls, θ ∉ (P : Set (V →L[ℝ] ℝ)))
     (g : d.truncatedGroup ℒ k) (s : SignType) :
-    ∀ᶠ φ in 𝓝 θ, ((signFactorizationEquiv ℒ (φ.toAddMonoidHom.comp i) d k).symm g s :
+    ∀ᶠ φ in 𝓝 θ, ((signFactorizationEquiv d ℒ (φ.toAddMonoidHom.comp i) k).symm g s :
         d.truncatedGroup ℒ k) =
-      ((signFactorizationEquiv ℒ (θ.toAddMonoidHom.comp i) d k).symm g s :
+      ((signFactorizationEquiv d ℒ (θ.toAddMonoidHom.comp i) k).symm g s :
         d.truncatedGroup ℒ k) := by
   have hrow (n : ↥(d.cutoff k \ {0})) :
       ∀ᶠ φ in 𝓝 θ, SignType.sign (φ (i n)) = SignType.sign (θ (i n)) := by
@@ -101,8 +103,8 @@ private def arrangementCellPoint (P : (d.arrangementComplex h k).cells) :
 arrangement cell, independent of the relative interior point used to extract it. -/
 def arrangementSignFactor (g : d.truncatedGroup ℒ k)
     (P : (d.arrangementComplex h k).cells) (s : SignType) : d.truncatedGroup ℒ k :=
-  ((signFactorizationEquiv ℒ
-    ((d.arrangementCellPoint h P).val.toAddMonoidHom.comp i) d k).symm g s :
+  ((signFactorizationEquiv d ℒ
+    ((d.arrangementCellPoint h P).val.toAddMonoidHom.comp i) k).symm g s :
       d.truncatedGroup ℒ k)
 
 /-- Any relative interior point computes the cell's sign factors. -/
@@ -110,7 +112,7 @@ theorem arrangementSignFactor_eq (g : d.truncatedGroup ℒ k)
     (P : (d.arrangementComplex h k).cells) {θ : V →L[ℝ] ℝ}
     (hθ : θ ∈ intrinsicInterior ℝ (P : Set (V →L[ℝ] ℝ))) (s : SignType) :
     d.arrangementSignFactor h ℒ g P s =
-      ((signFactorizationEquiv ℒ (θ.toAddMonoidHom.comp i) d k).symm g s :
+      ((signFactorizationEquiv d ℒ (θ.toAddMonoidHom.comp i) k).symm g s :
         d.truncatedGroup ℒ k) :=
   d.signFactor_eq_of_mem_intrinsicInterior_arrangementComplex h ℒ P.property
     (d.arrangementCellPoint h P).property hθ g s
@@ -122,7 +124,8 @@ theorem arrangementSignFactor_mem (g : d.truncatedGroup ℒ k)
     d.arrangementSignFactor h ℒ g P s ∈
       (signSubalgebra (d.truncatedGrading ℒ k) (θ.toAddMonoidHom.comp i) s).bchSubgroupOver := by
   rw [d.arrangementSignFactor_eq h ℒ g P hθ s]
-  exact ((signFactorizationEquiv ℒ _ d k).symm g s).property
+  rw [← truncatedSignSubgroup_eq_bchSubgroupOver]
+  exact ((signFactorizationEquiv d ℒ _ k).symm g s).property
 
 /-- The three cell factors recombine to the original group element. -/
 theorem arrangementSignFactor_mul (g : d.truncatedGroup ℒ k)
@@ -132,7 +135,7 @@ theorem arrangementSignFactor_mul (g : d.truncatedGroup ℒ k)
   obtain ⟨θ, hθ⟩ := d.arrangementCellPoint h P
   simp only [d.arrangementSignFactor_eq h ℒ g P hθ]
   simpa only [signFactorizationEquiv_apply] using
-    (signFactorizationEquiv ℒ (θ.toAddMonoidHom.comp i) d k).apply_symm_apply g
+    (signFactorizationEquiv d ℒ (θ.toAddMonoidHom.comp i) k).apply_symm_apply g
 
 /-- Identity group elements have identity factors on every cell. -/
 @[simp]
@@ -167,7 +170,8 @@ theorem truncationMap_arrangementSignFactor (hkl : k ≤ l)
       d.arrangementSignFactor h ℒ ((d.truncationMap ℒ hkl).bchGroupMap g) P s := by
   rw [d.arrangementSignFactor_eq h ℒ g Q hθQ s,
     d.arrangementSignFactor_eq h ℒ _ P hθP s]
-  exact truncationMap_signFactorizationEquiv_symm ℒ _ d hkl g s
+  simpa only [TauCeti.BCHGroup.truncationMap_eq_map, LieHom.bchGroupMap_eq_map] using
+    truncationMap_signFactorizationEquiv_symm d ℒ (θ.toAddMonoidHom.comp i) hkl g s
 
 omit [DecidableEq N] in
 private def arrangementWallDegree (P : (d.arrangementComplex h k).walls) : N :=
@@ -184,20 +188,23 @@ This assigns actual wall data; consistency is a separate assertion. -/
 def reconstructFinite (g : d.truncatedGroup ℒ k) :
     KSComplex (KSSpace.continuousDual h) d ℒ (d.arrangementComplex h k) k where
   isConical := d.isConical_arrangementComplex h k
-  degree := d.arrangementWallDegree h
-  degree_mem P := (d.mem_cutoff.mp (d.arrangementWallDegree_spec h P).1.1).1
-  degree_ne_zero P := (d.arrangementWallDegree_spec h P).1.2
-  evaluation_eq_zero P θ hθ := by
+  degree P := ⟨d.arrangementWallDegree h P,
+    (d.mem_cutoff.mp (d.arrangementWallDegree_spec h P).1.1).1,
+    (d.arrangementWallDegree_spec h P).1.2⟩
+  normal_eq_zero P θ hθ := by
+    rw [KSSpace.normal_apply]
     simpa using (d.arrangementWallDegree_spec h P).2 θ hθ
   label P := d.arrangementSignFactor h ℒ g
     ⟨P, (d.arrangementComplex h k).mem_cells_of_mem_walls P.property⟩ 0
-  label_mem P := d.arrangementSignFactor_zero_mem_orthogonal h ℒ g
-    ⟨P, (d.arrangementComplex h k).mem_cells_of_mem_walls P.property⟩
+  label_mem P := by
+    rw [TauCeti.KSComplex.labelSubgroup_eq_bchSubgroupOver]
+    exact d.arrangementSignFactor_zero_mem_orthogonal h ℒ g
+      ⟨P, (d.arrangementComplex h k).mem_cells_of_mem_walls P.property⟩
 
 /-- The chosen coorienting degree is nonzero and survives the cutoff. -/
 theorem reconstructFinite_degree_mem_cutoff (g : d.truncatedGroup ℒ k)
     (P : (d.arrangementComplex h k).walls) :
-    (d.reconstructFinite h ℒ g).degree P ∈ d.cutoff k \ {0} :=
+    ((d.reconstructFinite h ℒ g).degree P).val ∈ d.cutoff k \ {0} :=
   (d.arrangementWallDegree_spec h P).1
 
 /-- Reconstruction uses the same geometric coorientations for every group element. -/
@@ -209,7 +216,7 @@ theorem reconstructFinite_label (g : d.truncatedGroup ℒ k)
     (P : (d.arrangementComplex h k).walls) {θ : V →L[ℝ] ℝ}
     (hθ : θ ∈ intrinsicInterior ℝ (P : Set (V →L[ℝ] ℝ))) :
     (d.reconstructFinite h ℒ g).label P =
-      ((signFactorizationEquiv ℒ (θ.toAddMonoidHom.comp i) d k).symm g 0 :
+      ((signFactorizationEquiv d ℒ (θ.toAddMonoidHom.comp i) k).symm g 0 :
         d.truncatedGroup ℒ k) :=
   d.arrangementSignFactor_eq h ℒ g
     ⟨P, (d.arrangementComplex h k).mem_cells_of_mem_walls P.property⟩ hθ 0
@@ -231,7 +238,8 @@ theorem truncationMap_reconstructFinite_label (hkl : k ≤ l)
       (d.reconstructFinite h ℒ ((d.truncationMap ℒ hkl).bchGroupMap g)).label P := by
   rw [d.reconstructFinite_label h ℒ g Q hθQ,
     d.reconstructFinite_label h ℒ _ P hθP]
-  exact truncationMap_signFactorizationEquiv_symm ℒ _ d hkl g 0
+  simpa only [TauCeti.BCHGroup.truncationMap_eq_map, LieHom.bchGroupMap_eq_map] using
+    truncationMap_signFactorizationEquiv_symm d ℒ (θ.toAddMonoidHom.comp i) hkl g 0
 
 variable {L' : Type*} [LieRing L'] [LieAlgebra R L'] [LieAlgebra ℚ L']
   [IsScalarTower ℚ R L'] (ℳ : N → Submodule R L')
@@ -244,11 +252,11 @@ theorem map_reconstructFinite
     (d.reconstructFinite h ℒ g).map f =
       d.reconstructFinite h ℳ ((f.truncatedMap k (by simp)).bchGroupMap g) := by
   ext P
-  · rw [KSComplex.map_degree]
+  · rw [TauCeti.KSComplex.map_degree]
     rfl
   · obtain ⟨θ, hθ⟩ := d.arrangementCellPoint h
       ⟨P, (d.arrangementComplex h k).mem_cells_of_mem_walls P.property⟩
-    rw [KSComplex.map_label, d.reconstructFinite_label h ℒ g P hθ,
+    rw [TauCeti.KSComplex.map_label, d.reconstructFinite_label h ℒ g P hθ,
       d.reconstructFinite_label h ℳ _ P hθ]
     exact f.truncatedMap_signFactorizationEquiv_symm _ k g 0
 

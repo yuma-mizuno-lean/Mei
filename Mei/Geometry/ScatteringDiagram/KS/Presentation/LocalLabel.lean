@@ -67,7 +67,7 @@ theorem localLabel_toKSComplex (k : ℕ) (θ : V)
   by_cases hQ : ∃ Q : (D.levelComplex k).walls, θ ∈ (Q : Set V)
   · obtain ⟨Q, hQ⟩ := hQ
     have hint := mem_intrinsicInterior_of_notMem_singularSupport hQ hθ
-    rw [KSComplex.localLabel_of_mem _ θ hθ Q hQ, toKSComplex_label]
+    rw [TauCeti.KSComplex.localLabel_of_mem _ θ hθ Q hQ, toKSComplex_label]
     exact Finset.noncommProd_congr
       (D.wallIndices_singleton_eq
         ((D.levelComplex k).mem_cells_of_mem_walls Q.property) hint).symm
@@ -78,7 +78,7 @@ theorem localLabel_toKSComplex (k : ℕ) (θ : V)
       obtain ⟨Q, hQw, hθQ, -⟩ := D.exists_mem_levelComplex_walls_subset k j
         (singleton_subset_iff.mp (D.mem_wallIndices.mp hj))
       exact hQ ⟨⟨Q, hQw⟩, hθQ⟩
-    rw [KSComplex.localLabel_of_notMem _ θ hθ (by simpa using hQ)]
+    rw [TauCeti.KSComplex.localLabel_of_notMem _ θ hθ (by simpa using hQ)]
     exact ((Finset.noncommProd_congr hempty (fun _ _ => rfl) _).trans
       (Finset.noncommProd_empty _ _)).symm
 

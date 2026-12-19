@@ -271,7 +271,7 @@ theorem algebraMap_inv_rayIndex_mul_mem_rangeS_of_isPositive [Module.Free ℤ D.
       (∑ m ∈ (d.finite_cutoff (a + 1)).toFinset, (d.logComponent 𝓛 g m : 𝔤)).val n = c := by
     have hnc : n ∈ (d.finite_cutoff (a + 1)).toFinset :=
       (d.finite_cutoff (a + 1)).mem_toFinset.mpr (d.mem_cutoff.mpr ⟨hn, hdeg.le⟩)
-    rw [AddSubmonoidClass.coe_finsetSum, map_sum, Finset.sum_apply',
+    rw [AddSubmonoidClass.coe_finsetSum, map_sum, sum_apply,
       Finset.sum_eq_single_of_mem n hnc, hc, SkewLieAlgebra.toFinsupp_single,
       Finsupp.single_eq_same]
     intro m _ hmn
@@ -281,7 +281,7 @@ theorem algebraMap_inv_rayIndex_mul_mem_rangeS_of_isPositive [Module.Free ℤ D.
   have hcoeff := D.principalCoefficientAction_coeff d
     (∑ m ∈ (d.finite_cutoff (a + 1)).toFinset, (d.logComponent 𝓛 g m : 𝔤)) ⟨n, hn⟩ p 1
   rw [hsum, hev, one_mul, ← hq] at hcoeff
-  rw [coeff_sub, coeff_add, Finsupp.sub_apply, Finsupp.add_apply, hcoeff, coeff_single,
+  rw [coeff_sub, coeff_add, sub_apply, add_apply, hcoeff, coeff_single,
     Finsupp.single_eq_of_ne (Ne.symm hpq), zero_add, sub_eq_zero] at hzero
   obtain ⟨b', rfl⟩ := RingHom.mem_rangeS.mp hb
   rw [coeff_mapRingHom] at hzero

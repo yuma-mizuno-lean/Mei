@@ -19,6 +19,7 @@ injectivity is required: walls and their individual contributions may disappear.
 The same laws compare extended fields at allowed endpoints and completed fields.
 -/
 
+open TauCeti (CommonWallComplement)
 open TauCeti (WallComplement)
 
 public noncomputable section
@@ -149,6 +150,6 @@ theorem map_completedExtendedCoefficientField
     ((D'.consistent_iff.mp hD') (k + 1))
     (((DirectedDiagram.equivalent_iff _ _).mp hB) k)
     (((DirectedDiagram.equivalent_iff _ _).mp hB') k)
-    (((DirectedDiagram.equivalent_iff _ _).mp hDD') (k + 1)) (CommonWallComplement.projection k x)
+    (((DirectedDiagram.equivalent_iff _ _).mp hDD') (k + 1)) (CommonWallComplement.project x k)
 
 end Mei.ModuleProbe

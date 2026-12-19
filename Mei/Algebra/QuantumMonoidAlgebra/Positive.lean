@@ -148,7 +148,7 @@ theorem smul_positiveMonomial_mem_positiveFiltration_iff (k : ℕ) (p : P) (r : 
   · rintro (rfl | hp)
     · simp
     · intro n hn
-      have hnp : (p : Γ) ≠ n := by intro he; subst n; omega
+      have hnp : n ≠ (p : Γ) := by intro he; subst n; omega
       simp [hnp]
 
 /-- The positive quantum degree filtration is separated. -/

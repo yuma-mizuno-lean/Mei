@@ -47,7 +47,7 @@ variable {N V R L : Type*} [AddCommMonoid N] [NormedAddCommGroup V] [NormedSpace
 element and the other factors are identities. -/
 @[simp] theorem signFactorizationEquiv_symm_of_mem_positiveChamber
     (hθ : θ ∈ d.monoid.positiveChamber i) (g : d.truncatedGroup ℒ k) (s : SignType) :
-    ((signFactorizationEquiv ℒ (θ.toAddMonoidHom.comp i) d k).symm g s :
+    ((signFactorizationEquiv d ℒ (θ.toAddMonoidHom.comp i) k).symm g s :
         d.truncatedGroup ℒ k) = if s = .pos then g else 1 := by
   apply signFactorizationEquiv_symm_of_uniformSign_monoid
   intro n hn hn0
@@ -57,7 +57,7 @@ element and the other factors are identities. -/
 element and the other factors are identities. -/
 @[simp] theorem signFactorizationEquiv_symm_of_mem_negativeChamber
     (hθ : θ ∈ d.monoid.negativeChamber i) (g : d.truncatedGroup ℒ k) (s : SignType) :
-    ((signFactorizationEquiv ℒ (θ.toAddMonoidHom.comp i) d k).symm g s :
+    ((signFactorizationEquiv d ℒ (θ.toAddMonoidHom.comp i) k).symm g s :
         d.truncatedGroup ℒ k) = if s = .neg then g else 1 := by
   apply signFactorizationEquiv_symm_of_uniformSign_monoid
   intro n hn hn0
