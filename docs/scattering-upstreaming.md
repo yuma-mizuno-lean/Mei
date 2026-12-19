@@ -2,8 +2,9 @@
 
 The first proposed contribution is a common-path approximation theorem on
 `TauCeti.CommonWallComplement`. It unlocks a test for equivalence of completed
-diagrams **without assuming consistency**. The next two applications are local
-label recovery and reconstruction from a prescribed group element.
+diagrams **without assuming consistency**. The next application is a test
+using local labels. Tau Ceti already reconstructs a consistent diagram from
+each prescribed group element.
 
 This plan compares Mei at [89e818a8](https://github.com/yuma-mizuno-lean/Mei/tree/89e818a8)
 with Tau Ceti at [9c8134de](https://github.com/TauCetiProject/TauCeti/tree/9c8134de).
@@ -16,7 +17,8 @@ The dependency update and the upstream contributions can be reviewed independent
 | --- | --- |
 | [Independent universes](https://github.com/TauCetiProject/TauCeti/pull/57981) and [labels in the original truncation](https://github.com/TauCetiProject/TauCeti/pull/57982) | State results directly on `TauCeti.KSComplex`. Keep the lattice, ambient space, coefficient ring and Lie algebra in independent universes. |
 | [Joint meridians](https://github.com/TauCetiProject/TauCeti/pull/57657) | Use the upstream crossing word and its normal closure. Groupoid transport can consume this relation without a hypothesis that the complex covers the ambient space. |
-| [Chamber transport](https://github.com/TauCetiProject/TauCeti/pull/61631) | For consistent diagrams, equality of transport from the positive to the negative degree point already characterizes equivalence. Reconstruction still needs a diagram realizing each prescribed transport. |
+| [Chamber transport](https://github.com/TauCetiProject/TauCeti/pull/61631) | For consistent diagrams, equality of transport from the positive to the negative degree point already characterizes equivalence. |
+| [Finite reconstruction](https://github.com/TauCetiProject/TauCeti/blob/9c8134de/TauCeti/Geometry/ScatteringDiagram/KS/Reconstruction/Basic.lean), [path products](https://github.com/TauCetiProject/TauCeti/blob/9c8134de/TauCeti/Geometry/ScatteringDiagram/KS/Reconstruction/PathProduct.lean), [completion](https://github.com/TauCetiProject/TauCeti/blob/9c8134de/TauCeti/Geometry/ScatteringDiagram/KS/Reconstruction/Completion.lean) and [classification](https://github.com/TauCetiProject/TauCeti/blob/9c8134de/TauCeti/Geometry/ScatteringDiagram/KS/Reconstruction/Equiv.lean) | Specialize these to `KSSpace.continuousDual h` and use the arrangement of `h.continuousDual`. The rank-one and Heisenberg examples test the specialization. |
 
 Mei fixes a sequence of complexes `C` as a parameter of `Mei.CompletedDiagram s d ℒ C`.
 This lets different labellings share the same points and paths. Tau Ceti stores
@@ -29,8 +31,8 @@ wall indices occur. Prove the general results on the bundled diagram upstream.
 
 ### 1. Approximate common paths and preserve finitely many crossing words
 
-Start with [CommonPath](../Mei/Geometry/Convex/Polyhedron/CommonPath.lean) and
-[CommonPerturbation](../Mei/Geometry/Convex/PolyhedralComplex/CommonPerturbation.lean).
+Start with [CommonPath](https://github.com/yuma-mizuno-lean/Mei/blob/89e818a8/Mei/Geometry/Convex/Polyhedron/CommonPath.lean) and
+[CommonPerturbation](https://github.com/yuma-mizuno-lean/Mei/blob/89e818a8/Mei/Geometry/Convex/PolyhedralComplex/CommonPerturbation.lean).
 
 * For countably many finite families of codimension-one polyhedral walls, fix
   endpoints off all walls and a **nonempty** list of interior vertices. Find a
@@ -52,7 +54,7 @@ distinguish two lists containing the same events.
 
 ### 2. Detect equivalence on all-order paths
 
-Port [KS/Equivalence](../Mei/Geometry/ScatteringDiagram/KS/Equivalence.lean)
+Port [KS/Equivalence](https://github.com/yuma-mizuno-lean/Mei/blob/89e818a8/Mei/Geometry/ScatteringDiagram/KS/Equivalence.lean)
 to `TauCeti.CompletedDiagram`. For two diagrams with possibly different
 sequences of complexes, prove that finite-order equivalence is equivalent to
 equality of completed products on paths with equal lists of ambient vertices.
@@ -65,31 +67,29 @@ on the empty path and a single edge as well as paths with interior vertices.
 Keep both diagrams arbitrary throughout. A proof via chamber transport would
 introduce a consistency assumption.
 
-### 3. Recover local data and construct a representative
+### 3. Recover local data
 
-These are separate contributions with different hypotheses.
+In [LocalLabel/Equivalence](https://github.com/yuma-mizuno-lean/Mei/blob/89e818a8/Mei/Geometry/ScatteringDiagram/KS/LocalLabel/Equivalence.lean),
+compare germ labels at points regular for both diagrams at every order.
+Recover path products by comparing the labels at crossings and apply step 2.
+Keep the statement independent of consistency.
 
-* **Local test.** In [LocalLabel/Equivalence](../Mei/Geometry/ScatteringDiagram/KS/LocalLabel/Equivalence.lean),
-  compare germ labels at points regular for both diagrams at every order.
-  Recover path products by comparing the labels at crossings and apply step 2.
-  Do not assume consistency here either.
-* **Realization.** Start from [Reconstruction/Basic](../Mei/Geometry/ScatteringDiagram/KS/Reconstruction/Basic.lean).
-  Tau Ceti's arrangement takes an integral lattice map from `N →+ ℤ` into the
-  ambient space. Mei starts from a lattice map from `N` into `V` and works on
-  the continuous dual of `V`. First identify the evaluation hyperplanes under
-  this specialization. Check that the normal orientations agree. Then define
-  finite labels by the middle sign factor and prove the path product formula.
-* **Completion.** Use compatibility of sign factors with truncation to assemble
-  the finite representatives. Prove that the result is consistent and that its
-  positive-to-negative transport is the input element. Apply the upstream
-  transport criterion to obtain [existence and uniqueness of the parameter](../Mei/Geometry/ScatteringDiagram/KS/Reconstruction/Classification.lean)
-  up to diagram equivalence. The underlying subdivisions need not be equal.
-  Check the [rank-one](../Mei/Geometry/ScatteringDiagram/KS/Reconstruction/RankOne.lean)
-  and [Heisenberg](../Mei/Geometry/ScatteringDiagram/KS/Reconstruction/Heisenberg.lean)
-  examples for orientation and multiplication order.
+## A separate contribution for coefficient maps
 
-Realization can proceed independently of steps 1 and 2. Its input is a group
-element, whereas the local test compares two diagrams already given.
+In [Reconstruction/Basic](https://github.com/yuma-mizuno-lean/Mei/blob/89e818a8/Mei/Geometry/ScatteringDiagram/KS/Reconstruction/Basic.lean),
+a graded Lie map over the identity degree map preserves the reconstructed
+complex exactly. The two Lie algebras can differ. The upstream theorem
+`reconstructFinite_degree_eq` compares two elements of the same truncated
+group. Generalize it to compare the degrees chosen on the same arrangement
+for two different graded Lie algebras. The choice only depends on the wall.
+This lets Mei prove equality of coorientations using the public API.
+
+Next prove naturality of the labels using the middle sign factor at a common
+relative interior point. Pass to completed diagrams by projecting at each
+cutoff. Check [Heisenberg](https://github.com/yuma-mizuno-lean/Mei/blob/89e818a8/Mei/Geometry/ScatteringDiagram/KS/Reconstruction/Heisenberg.lean)
+for multiplication order and [rank one](https://github.com/yuma-mizuno-lean/Mei/blob/89e818a8/Mei/Geometry/ScatteringDiagram/KS/Reconstruction/RankOne.lean)
+for the first cutoff with a nontrivial wall. This work is independent of
+the common-path approximation theorem.
 
 ## How to retire each Mei proof
 
