@@ -43,83 +43,20 @@ variable {R Γ Λ Γ' Λ' Γ'' Λ'' : Type*} [CommRing R]
   {ρ : Γ →+ Λ} {ρ' : Γ' →+ Λ'} {ρ'' : Γ'' →+ Λ''}
   {U : Submodule R (Λ →+ R)} {V : Submodule R (Λ' →+ R)}
 
-/-- The identity pairing on a selected character subspace. -/
-def id (d : PositiveDegrees Γ) (ρ : Γ →+ Λ) (U : Submodule R (Λ →+ R)) :
-    TropicalPairing (d := d) (e := d) (ρ := ρ) (ρ' := ρ) U where
-  degreeMap := PositiveDegreeMap.id d
-  characterMap := U.subtype
-  eval_eq m n _ := by simp
+/-- Identity with the implicit parameters of the logarithmic interface. -/
+abbrev id (d : PositiveDegrees Γ) (ρ : Γ →+ Λ) (U : Submodule R (Λ →+ R)) :
+    TropicalPairing (d := d) (e := d) (ρ := ρ) (ρ' := ρ) U :=
+  TauCeti.TropicalPairing.id d ρ U
 
-@[simp]
-theorem id_degreeMap : (id d ρ U).degreeMap = PositiveDegreeMap.id d := (rfl)
-
-@[simp]
-theorem id_characterMap (m : U) : (id d ρ U).characterMap m = m.val := (rfl)
-
-/-- The identity pairing keeps characters in its selected subspace. -/
-theorem id_characterMap_mem (m : U) : (id d ρ U).characterMap m ∈ U := m.property
+/-- Composition with the implicit parameters of the logarithmic interface. -/
+abbrev comp (q : TropicalPairing (d := e) (e := f) (ρ := ρ') (ρ' := ρ'') V)
+    (p : TropicalPairing (d := d) (e := e) (ρ := ρ) (ρ' := ρ') U)
+    (h : ∀ m, p.characterMap m ∈ V) :
+    TropicalPairing (d := d) (e := f) (ρ := ρ) (ρ' := ρ'') U :=
+  TauCeti.TropicalPairing.comp q p h
 
 variable (p : TropicalPairing (d := d) (e := e) (ρ := ρ) (ρ' := ρ') U)
   (q : TropicalPairing (d := e) (e := f) (ρ := ρ') (ρ' := ρ'') V)
-
-/-- Compose pairings on their actual character domains. The cutoff modulus is
-`p.degreeMap.modulus ∘ q.degreeMap.modulus`. -/
-def comp (q : TropicalPairing (d := e) (e := f) (ρ := ρ') (ρ' := ρ'') V)
-    (p : TropicalPairing (d := d) (e := e) (ρ := ρ) (ρ' := ρ') U)
-    (h : ∀ m, p.characterMap m ∈ V) :
-    TropicalPairing (d := d) (e := f) (ρ := ρ) (ρ' := ρ'') U where
-  degreeMap := q.degreeMap.comp p.degreeMap
-  characterMap := q.characterMap.comp (p.characterMap.codRestrict V h)
-  eval_eq m n hn := by
-    simpa only [LinearMap.comp_apply, LinearMap.codRestrict_apply,
-      PositiveDegreeMap.comp_apply] using
-      (q.eval_eq ((p.characterMap.codRestrict V h) m) (p.degreeMap.map_mem hn)).trans
-        (by simpa only [LinearMap.codRestrict_apply] using p.eval_eq m hn)
-
-@[simp]
-theorem comp_degreeMap (h : ∀ m, p.characterMap m ∈ V) :
-    (q.comp p h).degreeMap = q.degreeMap.comp p.degreeMap := (rfl)
-
-@[simp]
-theorem comp_characterMap (h : ∀ m, p.characterMap m ∈ V) (m : U) :
-    (q.comp p h).characterMap m = q.characterMap ⟨p.characterMap m, h m⟩ := (rfl)
-
-/-- A composite keeps characters in any subspace containing the second character image. -/
-theorem comp_characterMap_mem {W : Submodule R (Λ'' →+ R)}
-    (hp : ∀ m, p.characterMap m ∈ V) (hq : ∀ m, q.characterMap m ∈ W) (m : U) :
-    (q.comp p hp).characterMap m ∈ W :=
-  hq ⟨p.characterMap m, hp m⟩
-
-@[simp]
-theorem id_comp (h : ∀ m, p.characterMap m ∈ V) : (id e ρ' V).comp p h = p := by
-  apply TropicalPairing.ext
-  · simp only [comp_degreeMap, id_degreeMap, PositiveDegreeMap.id_comp]
-  · apply LinearMap.ext
-    intro m
-    simp only [comp_characterMap, id_characterMap]
-
-@[simp]
-theorem comp_id : p.comp (id d ρ U) id_characterMap_mem = p := by
-  apply TropicalPairing.ext
-  · simp only [comp_degreeMap, id_degreeMap, PositiveDegreeMap.comp_id]
-  · apply LinearMap.ext
-    intro m
-    simp only [comp_characterMap, id_characterMap]
-
-/-- Composition is associative on compatible character domains, including its
-cutoff modulus. -/
-theorem comp_assoc {Γ''' Λ''' : Type*} [AddCommMonoid Γ'''] [AddCommMonoid Λ''']
-    {g : PositiveDegrees Γ'''} {ρ''' : Γ''' →+ Λ'''}
-    {W : Submodule R (Λ'' →+ R)}
-    (r : TropicalPairing (d := f) (e := g) (ρ := ρ'') (ρ' := ρ''') W)
-    (hp : ∀ m, p.characterMap m ∈ V) (hq : ∀ m, q.characterMap m ∈ W) :
-    (r.comp q hq).comp p hp =
-      r.comp (q.comp p hp) (p.comp_characterMap_mem q hp hq) := by
-  apply TropicalPairing.ext
-  · simp only [comp_degreeMap, PositiveDegreeMap.comp_assoc]
-  · apply LinearMap.ext
-    intro m
-    simp only [comp_characterMap]
 
 /-- A pairing takes values in any character subspace containing its character image.
 This permits a second pairing to act without enlarging its domain. -/
@@ -205,7 +142,7 @@ so it can be iterated through further pairings. -/
 @[simp]
 theorem restrictGradedLieHom_comp {W : Submodule R (Λ'' →+ R)}
     (hp : ∀ m, p.characterMap m ∈ V) (hq : ∀ m, q.characterMap m ∈ W) :
-    ((q.comp p hp).restrictGradedLieHom (p.comp_characterMap_mem q hp hq)).toLieHom =
+    ((q.comp p hp).restrictGradedLieHom (comp_characterMap_mem p q hp hq)).toLieHom =
         (q.restrictGradedLieHom hq).toLieHom.comp (p.restrictGradedLieHom hp).toLieHom := by
   apply LieHom.ext
   intro x
@@ -266,7 +203,7 @@ character domains. -/
 @[simp]
 theorem completedMap_restrictGradedLieHom_comp {W : Submodule R (Λ'' →+ R)}
     (hp : ∀ m, p.characterMap m ∈ V) (hq : ∀ m, q.characterMap m ∈ W) :
-    ((q.comp p hp).restrictGradedLieHom (p.comp_characterMap_mem q hp hq)).completedMap =
+    ((q.comp p hp).restrictGradedLieHom (comp_characterMap_mem p q hp hq)).completedMap =
         (q.restrictGradedLieHom hq).completedMap.comp
           (p.restrictGradedLieHom hp).completedMap := by
   refine (GradedLieHom.completedMap_eq_of_toLieHom_eq _

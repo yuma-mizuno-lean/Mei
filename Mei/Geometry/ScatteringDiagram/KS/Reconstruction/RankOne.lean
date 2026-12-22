@@ -5,6 +5,8 @@ Authors: Codex
 -/
 module
 
+public import TauCeti.Geometry.ScatteringDiagram.KS.Reconstruction.RankOne.Basic
+
 public import Mei.Geometry.ScatteringDiagram.KS.Reconstruction.Completion
 
 /-!
@@ -21,8 +23,8 @@ This applies in particular to the nonabelian graded Heisenberg algebra: the
 geometry has one wall, but its labels need not commute. No abelian-ray hypothesis
 is imposed. The construction is the specialization of Bridgeland's reconstruction
 (*Scattering diagrams, Hall algebras and stability conditions*, §§3.2–3.4) already
-formalized by `PositiveDegrees.reconstructOnDual`. The proof uses the uniqueness of
-`PositiveDegrees.signFactorizationEquiv` in its uniform-sign form.
+formalized by `PositiveDegrees.reconstructOnDual`. Apply the finite rank-one label
+formula at each cutoff.
 -/
 
 public section
@@ -49,16 +51,8 @@ This also applies when the positive monoid omits its primitive ray generator. -/
 theorem reconstruct_label_int (g : d.completedBCHGroup ℒ)
     (P : (d.arrangementComplex h.continuousDual k).walls) :
     ((d.reconstructOnDual h ℒ g).diagram k).label P = TauCeti.CompletedGroup.projection k g := by
-  have hP : (P : Set (V →L[ℝ] ℝ)) = {0} :=
-    ((d.mem_arrangementComplex_walls_int_iff h).mp P.property).1
-  have hzero : (0 : V →L[ℝ] ℝ) ∈ intrinsicInterior ℝ (P : Set (V →L[ℝ] ℝ)) := by
-    simp [hP]
   rw [d.reconstruct_diagram]
-  let a : d.truncatedGroup ℒ k := TauCeti.CompletedGroup.projection k g
-  -- The tower projection has the concrete truncated BCH carrier; naming it
-  -- fixes that identification before applying the finite reconstruction API.
-  change (d.reconstructFinite (KSSpace.continuousDual h) ℒ a).label P = a
-  rw [d.reconstructFinite_label (KSSpace.continuousDual h) ℒ a P hzero,
-    KSSpace.signFactor_of_forall_sign_eq _ _ _ _ (t := .zero) (by intros; simp), ite_eq_left rfl]
+  exact d.reconstructFinite_label_of_finrank_eq_one (KSSpace.continuousDual h) ℒ
+    h.continuousDual.finrank_eq_one_intDual (TauCeti.CompletedGroup.projection k g) P
 
 end TauCeti.PositiveDegrees

@@ -275,7 +275,7 @@ theorem algebraMap_inv_rayIndex_mul_mem_rangeS_of_isPositive [Module.Free ℤ D.
       Finset.sum_eq_single_of_mem n hnc, hc, SkewLieAlgebra.toFinsupp_single,
       Finsupp.single_eq_same]
     intro m _ hmn
-    obtain ⟨r, hr⟩ := (SkewLieAlgebra.mem_grade_iff β hβ m _).mp
+    obtain ⟨r, hr⟩ := (SkewLieAlgebra.mem_grading_iff β hβ m _).mp
       ((SkewLieAlgebra.mem_positiveGrading_iff β hβ d m _).mp (d.logComponent 𝓛 g m).property)
     rw [← hr, SkewLieAlgebra.toFinsupp_single, Finsupp.single_eq_of_ne (Ne.symm hmn)]
   have hcoeff := D.principalCoefficientAction_coeff d

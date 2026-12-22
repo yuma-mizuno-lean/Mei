@@ -5,7 +5,8 @@ Authors: Claude
 -/
 module
 
-public import Mei.Algebra.Lie.Logarithmic.Pairing.FiniteIndex
+public import TauCeti.Algebra.Lie.TropicalVertex.Pairing.FiniteIndex
+public import Mei.LinearAlgebra.Dual.FiniteIndex
 public import Mei.Algebra.PositiveDegrees.FiniteAlphabet
 public import Mei.Geometry.ScatteringDiagram.DirectedWall.Pushforward
 public import Mei.Geometry.ScatteringDiagram.WallSpace.Logarithmic.Pairing
@@ -234,14 +235,14 @@ degree map. Characters move by the rational inverse dual, supports by the real e
 `t`, and a normal `m` by an integral normal `ν m` with `ν m ∘ t = q m • m`. -/
 def ofFiniteIndex :
     Pushforward d e h h' (tropicalVertexWallSpaces (R := R) d ρ) (tropicalVertexWallSpaces e ρ') :=
-  ofTropicalPairing (TropicalPairing.ofFiniteIndex T t ht hρ ⊤) ν
+  ofTropicalPairing (TauCeti.TropicalPairing.ofFiniteIndex T t ht hρ ⊤) ν
     (fun m => by
-      rw [TropicalPairing.ofFiniteIndex_characterMap,
+      rw [TauCeti.TropicalPairing.ofFiniteIndex_characterMap,
         t.rationalDualEquiv_intCast_comp ht (hq m).ne' (hν m), ← algebraMap_smul R]
       exact Submodule.smul_mem _ _ (Submodule.mem_span_singleton_self _))
     (h.extendContinuousAffineEquivOfFiniteIndex h' t ht)
     (fun n hn => by
-      rw [TropicalPairing.ofFiniteIndex_degreeMap, hρ n hn,
+      rw [TauCeti.TropicalPairing.ofFiniteIndex_degreeMap, hρ n hn,
         IsIntegralLattice.extendContinuousAffineEquivOfFiniteIndex_linear,
         IsIntegralLattice.coe_extendEquivOfFiniteIndex, IsIntegralLattice.extend_apply])
     (fun m => ⟨q m, hq m, by
@@ -253,14 +254,15 @@ def ofFiniteIndex :
 @[simp]
 theorem ofFiniteIndex_degreeMap :
     (ofFiniteIndex (R := R) (h := h) (h' := h') T t ht hρ ν q hq hν).degreeMap = T := by
-  rw [ofFiniteIndex, ofTropicalPairing_degreeMap, TropicalPairing.ofFiniteIndex_degreeMap]
+  rw [ofFiniteIndex, ofTropicalPairing_degreeMap, TauCeti.TropicalPairing.ofFiniteIndex_degreeMap]
 
 /-- Supported rays are reindexed along the positive degree map. -/
 @[simp]
 theorem ofFiniteIndex_rayMap (w : SupportedRay d) :
     (ofFiniteIndex (R := R) (h := h) (h' := h') T t ht hρ ν q hq hν).rayMap w =
       w.map T := by
-  simp only [ofFiniteIndex, ofTropicalPairing_rayMap, TropicalPairing.ofFiniteIndex_degreeMap]
+  simp only [ofFiniteIndex, ofTropicalPairing_rayMap,
+    TauCeti.TropicalPairing.ofFiniteIndex_degreeMap]
 
 /-- The normal map is the given map of integral normals. -/
 @[simp]
@@ -278,10 +280,11 @@ rational inverse dual of `m`. -/
 theorem coe_ofFiniteIndex_lieHom_of_homogeneous {n : Γ}
     (x : tropicalVertexLieAlgebra (R := R) d ρ) (m : Λ →+ R) (hm : single ρ n m = x.val) :
     ((ofFiniteIndex (h := h) (h' := h') T t ht hρ ν q hq hν).lieHom x).val =
-      single ρ' (T n) (t.rationalDualEquiv ht m) := by
+      single ρ' (T n) (t.rationalDualExtendEquiv R ht m) := by
   rw [ofFiniteIndex, ofTropicalPairing_lieHom_apply,
     TropicalPairing.coe_tropicalVertexGradedLieHom_of_homogeneous _ x m hm,
-    TropicalPairing.ofFiniteIndex_characterMap, TropicalPairing.ofFiniteIndex_degreeMap]
+    TauCeti.TropicalPairing.ofFiniteIndex_characterMap,
+    TauCeti.TropicalPairing.ofFiniteIndex_degreeMap]
 
 variable [DecidableEq Γ] [DecidableEq Γ'] in
 /-- If the positive degree map is injective, the completed Lie map of the finite-index
@@ -291,8 +294,8 @@ theorem ofFiniteIndex_lieHom_completedMap_injective (hT : Function.Injective T) 
       (ofFiniteIndex (R := R) (h := h) (h' := h') T t ht hρ ν q hq hν).lieHom.completedMap := by
   rw [ofFiniteIndex]
   exact ofTropicalPairing_lieHom_completedMap_injective _ _ _ _ _ _
-    (by rwa [TropicalPairing.ofFiniteIndex_degreeMap])
-    (TropicalPairing.ofFiniteIndex_characterMap_injective T t ht hρ ⊤)
+    (by rwa [TauCeti.TropicalPairing.ofFiniteIndex_degreeMap])
+    (TauCeti.TropicalPairing.ofFiniteIndex_characterMap_injective T t ht hρ ⊤)
 
 /-- The field `z^n ∂_m` of an integral normal is sent to `q⁻¹ • z^{T n} ∂_{ν m}`: the
 integral normal `ν m` is kept and the denominator goes into the label. -/

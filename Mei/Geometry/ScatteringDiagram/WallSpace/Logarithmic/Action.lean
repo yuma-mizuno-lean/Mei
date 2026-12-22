@@ -69,7 +69,7 @@ scoped instance instIsWallAnnihilating :
     have hq' : (q : Γ) = p := ha q hq
     simp only [AddMonoidAlgebra.monomialDerivation_single, AddMonoidHom.comp_apply,
       AddSubmonoid.subtype_apply, AddMonoidHom.smul_apply, hq', hp, map_zero,
-      smul_zero, mul_zero, single_zero]
+      smul_zero, zero_mul, single_zero]
 
 end Annihilation
 

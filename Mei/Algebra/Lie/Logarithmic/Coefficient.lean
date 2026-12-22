@@ -266,7 +266,7 @@ scoped instance instGradedBracket :
         AddSubmonoid.coe_add, hp, vadd_eq_add] using
         single_mem_gradeBy Q.subtype
           ((⟨n, (Fact.out : d.monoid ≤ Q) hn⟩ : Q) + q)
-          (a.coeff q * m (ρ q))
+          (m (ρ q) * a.coeff q)
     · have hx0 : x = 0 := by
         simpa only [IsPositiveGrading.eq_bot (d := d)
           (ℒ := tropicalVertexGrading (R := R) d ρ) n (Or.inl hn), Submodule.mem_bot]

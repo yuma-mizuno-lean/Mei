@@ -159,7 +159,7 @@ theorem realization_coeff (x : LogarithmicVectorField R Γ Λ ρ) (n : Γ) (l : 
   | h0 => simp
   | hs n' m =>
     simp only [realization_single, AddMonoidAlgebra.monomialDerivation_single,
-      AddMonoidHom.comp_apply, one_mul, Prod.mk_add_mk,
+      AddMonoidHom.comp_apply, mul_one, Prod.mk_add_mk,
       add_zero, toFinsupp_single]
     by_cases h : n' = n
     · subst n'; simp
@@ -256,7 +256,7 @@ theorem action_single (n : Γ) (m : Λ →+ R) :
 theorem action_single_apply (n : Γ) (m : Λ →+ R) (p : Γ) (r : R) :
     action ρ (single ρ n m) (_root_.AddMonoidAlgebra.single p r) =
       _root_.AddMonoidAlgebra.single (n + p) (r * m (ρ p)) := by
-  simp
+  simp [mul_comm]
 
 section Cancel
 
@@ -272,7 +272,7 @@ theorem action_coeff (x : LogarithmicVectorField R Γ Λ ρ) (n p : Γ) (r : R) 
   | h0 => simp
   | hs n' m =>
     by_cases h : n' = n
-    · subst n'; simp
+    · subst n'; simp [mul_comm]
     · have hsum : n' + p ≠ n + p := fun he => h (add_right_cancel he)
       simp [h, hsum]
   | ha x y hx hy => simp [hx, hy, mul_add]

@@ -5,6 +5,7 @@ Authors: Codex
 -/
 module
 
+public import TauCeti.Algebra.Lie.TropicalVertex.Pairing.Basic
 public import Mei.Algebra.Lie.Logarithmic.Grading
 public import Mei.Algebra.Lie.Graded.PositiveDegreeHom
 
@@ -40,14 +41,7 @@ variable {R Γ Λ Γ' Λ' : Type*} [CommRing R]
 
 /-- A positive degree map and a linear map on a chosen character subspace,
 preserving evaluation on the positive spatial degrees. -/
-structure TropicalPairing where
-  /-- The degree map, including its cutoff modulus. -/
-  degreeMap : PositiveDegreeMap d e
-  /-- The map on the selected characters. -/
-  characterMap : U →ₗ[R] (Λ' →+ R)
-  /-- Character evaluation is preserved on every allowed positive degree. -/
-  eval_eq : ∀ (m : U) {n : Γ}, n ∈ d.monoid →
-    characterMap m (ρ' (degreeMap n)) = m.val (ρ n)
+abbrev TropicalPairing := TauCeti.TropicalPairing d e ρ ρ' U
 
 namespace LogarithmicVectorField
 
@@ -73,16 +67,9 @@ end LogarithmicVectorField
 
 namespace TropicalPairing
 
-/-- A tropical pairing is determined by its degree and character maps. -/
-@[ext]
-theorem ext {U : Submodule R (Λ →+ R)}
-    {p q : TropicalPairing (d := d) (e := e) (ρ := ρ) (ρ' := ρ') U}
-    (hT : p.degreeMap = q.degreeMap) (hS : p.characterMap = q.characterMap) : p = q := by
-  cases p
-  cases q
-  cases hT
-  cases hS
-  rfl
+export TauCeti.TropicalPairing
+  (ext id_degreeMap id_characterMap id_characterMap_mem comp_degreeMap
+   comp_characterMap comp_characterMap_mem id_comp comp_id comp_assoc)
 
 section OfDegreeMap
 

@@ -42,7 +42,7 @@ def map : SkewLieAlgebra β hβ →ₗ⁅R⁆ SkewLieAlgebra β' hβ' :=
         induction y using induction_on β hβ with
         | h0 => simp
         | hs m s =>
-          simp only [single_bracket_single, toFinsupp_single, Finsupp.lsum_single,
+          simp only [single_lie_single, toFinsupp_single, Finsupp.lsum_single,
             LinearMap.smul_apply, map_add, ← map_smul, h]
           congr 1
           ring
@@ -70,9 +70,10 @@ private theorem map_mem_positive (x : positiveLieAlgebra β hβ d) :
   have hle : positiveLieAlgebra β hβ d ≤
       (positiveLieAlgebra β' hβ' e).comap (map β hβ β' hβ' T.toAddMonoidHom c hT) := by
     rw [positiveLieAlgebra_def]
-    apply (TauCeti.supportedLieSubalgebra_le_iff (grade β hβ) _ _).mpr
-    rintro n ⟨hn, hn0⟩ x hx
-    obtain ⟨r, rfl⟩ := (mem_grade_iff β hβ n x).mp hx
+    apply (TauCeti.supportedLieSubalgebra_le_iff (grading β hβ) _ _).mpr
+    intro n hnpos x hx
+    obtain ⟨hn, hn0⟩ := d.mem_positiveSupport.mp hnpos
+    obtain ⟨r, rfl⟩ := (mem_grading_iff β hβ n x).mp hx
     rw [LieSubalgebra.mem_toSubmodule, LieSubalgebra.mem_comap, map_single]
     classical
     rw [mem_positiveLieAlgebra_iff]
@@ -96,10 +97,10 @@ private theorem coe_positiveMap_apply (x : positiveLieAlgebra β hβ d) :
 def gradedMap : GradedLieHom T (positiveGrading β hβ d) (positiveGrading β' hβ' e) where
   toLieHom := positiveMap β hβ β' hβ' c T hT
   map_mem {n x} hx := by
-    obtain ⟨r, hr⟩ := (mem_grade_iff β hβ n x.val).mp
+    obtain ⟨r, hr⟩ := (mem_grading_iff β hβ n x.val).mp
       ((mem_positiveGrading_iff β hβ d n x).mp hx)
     apply (mem_positiveGrading_iff β' hβ' e (T n) _).mpr
-    apply (mem_grade_iff β' hβ' (T n) _).mpr
+    apply (mem_grading_iff β' hβ' (T n) _).mpr
     refine ⟨c * r, ?_⟩
     rw [coe_positiveMap_apply, ← hr, map_single]
 

@@ -22,6 +22,8 @@ qualified explicitly.
 | [Non-stabilizing complexes](https://github.com/TauCetiProject/TauCeti/pull/63155) and [rank one](https://github.com/TauCetiProject/TauCeti/pull/63160) | `KS.Alternating` gives consistency and prescribed transport. `KS.Reconstruction.RankOne.Basic` computes labels in dimension one. Use the Heisenberg examples to check multiplication order. |
 | [Refinement](https://github.com/TauCetiProject/TauCeti/pull/63141) and [coordinate changes](https://github.com/TauCetiProject/TauCeti/pull/63473) | Use `Path.Crossing.Refinement` for crossing products and `WallSpace.CoordinateChange` for the ray and completed BCH equivalences. The inverse laws are public even when the underlying definitions are opaque. |
 | [Scalar restriction](https://github.com/TauCetiProject/TauCeti/pull/63153) | `DirectedDiagram.RestrictScalars` compares active walls, products and consistency. For maps with a kernel, use the inclusion of active sets and the induced path map. |
+| [Skew Lie algebras](https://github.com/TauCetiProject/TauCeti/pull/63161) | Use `TauCeti.Algebra.Lie.SkewForm.Grading` and `Radical`. The basic bracket and grading lemmas are `single_lie_single` and `mem_grading_iff`. Use `d.mem_positiveSupport` to unpack the support condition. |
+| [Tropical pairings](https://github.com/TauCetiProject/TauCeti/pull/63174) | Use `TauCeti.Algebra.Lie.TropicalVertex.Pairing.Basic` for composition and `FiniteIndex` for embeddings. The scalar ring of `t.rationalDualExtendEquiv R ht` is explicit. |
 | [Function walls](https://github.com/TauCetiProject/TauCeti/pull/63152) | Import `FunctionWall.Basic`, `Exp` or `Completion`. The declarations live in `TauCeti.GradedAlgebra`. Use `WallFunctionCompatible` for a tower of weight-zero units and [Mei's map theorem](../Mei/RingTheory/GradedAlgebra/FunctionWall/Map.lean) for a change of filtration with cutoff function `l`. |
 | [Directed completion step](https://github.com/TauCetiProject/TauCeti/pull/64328) and [cylinders](https://github.com/TauCetiProject/TauCeti/pull/64675) | Check the hypotheses of `DirectedDiagram.Correction.Step` at a single successor cutoff. Use `DirectedWall.Cylinder` for the first projection. Iteration, passage to a limit and comparison of diagrams require separate arguments. |
 
@@ -33,17 +35,34 @@ qualified explicitly.
   `CommonWallComplement.reindexPrefunctor` from `Path.Common` for projections.
 * **Finite diagrams.** Mei's [finite diagram](../Mei/Geometry/ScatteringDiagram/Finite.lean)
   stores an actual normal on each wall. Passing to a coorientation forgets
-  positive rescaling. Compare products via the same signed crossing word.
+  positive rescaling. Use `KSComplex.toMeiDiagram` to retain the normals.
+  Compare products via the same signed crossing word.
   Do not identify a chosen representative of a ray with the original vector.
 * **Completed diagrams.** [Mei.CompletedDiagram](../Mei/Geometry/ScatteringDiagram/KS/Completion.lean)
   fixes a sequence `C` in its type. Tau Ceti stores it as a field. Use
-  `toTauCeti` to bundle the levels and transfer results. For reconstruction
+  `toTauCeti` to bundle the levels and `ofTauCeti` to recover an indexed
+  diagram over the resulting sequence. For reconstruction
   use `reconstruct_complex` and `reconstruct_level_heq` when the two wall
   types are only propositionally equal.
 * **Coefficients.** Keep `wallGroupOver` for labels in the original group
   over `R`. The rational wall-group equivalence alone has a different carrier.
   [CoordinateChange](../Mei/Geometry/ScatteringDiagram/WallSpace/CoordinateChange.lean)
   restricts the upstream completed equivalence to these subgroups.
+
+  The same distinction applies to indexed walls. Tau Ceti's
+  `completedRaySubgroup` uses rational coefficients. Mei needs labels in
+  the group over `R` before applying a change of scalars.
+* **Lie algebras.** [Skew grading](../Mei/Algebra/Lie/Skew/Grading.lean)
+  re-exports the upstream algebra for Mei's factorization results.
+  [Logarithmic pairings](../Mei/Algebra/Lie/Logarithmic/Pairing/Basic.lean)
+  infer the degree and spatial maps from context and act on finitely
+  supported logarithmic vector fields. Use the upstream pairing laws
+  before passing to these fields. In monomial calculations the upstream
+  formula returns `m p * r` for the coefficient of degree `n + p`.
+* **Rank one.** For a general rank-one lattice use
+  `reconstructFinite_label_of_finrank_eq_one`. Mei's `reconstruct_label_int`
+  applies it to the projection of a completed label. For the noncommutative
+  test case import `KS.Reconstruction.Heisenberg` directly.
 
 ## Next contribution — equivalence from local labels
 

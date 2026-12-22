@@ -103,8 +103,8 @@ theorem weightMap_lie {x y : SkewLieAlgebra β hβ} (hx : x ∈ positiveLieAlgeb
   refine Finset.sum_congr rfl fun n hn => ?_
   rw [lie_sum, map_sum, map_sum, lie_sum]
   refine Finset.sum_congr rfl fun m hm => ?_
-  rw [single_bracket_single, weightMap_single, weightMap_single, weightMap_single,
-    single_bracket_single, hχ n (hsupp hx hn) m (hsupp hy hm)]
+  rw [single_lie_single, weightMap_single, weightMap_single, weightMap_single,
+    single_lie_single, hχ n (hsupp hx hn) m (hsupp hy hm)]
   congr 1
   ring
 
@@ -129,8 +129,8 @@ def weightGradedLieHom :
     GradedLieHom (PositiveDegreeMap.id d) (positiveGrading β hβ d) (positiveGrading β hβ d) where
   toLieHom := weightLieHom β hβ d hχ
   map_mem {n x} hx := by
-    obtain ⟨r, hr⟩ := (mem_grade_iff β hβ n x.val).mp ((mem_positiveGrading_iff β hβ d n x).mp hx)
-    refine (mem_positiveGrading_iff β hβ d _ _).mpr ((mem_grade_iff β hβ _ _).mpr ⟨χ n * r, ?_⟩)
+    obtain ⟨r, hr⟩ := (mem_grading_iff β hβ n x.val).mp ((mem_positiveGrading_iff β hβ d n x).mp hx)
+    refine (mem_positiveGrading_iff β hβ d _ _).mpr ((mem_grading_iff β hβ _ _).mpr ⟨χ n * r, ?_⟩)
     rw [PositiveDegreeMap.id_apply, ← weightMap_single, hr, coe_weightLieHom]
 
 /-- Forgetting positive support recovers the ambient weight map. -/

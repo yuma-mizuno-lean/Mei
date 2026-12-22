@@ -273,10 +273,10 @@ scoped instance instIsFiltrationDetected :
   exists_lie_not_mem {k x} hx := by
     classical
     -- Read a surviving skew coefficient using the inherited exponent grading.
-    have hx' : x.val ∉ d.degreeSubmodule (SkewLieAlgebra.grade β hβ) k := by
+    have hx' : x.val ∉ d.degreeSubmodule (SkewLieAlgebra.grading β hβ) k := by
       intro h
       apply hx
-      rw [d.degreeSubmodule_comap (SkewLieAlgebra.grade β hβ) 𝓛
+      rw [d.degreeSubmodule_comap (SkewLieAlgebra.grading β hβ) 𝓛
         (SkewLieAlgebra.positiveLieAlgebra β hβ d).incl.toLinearMap
         Subtype.val_injective (fun _ _ h =>
           (SkewLieAlgebra.mem_positiveGrading_iff β hβ d _ _).mp h)]
@@ -286,7 +286,7 @@ scoped instance instIsFiltrationDetected :
     obtain ⟨n, hnk, hn⟩ := hx'
     have hc : SkewLieAlgebra.toFinsupp β hβ x.val n ≠ 0 := by
       intro h
-      rw [SkewLieAlgebra.decompose_grade, h, map_zero] at hn
+      rw [SkewLieAlgebra.decompose_grading, h, map_zero] at hn
       exact hn rfl
     have hpos : n ∈ d.monoid ∧ n ≠ 0 := by
       by_contra h

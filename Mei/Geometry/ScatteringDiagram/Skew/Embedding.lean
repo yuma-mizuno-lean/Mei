@@ -58,7 +58,7 @@ def principalLieHom : D.skewLieAlgebra R →ₗ⁅R⁆
         induction y using SkewLieAlgebra.induction_on β hβ with
         | h0 => simp
         | hs m s =>
-          simp only [SkewLieAlgebra.single_bracket_single, SkewLieAlgebra.toFinsupp_single,
+          simp only [SkewLieAlgebra.single_lie_single, SkewLieAlgebra.toFinsupp_single,
             principalRealization_single, smul_lie, lie_smul, lie_principalField,
             coefficientForm_apply, smul_smul, mul_assoc, mul_left_comm]
         | ha y z hy hz => simp_all
@@ -77,9 +77,9 @@ theorem principalLieHom_single (n : D.unfrozen) (c : R) :
 /-- A homogeneous skew element realizes in the line spanned by its principal field,
 including at degree zero, where the principal field vanishes. -/
 theorem principalLieHom_mem_span_principalField {n : D.unfrozen}
-    {x : D.skewLieAlgebra R} (hx : x ∈ SkewLieAlgebra.grade β hβ n) :
+    {x : D.skewLieAlgebra R} (hx : x ∈ SkewLieAlgebra.grading β hβ n) :
     D.principalLieHom x ∈ R ∙ D.principalField n := by
-  obtain ⟨c, hc⟩ := (SkewLieAlgebra.mem_grade_iff β hβ n x).mp hx
+  obtain ⟨c, hc⟩ := (SkewLieAlgebra.mem_grading_iff β hβ n x).mp hx
   rw [← hc, principalLieHom_single]
   exact Submodule.smul_mem _ _ (Submodule.mem_span_singleton_self _)
 
@@ -119,7 +119,7 @@ def principalGradedLieHom :
     GradedLieHom (d.swappedGraphMap D.principalCharacter.toAddMonoidHom) ℒ ℳ where
   toLieHom := D.principalPositiveLieHom d
   map_mem {n x} hx := by
-    obtain ⟨c, hc⟩ := (SkewLieAlgebra.mem_grade_iff β hβ n x.val).mp
+    obtain ⟨c, hc⟩ := (SkewLieAlgebra.mem_grading_iff β hβ n x.val).mp
       ((SkewLieAlgebra.mem_positiveGrading_iff β hβ d n x).mp hx)
     apply (mem_tropicalVertexGrading_iff _ _ _ _).mpr
     refine ⟨c • D.principalEvaluation n, ?_⟩

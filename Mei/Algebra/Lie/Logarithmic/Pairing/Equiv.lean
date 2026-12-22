@@ -49,33 +49,35 @@ variable {R Γ Γ' Λ Λ' : Type*} [CommRing R]
 
 /-- Coordinate isomorphisms give a tropical pairing with the inverse-dual
 character map. Different positive degree functions are allowed. -/
-def ofEquiv : TropicalPairing (d := d) (e := e) (ρ := ρ) (ρ' := ρ') U where
-  degreeMap := PositiveDegreeMap.ofInjectiveOn T.toAddMonoidHom
-    (fun n hn => (hP n).mpr hn) T.injective.injOn
-  characterMap :=
-    { toFun m := m.val.comp S.symm.toAddMonoidHom
-      map_add' _ _ := by ext; simp
-      map_smul' _ _ := by ext; simp }
-  eval_eq m n _ := by simp [← hρ n]
+def ofEquiv : TropicalPairing (d := d) (e := e) (ρ := ρ) (ρ' := ρ') U :=
+  TauCeti.TropicalPairing.ofSpatialEquiv
+    (PositiveDegreeMap.ofInjectiveOn T.toAddMonoidHom
+      (fun n hn => (hP n).mpr hn) T.injective.injOn) S
+    (fun n _ => by simp [← hρ n]) U
 
 /-- The degree map is the canonical finite-cutoff comparison of the coordinate map. -/
 @[simp]
 theorem ofEquiv_degreeMap :
     (ofEquiv T S hP hρ U).degreeMap =
       PositiveDegreeMap.ofInjectiveOn T.toAddMonoidHom
-        (fun n hn => (hP n).mpr hn) T.injective.injOn := (rfl)
+        (fun n hn => (hP n).mpr hn) T.injective.injOn := by
+  rw [ofEquiv, TauCeti.TropicalPairing.ofSpatialEquiv_degreeMap]
 
 /-- Characters transform contravariantly by the inverse tangent isomorphism. -/
 @[simp]
 theorem ofEquiv_characterMap (m : U) :
-    (ofEquiv T S hP hρ U).characterMap m = m.val.comp S.symm.toAddMonoidHom := (rfl)
+    (ofEquiv T S hP hρ U).characterMap m = m.val.comp S.symm.toAddMonoidHom := by
+  ext v
+  rw [ofEquiv, TauCeti.TropicalPairing.ofSpatialEquiv_characterMap_apply]
+  rfl
 
 /-- The canonical cutoff is the least bound on source degrees surviving the
 chosen target order. -/
 theorem ofEquiv_modulus_le_iff (k l : ℕ) :
     (ofEquiv T S hP hρ U).degreeMap.modulus k ≤ l ↔
-      ∀ n ∈ d.monoid, e.degree (T n) ≤ k → d.degree n ≤ l :=
-  PositiveDegreeMap.ofInjectiveOn_modulus_le_iff _ _ _ k l
+      ∀ n ∈ d.monoid, e.degree (T n) ≤ k → d.degree n ≤ l := by
+  rw [ofEquiv_degreeMap]
+  exact PositiveDegreeMap.ofInjectiveOn_modulus_le_iff _ _ _ k l
 
 end Pairing
 

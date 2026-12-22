@@ -70,7 +70,7 @@ theorem coe_rayGenerator (j : ℕ) (c : R) :
 
 /-- The ray generator in degree `(j+1)n` is homogeneous of that degree. -/
 theorem rayGenerator_mem (j : ℕ) (c : R) : rayGenerator β hβ hn hn0 j c ∈ ℒ ((j + 1) • n) :=
-  (mem_positiveGrading_iff β hβ d _ _).mpr ((mem_grade_iff β hβ _ _).mpr ⟨c, rfl⟩)
+  (mem_positiveGrading_iff β hβ d _ _).mpr ((mem_grading_iff β hβ _ _).mpr ⟨c, rfl⟩)
 
 /-- Generators on the rays of two degrees on which the skew form vanishes commute. -/
 @[simp]
@@ -78,7 +78,7 @@ theorem rayGenerator_bracket_rayGenerator_of_eq_zero {n' : Γ} (hn' : n' ∈ d.m
     (hn0' : n' ≠ 0) (h : β n n' = 0) (i j : ℕ) (b c : R) :
     ⁅rayGenerator β hβ hn hn0 i b, rayGenerator β hβ hn' hn0' j c⁆ = 0 := by
   apply Subtype.ext
-  rw [LieSubalgebra.coe_bracket, coe_rayGenerator, coe_rayGenerator, single_bracket_single]
+  rw [LieSubalgebra.coe_bracket, coe_rayGenerator, coe_rayGenerator, single_lie_single]
   simp [← hβ.neg n n', h]
 
 /-- Generators on one ray commute. -/
