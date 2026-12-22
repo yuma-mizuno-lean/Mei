@@ -17,7 +17,7 @@ nonstabilizing sequences of complexes and noninjective coefficient maps. Identit
 and composition commute with this construction. Completed geometric path products,
 consistency and endpoint transport are preserved by `GradedLieHom.completedMap`,
 and equivalent diagrams have equivalent images. The converse fails: a Heisenberg
-example in `Mei.Geometry.ScatteringDiagram.KS.Reconstruction.Heisenberg` gives
+example in `TauCeti.Geometry.ScatteringDiagram.KS.Reconstruction.Heisenberg` gives
 inequivalent diagrams with equal images.
 
 This uses the finite coefficient maps in `Mei.Geometry.ScatteringDiagram.KS.Map`
@@ -62,17 +62,13 @@ variable {C : ℕ → FinitePolyhedralComplex h}
 
 /-- Change the Lie coefficients at every order of a completed KS diagram. -/
 def mapDiagram (D : CompletedDiagram s d ℒ C)
-    (f : GradedLieHom (PositiveDegreeMap.id d) ℒ ℳ) : CompletedDiagram s d ℳ C where
-  diagram k := (D.diagram k).map f
-  compatible k {_ _ _ _} p q hpq := by
-    simp only [TauCeti.KSComplex.pathProduct_map]
-    have hc := D.compatible k p q hpq
-    have hn := DFunLike.congr_fun
-      (congrArg LieHom.bchGroupMap
-        (f.truncationMap_comp_truncatedMap_of_le (Nat.le_succ k)
-          (Nat.le_succ k) (by simp) (by simp)))
-      ((D.diagram (k + 1)).toFiniteWallDiagram.pathProduct q)
-    simpa only [LieHom.bchGroupMap_comp, MonoidHom.comp_apply, hc] using hn
+    (f : GradedLieHom (PositiveDegreeMap.id d) ℒ ℳ) : CompletedDiagram s d ℳ C :=
+  ofTauCeti (D.toTauCeti.mapDiagram f)
+
+@[simp]
+theorem toTauCeti_mapDiagram (D : CompletedDiagram s d ℒ C)
+    (f : GradedLieHom (PositiveDegreeMap.id d) ℒ ℳ) :
+    (D.mapDiagram f).toTauCeti = D.toTauCeti.mapDiagram f := (rfl)
 
 /-- The finite levels of coefficient change are the existing finite diagram maps. -/
 @[simp]
@@ -114,9 +110,8 @@ theorem mapDiagram_comp (D : CompletedDiagram s d ℒ C)
   apply CompletedDiagram.ext
   funext k
   simp only [mapDiagram_diagram]
-  rw [TauCeti.KSComplex.map_map]
-  congr 1
-  ext x
+  apply TauCeti.KSComplex.map_map
+  intro x
   simp [GradedLieHom.comp_apply, ← GradedLieHom.coe_toLieHom]
 
 /-- The complete product is natural for the completed Lie coefficient map. -/
@@ -125,12 +120,7 @@ theorem pathProduct_mapDiagram (D : CompletedDiagram s d ℒ C)
     (f : GradedLieHom (PositiveDegreeMap.id d) ℒ ℳ)
     {x y : Point C} (p : Quiver.Path x y) :
     (D.mapDiagram f).pathProduct p = f.completedMap (D.pathProduct p) := by
-  apply TauCeti.CompletedGroup.ext
-  intro k
-  rw [f.projection_completedMap_of_le_bchGroupMap k (a := k) (by simp)]
-  simp only [projection_pathProduct, mapDiagram_diagram, TauCeti.KSComplex.pathProduct_map]
-  -- The tower projections use the concrete BCH group operations.
-  rfl
+  exact D.toTauCeti.pathProduct_mapDiagram f p
 
 /-- A map of Lie coefficients preserves consistency at all orders. -/
 theorem Consistent.mapDiagram {D : CompletedDiagram s d ℒ C} (hD : D.Consistent)
@@ -154,10 +144,7 @@ theorem Equivalent.mapDiagram {E : ℕ → FinitePolyhedralComplex h}
     {D : CompletedDiagram s d ℒ C} {F : CompletedDiagram s d ℒ E} (hDF : D.Equivalent F)
     (f : GradedLieHom (PositiveDegreeMap.id d) ℒ ℳ) :
     (D.mapDiagram f).Equivalent (F.mapDiagram f) := by
-  rw [equivalent_iff] at hDF ⊢
-  intro k x y x' y' p q hpq
-  simp only [mapDiagram_diagram, TauCeti.KSComplex.pathProduct_map]
-  rw [hDF k p q hpq]
+  exact equivalent_toTauCeti_iff.mp ((equivalent_toTauCeti_iff.mpr hDF).mapDiagram f)
 
 end CompletedDiagram
 

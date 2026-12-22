@@ -85,8 +85,8 @@ theorem exists_common_toKSComplex_pathProduct_eq (k : ℕ)
       (a' b' : WallComplement (fun Q : (E.levelComplex k).walls => (Q : Set V)))
       (p' : AdmissiblePLPath a b) (q' : AdmissiblePLPath a' b'),
       p'.vertices.map WallComplement.val = q'.vertices.map WallComplement.val ∧
-      (D.toKSComplex k).toFiniteWallDiagram.pathProduct p' = D.levelPathProduct k p ∧
-      (E.toKSComplex k).toFiniteWallDiagram.pathProduct q' = E.levelPathProduct k q := by
+      (D.toKSComplex k).toMeiDiagram.pathProduct p' = D.levelPathProduct k p ∧
+      (E.toKSComplex k).toMeiDiagram.pathProduct q' = E.levelPathProduct k q := by
   let := h.finiteDimensional
   let C : Bool → FinitePolyhedralComplex h :=
     fun b => if b then E.levelComplex k else D.levelComplex k
@@ -135,7 +135,7 @@ theorem exists_common_toKSComplex_pathProduct_eq (k : ℕ)
 /-- Conversion to finite KS complexes preserves and reflects equivalence at each
 cutoff, including tests whose vertices lie on the auxiliary cuts. -/
 theorem levelEquivalent_iff_toKSComplex (k : ℕ) : D.LevelEquivalent E k ↔
-    (D.toKSComplex k).toFiniteWallDiagram.Equivalent (E.toKSComplex k).toFiniteWallDiagram := by
+    (D.toKSComplex k).toMeiDiagram.Equivalent (E.toKSComplex k).toMeiDiagram := by
   rw [levelEquivalent_def, FiniteWallDiagram.equivalent_def]
   constructor
   · intro hDE x y x' y' p q hpq

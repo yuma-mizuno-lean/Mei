@@ -51,16 +51,8 @@ variable {N V R L : Type*} [AddCommGroup N]
 /-- The completed KS diagram reconstructed from a completed BCH group element. -/
 def reconstructOnDual (g : d.completedBCHGroup ℒ) :
     Mei.CompletedDiagram (KSSpace.continuousDual h) d ℒ
-      (fun k => d.arrangementComplex h.continuousDual k) where
-  diagram k := d.reconstructFinite (KSSpace.continuousDual h) ℒ
-        (TauCeti.CompletedGroup.projection k g)
-  compatible := by
-    intro k x y x' y' p q hv
-    rw [TauCeti.KSComplex.toFiniteWallDiagram_pathProduct,
-      TauCeti.KSComplex.toFiniteWallDiagram_pathProduct, LieHom.bchGroupMap_eq_map]
-    have he := (d.reconstruct (KSSpace.continuousDual h) ℒ g).compatible k p q hv
-    erw [TauCeti.KSComplex.pathProduct_truncate, TauCeti.BCHGroup.truncationMap_eq_map] at he
-    exact he
+      (fun k => d.arrangementComplex h.continuousDual k) :=
+  Mei.CompletedDiagram.ofTauCeti (d.reconstruct (KSSpace.continuousDual h) ℒ g)
 
 /-- Bundling the indexed reconstruction gives the upstream completed diagram. -/
 @[simp]
@@ -82,7 +74,7 @@ theorem consistent_reconstruct (g : d.completedBCHGroup ℒ) :
   rw [Mei.CompletedDiagram.consistent_iff]
   intro k
   rw [reconstruct_diagram]
-  rw [TauCeti.KSComplex.consistent_toFiniteWallDiagram_iff]
+  rw [TauCeti.KSComplex.consistent_toMeiDiagram_iff]
   exact d.isConsistent_reconstructFinite (KSSpace.continuousDual h) ℒ
     (TauCeti.CompletedGroup.projection k g)
 

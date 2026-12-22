@@ -20,7 +20,7 @@ the original completed diagram up to equivalence.
 
 The proof compares ordered crossing products on all-order segments, inserting identity
 factors over the union of crossing times, then uses
-`CompletedDiagram.equivalent_of_pathProduct_eq` to recover arbitrary finite tests.
+`CompletedDiagram.equivalent_iff_pathProduct_eq` to recover arbitrary finite tests.
 It reuses `CompletedDiagram.germLabel`, the uniqueness of the supported ray of a
 nonidentity finite label, and `Quiver.Path.weight_eq_of_map_vertices_eq`.
 The germ interpretation follows Bridgeland, *Scattering diagrams, Hall algebras
@@ -50,7 +50,6 @@ variable {N V R L : Type*} [AddCommGroup N]
   {i : (N →+ ℤ) →+ V} {h : TauCeti.Toric.IsIntegralLattice i}
   {s : KSSpace h} {d : PositiveDegrees N} {ℒ : N → Submodule R L}
   [GradedLieAlgebra ℒ] [IsPositiveGrading d ℒ]
-  [Module.Free ℤ N]
 
 namespace TauCeti.KSComplex
 
@@ -66,7 +65,6 @@ private def crossingFactor
       (D.label hp.choose)⁻¹ else D.label hp.choose
   else 1
 
-omit [Module.Free ℤ N] in
 private theorem crossingFactor_of_mem
     {x y : WallComplement (fun P : C.walls => (P : Set V))}
     (e : x ⟶ y) {t : ℝ} (P : C.walls) (hP : (P, t) ∈ crossings x y) :
@@ -79,7 +77,6 @@ private theorem crossingFactor_of_mem
       (a₂ := ⟨(P, t), hP⟩) rfl)
   simp only [crossingFactor, dite_eq_left hp, heq]
 
-omit [Module.Free ℤ N] in
 private theorem crossingFactor_of_notMem
     {x y : WallComplement (fun P : C.walls => (P : Set V))}
     (e : x ⟶ y) {t : ℝ} (ht : t ∉ orderedCrossingTimes e) :
@@ -127,12 +124,11 @@ private theorem crossingFactor_eq_of_localLabel_eq
     · exact (F.crossingFactor_of_notMem e'
         (by simpa only [mem_orderedCrossingTimes] using hQ)).symm
 
-omit [Module.Free ℤ N] in
 private theorem pathProduct_toPath_eq_prod
     {x y : WallComplement (fun P : C.walls => (P : Set V))}
     (e : x ⟶ y) (T : Finset ℝ)
     (hcover : ∀ t ∈ orderedCrossingTimes e, t ∈ T) :
-    D.toFiniteWallDiagram.pathProduct e.toPath =
+    D.toMeiDiagram.pathProduct e.toPath =
       (T.sort.reverse.map (D.crossingFactor e)).prod := by
   classical
   have htimes : (C.orderedCrossings e).map Prod.snd = orderedCrossingTimes e := by
@@ -145,15 +141,15 @@ private theorem pathProduct_toPath_eq_prod
       exact ⟨P, (C.mem_orderedCrossings e _).mp hP⟩
     · rintro ⟨P, hP⟩
       exact ⟨(P, t), (C.mem_orderedCrossings e _).mpr hP, rfl⟩
-  have hprod : D.toFiniteWallDiagram.pathProduct e.toPath =
+  have hprod : D.toMeiDiagram.pathProduct e.toPath =
       ((orderedCrossingTimes e).reverse.map (D.crossingFactor e)).prod := by
-    rw [FiniteWallDiagram.pathProduct_toPath, ← htimes]
+    rw [Mei.FiniteWallDiagram.pathProduct_toPath, ← htimes]
     simp only [List.map_reverse, List.map_map, Function.comp_def]
     apply congrArg List.prod
     apply congrArg List.reverse
     apply List.map_congr_left
     intro a ha
-    simpa only [toFiniteWallDiagram_normal, toFiniteWallDiagram_label] using
+    simpa only [toMeiDiagram_normal, toMeiDiagram_label] using
       (D.crossingFactor_of_mem e a.1 ((C.mem_orderedCrossings e a).mp ha)).symm
   have hsort : (orderedCrossingTimes e).toFinset.sort = orderedCrossingTimes e :=
     (Finset.sortedLT_sort _).pairwise.eq_of_mem_iff (pairwise_orderedCrossingTimes e) (by simp)
@@ -173,11 +169,10 @@ namespace Mei.CompletedDiagram
 variable {C E : ℕ → FinitePolyhedralComplex h}
   (D : CompletedDiagram s d ℒ C) (F : CompletedDiagram s d ℒ E)
 
-omit [Module.Free ℤ N] in
 private theorem projection_pathProduct_eq_weight (k : ℕ) {x y : Point C}
     (p : Quiver.Path x y) :
     TauCeti.CompletedGroup.projection k (D.pathProduct p) = MulOpposite.unop
-      (p.weight fun e => MulOpposite.op ((D.diagram k).toFiniteWallDiagram.pathProduct
+      (p.weight fun e => MulOpposite.op ((D.diagram k).toMeiDiagram.pathProduct
         (((CommonWallComplement.projectPrefunctor k).map e).toPath))) := by
   rw [projection_pathProduct]
   -- Tower operations and the concrete BCH operations are definitionally equal.
@@ -199,15 +194,15 @@ theorem equivalent_of_germLabel_eq
       (hD : ∀ k, θ ∉ singularSupport (fun P : (C k).walls => (P : Set V)))
       (hF : ∀ k, θ ∉ singularSupport (fun P : (E k).walls => (P : Set V))),
       D.germLabel θ hD = F.germLabel θ hF) : D.Equivalent F := by
-  apply D.equivalent_of_pathProduct_eq F
+  apply (D.equivalent_iff_pathProduct_eq F).mpr
   intro x y x' y' p q hpq
   apply TauCeti.CompletedGroup.ext
   intro k
   let wD {u v : Point C} (e : u ⟶ v) := MulOpposite.op
-    ((D.diagram k).toFiniteWallDiagram.pathProduct
+    ((D.diagram k).toMeiDiagram.pathProduct
       (((CommonWallComplement.projectPrefunctor k).map e).toPath))
   let wF {u v : Point E} (e : u ⟶ v) := MulOpposite.op
-    ((F.diagram k).toFiniteWallDiagram.pathProduct
+    ((F.diagram k).toMeiDiagram.pathProduct
       (((CommonWallComplement.projectPrefunctor k).map e).toPath))
   rw [D.projection_pathProduct_eq_weight k p, F.projection_pathProduct_eq_weight k q]
   apply congrArg MulOpposite.unop

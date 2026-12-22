@@ -126,6 +126,7 @@ theorem ray_eq_of_affineSpan_eq [Module.Free ℤ N] (W W' : IndexedWall s d ℒ)
     (hWW' : affineSpan ℝ W.support = affineSpan ℝ W'.support) : W.ray = W'.ray := by
   obtain ⟨n, hn⟩ := W.ray.rayDegrees_nonempty
   obtain ⟨m, hm⟩ := W'.ray.rayDegrees_nonempty
+  let : HasUniqueDiv N := Mei.hasUniqueDiv_of_free
   refine s.eq_of_mem_rayDegrees_of_ker_normal_le hn hm ?_
   rw [W.ker_normal_of_mem_rayDegrees hn, W'.ker_normal_of_mem_rayDegrees hm, hWW']
 

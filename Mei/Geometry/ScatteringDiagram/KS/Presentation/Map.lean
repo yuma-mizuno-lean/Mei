@@ -19,7 +19,7 @@ mapping a KS complex retains its geometry. The resulting completed diagrams are 
 
 The argument combines `IndexedWallPresentation.pathProduct_toKSComplex` with
 `IndexedWallPresentation.levelPathProduct_mapPathPrefunctor` and
-`TauCeti.KSComplex.pathProduct_map`.
+`TauCeti.KSComplex.meiPathProduct_map`.
 This is the coefficient compatibility of the abelian-ray description in
 Gross–Hacking–Keel–Kontsevich, *Canonical bases for cluster algebras*, §1.1
 (arXiv:1411.1394v2).
@@ -65,9 +65,9 @@ theorem pathProduct_toKSComplex_map (k : ℕ)
     {x' y' : WallComplement (fun Q : ((D.map f).levelComplex k).walls => (Q : Set V))}
     (p : AdmissiblePLPath x y) (q : AdmissiblePLPath x' y')
     (hpq : p.vertices.map WallComplement.val = q.vertices.map WallComplement.val) :
-    ((D.map f).toKSComplex k).toFiniteWallDiagram.pathProduct q =
+    ((D.map f).toKSComplex k).toMeiDiagram.pathProduct q =
       (f.truncatedMap (a := k) k (by simp)).bchGroupMap
-        ((D.toKSComplex k).toFiniteWallDiagram.pathProduct p) := by
+        ((D.toKSComplex k).toMeiDiagram.pathProduct p) := by
   let r := (D.pathPrefunctor k).mapPath p
   let r' := (D.mapPathPrefunctor f k).mapPath r
   have hv : q.vertices.map WallComplement.val = r'.vertices.map WallComplement.val := by
@@ -86,7 +86,7 @@ theorem toCompletedDiagram_map_equivalent :
   rw [CompletedDiagram.equivalent_iff]
   intro k x y x' y' p q hpq
   simp only [toCompletedDiagram_diagram, CompletedDiagram.mapDiagram_diagram,
-    TauCeti.KSComplex.pathProduct_map]
+    TauCeti.KSComplex.meiPathProduct_map]
   exact D.pathProduct_toKSComplex_map f k q p hpq.symm
 
 end Mei.IndexedWallPresentation

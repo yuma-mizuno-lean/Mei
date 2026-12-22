@@ -6,7 +6,7 @@ Authors: Claude
 module
 
 public import Mei.Geometry.ScatteringDiagram.KS.Reconstruction.Completion
-public import Mei.Geometry.ScatteringDiagram.KS.Reconstruction.Basic
+public import TauCeti.Geometry.ScatteringDiagram.KS.Reconstruction.Map
 public import Mei.Geometry.ScatteringDiagram.KS.Completion.Map
 
 /-!
@@ -48,14 +48,15 @@ variable {N V R : Type*} {L L' : Type u} [AddCommGroup N]
 
 /-- Completed reconstruction commutes with degree-preserving coefficient changes. -/
 @[simp]
-theorem mapDiagram_reconstruct (f : GradedLieHom (PositiveDegreeMap.id d) ℒ ℳ)
+theorem mapDiagram_reconstructOnDual (f : GradedLieHom (PositiveDegreeMap.id d) ℒ ℳ)
     (g : d.completedBCHGroup ℒ) :
     (d.reconstructOnDual h ℒ g).mapDiagram f = d.reconstructOnDual h ℳ (f.completedMap g) := by
   apply Mei.CompletedDiagram.ext
   funext k
   rw [CompletedDiagram.mapDiagram_diagram, reconstruct_diagram, reconstruct_diagram,
     f.projection_completedMap_of_le_bchGroupMap k (a := k) (by simp)]
-  exact d.map_reconstructFinite (KSSpace.continuousDual h) ℒ ℳ f
+  rw [LieHom.bchGroupMap_eq_map]
+  exact d.map_reconstructFinite (KSSpace.continuousDual h) f
     (TauCeti.CompletedGroup.projection k g)
 
 end TauCeti.PositiveDegrees

@@ -113,7 +113,7 @@ private theorem coeff_quad_pow_three (n : ℕ) :
       coeff_quad_pow_two, Nat.choose_succ_succ]
     ring
 
-attribute [local simp] Nat.choose coeff_one
+attribute [local simp] Nat.choose_succ_succ Nat.choose_zero_succ coeff_one
 
 /-- The step of the computations below that solves the recursion `R` at `(p, q)` for `C₊(p, q)`:
 it simplifies `R p q` with the listed earlier values, the unknown `C₊(p, q)` being the only

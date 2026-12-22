@@ -31,6 +31,8 @@ conditions*, §§2–3 (arXiv:1603.00416v4). The central formal inputs are
 
 public section
 
+attribute [local instance] Mei.hasUniqueDiv_of_free
+
 open TauCeti (KSComplex)
 
 open TauCeti (KSSpace)
@@ -150,7 +152,7 @@ theorem indexedPathPrefunctor_obj_val
 instance : D.indexedPathPrefunctor.MapReverse where
   map_reverse' _ := PLift.ext (Subsingleton.elim _ _)
 
-private def primitiveDiagram : FiniteWallDiagram C (d.truncatedGroup ℒ k) where
+private def primitiveDiagram : Mei.FiniteWallDiagram C (d.truncatedGroup ℒ k) where
   normal P := s.normal (D.wallRay P).generator
   ker_normal P := by
     obtain ⟨a, ha, he⟩ := s.exists_normal_eq_smul_of_mem_rayDegrees (D.degree_mem_wallRay P)
@@ -166,16 +168,16 @@ private theorem primitiveDiagram_label (P : C.walls) :
 private theorem primitiveDiagram_pathProduct
     {x y : WallComplement (fun P : C.walls => (P : Set V))}
     (p : AdmissiblePLPath x y) :
-    D.primitiveDiagram.pathProduct p = D.toFiniteWallDiagram.pathProduct p := by
+    D.primitiveDiagram.pathProduct p = D.toMeiDiagram.pathProduct p := by
   choose a ha he using fun P =>
     s.exists_normal_eq_smul_of_mem_rayDegrees (D.degree_mem_wallRay P)
-  have heq : D.primitiveDiagram.rescale a ha = D.toFiniteWallDiagram := by
-    apply FiniteWallDiagram.ext
+  have heq : D.primitiveDiagram.rescale a ha = D.toMeiDiagram := by
+    apply Mei.FiniteWallDiagram.ext
     · funext P
       simp only [FiniteWallDiagram.rescale_normal, primitiveDiagram_normal,
-        toFiniteWallDiagram_normal, he]
+        toMeiDiagram_normal, he]
     · funext P
-      rw [FiniteWallDiagram.rescale_label, primitiveDiagram_label, toFiniteWallDiagram_label]
+      rw [FiniteWallDiagram.rescale_label, primitiveDiagram_label, toMeiDiagram_label]
   rw [← heq, FiniteWallDiagram.pathProduct_rescale]
 
 /-- At the represented cutoff the indexed presentation computes the original KS product.
@@ -184,12 +186,12 @@ theorem levelPathProduct_indexedPresentation [TauCeti.IsAbelianRays d ℒ]
     {x y : WallComplement (fun P : C.walls => (P : Set V))}
     (p : AdmissiblePLPath x y) :
     D.indexedPresentation.levelPathProduct k (D.indexedPathPrefunctor.mapPath p) =
-      D.toFiniteWallDiagram.pathProduct p := by
+      D.toMeiDiagram.pathProduct p := by
   have comm : ∀ P Q : C.walls, affineSpan ℝ (P : Set V) = affineSpan ℝ (Q : Set V) →
       Commute (D.primitiveDiagram.label P) (D.primitiveDiagram.label Q) := by
-    simpa only [primitiveDiagram_label] using D.commute_label_of_affineSpan_eq
+    simpa only [primitiveDiagram_label] using D.commute_label_of_affineSpan_eq D
   rw [← D.primitiveDiagram_pathProduct p,
-    FiniteWallDiagram.pathProduct_eq_wallPathProduct _ comm,
+    Mei.FiniteWallDiagram.pathProduct_eq_wallPathProduct _ comm,
     D.indexedPresentation.levelPathProduct_eq_wallPathProduct k _
       (D.indexedPresentation.activeLabels_commute k)]
   have hr := p.wallPathProduct_restrict D.primitiveDiagram.normal D.primitiveDiagram.label
@@ -210,7 +212,7 @@ theorem pathProduct_indexedPresentation [TauCeti.IsAbelianRays d ℒ]
       (D.indexedPresentation.wall P).support)}
     (p : AdmissiblePLPath x y) (q : AdmissiblePLPath x' y')
     (hpq : p.vertices.map WallComplement.val = q.vertices.map WallComplement.val) :
-    D.toFiniteWallDiagram.pathProduct p = D.indexedPresentation.levelPathProduct k q := by
+    D.toMeiDiagram.pathProduct p = D.indexedPresentation.levelPathProduct k q := by
   rw [← D.levelPathProduct_indexedPresentation p]
   let E := D.indexedPresentation
   rw [E.levelPathProduct_eq_wallPathProduct k _ (E.activeLabels_commute k),
@@ -228,8 +230,8 @@ theorem pathProduct_indexedPresentation [TauCeti.IsAbelianRays d ℒ]
 /-- Converting the indexed representative back to a KS complex recovers the original
 finite diagram up to its actual path-product equivalence. -/
 theorem toKSComplex_indexedPresentation_equivalent [TauCeti.IsAbelianRays d ℒ] :
-    (D.indexedPresentation.toKSComplex k).toFiniteWallDiagram.Equivalent
-      D.toFiniteWallDiagram := by
+    (D.indexedPresentation.toKSComplex k).toMeiDiagram.Equivalent
+      D.toMeiDiagram := by
   rw [FiniteWallDiagram.equivalent_def]
   intro x y x' y' p q hpq
   rw [D.indexedPresentation.pathProduct_toKSComplex_eq_levelPathProduct_mapPath k p]

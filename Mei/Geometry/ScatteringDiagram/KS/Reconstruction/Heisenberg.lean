@@ -89,7 +89,7 @@ theorem mapDiagram_truncation_reconstruct_heisenberg :
         (nonnegIntegers.expToCompletion (heisenbergGrading R) (heisenbergY R) *
           nonnegIntegers.expToCompletion (heisenbergGrading R) (heisenbergX R))).mapDiagram
         (GradedLieHom.truncation nonnegIntegers (heisenbergGrading R) 1) := by
-  rw [mapDiagram_reconstruct, mapDiagram_reconstruct, map_mul, map_mul,
+  rw [mapDiagram_reconstructOnDual, mapDiagram_reconstructOnDual, map_mul, map_mul,
     GradedLieHom.completedMap_expToCompletion, GradedLieHom.completedMap_expToCompletion]
   congr 1
   apply Commute.eq

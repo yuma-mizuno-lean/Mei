@@ -80,7 +80,7 @@ theorem exists_pathProduct_mem_bchSubgroup_signSubalgebra {σ : SignType} (hσ :
     {x : WallComplement (fun P : C.walls => (P : Set V))}
     (hx : ∀ n ∈ d.cutoff k \ {0}, SignType.sign (s.evaluation x.val n) = σ)
     (y : WallComplement (fun P : C.walls => (P : Set V))) :
-    ∃ p : AdmissiblePLPath x y, D.toFiniteWallDiagram.pathProduct p ∈
+    ∃ p : AdmissiblePLPath x y, D.toMeiDiagram.pathProduct p ∈
       (signSubalgebra (d.truncatedGrading ℒ k) (s.evaluation y.val) (-σ)).bchSubgroupOver := by
   let := h.finiteDimensional
   have heval (u v : V) (t : ℝ) (n : N) : s.evaluation (AffineMap.lineMap u v t) n =
@@ -101,11 +101,11 @@ theorem exists_pathProduct_mem_bchSubgroup_signSubalgebra {σ : SignType} (hσ :
   have hyz : WallComplement.AdmissibleSegment y z :=
     ⟨fun P _ => htrans 1 P, fun t _ => hreg 1 t⟩
   refine ⟨((Quiver.Path.nil : AdmissiblePLPath x x).cons (PLift.up hxz)).cons
-    (PLift.up hyz.symm), D.toFiniteWallDiagram.pathProduct_mem _ ?_⟩
+    (PLift.up hyz.symm), D.toMeiDiagram.pathProduct_mem _ ?_⟩
   rintro ⟨j, P, t⟩ hj
   simp only [Quiver.Path.mem_crossingEvents_cons, Quiver.Path.crossingEvents_nil,
     Set.mem_empty_iff_false, false_or, WallComplement.mem_crossings] at hj
-  rw [toFiniteWallDiagram_label]
+  rw [toMeiDiagram_label]
   rcases hj with ⟨-, ht, hP⟩ | ⟨-, ht, hP⟩
   · -- On the first segment no retained degree vanishes, since `U` is convex.
     refine D.label_mem_bchSubgroup_signSubalgebra P hP fun n hn h0 => ?_
@@ -124,18 +124,18 @@ theorem exists_pathProduct_mem_bchSubgroup_signSubalgebra {σ : SignType} (hσ :
 nonzero degree to an allowed point `y` is the negative sign factor at `y` of the
 product to any point negative on every retained nonzero degree. -/
 theorem pathProduct_eq_signFactorizationEquiv_symm_neg
-    (hD : D.toFiniteWallDiagram.Consistent)
+    (hD : D.toMeiDiagram.Consistent)
     {x y z : WallComplement (fun P : C.walls => (P : Set V))}
     (hx : ∀ n ∈ d.cutoff k \ {0}, 0 < s.evaluation x.val n)
     (hz : ∀ n ∈ d.cutoff k \ {0}, s.evaluation z.val n < 0)
     (p : AdmissiblePLPath x y) (q : AdmissiblePLPath x z) :
-    D.toFiniteWallDiagram.pathProduct p =
+    D.toMeiDiagram.pathProduct p =
       ((PositiveDegrees.signFactorizationEquiv d ℒ (s.evaluation y.val) k).symm
-        (D.toFiniteWallDiagram.pathProduct q) .neg : d.truncatedGroup ℒ k) := by
-  have hc := D.consistent_toFiniteWallDiagram_iff.mp hD
-  rw [toFiniteWallDiagram_pathProduct, toFiniteWallDiagram_pathProduct,
+        (D.toMeiDiagram.pathProduct q) .neg : d.truncatedGroup ℒ k) := by
+  have hc := D.consistent_toMeiDiagram_iff.mp hD
+  rw [toMeiDiagram_pathProduct, toMeiDiagram_pathProduct,
     hc.pathProduct_eq_transport p, hc.pathProduct_eq_transport q]
-  exact hc.transport_eq_negative_sign_factor hx hz
+  exact transport_eq_negative_sign_factor_of_isConsistent hc hx hz
 
 end TauCeti.KSComplex
 
@@ -158,15 +158,15 @@ to the negative one, with the target factor on the left. -/
 theorem pathProduct_eq_signFactorizationEquiv_symm_neg_mul_inv (hD : D.Consistent) (k : ℕ)
     {x y : WallComplement (fun P : (C k).walls => (P : Set V))}
     (p : AdmissiblePLPath x y) :
-    (D.diagram k).toFiniteWallDiagram.pathProduct p =
+    (D.diagram k).toMeiDiagram.pathProduct p =
       ((signFactorizationEquiv d ℒ (s.evaluation y.val) k).symm
           (projection k (D.transport hD D.degreePoint D.negDegreePoint)) .neg :
         d.truncatedGroup ℒ k) *
       ((signFactorizationEquiv d ℒ (s.evaluation x.val) k).symm
           (projection k (D.transport hD D.degreePoint D.negDegreePoint)) .neg :
         d.truncatedGroup ℒ k)⁻¹ := by
-  rw [TauCeti.KSComplex.toFiniteWallDiagram_pathProduct]
-  exact ((D.diagram k).consistent_toFiniteWallDiagram_iff.mp
+  rw [TauCeti.KSComplex.toMeiDiagram_pathProduct]
+  exact ((D.diagram k).consistent_toMeiDiagram_iff.mp
     ((consistent_iff D).mp hD k) |>.pathProduct_eq_transport p).trans
       (hD.toTauCeti.level_transport_eq_negative_sign_factors (k := k) x y)
 
@@ -176,12 +176,7 @@ theorem equivalent_iff_transport_eq (F : CompletedDiagram s d ℒ E)
     (hD : D.Consistent) (hF : F.Consistent) :
     D.Equivalent F ↔ D.transport hD D.degreePoint D.negDegreePoint =
       F.transport hF F.degreePoint F.negDegreePoint := by
-  refine Iff.trans ?_ (hD.toTauCeti.equivalent_iff_transport_degreePoint_eq hF.toTauCeti)
-  rw [equivalent_iff, TauCeti.CompletedDiagram.equivalent_iff]
-  apply forall_congr'
-  intro k
-  simp only [TauCeti.KSComplex.toFiniteWallDiagram_pathProduct]
-  exact ⟨TauCeti.KSComplex.Equivalent.of_pathProduct_eq,
-    fun he _ _ _ _ p q => he.pathProduct_eq p q⟩
+  exact equivalent_toTauCeti_iff.symm.trans
+    (hD.toTauCeti.equivalent_iff_transport_degreePoint_eq hF.toTauCeti)
 
 end Mei.CompletedDiagram

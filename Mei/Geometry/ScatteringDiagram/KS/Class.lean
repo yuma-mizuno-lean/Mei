@@ -243,7 +243,7 @@ theorem _root_.TauCeti.PositiveDegrees.projection_indexedReconstructionEquiv_toC
     (p : AdmissiblePLPath (CommonWallComplement.project D.diagram.degreePoint k)
       (CommonWallComplement.project D.diagram.negDegreePoint k)) :
     TauCeti.CompletedGroup.projection k (d.indexedReconstructionEquiv h ℒ D.toClass) =
-      (D.diagram.diagram k).toFiniteWallDiagram.pathProduct p :=
+      (D.diagram.diagram k).toMeiDiagram.pathProduct p :=
   D.diagram.projection_transport D.consistent k p
 
 end PositiveDegrees

@@ -35,6 +35,8 @@ open TauCeti (singularSupport)
 
 public noncomputable section
 
+attribute [local instance] Mei.hasUniqueDiv_of_free
+
 open TauCeti (FinitePolyhedralComplex)
 
 open TauCeti (PositiveDegrees IsPositiveGrading SupportedRay)
@@ -82,7 +84,7 @@ theorem localLabel_of_notMem (hP : ∀ P : C.walls, θ ∉ (P : Set V)) :
 /-- Local labels depend only on the path-product equivalence class, at common
 regular points of the two complexes. -/
 theorem localLabel_eq_of_equivalent
-    (hDE : D.toFiniteWallDiagram.Equivalent E.toFiniteWallDiagram)
+    (hDE : D.toMeiDiagram.Equivalent E.toMeiDiagram)
     (hθE : θ ∉ singularSupport (fun P : C'.walls => (P : Set V))) :
     D.localLabel θ hθ = E.localLabel θ hθE := by
   classical
@@ -198,7 +200,6 @@ theorem existsUnique_germLabel_mem_completedRaySubgroup [Module.Free ℤ N]
     (hg : D.germLabel θ hθ ≠ 1) :
     ∃! w : SupportedRay d, D.germLabel θ hθ ∈ d.completedRaySubgroup ℒ w := by
   classical
-  let : HasUniqueDiv N := .of_isTorsionFree ℤ N
   apply d.existsUnique_mem_completedRaySubgroup ℒ hg
   intro k hk
   obtain ⟨P, hP⟩ : ∃ P : (C k).walls, θ ∈ (P : Set V) := by
@@ -230,7 +231,6 @@ theorem germLabel_mem_completedRaySubgroup [Module.Free ℤ N]
     (k : ℕ) (P : (C k).walls) (hP : θ ∈ (P : Set V))
     (hlabel : (D.diagram k).label P ≠ 1) :
     D.germLabel θ hθ ∈ d.completedRaySubgroup ℒ ((D.diagram k).wallRay P) := by
-  let : HasUniqueDiv N := .of_isTorsionFree ℤ N
   have hg : D.germLabel θ hθ ≠ 1 := by
     intro he
     apply hlabel

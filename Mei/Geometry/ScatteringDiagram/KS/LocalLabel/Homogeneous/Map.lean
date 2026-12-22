@@ -70,7 +70,7 @@ theorem homogeneousWall_mapDiagram (a : HomogeneousWallIndex d C) :
     exact (D.mapDiagram f).homogeneousWall_label_eq a _ (by
       rw [f.projection_completedMap_of_le_bchGroupMap _ (a := (d.degree a.1.val).toNat) (by simp),
         TauCeti.KSComplex.projection_indexedWall_label, mapDiagram_diagram,
-        TauCeti.KSComplex.map_label])
+        TauCeti.KSComplex.map_label, LieHom.bchGroupMap_eq_map])
 
 /-- Extracting the homogeneous presentation and changing coefficients commute
 as an equality on the same actual-degree and finite-wall indices. No abelian-ray
