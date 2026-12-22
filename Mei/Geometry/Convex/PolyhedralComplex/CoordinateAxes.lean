@@ -44,6 +44,7 @@ open Set Mei.Convex
 
 namespace TauCeti.FinitePolyhedralComplex
 
+/-- The coordinate projection indexed by a Boolean, with `false` selecting the first coordinate. -/
 noncomputable abbrev axisRow := coordinateAxesRow
 
 alias axisRow_false_apply := coordinateAxesRow_false_apply
@@ -91,6 +92,7 @@ theorem sign_axisRow_eq_of_dist_lt {j : Bool} {v θ : ℝ × ℝ} (hv : dist v �
 
 variable (h : TauCeti.Toric.IsIntegralLattice ((Int.castAddHom ℝ).prodMap (Int.castAddHom ℝ)))
 
+/-- The polyhedral complex of the four quadrants and their faces. -/
 noncomputable abbrev coordinateAxes := coordinateAxesComplex h
 
 /-- The coordinate-axes complex is the arrangement complex of the two coordinate rows. -/
@@ -207,6 +209,7 @@ theorem admissibleSegment_coordinateAxes_of_sign_eq
   apply axisRow_lineMap_ne_zero_of_sign_eq hxy (axisRow_val_ne_zero h x j) ht
   rw [h0, map_zero]
 
+/-- A point in the complement of both coordinate axes, given two nonzero coordinates. -/
 noncomputable abbrev offAxisPoint := coordinateAxesOffAxisPoint h
 
 variable {h} in

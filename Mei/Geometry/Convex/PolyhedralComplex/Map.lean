@@ -50,16 +50,6 @@ theorem image_cells (C : FinitePolyhedralComplex h) (e : TauCeti.Toric.IntegralA
   ext P
   rw [mem_cells_image, Finset.mem_image]
 
-variable {N'' U : Type*} [AddCommGroup N''] [NormedAddCommGroup U] [NormedSpace ℝ U]
-  {i'' : N'' →+ U} {h'' : TauCeti.Toric.IsIntegralLattice i''}
-
-/-- Transporting by an equivalence and its inverse recovers the complex. -/
-@[simp]
-theorem image_symm (C : FinitePolyhedralComplex h) (e : TauCeti.Toric.IntegralAffineEquiv h h') :
-    (C.image e).image e.symm = C := by
-  rw [image_trans]
-  simp
-
 end FinitePolyhedralComplex
 
 end TauCeti
