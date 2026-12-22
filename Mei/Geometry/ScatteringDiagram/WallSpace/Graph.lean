@@ -23,7 +23,7 @@ freeness or injectivity of the spatial map is needed.
 
 We reuse `graphGrading`, `SupportedRay.swappedGraph` and the wall-preservation theorem
 `TauCeti.GradedLieHom.completedMap_mem_wallGroup`. The subgroup restriction follows the
-construction of `DirectedWallSpaces.CoordinateChange.wallGroupEquiv`.
+construction of `DirectedWallSpaces.CoordinateChange.wallGroupOverEquiv`.
 -/
 
 public section

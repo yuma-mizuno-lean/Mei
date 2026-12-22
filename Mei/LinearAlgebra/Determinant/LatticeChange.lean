@@ -368,7 +368,7 @@ theorem normalMap_normal_and_normalScalar_normal (hD : 0 < Prod.det m₁ m₂) (
     (mul_left_cancel₀ hr (by rw [h₂, ← hc]; ring))
   refine ⟨AddMonoidHom.ext fun x => ?_, ?_⟩
   · rw [h, normal_apply, Prod.det_apply]
-    simp only [AddMonoidHom.add_apply, AddMonoidHom.smul_apply, AddMonoidHom.coe_fst,
+    simp only [add_apply, AddMonoidHom.smul_apply, AddMonoidHom.coe_fst,
       AddMonoidHom.coe_snd, smul_eq_mul]
     ring
   · rw [hs, ← hc, Int.cast_mul, Int.cast_natCast, Int.cast_natCast,

@@ -324,7 +324,7 @@ theorem binomialLabel_ne_inv {c : ℚ} (hc : c ≠ 0) :
       (P := rightHalfPlane) (p := Pi.single 1 1) (by simp) (by simp)
   have k := (ht.mul_left_inj).mp (k₁.symm.trans k₂)
   simp only [Fin.isValue, AddMonoidHom.id_apply, Pi.evalAddMonoidHom_apply, Pi.single_eq_same,
-    zpow_ofNat, pow_one, coe_binomialUnit, AddMonoidHom.neg_apply, Int.reduceNeg, zpow_neg,
+    zpow_ofNat, pow_one, coe_binomialUnit, neg_apply, Int.reduceNeg, zpow_neg,
     p] at k
   have hu := (binomialUnit axisDegrees rightHalfPlane hn (by simp) c).mul_inv
   rw [← k, coe_binomialUnit] at hu

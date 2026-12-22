@@ -95,7 +95,7 @@ with trivial twist. -/
 theorem mapAlgHom_single_eq_mul_one (p : Q) (r : R) :
     mapAlgHom Q φ (_root_.AddMonoidAlgebra.single p r) =
       _root_.AddMonoidAlgebra.single p (φ r * (1 : Multiplicative Q →* S) (.ofAdd p)) := by
-  rw [mapAlgHom_single, MonoidHom.one_apply, mul_one]
+  rw [mapAlgHom_single, one_apply, mul_one]
 
 end CoefficientImage
 

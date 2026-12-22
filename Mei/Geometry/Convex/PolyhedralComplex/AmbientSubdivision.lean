@@ -98,8 +98,8 @@ private theorem subset_carrier_of_affineSpan_eq_ambientSubdivision
     have hyw := TauCeti.Convex.mem_weakSignCell.mp (by rwa [heq, closure_signCell hτ] at hy)
     cases hs : τ ⟨a, m⟩ with
     | zero => exact (hlt.ne ((hxw ⟨a, m⟩).1 hs)).elim
-    | neg => exact (hyw ⟨a, m⟩).2.1 hs
-    | pos => exact (not_le_of_gt hlt ((hxw ⟨a, m⟩).2.2 hs)).elim
+    | neg_one => exact (hyw ⟨a, m⟩).2.1 hs
+    | one => exact (not_le_of_gt hlt ((hxw ⟨a, m⟩).2.2 hs)).elim
 
 private theorem exists_mem_ambientSubdivision_walls_subset_of_mem_intrinsicInterior
     (P : ι → RationalAffinePolyhedron h) (a : ι)

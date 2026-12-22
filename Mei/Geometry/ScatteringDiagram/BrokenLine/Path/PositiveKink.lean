@@ -37,6 +37,7 @@ public noncomputable section
 open TauCeti (IsLocallyClosedPolyhedron IsRationalNormalPolyhedron IsRationalSemilinear)
 
 open Set Quiver AddMonoidAlgebra Mei.GradedAlgebra Mei.NodeAlgebra
+open TauCeti.GradedAlgebra
 
 namespace Mei
 

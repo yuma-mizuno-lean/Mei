@@ -40,38 +40,6 @@ namespace TauCeti.CommonWallComplement
 variable {V J : Type*} {I : J → Type*}
   [NormedAddCommGroup V] [NormedSpace ℝ V] {W : ∀ j, I j → Set V}
 
-/-- Forget the families outside a chosen reindexing. The geometric vertices stay fixed. -/
--- Objects compute in dependent path types, as for `projectPrefunctor`.
-@[expose]
-def reindexPrefunctor {K : Type*} (a : K → J) :
-    CommonWallComplement W ⥤q CommonWallComplement (fun k => W (a k)) where
-  obj x := ⟨x.val, fun k => x.notMem (a k)⟩
-  map e := ⟨fun k => e.down (a k)⟩
-
-@[simp]
-theorem reindexPrefunctor_obj_val {K : Type*} (a : K → J) (x : CommonWallComplement W) :
-    ((reindexPrefunctor a).obj x).val = x.val := (rfl)
-
-/-- Reindexing a common path retains its ambient vertex list. -/
-theorem vertices_reindex {K : Type*} (a : K → J) {x y : CommonWallComplement W}
-    (p : Quiver.Path x y) :
-    ((reindexPrefunctor a).mapPath p).vertices.map CommonWallComplement.val =
-      p.vertices.map CommonWallComplement.val := by
-  simp only [Prefunctor.vertices_mapPath, List.map_map, Function.comp_def,
-    reindexPrefunctor_obj_val]
-
-/-- Projecting a reindexed path agrees with projecting directly to that family. -/
-@[simp]
-theorem projection_reindex_mapPath {K : Type*} (a : K → J) (k : K)
-    {x y : CommonWallComplement W} (p : Quiver.Path x y) :
-    (projectPrefunctor k).mapPath ((reindexPrefunctor a).mapPath p) =
-      (projectPrefunctor (a k)).mapPath p := by
-  exact (Prefunctor.mapPath_comp_apply (reindexPrefunctor a) (projectPrefunctor k) p).symm
-
-/-- Reindexing preserves reversal of edges, hence also reversal of paths. -/
-instance {J' : Type*} (f : J' → J) : (reindexPrefunctor (W := W) f).MapReverse where
-  map_reverse' _ := PLift.ext (Subsingleton.elim _ _)
-
 /-- Any nonempty list of interior vertices can be approximated by a path
 admissible for countably many finite polyhedral wall families simultaneously.
 The endpoints stay fixed, and no extra vertices are inserted. -/

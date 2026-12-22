@@ -6,7 +6,7 @@ Authors: Claude
 module
 
 public import Mei.Algebra.Lie.Logarithmic.Coefficient
-public import Mei.RingTheory.Derivation.Exp
+public import TauCeti.RingTheory.Derivation.Exp
 public import TauCeti.RingTheory.FilteredAlgebra.Exp.Map
 public import Mei.RingTheory.FilteredAlgebra.PowerSeries.Map
 public import TauCeti.RingTheory.Nilpotent.Log

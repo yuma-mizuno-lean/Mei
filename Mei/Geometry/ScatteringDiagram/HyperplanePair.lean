@@ -85,8 +85,9 @@ noncomputable def hyperplanePairDiagram [One H] (hf0 : f ≠ 0) (hg0 : g ≠ 0) 
       exact f.toLinearMap.ker_eq_direction_affineSpan (by exact_mod_cast hf0)
         (fun x hx => hQ hx) hd
     · simp only [hQ, ↓reduceIte]
-      have hQg := (FinitePolyhedralComplex.exists_subset_ker_of_mem_hyperplanePairComplex_walls
-        hf hg Q.property).resolve_left hQ
+      have hQg :=
+        (FinitePolyhedralComplex.subset_ker_or_subset_ker_of_mem_hyperplanePairComplex_walls
+          hf hg Q.property).resolve_left hQ
       exact g.toLinearMap.ker_eq_direction_affineSpan (by exact_mod_cast hg0)
         (fun x hx => hQg hx) hd
   label Q := if (Q : Set V) ⊆ {θ | f θ = 0} then a else 1

@@ -5,6 +5,7 @@ Authors: Codex
 -/
 module
 
+public import TauCeti.Geometry.ScatteringDiagram.DirectedWall.AffineTransport
 public import Mei.Geometry.Convex.Polyhedron.Rational.Map
 public import Mei.Geometry.ScatteringDiagram.DirectedWall.Pushforward
 public import Mei.Geometry.ScatteringDiagram.WallSpace.CoordinateChange
@@ -23,7 +24,7 @@ pushforward along `DirectedWall.Pushforward.ofCoordinateChange`, whose normal
 comparison scalars are all one.
 
 The construction combines `TauCeti.DirectedWallSpaces.CoordinateChange` and its
-`completedMap_mem_wallGroup_iff` with the existing integral affine image of
+`completedMap_mem_wallGroupOver_iff` with the existing integral affine image of
 rational-normal polyhedra. Recession directions are transported using
 `AffineEquiv.linear_mem_recessionCone_image`. No additional wall carrier or
 completion is introduced.
@@ -61,20 +62,6 @@ variable {Γ Γ' Γ'' Λ Λ' Λ'' R V V' V'' : Type*} {L L' L'' : Type u}
   {h'' : TauCeti.Toric.IsIntegralLattice i''}
   {H : DirectedWallSpaces ρ ℒ} {H' : DirectedWallSpaces ρ' ℳ}
   {H'' : DirectedWallSpaces ρ'' ℋ}
-
-/-- Compatible spatial and algebraic coordinate changes pull real normals back
-along the inverse linear map. -/
-theorem _root_.TauCeti.DirectedWallSpaces.CoordinateChange.realCharacter_comp_tangentEquiv_symm
-    (E : DirectedWallSpaces.CoordinateChange (d := d) (e := d') H H')
-    (e : TauCeti.Toric.IntegralAffineEquiv h h') (hE : E.tangentEquiv = e.latticeEquiv)
-    (m : Λ →+ ℤ) :
-    h'.realCharacter (m.comp E.tangentEquiv.symm) =
-      (h.realCharacter m).comp e.toAffineEquiv.linear.symm.toLinearMap := by
-  rw [hE]
-  simpa only [TauCeti.Toric.IntegralAffineEquiv.symm_latticeEquiv,
-    TauCeti.Toric.IntegralAffineEquiv.symm_toAffineEquiv, AffineEquiv.linear_symm] using
-    h'.realCharacter_comp h e.symm.latticeEquiv
-      e.symm.toAffineEquiv.linear.toLinearMap e.symm.map_lattice m
 
 /-- Compatible spatial and algebraic coordinate changes, with inverse-dual normals. -/
 def DirectedWall.Pushforward.ofCoordinateChange (e : TauCeti.Toric.IntegralAffineEquiv h h')
@@ -180,7 +167,7 @@ def image : DirectedWall (d := d') h' H' where
   label := E.completedEquiv W.label
   label_mem := by
     rw [E.completedEquiv_apply]
-    exact (E.completedMap_mem_wallGroup_iff W.ray W.normal W.label).mpr W.label_mem
+    exact (E.completedMap_mem_wallGroupOver_iff W.ray W.normal W.label).mpr W.label_mem
 
 /-- The transported integral normal is the inverse-dual normal. -/
 @[simp]

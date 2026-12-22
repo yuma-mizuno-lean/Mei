@@ -140,7 +140,7 @@ theorem map_projectedPrincipalGraphWallGroup (w : SupportedRay d) (m : M° →+ 
         (d.graphBCHGroupEquiv ℒ D.principalCharacter.toAddMonoidHom).toMonoidHom =
       (D.projectedPrincipalGraphWallSpaces d).wallGroupOver
         (w.swappedGraph D.principalCharacter.toAddMonoidHom) m := by
-  rw [DirectedWallSpaces.mapTangent_wallGroup, D.projectedPrincipalWallSpaces_wallGroup,
+  rw [DirectedWallSpaces.mapTangent_wallGroupOver, D.projectedPrincipalWallSpaces_wallGroup,
     D.map_principalGraphWallGroup]
 
 /-- At the normalized projected normal of a supported ray, the projected graph wall group is

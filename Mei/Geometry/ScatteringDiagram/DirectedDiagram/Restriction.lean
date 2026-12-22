@@ -6,7 +6,8 @@ Authors: Codex
 module
 
 public import Mei.Geometry.ScatteringDiagram.DirectedDiagram.Invariance
-public import Mei.Geometry.Convex.Polyhedron.Path.Refinement
+public import Mei.Geometry.Convex.Polyhedron.Path.Comparison
+public import TauCeti.Geometry.ScatteringDiagram.Path.Crossing.Refinement
 import Mei.Geometry.Convex.Polyhedron.Path.Restriction
 import Mei.Geometry.Convex.Polyhedron.Path.Multiplication
 

@@ -228,7 +228,7 @@ def action : SkewLieAlgebra β hβ →ₗ⁅R⁆
             ← (AddMonoidAlgebra.monomialDerivation (R := R) (n + m)).map_smul]
           congr 1
           ext p
-          simp only [AddMonoidHom.smul_apply, AddMonoidHom.sub_apply,
+          simp only [AddMonoidHom.smul_apply, sub_apply,
             LinearMap.toAddMonoidHom_coe, LinearMap.flip_apply, smul_eq_mul,
             map_add, LinearMap.add_apply]
           rw [← hβ.neg n m]

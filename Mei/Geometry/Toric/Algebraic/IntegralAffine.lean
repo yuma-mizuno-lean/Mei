@@ -143,13 +143,6 @@ theorem toContinuousAffineEquiv_apply (e : IntegralAffineEquiv h h') (x : V) :
     e.toContinuousAffineEquiv x = e x :=
   congrFun e.coe_toContinuousAffineEquiv x
 
-/-- Forgetting continuity recovers the underlying affine equivalence. -/
-@[simp]
-theorem toContinuousAffineEquiv_toAffineEquiv (e : IntegralAffineEquiv h h') :
-    e.toContinuousAffineEquiv.toAffineEquiv = e.toAffineEquiv := by
-  ext x
-  exact e.toContinuousAffineEquiv_apply x
-
 end IntegralAffineEquiv
 
 end TauCeti.Toric

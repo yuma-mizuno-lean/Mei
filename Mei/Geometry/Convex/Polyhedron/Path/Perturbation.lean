@@ -51,7 +51,7 @@ theorem exists_forall₂_dist_lt_signedCrossingEvents_eq
     (fun k q => q.signedCrossingEvents (ν k) = (p k).signedCrossingEvents (ν k))
   intro k
   obtain ⟨r, hr, hevents⟩ := (p k).exists_pos_signedCrossingEvents_eq_of_forall₂_dist_lt
-    (fun i => (hpoly (a k) i).isClosed) (ν k) (fun i => (hν k i).le)
+    (ν k) (fun i => (hν k i).le)
   refine ⟨r, hr, fun q hq => hevents q ?_⟩
   rwa [hp k]
 

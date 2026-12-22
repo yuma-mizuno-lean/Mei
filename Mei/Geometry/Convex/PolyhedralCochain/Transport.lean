@@ -73,7 +73,7 @@ private theorem wallCrossingSum_loop_eq_zero_of_eq_coboundary
     let loop := p.cons e
     obtain ⟨ε, hε, hstable⟩ :=
       loop.exists_pos_signedCrossingEvents_eq_of_forall₂_dist_lt
-        (fun j => (σ j).isClosed_carrier) ν (fun j => (hker j).le)
+        ν (fun j => (hker j).le)
     obtain ⟨l, hl⟩ := List.head?_eq_some_iff.mp p.vertices_head?
     have hv : loop.vertices.map WallComplement.val =
         x.val :: (l.map WallComplement.val ++ [x.val]) := by

@@ -5,7 +5,7 @@ Authors: Codex
 -/
 module
 
-public import Mathlib.GroupTheory.OrderOfElement
+public import TauCeti.GroupTheory.Index.Inverse
 public import Mathlib.Algebra.Module.Equiv.Basic
 public import Mathlib.LinearAlgebra.BilinearMap
 public import Mathlib.Algebra.Algebra.Rat
@@ -36,31 +36,12 @@ namespace AddMonoidHom
 variable {M N R : Type*} [AddCommGroup M] [AddCommGroup N]
   [Ring R] [Algebra ℚ R]
 
-/-- For an injective additive map `f` whose image has index `c`, the additive map
-`y ↦ f⁻¹(c • y)`. It inverts `f` up to the factor `c` on both sides; for an image of infinite
-index, `c = 0` and the map is zero. -/
-def indexInverse (f : M →+ N) (hf : Function.Injective f) : N →+ M :=
-  (ofInjective hf).symm.toAddMonoidHom.comp
-    ((nsmulAddMonoidHom f.range.index).codRestrict f.range (fun y => f.range.nsmul_index_mem y))
-
-/-- `f` sends `f⁻¹(c • y)` back to `c • y`. -/
-@[simp]
-theorem map_indexInverse (f : M →+ N) (hf : Function.Injective f) (y : N) :
-    f (f.indexInverse hf y) = f.range.index • y :=
-  apply_ofInjective_symm hf _
-
-/-- On the image of `f`, the index inverse is multiplication by the index. -/
-@[simp]
-theorem indexInverse_map (f : M →+ N) (hf : Function.Injective f) (x : M) :
-    f.indexInverse hf (f x) = f.range.index • x :=
-  hf (by rw [map_indexInverse, map_nsmul])
-
 /-- Composing a character with the index inverse multiplies its values on the image by
 the index. For integral characters this is the integral index multiple of the inverse dual. -/
 theorem comp_indexInverse_apply_map {A : Type*} [AddCommGroup A] (f : M →+ N)
     (hf : Function.Injective f) (m : M →+ A) (x : M) :
     m.comp (f.indexInverse hf) (f x) = f.range.index • m x := by
-  rw [comp_apply, indexInverse_map, map_nsmul]
+  rw [comp_apply, indexInverse_apply_apply, map_nsmul]
 
 /-- Extend rational-algebra-valued characters through an injective additive map
 with finite-index image. Its inverse is precomposition with the embedding. -/
@@ -73,8 +54,8 @@ def rationalDualEquiv (f : M →+ N) (hf : Function.Injective f) [f.range.Finite
   let c := f.range.index
   have hc : (c : ℚ) ≠ 0 := by exact_mod_cast (f.range.index_ne_zero)
   let g : N →+ M := f.indexInverse hf
-  have hfg (y : N) : f (g y) = c • y := f.map_indexInverse hf y
-  have hgf (x : M) : g (f x) = c • x := f.indexInverse_map hf x
+  have hfg (y : N) : f (g y) = c • y := f.apply_indexInverse hf y
+  have hgf (x : M) : g (f x) = c • x := f.indexInverse_apply_apply hf x
   refine (LinearEquiv.ofBijective restriction ⟨?_, ?_⟩).symm
   · intro a b hab
     ext y

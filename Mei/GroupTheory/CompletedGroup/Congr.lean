@@ -34,10 +34,4 @@ theorem hasFiniteSupport_congr_iff (x : ι → completedGroup F) :
   · intro hx
     simpa only [congr_apply] using hx.map OrderHom.id _ he
 
-/-- A compatible equivalence preserves ordered products. -/
-theorem congr_orderedProd [LinearOrder ι] (x : ι → completedGroup F) (hx : HasFiniteSupport x) :
-    congr e he (orderedProd x hx) =
-      orderedProd (fun i => congr e he (x i)) ((hasFiniteSupport_congr_iff e he x).mpr hx) := by
-  simpa only [congr_apply] using map_orderedProd OrderHom.id _ he x hx
-
 end TauCeti.CompletedGroup

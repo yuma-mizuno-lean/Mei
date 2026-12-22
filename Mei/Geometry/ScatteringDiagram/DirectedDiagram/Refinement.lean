@@ -6,7 +6,8 @@ Authors: Claude Code
 module
 
 public import Mei.Geometry.ScatteringDiagram.DirectedDiagram.Equivalence
-public import Mei.Geometry.Convex.Polyhedron.Path.Refinement
+public import Mei.Geometry.Convex.Polyhedron.Path.Comparison
+public import TauCeti.Geometry.ScatteringDiagram.Path.Crossing.Refinement
 
 /-!
 # Refinements of directed diagrams

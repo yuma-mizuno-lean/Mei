@@ -176,7 +176,7 @@ theorem lie_monomialDerivation (n n' : M) (m m' : M →+ R) :
   | add a b ha hb => simp_all; abel
   | single p r =>
     simp only [Derivation.commutator_apply, monomialDerivation_single, map_add,
-      AddMonoidHom.sub_apply, AddMonoidHom.smul_apply, smul_eq_mul,
+      sub_apply, AddMonoidHom.smul_apply, smul_eq_mul,
       add_assoc, add_left_comm n' n p, ← single_sub]
     congr 1
     ring
@@ -190,7 +190,7 @@ theorem lie_mem_tangentMonomialDerivations {n n' : M} {D E : Derivation R R[M] R
   obtain ⟨m, hm, rfl⟩ := (mem_tangentMonomialDerivations_iff n D).mp hD
   obtain ⟨m', hm', rfl⟩ := (mem_tangentMonomialDerivations_iff n' E).mp hE
   rw [lie_monomialDerivation, monomialDerivation_mem_tangentMonomialDerivations_iff]
-  simp only [AddMonoidHom.sub_apply, AddMonoidHom.smul_apply, map_add, hm, hm',
+  simp only [sub_apply, AddMonoidHom.smul_apply, map_add, hm, hm',
     smul_eq_mul]
   ring
 

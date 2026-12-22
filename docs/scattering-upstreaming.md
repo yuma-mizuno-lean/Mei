@@ -1,131 +1,77 @@
 # Moving scattering diagram results from Mei to Tau Ceti
 
-The first proposed contribution is a common-path approximation theorem on
-`TauCeti.CommonWallComplement`. It unlocks a test for equivalence of completed
-diagrams **without assuming consistency**. The next application is a test
-using local labels. Tau Ceti already reconstructs a consistent diagram from
-each prescribed group element.
+The next upstream contribution is a local criterion for equivalence of
+completed KS diagrams. Tau Ceti already detects equivalence on common
+all-order paths, even for inconsistent diagrams. Start from that theorem.
 
-This plan compares Mei at [89e818a8](https://github.com/yuma-mizuno-lean/Mei/tree/89e818a8)
-with Tau Ceti at [9c8134de](https://github.com/TauCetiProject/TauCeti/tree/9c8134de).
-The source paths below refer to Mei. The proposed targets use Tau Ceti's types.
-The dependency update and the upstream contributions can be reviewed independently.
+This guide compares [Mei before the update](https://github.com/yuma-mizuno-lean/Mei/tree/2563fb7b)
+with [Tau Ceti at 6126d8b4](https://github.com/TauCetiProject/TauCeti/tree/6126d8b4e2adda5ea6204123aea00939e34c7212/TauCeti/Geometry/ScatteringDiagram)
+on Lean 4.38.0-rc2. The exact revisions are in [the manifest](../lake-manifest.json).
+Module names below are relative to `TauCeti.Geometry.ScatteringDiagram` unless
+qualified explicitly.
 
-## What the update changes
+## What to reuse
 
-| Upstream result | Consequence for the port |
+| Upstream change | Entry point and scope |
 | --- | --- |
-| [Independent universes](https://github.com/TauCetiProject/TauCeti/pull/57981) and [labels in the original truncation](https://github.com/TauCetiProject/TauCeti/pull/57982) | State results directly on `TauCeti.KSComplex`. Keep the lattice, ambient space, coefficient ring and Lie algebra in independent universes. |
-| [Joint meridians](https://github.com/TauCetiProject/TauCeti/pull/57657) | Use the upstream crossing word and its normal closure. Groupoid transport can consume this relation without a hypothesis that the complex covers the ambient space. |
-| [Chamber transport](https://github.com/TauCetiProject/TauCeti/pull/61631) | For consistent diagrams, equality of transport from the positive to the negative degree point already characterizes equivalence. |
-| [Finite reconstruction](https://github.com/TauCetiProject/TauCeti/blob/9c8134de/TauCeti/Geometry/ScatteringDiagram/KS/Reconstruction/Basic.lean), [path products](https://github.com/TauCetiProject/TauCeti/blob/9c8134de/TauCeti/Geometry/ScatteringDiagram/KS/Reconstruction/PathProduct.lean), [completion](https://github.com/TauCetiProject/TauCeti/blob/9c8134de/TauCeti/Geometry/ScatteringDiagram/KS/Reconstruction/Completion.lean) and [classification](https://github.com/TauCetiProject/TauCeti/blob/9c8134de/TauCeti/Geometry/ScatteringDiagram/KS/Reconstruction/Equiv.lean) | Specialize these to `KSSpace.continuousDual h` and use the arrangement of `h.continuousDual`. The rank-one and Heisenberg examples test the specialization. |
+| [Common paths and completed equivalence](https://github.com/TauCetiProject/TauCeti/pull/63113) | Use `CompletedDiagram.equivalent_iff_pathProduct_eq` in `KS.Completion`. For two finite tests on the same vertices, `exists_translate_projection_pathProduct_eq` moves both by one small vector. It preserves their projected products. |
+| [Finite wall diagrams](https://github.com/TauCetiProject/TauCeti/pull/63148) | `FiniteWallDiagram.ofNormals` records coorientations as rays. Use `KSComplex.pathProduct_toFiniteWallDiagram` to compare with the crossing word computed using the original normals. |
+| [Supported rays and indexed walls](https://github.com/TauCetiProject/TauCeti/pull/63143) | `KS.Ray` provides `wallRay`, `degree_mem_wallRay` and the ray description of the label subgroup. Check `HasUniqueDiv N` where the older proof used freeness. In `KS.IndexedWall.Basic` the cone witness is called `exists_pointedCone_coe_eq`. |
+| [Coefficient maps](https://github.com/TauCetiProject/TauCeti/pull/63133) | Use `KS.Map` for `KSComplex.map` and `CompletedDiagram.mapDiagram`. Use `PositiveDegrees.map_reconstructFinite` and `mapDiagram_reconstruct` from `KS.Reconstruction.Map`. These give equality, including when a label becomes trivial. |
+| [Changes of degree](https://github.com/TauCetiProject/TauCeti/pull/63147) | Use `KS.Reconstruction.ChangeDegree` for consistent classes. A coefficient map over the identity degree map is a separate operation. |
+| [Non-stabilizing complexes](https://github.com/TauCetiProject/TauCeti/pull/63155) and [rank one](https://github.com/TauCetiProject/TauCeti/pull/63160) | `KS.Alternating` gives consistency and prescribed transport. `KS.Reconstruction.RankOne.Basic` computes labels in dimension one. Use the Heisenberg examples to check multiplication order. |
+| [Refinement](https://github.com/TauCetiProject/TauCeti/pull/63141) and [coordinate changes](https://github.com/TauCetiProject/TauCeti/pull/63473) | Use `Path.Crossing.Refinement` for crossing products and `WallSpace.CoordinateChange` for the ray and completed BCH equivalences. The inverse laws are public even when the underlying definitions are opaque. |
+| [Scalar restriction](https://github.com/TauCetiProject/TauCeti/pull/63153) | `DirectedDiagram.RestrictScalars` compares active walls, products and consistency. For maps with a kernel, use the inclusion of active sets and the induced path map. |
+| [Function walls](https://github.com/TauCetiProject/TauCeti/pull/63152) | Import `FunctionWall.Basic`, `Exp` or `Completion`. The declarations live in `TauCeti.GradedAlgebra`. Use `WallFunctionCompatible` for a tower of weight-zero units and [Mei's map theorem](../Mei/RingTheory/GradedAlgebra/FunctionWall/Map.lean) for a change of filtration with cutoff function `l`. |
+| [Directed completion step](https://github.com/TauCetiProject/TauCeti/pull/64328) and [cylinders](https://github.com/TauCetiProject/TauCeti/pull/64675) | Check the hypotheses of `DirectedDiagram.Correction.Step` at a single successor cutoff. Use `DirectedWall.Cylinder` for the first projection. Iteration, passage to a limit and comparison of diagrams require separate arguments. |
 
-Mei fixes a sequence of complexes `C` as a parameter of `Mei.CompletedDiagram s d ℒ C`.
-This lets different labellings share the same points and paths. Tau Ceti stores
-the sequence in the diagram. Bundle `C` and the finite labellings once, prove that
-forgetting the grading preserves finite path products, and use that equation to
-transfer compatibility. Retain the indexed interface in Mei wherever dependent
-wall indices occur. Prove the general results on the bundled diagram upstream.
+## Comparing the two interfaces
 
-## Proposed sequence of contributions
+* **Paths.** Translation moves the endpoints. For fixed endpoints and prescribed
+  interior vertices use [CommonPath](../Mei/Geometry/Convex/Polyhedron/CommonPath.lean).
+  Its fixed-endpoint approximation requires a nonempty interior list. Use
+  `CommonWallComplement.reindexPrefunctor` from `Path.Common` for projections.
+* **Finite diagrams.** Mei's [finite diagram](../Mei/Geometry/ScatteringDiagram/Finite.lean)
+  stores an actual normal on each wall. Passing to a coorientation forgets
+  positive rescaling. Compare products via the same signed crossing word.
+  Do not identify a chosen representative of a ray with the original vector.
+* **Completed diagrams.** [Mei.CompletedDiagram](../Mei/Geometry/ScatteringDiagram/KS/Completion.lean)
+  fixes a sequence `C` in its type. Tau Ceti stores it as a field. Use
+  `toTauCeti` to bundle the levels and transfer results. For reconstruction
+  use `reconstruct_complex` and `reconstruct_level_heq` when the two wall
+  types are only propositionally equal.
+* **Coefficients.** Keep `wallGroupOver` for labels in the original group
+  over `R`. The rational wall-group equivalence alone has a different carrier.
+  [CoordinateChange](../Mei/Geometry/ScatteringDiagram/WallSpace/CoordinateChange.lean)
+  restricts the upstream completed equivalence to these subgroups.
 
-### 1. Approximate common paths and preserve finitely many crossing words
+## Next contribution — equivalence from local labels
 
-Start with [CommonPath](https://github.com/yuma-mizuno-lean/Mei/blob/89e818a8/Mei/Geometry/Convex/Polyhedron/CommonPath.lean) and
-[CommonPerturbation](https://github.com/yuma-mizuno-lean/Mei/blob/89e818a8/Mei/Geometry/Convex/PolyhedralComplex/CommonPerturbation.lean).
+1. Port [finite local labels and their projections](../Mei/Geometry/ScatteringDiagram/KS/LocalLabel.lean)
+   to `TauCeti.KSComplex`. At a regular point use the unique wall label when
+   the point lies on a wall and the identity otherwise. Prove compatibility
+   with truncation before assembling a completed label.
+2. Compare two sequences of complexes at every point outside both singular
+   supports at every cutoff. The point may lie on a wall. Requiring it to
+   lie in both wall complements would discard the labels to be compared.
+3. Use [the crossing-factor argument](../Mei/Geometry/ScatteringDiagram/KS/LocalLabel/Equivalence.lean)
+   to recover equality on common paths. Apply the upstream all-order criterion.
+   For the reverse implication recover the finite labels at each cutoff and
+   use extensionality of the completed group. Keep both diagrams arbitrary.
 
-* For countably many finite families of codimension-one polyhedral walls, fix
-  endpoints off all walls and a **nonempty** list of interior vertices. Find a
-  common admissible path with the same number of vertices, each within a given
-  positive tolerance. Use `CommonWallComplement.exists_two_edges_in` to choose
-  an intermediate point in a ball. A single prescribed edge with fixed
-  endpoints need not be admissible.
-* Add reindexing and prove that projection after reindexing agrees with direct
-  projection. Then allow the endpoints to move. This matters when an endpoint
-  permitted at order `k` lies on a wall at a higher order.
-* Combine the free-endpoint statement with
-  `Quiver.Path.exists_pos_crossingWord_eq_of_forall₂_dist_lt`. Take a common
-  tolerance for the finitely many words being tested. The path must be
-  admissible at every order, but only those selected words need to be preserved.
+Test a trivial label, two different subdivisions and a path with
+noncommuting crossings. A proof via chamber transport would require consistency.
 
-Test with two different families on one vertex list and with a closed path.
-Check the order of the signed crossings, since a noncommutative product can
-distinguish two lists containing the same events.
+## Checklist for the next update
 
-### 2. Detect equivalence on all-order paths
-
-Port [KS/Equivalence](https://github.com/yuma-mizuno-lean/Mei/blob/89e818a8/Mei/Geometry/ScatteringDiagram/KS/Equivalence.lean)
-to `TauCeti.CompletedDiagram`. For two diagrams with possibly different
-sequences of complexes, prove that finite-order equivalence is equivalent to
-equality of completed products on paths with equal lists of ambient vertices.
-
-The forward implication follows by projection. For the converse, fix a cutoff
-and two finite paths on the same vertices. Apply step 1 to both sequences
-together, preserving the two words at that cutoff. Project the equality of the
-new completed products to recover the original finite equality. Test the proof
-on the empty path and a single edge as well as paths with interior vertices.
-Keep both diagrams arbitrary throughout. A proof via chamber transport would
-introduce a consistency assumption.
-
-### 3. Recover local data
-
-In [LocalLabel/Equivalence](https://github.com/yuma-mizuno-lean/Mei/blob/89e818a8/Mei/Geometry/ScatteringDiagram/KS/LocalLabel/Equivalence.lean),
-compare germ labels at points regular for both diagrams at every order.
-Recover path products by comparing the labels at crossings and apply step 2.
-Keep the statement independent of consistency.
-
-## A separate contribution for coefficient maps
-
-In [Reconstruction/Basic](https://github.com/yuma-mizuno-lean/Mei/blob/89e818a8/Mei/Geometry/ScatteringDiagram/KS/Reconstruction/Basic.lean),
-a graded Lie map over the identity degree map preserves the reconstructed
-complex exactly. The two Lie algebras can differ. The upstream theorem
-`reconstructFinite_degree_eq` compares two elements of the same truncated
-group. Generalize it to compare the degrees chosen on the same arrangement
-for two different graded Lie algebras. The choice only depends on the wall.
-This lets Mei prove equality of coorientations using the public API.
-
-Next prove naturality of the labels using the middle sign factor at a common
-relative interior point. Pass to completed diagrams by projecting at each
-cutoff. Check [Heisenberg](https://github.com/yuma-mizuno-lean/Mei/blob/89e818a8/Mei/Geometry/ScatteringDiagram/KS/Reconstruction/Heisenberg.lean)
-for multiplication order and [rank one](https://github.com/yuma-mizuno-lean/Mei/blob/89e818a8/Mei/Geometry/ScatteringDiagram/KS/Reconstruction/RankOne.lean)
-for the first cutoff with a nontrivial wall. This work is independent of
-the common-path approximation theorem.
-
-## Other gaps identified by the bump
-
-* **Completed reconstruction on a fixed sequence.** The upstream
-  `reconstruct_complex` and `reconstruct_level` give equalities at each cutoff.
-  Add a public computation rule for the entire bundled reconstruction, or
-  expose its definition. This would let Mei identify the indexed and bundled
-  diagrams without unfolding a private implementation. Test the rule by
-  transporting a common path and checking both distinguished degree points.
-  The indexed type itself can stay in Mei.
-* **Directed diagrams over a coefficient ring.** Tau Ceti's
-  [wall group](https://github.com/TauCetiProject/TauCeti/blob/9c8134de/TauCeti/Geometry/ScatteringDiagram/WallSpace/Group.lean)
-  uses rational scalars. Mei needs labels in the original completed group
-  over `R`. Pull the subgroup back along the completed restriction-of-scalars
-  equivalence. First prove the finite logarithm membership criterion. Then
-  show that the equivalence preserves the active indices at every cutoff,
-  followed by the ordered path product. These statements would allow reuse
-  of the rational diagram results while retaining the original label type.
-  Check a wall whose projection becomes trivial and a pair of successive
-  crossings whose labels do not commute.
-
-For each gap, first try the pinned public API. If it already gives the
-statement by specialization, switch the Mei consumer immediately. Propose
-an upstream lemma when the missing statement makes sense on Tau Ceti's own
-types. Keep conversions specific to Mei local.
-
-## How to retire each Mei proof
-
-1. Check the [closed scattering diagram PRs](https://github.com/TauCetiProject/TauCeti/pulls?q=is%3Apr+state%3Aclosed+label%3Aroadmap%2FScatteringDiagrams)
-   against the actual pinned source. A closed PR may be unmerged.
-2. Port one statement with its smallest prerequisites, preserving attribution.
-   Compile it in Tau Ceti without importing Mei. Compare quantifiers, universe
-   levels, regularity assumptions and the order of path multiplication.
-3. After the upstream merge, update the Mei pin, switch consumers to the new
-   declaration and delete the duplicate proof. Keep a conversion lemma only
-   where a downstream type or hypothesis differs.
-4. Run `lake build`, `lake exe module-system` and `lake exe axioms` in Mei.
-   The combined import catches duplicate declarations that separate module
-   builds may miss.
+1. Compare the [closed scattering PRs](https://github.com/TauCetiProject/TauCeti/pulls?q=is%3Apr+state%3Aclosed+label%3Aroadmap%2FScatteringDiagrams)
+   with the actual revision in the manifest. Check merge status and inspect
+   the pinned source, including changes under algebra and convex geometry.
+2. Compare the full types, universes, scalar towers, cutoff conventions and
+   multiplication order. Search for renamed results and proofs in other
+   namespaces. Check that public imports expose the needed computation rules.
+3. Switch callers, remove duplicate proofs and keep only conversions or
+   stronger statements with a documented use. For a new upstream contribution,
+   compile it without importing Mei and preserve attribution.
+4. Run `lake build`, `lake exe module-system` and `lake exe axioms`.
+   A combined import can reveal declaration collisions hidden by isolated builds.

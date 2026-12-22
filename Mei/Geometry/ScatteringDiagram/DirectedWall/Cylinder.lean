@@ -81,7 +81,7 @@ def cylinder : DirectedWall (d := d) (h.prod h') H where
     ext x
     simp
   label := W.label
-  label_mem := (H.mapTangent_wallGroup (AddMonoidHom.fst Λ K) W.ray W.normal) ▸ W.label_mem
+  label_mem := (H.mapTangent_wallGroupOver (AddMonoidHom.fst Λ K) W.ray W.normal) ▸ W.label_mem
 
 @[simp]
 theorem cylinder_normal : (W.cylinder h').normal = W.normal.comp (AddMonoidHom.fst Λ K) :=

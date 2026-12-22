@@ -179,7 +179,7 @@ theorem smul_principalEvaluation_eq_zero_iff {n : D.unfrozen} (hn : n ≠ 0) (c 
         mt (Module.forall_dual_apply_eq_zero_iff ℤ (n : N)).mp hnN
     have hc := DFunLike.congr_fun he (φ.comp D.sublattice.subtype, 0)
     simp only [AddMonoidHom.smul_apply, principalEvaluation_restrict,
-      AddMonoidHom.zero_apply, smul_eq_mul] at hc
+      zero_apply, smul_eq_mul] at hc
     have hu : IsUnit (algebraMap ℚ R (φ n : ℚ)) :=
       (isUnit_iff_ne_zero.mpr (Int.cast_ne_zero.mpr hφ)).map (algebraMap ℚ R)
     exact hu.mul_left_eq_zero.mp hc
@@ -252,8 +252,8 @@ theorem lie_principalField (n n' : D.unfrozen) :
     ← (single (R := R) (AddMonoidHom.id Lpr) _).map_smul]
   congr 1
   ext x
-  simp only [AddMonoidHom.sub_apply, AddMonoidHom.smul_apply, smul_eq_mul,
-    map_add, AddMonoidHom.add_apply]
+  simp only [sub_apply, AddMonoidHom.smul_apply, smul_eq_mul,
+    map_add, add_apply]
   rw [D.form_swap n' n, map_neg]
   ring
 

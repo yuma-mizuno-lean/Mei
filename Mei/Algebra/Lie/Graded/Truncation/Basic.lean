@@ -23,13 +23,6 @@ variable {N R L : Type*} [AddCommMonoid N] [CommRing R] [LieRing L] [LieAlgebra 
   (d : PositiveDegrees N) (ℒ : N → Submodule R L)
   [DecidableEq N] [GradedLieAlgebra ℒ] [IsPositiveGrading d ℒ]
 
-/-- The truncation map is the quotient transition for the decreasing degree ideals. -/
-theorem truncationMap_eq_factor {k l : ℕ} (h : k ≤ l) :
-    d.truncationMap ℒ h = LieIdeal.factor (d.degreeIdeal_antitone ℒ h) := by
-  apply (d.degreeIdeal ℒ l).lieHom_qext
-  intro x
-  simp [LieIdeal.mkQ_apply]
-
 /-- A degree truncation has no terms above its retained cutoff. -/
 @[simp]
 theorem degreeIdeal_truncatedGrading_eq_bot {k l : ℕ} (hkl : k ≤ l) :

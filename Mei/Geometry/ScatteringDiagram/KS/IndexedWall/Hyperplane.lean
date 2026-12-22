@@ -5,6 +5,7 @@ Authors: Claude
 -/
 module
 
+public import TauCeti.Geometry.ScatteringDiagram.KS.Basic
 public import Mei.Geometry.ScatteringDiagram.KS.IndexedWall
 
 /-!
@@ -35,26 +36,6 @@ namespace Mei
 
 variable {N V : Type*} [AddCommGroup N] [NormedAddCommGroup V] [NormedSpace ℝ V]
   {i : (N →+ ℤ) →+ V} {h : TauCeti.Toric.IsIntegralLattice i} (s : KSSpace h)
-
-namespace KSSpace
-
-/-- The hyperplane cut out by the normal of a degree has rational normals. -/
-theorem _root_.TauCeti.KSSpace.isRationalNormalPolyhedron_ker_normal (n : N) :
-    IsRationalNormalPolyhedron h (LinearMap.ker (s.normal n) : Set V) := by
-  let := h.finiteDimensional
-  let ℓ := (s.normal n).toContinuousLinearMap
-  have hℓ : TauCeti.Toric.IsRationalFunctional h ℓ.toLinearMap := by
-    convert TauCeti.Toric.IsRationalFunctional.realCharacter h (AddMonoidHom.eval n).toIntLinearMap
-      using 1
-    exact s.normal_eq_realCharacter n
-  have he : (LinearMap.ker (s.normal n) : Set V) = {x | ℓ x ≤ 0} ∩ {x | (-ℓ) x ≤ -0} := by
-    ext x
-    simp [ℓ, le_antisymm_iff]
-  rw [he]
-  exact (TauCeti.isRationalNormalPolyhedron_setOf_le ℓ hℓ 0).inter
-    (TauCeti.isRationalNormalPolyhedron_setOf_le (-ℓ) (by simpa using hℓ.neg) (-0))
-
-end KSSpace
 
 namespace IndexedWall
 

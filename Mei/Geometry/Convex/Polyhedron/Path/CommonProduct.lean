@@ -76,9 +76,9 @@ theorem exists_common_wallPathProduct_eq
   have hvpq : p'.vertices.map WallComplement.val = q'.vertices.map WallComplement.val := by
     rw [hvp, hvq, hx, hpq]
   obtain ⟨ε₁, hε₁, hp⟩ := p'.exists_pos_wallPathProduct_eq_of_forall₂_dist_lt
-    hclosedW ν (fun i => (hν i).le) label commW
+    ν (fun i => (hν i).le) label commW
   obtain ⟨ε₂, hε₂, hq⟩ := q'.exists_pos_wallPathProduct_eq_of_forall₂_dist_lt
-    hclosedU μ (fun i => (hμ i).le) labelU commU
+    μ (fun i => (hμ i).le) labelU commU
   have hv : p'.vertices.map WallComplement.val =
       x.val :: ((x.val :: p.vertices.dropLast.map WallComplement.val) ++ [y.val]) := by
     have hend := congrArg (List.map WallComplement.val) p.dropLast_append_end_eq

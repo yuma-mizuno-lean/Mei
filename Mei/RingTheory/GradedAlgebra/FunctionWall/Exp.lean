@@ -7,7 +7,7 @@ module
 
 public import Mei.RingTheory.GradedAlgebra.FunctionWall.Basic
 public import Mei.RingTheory.Derivation.Grading
-public import Mei.RingTheory.Derivation.Exp
+public import TauCeti.RingTheory.Derivation.Exp
 public import TauCeti.RingTheory.Nilpotent.Log
 
 /-!

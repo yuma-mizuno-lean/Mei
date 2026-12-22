@@ -67,7 +67,6 @@ theorem exists_pos_levelPathProduct_eq_of_forall₂_dist_lt (k : ℕ)
   let := h.finiteDimensional
   obtain ⟨ε, hε, hp⟩ := p.exists_pos_wallPathProduct_eq_of_forall₂_dist_lt
     (G := d.truncatedGroup ℒ k)
-    (fun j : D.active k => (D.wall j).isConvexPolyhedron.isClosed)
     (fun j => h.realCharacter (D.wall j).normal)
     (fun j => (D.wall j).direction_support.symm.le)
     (fun j => TauCeti.CompletedGroup.projection k (D.wall j).label) (D.activeLabels_commute k)

@@ -34,7 +34,7 @@ open TauCeti (homogeneousComponent_apply)
 
 open TauCeti (AlgFiltration)
 
-open Quiver Mei.GradedAlgebra
+open Quiver Mei.GradedAlgebra TauCeti.GradedAlgebra
 
 namespace Mei.PathDecoratedRay
 

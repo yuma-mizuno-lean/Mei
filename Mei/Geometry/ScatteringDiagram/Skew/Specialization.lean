@@ -51,7 +51,7 @@ theorem coefficientMap_principalLieHom (x : D.skewLieAlgebra R) :
     ext q
     simp only [principalLieHom_single, SkewLieAlgebra.coefficientMap_single,
       LogarithmicVectorField.toFinsupp_coefficientMap, map_smul, toFinsupp_principalField,
-      Finsupp.smul_single, MonoidHom.one_apply, one_smul]
+      Finsupp.smul_single, one_apply, one_smul]
     by_cases hj : (D.principalCharacter n, n) = j
     · subst j
       simp

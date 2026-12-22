@@ -82,7 +82,7 @@ theorem eq_ker_of_mem_stageComplex_true_walls {P : Set (W →L[ℝ] ℝ)}
 theorem subset_ker_of_mem_stageComplex_false_walls {P : Set (W →L[ℝ] ℝ)}
     (hP : P ∈ (stageComplex h a b false).walls) :
     P ⊆ {θ | θ (j b) = 0} ∨ P ⊆ {θ | θ (j a) = 0} :=
-  exists_subset_ker_of_mem_hyperplanePairComplex_walls _ _ hP
+  subset_ker_or_subset_ker_of_mem_hyperplanePairComplex_walls _ _ hP
 
 /-- The complexes of the alternating completed diagram never stabilize when some continuous
 linear functional `θ` satisfies `θ (j b) = 0` and `θ (j a) ≠ 0`: the hyperplane
@@ -98,7 +98,7 @@ theorem not_eventually_alternatingComplex_eq
   have hod : decide (Even (2 * n + 1)) = false := by simp
   unfold alternatingComplex at h2n
   rw [hev, hod] at h2n
-  exact hyperplaneComplex_ne_hyperplanePairComplex _ _ hb (θ₀ := θ₀) hθb hθa h2n
+  exact hyperplaneComplex_ne_hyperplanePairComplex _ _ (θ₀ := θ₀) hθb hθa h2n
 
 end Stage
 
