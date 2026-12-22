@@ -12,14 +12,9 @@ public import Mei.Geometry.Convex.Polyhedron.Path.Perturbation
 
 Two admissible paths with the same ambient vertex list can be moved into any
 countable collection of finite polyhedral wall families while retaining both
-products. The original endpoints need not avoid the additional walls. Stationary
-segments supply interior vertices even for constant test paths. The groups and
-the index universes of the two tests may differ.
-
-This extracts the common-test argument of
-`DirectedDiagram.exists_common_levelPathProduct_eq` to arbitrary wall families.
-It combines `Quiver.Path.exists_pos_wallPathProduct_eq_of_forall₂_dist_lt` with
-`CommonWallComplement.exists_forall₂_dist_lt_free_endpoints`.
+products. The original endpoints need not avoid the additional walls. A single small
+translation handles arbitrary nonempty vertex lists, including constant paths.
+The groups and the index universes of the two tests may differ.
 -/
 
 public section
@@ -45,13 +40,11 @@ variable {κ H J : Type*} {I : J → Type*} [Finite κ] [Group H]
 countable collection of finite wall families. Every realization of the new vertices
 in either original family has that test's original product. Both endpoints may move. -/
 theorem exists_common_wallPathProduct_eq
-    (hclosedW : ∀ i, IsClosed (W i))
     (ν : ι → V →ₗ[ℝ] ℝ)
     (hν : ∀ i, LinearMap.ker (ν i) = (affineSpan ℝ (W i)).direction)
     (label : ι → G)
     (commW : ∀ i j, affineSpan ℝ (W i) = affineSpan ℝ (W j) →
       Commute (label i) (label j))
-    (hclosedU : ∀ i, IsClosed (U i))
     (μ : κ → V →ₗ[ℝ] ℝ)
     (hμ : ∀ i, LinearMap.ker (μ i) = (affineSpan ℝ (U i)).direction)
     (labelU : κ → H)
@@ -70,31 +63,17 @@ theorem exists_common_wallPathProduct_eq
       (∀ {u v : WallComplement U} (s : AdmissiblePLPath u v),
         s.vertices.map WallComplement.val = r.vertices.map CommonWallComplement.val →
           s.wallPathProduct μ labelU commU = q.wallPathProduct μ labelU commU) := by
-  obtain ⟨p', hvp, hprodP⟩ := p.exists_vertices_eq_cons_wallPathProduct_eq hclosedW ν label commW
-  obtain ⟨q', hvq, hprodQ⟩ := q.exists_vertices_eq_cons_wallPathProduct_eq hclosedU μ labelU commU
-  have hx : x.val = x'.val := by simpa using congrArg List.head? hpq
-  have hvpq : p'.vertices.map WallComplement.val = q'.vertices.map WallComplement.val := by
-    rw [hvp, hvq, hx, hpq]
-  obtain ⟨ε₁, hε₁, hp⟩ := p'.exists_pos_wallPathProduct_eq_of_forall₂_dist_lt
+  obtain ⟨ε₁, hε₁, hp⟩ := p.exists_pos_wallPathProduct_eq_of_forall₂_dist_lt
     ν (fun i => (hν i).le) label commW
-  obtain ⟨ε₂, hε₂, hq⟩ := q'.exists_pos_wallPathProduct_eq_of_forall₂_dist_lt
+  obtain ⟨ε₂, hε₂, hq⟩ := q.exists_pos_wallPathProduct_eq_of_forall₂_dist_lt
     μ (fun i => (hμ i).le) labelU commU
-  have hv : p'.vertices.map WallComplement.val =
-      x.val :: ((x.val :: p.vertices.dropLast.map WallComplement.val) ++ [y.val]) := by
-    have hend := congrArg (List.map WallComplement.val) p.dropLast_append_end_eq
-    simp only [List.map_append, List.map_singleton] at hend
-    simp only [hvp, List.cons_append, hend]
-  obtain ⟨a, b, r, hr⟩ := CommonWallComplement.exists_forall₂_dist_lt_free_endpoints
-    hpoly hdim x.val y.val (l := x.val :: p.vertices.dropLast.map WallComplement.val)
-    (List.cons_ne_nil _ _) (lt_min hε₁ hε₂)
-  refine ⟨a, b, r, ?_, ?_⟩
-  · intro u v s hs
-    apply Eq.trans (hp s ?_) hprodP
-    have hnear := hr.imp fun _ _ hab => hab.trans_le (min_le_left ε₁ ε₂)
-    rwa [← hv, ← hs] at hnear
-  · intro u v s hs
-    apply Eq.trans (hq s ?_) hprodQ
-    have hnear := hr.imp fun _ _ hab => hab.trans_le (min_le_right ε₁ ε₂)
-    rwa [← hv, hvpq, ← hs] at hnear
+  obtain ⟨w, a, b, r, hw, hr⟩ := CommonWallComplement.exists_translate
+    hpoly hdim (l := p.vertices.map WallComplement.val)
+    (by simp [p.vertices_ne_nil]) (lt_min hε₁ hε₂)
+  refine ⟨a, b, r, fun s hs => hp s ?_, fun s hs => hq s ?_⟩
+  · rw [hs, hr]
+    exact CommonWallComplement.forall₂_dist_lt_translate _ (lt_min_iff.mp hw).1
+  · rw [hs, hr, hpq]
+    exact CommonWallComplement.forall₂_dist_lt_translate _ (lt_min_iff.mp hw).2
 
 end Quiver.Path

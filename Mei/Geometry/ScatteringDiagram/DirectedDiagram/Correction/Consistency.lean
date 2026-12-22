@@ -180,93 +180,81 @@ theorem levelConsistent_succ_of_closed_residual
           (htrans e (A - B) hABcov) (htrans e K hKcov)]
   apply (D.levelConsistent_iff_loops (k + 1)).mpr
   intro x p
-  cases p with
-  | nil => simp
-  | @cons y _ p e =>
-    -- Move both copies of the basepoint together, keeping the original product fixed.
-    let loop := p.cons e
-    obtain ⟨ε, hε, hstable⟩ := D.exists_pos_levelPathProduct_eq_of_forall₂_dist_lt (k + 1) loop
-    obtain ⟨l, hl⟩ := List.head?_eq_some_iff.mp p.vertices_head?
-    have hv : loop.vertices.map WallComplement.val =
-        x.val :: (l.map WallComplement.val ++ [x.val]) := by
-      simp only [loop, Quiver.Path.vertices_cons, List.concat_eq_append, List.map_append,
-        List.map_cons, List.map_nil, hl, List.cons_append]
-    obtain ⟨a, q, hnear⟩ := AdmissiblePLPath.exists_loop_forall₂_dist_lt hpoly hdim x.val
-      (l := l.map WallComplement.val) hε
-    let qD := FD.mapPath q
-    let qE := FE.mapPath q
-    have hvD : qD.vertices.map WallComplement.val = q.vertices.map WallComplement.val := by
-      simp only [qD, FD, Prefunctor.vertices_mapPath, List.map_map, Function.comp_def,
-        WallComplement.wallCoverPrefunctor_obj_val]
-    have hvE : qE.vertices.map WallComplement.val = q.vertices.map WallComplement.val := by
-      simp only [qE, FE, Prefunctor.vertices_mapPath, List.map_map, Function.comp_def,
-        WallComplement.wallCoverPrefunctor_obj_val]
-    -- The two projected paths compute the added and retained contributions separately.
-    have hnew : qD.addWeightOfEPs (fun u v => OrientedCell.intersectionPairing (R := R)
-        ![u.val, v.val] B) = -qD.wallCrossingSum
-          (fun j : D.active (k + 1) => h.realCharacter (D.wall j).normal) c := by
-      have he := fun {u v : WallComplement (fun j => (ω j).carrier)}
-        (r : AdmissiblePLPath u v) =>
-          r.addWeightOfEPs_intersectionPairing_eq_neg_wallCrossingSum (R := R)
-            (fun j : D.active (k + 1) => h.realCharacter (D.wall j).normal) c
-            (fun j hj => hν j (by intro hjs; simp only [c, hjs, ite_true, ne_self_iff_false] at hj))
-      have hcar : (fun j => (ω j).carrier) =
-          (fun j : D.active (k + 1) => (D.wall j).support) := funext hω
-      rw [hcar] at he
-      exact he qD
-    have hold : qE.addWeightOfEPs (fun u v => OrientedCell.intersectionPairing (R := R)
-        ![u.val, v.val] A) =
-        log (L := d.truncatedLie ℒ (k + 1))
-          (E.levelPathProduct (k + 1) ((E.adaptedPathPrefunctor (k + 1)).mapPath qE)) := by
-      have hy : (FE.obj a).val ∉ ((E.adaptedComplex (k + 1)).codimensionGE 1).support := by
-        rw [(E.adaptedComplex (k + 1)).support_codimensionAtLeast_one_eq_iUnion_walls
-          (E.support_adaptedComplex (k + 1))]
-        intro hy
-        obtain ⟨Q, hQ⟩ := mem_iUnion.mp hy
-        exact (FE.obj a).notMem Q hQ
-      obtain ⟨P, ⟨hP, hyP⟩, _⟩ :=
-        (E.adaptedComplex (k + 1)).exists_unique_mem_interior_cellsOfCodimension_zero
-          (E.support_adaptedComplex (k + 1)) hy
-      have he := fun {u v : WallComplement (fun Q => (σ Q).carrier)}
-        (r : AdmissiblePLPath u v) =>
-          r.addWeightOfEPs_intersectionPairing_eq_neg_wallCrossingSum (R := R)
-            (fun Q => h.realCharacter (cross Q).normal)
-            (fun Q => ((cross Q).defect hk b t ht : d.truncatedLie ℒ (k + 1)))
-            (fun Q _ v => (cross Q).sign_normal v)
-      have hcar : (fun Q => (σ Q).carrier) =
-          (fun Q : (E.adaptedComplex (k + 1)).walls => (Q : Set V)) := funext hσ
-      rw [hcar] at he
-      have hlog := coe_loopObstruction_eq_neg_wallCrossingSum_defect
-        σ hσ cross hk b t ht qE ⟨P, hP⟩ hyP
-      rw [E.coe_loopObstruction] at hlog
-      exact (he qE).trans hlog.symm
-    have hprod := ((D.restrict s).levelEquivalent_def E (k + 1)).mp hretained
-      ((D.restrictPathPrefunctor s (k + 1)).mapPath qD)
-      ((E.adaptedPathPrefunctor (k + 1)).mapPath qE)
-      (by simpa only [D.vertices_restrictPathPrefunctor, D.restrictPathPrefunctor_obj_val,
-        Prefunctor.vertices_mapPath, List.map_map, Function.comp_def,
-        E.adaptedPathPrefunctor_obj_val] using hvD.trans hvE.symm)
-    have hA := Quiver.Path.addWeightOfEPs_eq_of_map_vertices_eq
-      (fun u v => OrientedCell.intersectionPairing (R := R) ![u, v] A) qE q hvE
-    have hB := Quiver.Path.addWeightOfEPs_eq_of_map_vertices_eq
-      (fun u v => OrientedCell.intersectionPairing (R := R) ![u, v] B) qD q hvD
-    have hzero : q.addWeightOfEPs (fun u v => OrientedCell.intersectionPairing (R := R)
-        ![u.val, v.val] (A - B)) = 0 := by
-      -- Quotient invariance replaces the residual by the boundary of the chosen potential.
-      rw [hpair]
-      have he := PolyhedralCochain.addWeightOfEPs_intersectionPairing_coboundaryPresentation_eq_sub
-        (R := R) F (fun P hP τ hτ => ⟨.inr (.inr ⟨⟨P, hP⟩, ⟨τ, hτ⟩⟩), rfl⟩) q
-      exact he.trans (sub_self _)
-    have hlog : log (L := d.truncatedLie ℒ (k + 1)) (D.levelPathProduct (k + 1) qD) = 0 := by
-      simp only [map_sub] at hzero
-      rw [Quiver.Path.addWeightOfEPs_sub, ← hA, ← hB, hold, hnew] at hzero
-      rw [D.log_levelPathProduct_eq_crossingSum_add_restrict s hs qD, hprod]
-      rw [sub_neg_eq_add] at hzero
-      exact (add_comm _ _).trans hzero
-    have hone : D.levelPathProduct (k + 1) qD = 1 := by
-      apply log.injective
-      rw [hlog, log_one]
-    exact (hstable qD (by rwa [hv, hvD])).symm.trans hone
+  obtain ⟨a, q, hstable⟩ :=
+    D.exists_loop_levelPathProduct_eq_of_vertices_eq (k + 1) W hpoly hdim p
+  let qD := FD.mapPath q
+  let qE := FE.mapPath q
+  have hvD : qD.vertices.map WallComplement.val = q.vertices.map WallComplement.val := by
+    simp only [qD, FD, Prefunctor.vertices_mapPath, List.map_map, Function.comp_def,
+      WallComplement.wallCoverPrefunctor_obj_val]
+  have hvE : qE.vertices.map WallComplement.val = q.vertices.map WallComplement.val := by
+    simp only [qE, FE, Prefunctor.vertices_mapPath, List.map_map, Function.comp_def,
+      WallComplement.wallCoverPrefunctor_obj_val]
+  -- The two projected paths compute the added and retained contributions separately.
+  have hnew : qD.addWeightOfEPs (fun u v => OrientedCell.intersectionPairing (R := R)
+      ![u.val, v.val] B) = -qD.wallCrossingSum
+        (fun j : D.active (k + 1) => h.realCharacter (D.wall j).normal) c := by
+    have he := fun {u v : WallComplement (fun j => (ω j).carrier)}
+      (r : AdmissiblePLPath u v) =>
+        r.addWeightOfEPs_intersectionPairing_eq_neg_wallCrossingSum (R := R)
+          (fun j : D.active (k + 1) => h.realCharacter (D.wall j).normal) c
+          (fun j hj => hν j (by intro hjs; simp only [c, hjs, ite_true, ne_self_iff_false] at hj))
+    have hcar : (fun j => (ω j).carrier) =
+        (fun j : D.active (k + 1) => (D.wall j).support) := funext hω
+    rw [hcar] at he
+    exact he qD
+  have hold : qE.addWeightOfEPs (fun u v => OrientedCell.intersectionPairing (R := R)
+      ![u.val, v.val] A) =
+      log (L := d.truncatedLie ℒ (k + 1))
+        (E.levelPathProduct (k + 1) ((E.adaptedPathPrefunctor (k + 1)).mapPath qE)) := by
+    have hy : (FE.obj a).val ∉ ((E.adaptedComplex (k + 1)).codimensionGE 1).support := by
+      rw [(E.adaptedComplex (k + 1)).support_codimensionAtLeast_one_eq_iUnion_walls
+        (E.support_adaptedComplex (k + 1))]
+      intro hy
+      obtain ⟨Q, hQ⟩ := mem_iUnion.mp hy
+      exact (FE.obj a).notMem Q hQ
+    obtain ⟨P, ⟨hP, hyP⟩, _⟩ :=
+      (E.adaptedComplex (k + 1)).exists_unique_mem_interior_cellsOfCodimension_zero
+        (E.support_adaptedComplex (k + 1)) hy
+    have he := fun {u v : WallComplement (fun Q => (σ Q).carrier)}
+      (r : AdmissiblePLPath u v) =>
+        r.addWeightOfEPs_intersectionPairing_eq_neg_wallCrossingSum (R := R)
+          (fun Q => h.realCharacter (cross Q).normal)
+          (fun Q => ((cross Q).defect hk b t ht : d.truncatedLie ℒ (k + 1)))
+          (fun Q _ v => (cross Q).sign_normal v)
+    have hcar : (fun Q => (σ Q).carrier) =
+        (fun Q : (E.adaptedComplex (k + 1)).walls => (Q : Set V)) := funext hσ
+    rw [hcar] at he
+    have hlog := coe_loopObstruction_eq_neg_wallCrossingSum_defect
+      σ hσ cross hk b t ht qE ⟨P, hP⟩ hyP
+    rw [E.coe_loopObstruction] at hlog
+    exact (he qE).trans hlog.symm
+  have hprod := ((D.restrict s).levelEquivalent_def E (k + 1)).mp hretained
+    ((D.restrictPathPrefunctor s (k + 1)).mapPath qD)
+    ((E.adaptedPathPrefunctor (k + 1)).mapPath qE)
+    (by simpa only [D.vertices_restrictPathPrefunctor, D.restrictPathPrefunctor_obj_val,
+      Prefunctor.vertices_mapPath, List.map_map, Function.comp_def,
+      E.adaptedPathPrefunctor_obj_val] using hvD.trans hvE.symm)
+  have hA := Quiver.Path.addWeightOfEPs_eq_of_map_vertices_eq
+    (fun u v => OrientedCell.intersectionPairing (R := R) ![u, v] A) qE q hvE
+  have hB := Quiver.Path.addWeightOfEPs_eq_of_map_vertices_eq
+    (fun u v => OrientedCell.intersectionPairing (R := R) ![u, v] B) qD q hvD
+  have hzero : q.addWeightOfEPs (fun u v => OrientedCell.intersectionPairing (R := R)
+      ![u.val, v.val] (A - B)) = 0 := by
+    -- Quotient invariance replaces the residual by the boundary of the chosen potential.
+    rw [hpair]
+    have he := PolyhedralCochain.addWeightOfEPs_intersectionPairing_coboundaryPresentation_eq_sub
+      (R := R) F (fun P hP τ hτ => ⟨.inr (.inr ⟨⟨P, hP⟩, ⟨τ, hτ⟩⟩), rfl⟩) q
+    exact he.trans (sub_self _)
+  have hlog : log (L := d.truncatedLie ℒ (k + 1)) (D.levelPathProduct (k + 1) qD) = 0 := by
+    simp only [map_sub] at hzero
+    rw [Quiver.Path.addWeightOfEPs_sub, ← hA, ← hB, hold, hnew] at hzero
+    rw [D.log_levelPathProduct_eq_crossingSum_add_restrict s hs qD, hprod]
+    rw [sub_neg_eq_add] at hzero
+    exact (add_comm _ _).trans hzero
+  have hone : D.levelPathProduct (k + 1) qD = 1 := by
+    apply log.injective
+    rw [hlog, log_one]
+  exact (hstable qD hvD).symm.trans hone
 
 end Mei.DirectedDiagram
-

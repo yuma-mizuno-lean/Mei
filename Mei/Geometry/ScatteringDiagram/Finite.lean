@@ -6,7 +6,7 @@ Authors: Codex
 module
 
 public import Mei.Geometry.Convex.PolyhedralComplex.Filling.Joint
-public import TauCeti.Geometry.ScatteringDiagram.Path.Product
+public import TauCeti.Geometry.ScatteringDiagram.FiniteWallDiagram.Basic
 public import Mei.Geometry.Convex.Polyhedron.AdmissiblePath
 
 /-!
@@ -66,11 +66,13 @@ variable {C : FinitePolyhedralComplex h} {H K J : Type*}
 omit [Group H] in
 /-- Every coorientation representative is nonzero, since a wall has codimension one. -/
 theorem normal_ne_zero (P : C.walls) : D.normal P ≠ 0 := by
-  intro hn
-  have hd := C.finrank_direction_add_one_of_mem_walls P.property
-  rw [← D.ker_normal P, hn] at hd
-  rw [LinearMap.ker_zero, finrank_top] at hd
-  omega
+  exact FinitePolyhedralComplex.ne_zero_of_ker_eq_wall_direction (P := P) (D.ker_normal P)
+
+omit [Group H] in
+/-- Pass from chosen normals to their coorientation rays. -/
+@[expose]
+def toTauCeti : TauCeti.FiniteWallDiagram C H :=
+  TauCeti.FiniteWallDiagram.ofNormals D.normal D.ker_normal D.label
 
 /-- Evaluate the signed crossing word in the group of wall labels. -/
 def pathProduct (p : AdmissiblePLPath x y) : H :=
@@ -79,6 +81,12 @@ def pathProduct (p : AdmissiblePLPath x y) : H :=
 /-- The crossing-word characterization of the path product. -/
 theorem pathProduct_def (p : AdmissiblePLPath x y) :
     D.pathProduct p = FreeGroup.lift D.label (p.crossingWord D.normal) := (rfl)
+
+/-- Forgetting positive scales preserves the product on every admissible path. -/
+@[simp]
+theorem toTauCeti_pathProduct (p : AdmissiblePLPath x y) :
+    D.toTauCeti.pathProduct p = D.pathProduct p :=
+  TauCeti.FiniteWallDiagram.pathProduct_ofNormals D.normal D.ker_normal D.label p
 
 @[simp]
 theorem pathProduct_nil :
@@ -153,31 +161,7 @@ theorem pathProduct_eq_wallPathProduct
       affineSpan ℝ (a : Set V) = affineSpan ℝ (b : Set V) →
         Commute (D.label a) (D.label b)) (p : AdmissiblePLPath x y) :
     D.pathProduct p = p.wallPathProduct D.normal D.label comm := by
-  have hsegment {x y : WallComplement (fun P : C.walls => (P : Set V))}
-      (e : x ⟶ y) : D.pathProduct e.toPath =
-        e.toPath.wallPathProduct D.normal D.label comm := by
-    let T := (C.orderedCrossings e).map Prod.snd
-    have hT : T.Pairwise (· < ·) := List.pairwise_map.mpr (C.pairwise_orderedCrossings e)
-    have hcover : ∀ t ∈ orderedCrossingTimes e, t ∈ T := by
-      intro t ht
-      obtain ⟨Q, hQ⟩ := (mem_orderedCrossingTimes e t).mp ht
-      exact List.mem_map.mpr ⟨(Q, t), (C.mem_orderedCrossings e _).mpr hQ, rfl⟩
-    rw [pathProduct_toPath, Quiver.Path.wallPathProduct_toPath,
-      segmentPathProduct_eq_prod_of_crossingTimes D.normal D.label comm e T hT hcover]
-    simp only [T, List.map_reverse, List.map_map, Function.comp_def]
-    apply congrArg List.prod
-    apply congrArg List.reverse
-    apply List.map_congr_left
-    intro a ha
-    have ha' := (C.mem_orderedCrossings e a).mp ha
-    rw [crossingEventProduct_singleton D.normal D.label comm e a.2 _
-      (C.signedCrossingEvent_eq_singleton D.normal e ha')]
-    split_ifs <;> simp
-  induction p with
-  | nil => simp
-  | cons p e ih =>
-    rw [pathProduct_cons, ← Quiver.Path.comp_toPath_eq_cons,
-      Quiver.Path.wallPathProduct_comp, ih, hsegment]
+  exact (p.lift_crossingWord D.normal D.label comm)
 
 /-- A path product lies in every subgroup containing the labels of all crossed walls. -/
 theorem pathProduct_mem {S : Subgroup H} (p : AdmissiblePLPath x y)
@@ -282,33 +266,18 @@ theorem reorient_normal (s : C.walls → Bool) (P : C.walls) :
 theorem reorient_label (s : C.walls → Bool) (P : C.walls) :
     (D.reorient s).label P = (if s P then (D.label P)⁻¹ else D.label P) := (rfl)
 
-/-- Changing a wall's coorientation and label together preserves its contribution. -/
-private theorem pathProduct_reorient_toPath (s : C.walls → Bool) (e : x ⟶ y) :
-    (D.reorient s).pathProduct e.toPath = D.pathProduct e.toPath := by
-  rw [pathProduct_toPath, pathProduct_toPath]
-  congr 1
-  apply List.map_congr_left
-  intro a ha
-  have ha' : a ∈ C.orderedCrossings e := List.mem_reverse.mp ha
-  have hn := C.normal_velocity_ne_zero (D.normal a.1) e ha' (D.ker_normal a.1)
-  simp only [reorient_normal, reorient_label]
-  cases hs : s a.1 with
-  | false => simp
-  | true =>
-    simp only [↓reduceIte, LinearMap.neg_apply]
-    rcases lt_or_gt_of_ne hn with hn | hn
-    · simp only [neg_pos.mpr hn, not_lt_of_ge hn.le, ↓reduceIte, inv_inv]
-    · simp only [not_lt_of_ge (neg_nonpos.mpr hn.le), hn, ↓reduceIte]
-
 /-- Simultaneous reversal of any selected coorientations and labels preserves products. -/
 @[simp]
 theorem pathProduct_reorient (s : C.walls → Bool) (p : AdmissiblePLPath x y) :
     (D.reorient s).pathProduct p = D.pathProduct p := by
-  induction p with
-  | nil => simp
-  | cons p e ih =>
-    have he := D.pathProduct_reorient_toPath s e
-    simp only [pathProduct_cons, ih, he]
+  have h : (D.reorient s).toTauCeti = D.toTauCeti.reorient s := by
+    ext P
+    · simp only [toTauCeti, TauCeti.FiniteWallDiagram.reorient_coorientation,
+        TauCeti.FiniteWallDiagram.ofNormals_coorientation, reorient_normal]
+      split <;> simp only [neg_rayOfNeZero]
+    · simp [toTauCeti]
+  rw [← toTauCeti_pathProduct, h, TauCeti.FiniteWallDiagram.pathProduct_reorient,
+    toTauCeti_pathProduct]
 
 /-- A diagram is consistent when its products depend only on the endpoints. -/
 def Consistent : Prop :=
@@ -320,16 +289,16 @@ theorem consistent_def : D.Consistent ↔
     ∀ ⦃x y : WallComplement (fun P : C.walls => (P : Set V))⦄
       (p q : AdmissiblePLPath x y), D.pathProduct p = D.pathProduct q := Iff.rfl
 
+/-- Consistency only depends on the coorientation rays. -/
+theorem consistent_toTauCeti_iff : D.toTauCeti.IsConsistent ↔ D.Consistent := by
+  simp only [TauCeti.FiniteWallDiagram.isConsistent_iff, consistent_def, toTauCeti_pathProduct]
+
 /-- Consistency is equivalent to the vanishing of all admissible loop products. -/
 theorem consistent_iff_loops : D.Consistent ↔
     ∀ (x : WallComplement (fun P : C.walls => (P : Set V)))
       (p : AdmissiblePLPath x x), D.pathProduct p = 1 := by
-  constructor
-  · intro hc x p
-    simpa using hc p .nil
-  · intro hc x y p q
-    have he := hc x (p.comp q.reverse)
-    exact (inv_mul_eq_one.mp (by simpa only [pathProduct_comp, pathProduct_reverse] using he)).symm
+  rw [← consistent_toTauCeti_iff, TauCeti.FiniteWallDiagram.isConsistent_iff_pathProduct_eq_one]
+  simp only [toTauCeti_pathProduct]
 
 /-- Consistency can be tested on admissible three-edge loops. The triangles may
 contain several joints; `consistent_iff_jointMeridianWords` reduces them to local meridians. -/

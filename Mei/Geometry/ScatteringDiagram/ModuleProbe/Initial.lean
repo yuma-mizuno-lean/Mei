@@ -72,25 +72,20 @@ variable [LieAlgebra ℚ L] [IsScalarTower ℚ R L]
 
 private def baseProjectedWall (W : DirectedWall (d := d) h H) :
     DirectedWall (d := positiveDegrees d p) h
-      ((wallSpaces d ℳ p ℒ H).mapTangent (AddMonoidHom.fst Λ ℤ)) where
-  normal := W.normal
-  normal_ne_zero := W.normal_ne_zero
-  ray := baseRay d p W.ray
-  normal_direction := by simpa using W.normal_direction
-  support := W.support
-  support_nonempty := W.support_nonempty
-  rational_support := W.rational_support
-  direction_support := W.direction_support
-  label := (baseGradedLieHom d ℳ p ℒ).completedMap W.label
-  label_mem := (baseGradedLieHom d ℳ p ℒ).completedMap_mem_wallGroup
-    (H := H) (H' := (wallSpaces d ℳ p ℒ H).mapTangent (AddMonoidHom.fst Λ ℤ))
-    (w := W.ray) (v := baseRay d p W.ray) (m := W.normal) (m' := W.normal)
-    (fun n hn => by simpa using hn)
-    (fun n _ x hx => by
-      simp only [DirectedWallSpaces.mapTangent_wall, baseMap_apply,
-        wallSpaces_wall]
-      rw [← baseNormal_def, wallSubmodule_base]
-      exact Submodule.mem_map.mpr ⟨x, hx, by simp⟩) W.label_mem
+      ((wallSpaces d ℳ p ℒ H).mapTangent (AddMonoidHom.fst Λ ℤ)) :=
+  { W with
+    ray := baseRay d p W.ray
+    normal_direction := by simpa using W.normal_direction
+    label := (baseGradedLieHom d ℳ p ℒ).completedMap W.label
+    label_mem := (baseGradedLieHom d ℳ p ℒ).completedMap_mem_wallGroup
+      (H := H) (H' := (wallSpaces d ℳ p ℒ H).mapTangent (AddMonoidHom.fst Λ ℤ))
+      (w := W.ray) (v := baseRay d p W.ray) (m := W.normal) (m' := W.normal)
+      (fun n hn => by simpa using hn)
+      (fun n _ x hx => by
+        simp only [DirectedWallSpaces.mapTangent_wall, baseMap_apply,
+          wallSpaces_wall]
+        rw [← baseNormal_def, wallSubmodule_base]
+        exact Submodule.mem_map.mpr ⟨x, hx, by simp⟩) W.label_mem }
 
 /-- Lift a base wall to its cylinder and include its label in charge zero. -/
 def baseCylinder (W : DirectedWall (d := d) h H) :

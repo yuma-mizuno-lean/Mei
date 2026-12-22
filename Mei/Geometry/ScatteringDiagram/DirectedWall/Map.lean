@@ -108,19 +108,12 @@ theorem Pushforward.ofFixedDegree_lieHom_completedMap :
     (Pushforward.ofFixedDegree (h := h) f hf).lieHom.completedMap = f.completedMap := (rfl)
 
 /-- Map the completed label of a directed wall, retaining all its geometric data. -/
-def map : DirectedWall (d := d) h H' where
-  normal := W.normal
-  normal_ne_zero := W.normal_ne_zero
-  ray := W.ray
-  normal_direction := W.normal_direction
-  support := W.support
-  support_nonempty := W.support_nonempty
-  rational_support := W.rational_support
-  direction_support := W.direction_support
-  label := f.completedMap W.label
-  label_mem := f.completedMap_mem_wallGroup
-    (fun _ hn => by simpa using hn) (fun n _ x hx => by simpa using hf n W.normal x hx)
-    W.label_mem
+def map : DirectedWall (d := d) h H' :=
+  { W with
+    label := f.completedMap W.label
+    label_mem := f.completedMap_mem_wallGroup
+      (fun _ hn => by simpa using hn) (fun n _ x hx => by simpa using hf n W.normal x hx)
+      W.label_mem }
 
 @[simp]
 theorem map_normal : (W.map f hf).normal = W.normal := (rfl)

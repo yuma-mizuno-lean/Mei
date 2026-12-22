@@ -9,7 +9,7 @@ public import TauCeti.Geometry.ScatteringDiagram.Path.Product
 public import Mei.Geometry.Convex.Polyhedron.AdmissiblePath
 public import Mei.Geometry.Convex.Polyhedron.Path.Escape
 public import Mei.Algebra.Lie.BCH.CentralExtension
-import Mei.Geometry.Convex.Polyhedron.Path.LocalCrossing
+import TauCeti.Geometry.ScatteringDiagram.Path.Crossing.Isolation
 
 /-!
 # Central differences of wall transports

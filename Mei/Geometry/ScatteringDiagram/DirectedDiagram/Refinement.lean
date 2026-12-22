@@ -81,22 +81,6 @@ namespace Refinement
 variable {D : DirectedDiagram (d := d) h H ι} {E : DirectedDiagram (d := d) h H κ}
   (r : D.Refinement E)
 
-/-- Every directed diagram refines itself by the identity assignment. -/
-def refl (D : DirectedDiagram (d := d) h H ι) : D.Refinement D where
-  assign := Subtype.val
-  ray_eq _ := rfl
-  normal_eq _ := rfl
-  label_eq _ := rfl
-  support_subset _ := subset_rfl
-  support_subset_iUnion a ha z hz := mem_iUnion₂.mpr ⟨⟨a, ha⟩, rfl, hz⟩
-  pairwiseDisjoint_intrinsicInterior a := by
-    intro j₁ hj₁ j₂ hj₂ hne
-    exact (hne (Subtype.ext (hj₁.trans hj₂.symm))).elim
-
-@[simp]
-theorem refl_assign (D : DirectedDiagram (d := d) h H ι) (j : {j : ι // (D.wall j).label ≠ 1}) :
-    (refl D).assign j = j.val := (rfl)
-
 /-- Reindexing the walls along an equivalence is a refinement. -/
 def ofEquiv {D : DirectedDiagram (d := d) h H ι} {E : DirectedDiagram (d := d) h H κ}
     (σ : κ ≃ ι) (hσ : ∀ j, E.wall j = D.wall (σ j)) : D.Refinement E where
@@ -114,6 +98,14 @@ def ofEquiv {D : DirectedDiagram (d := d) h H ι} {E : DirectedDiagram (d := d) 
 theorem ofEquiv_assign {D : DirectedDiagram (d := d) h H ι} {E : DirectedDiagram (d := d) h H κ}
     (σ : κ ≃ ι) (hσ : ∀ j, E.wall j = D.wall (σ j)) (j : {j : κ // (E.wall j).label ≠ 1}) :
     (ofEquiv σ hσ).assign j = σ j.val := (rfl)
+
+/-- Every directed diagram refines itself by the identity assignment. -/
+def refl (D : DirectedDiagram (d := d) h H ι) : D.Refinement D :=
+  ofEquiv (Equiv.refl ι) fun _ => rfl
+
+@[simp]
+theorem refl_assign (D : DirectedDiagram (d := d) h H ι) (j : {j : ι // (D.wall j).label ≠ 1}) :
+    (refl D).assign j = j.val := (rfl)
 
 /-- The assignment on walls active at order `k`. -/
 private def activeAssign (k : ℕ) (j : E.active k) : D.active k :=

@@ -17,7 +17,8 @@ any nonempty list of interior vertices, fixing the common allowed endpoints.
 If finitely many complexes already admit that vertex list, the approximation
 can preserve all their signed crossing words simultaneously. For paths without
 an interior vertex, stationary segments supply free vertices without changing
-any crossing word.
+any crossing word. For free endpoints use the stronger translation theorem
+`CommonWallComplement.exists_translate_crossingWord_eq` directly.
 
 This combines `CommonWallComplement.exists_forall₂_dist_lt`, based on Baire's
 theorem, with `Quiver.Path.exists_pos_crossingWord_eq_of_forall₂_dist_lt`.
@@ -118,68 +119,5 @@ theorem exists_crossingWord_eq
   obtain ⟨q, _, hq⟩ := exists_forall₂_dist_lt_crossingWord_eq C a ν hν
     (List.cons_ne_nil _ _) zero_lt_one padded hv
   exact ⟨q, fun k => (hq k).trans (hword k)⟩
-
-/-- With both endpoints free, an admissible vertex list for finitely many selected
-complexes has an all-family replacement retaining their crossing words. Only the
-selected families need to admit the original endpoints. -/
-private theorem exists_free_endpoints_crossingWord_eq
-    {x₀ y₀ : ∀ k, WallComplement (fun P : (C (a k)).walls => (P : Set V))}
-    (p : ∀ k, AdmissiblePLPath (x₀ k) (y₀ k))
-    {u v : V} {l : List V} (hl : l ≠ [])
-    (hp : ∀ k, (p k).vertices.map WallComplement.val = u :: (l ++ [v])) :
-    ∃ (x' y' : CommonWallComplement (fun j => fun P : (C j).walls => (P : Set V)))
-      (q : Quiver.Path x' y'), ∀ k,
-        ((projectPrefunctor (a k)).mapPath q).crossingWord (ν k) =
-          (p k).crossingWord (ν k) := by
-  classical
-  let := Fintype.ofFinite K
-  let := h.finiteDimensional
-  choose r hr hword using fun k =>
-    (p k).exists_pos_crossingWord_eq_of_forall₂_dist_lt (ν k)
-      (fun P => (hν k P).le)
-  let radius : Option K → ℝ := fun k => k.elim 1 r
-  let δ := Finset.univ.inf' (Finset.univ_nonempty : (Finset.univ : Finset (Option K)).Nonempty)
-    radius
-  have hδ : 0 < δ := by
-    apply (Finset.lt_inf'_iff _).mpr
-    intro k _
-    cases k with
-    | none => exact zero_lt_one
-    | some k => exact hr k
-  obtain ⟨x', y', q, hq⟩ := exists_forall₂_dist_lt_free_endpoints
-    (W := fun j => fun P : (C j).walls => (P : Set V))
-    (fun j P => (C j).isConvexPolyhedron ((C j).mem_cells_of_mem_walls P.property))
-    (fun j P => (C j).finrank_direction_add_one_of_mem_walls P.property) u v hl hδ
-  refine ⟨x', y', q, fun k => ?_⟩
-  apply hword k
-  rw [hp k, vertices_projectPrefunctor (a k) q]
-  exact hq.imp (fun _ _ huv => huv.trans_le
-    (Finset.inf'_le radius (Finset.mem_univ (some k))))
-
-/-- Every shared finite test path can be replaced by an all-family path with common
-allowed endpoints and the same selected crossing words. No initial admissibility at
-the other orders is required. -/
-theorem exists_free_endpoints_crossingWord_eq_of_vertices_eq
-    {x₀ y₀ : ∀ k, WallComplement (fun P : (C (a k)).walls => (P : Set V))}
-    (p : ∀ k, AdmissiblePLPath (x₀ k) (y₀ k)) (k₀ : K)
-    (hp : ∀ k, (p k).vertices.map WallComplement.val =
-      (p k₀).vertices.map WallComplement.val) :
-    ∃ (x' y' : CommonWallComplement (fun j => fun P : (C j).walls => (P : Set V)))
-      (q : Quiver.Path x' y'), ∀ k,
-        ((projectPrefunctor (a k)).mapPath q).crossingWord (ν k) =
-          (p k).crossingWord (ν k) := by
-  choose padded hvertices hword using fun k => exists_padded_testPath (ν k) (p k)
-  have hx (k : K) : (x₀ k).val = (x₀ k₀).val := by
-    have he := congrArg List.head? (hp k)
-    simpa using he
-  let l := (x₀ k₀).val :: (p k₀).vertices.dropLast.map WallComplement.val
-  have hv (k : K) : (padded k).vertices.map WallComplement.val =
-      (x₀ k₀).val :: (l ++ [(y₀ k₀).val]) := by
-    have hend := congrArg (List.map WallComplement.val) (p k₀).dropLast_append_end_eq
-    simp only [List.map_append, List.map_singleton] at hend
-    simp only [hvertices, hx k, hp k, l, List.cons_append, hend]
-  obtain ⟨x', y', q, hq⟩ := exists_free_endpoints_crossingWord_eq C a ν hν padded
-    (List.cons_ne_nil _ _) hv
-  exact ⟨x', y', q, fun k => (hq k).trans (hword k)⟩
 
 end TauCeti.CommonWallComplement

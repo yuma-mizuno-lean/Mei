@@ -5,7 +5,8 @@ Authors: Codex
 -/
 module
 
-public import Mei.Geometry.Convex.Polyhedron.Path.LocalCrossing
+public import TauCeti.Geometry.ScatteringDiagram.Path.Crossing.Isolation
+public import TauCeti.Geometry.ScatteringDiagram.Path.Product
 
 /-!
 # Replacement of wall labels inside simultaneous products
