@@ -64,7 +64,7 @@ theorem exists_cutoffWallEventEvaluation_sourceArrangement (K : ℕ) :
       ∀ (k : ℕ) (hkK : k ≤ K) (a : (d.shiftedQuotientGrading ℳ p k).piece 0),
         (DirectSum.decompose (d.shiftedQuotientGrading ℳ p k).piece
           (cutoffWallEventEvaluation d ℳ p ℒ H h B k K hkK a univ Q) 0 :
-            (d.shiftedLieFiltration ℒ ℳ p).quotient k) = a := by
+            (d.shiftedLieFiltrationM ℒ ℳ p).quotient k) = a := by
   let := h.finiteDimensional
   obtain ⟨A, hA⟩ := d.exists_pathDecoratedEvaluation_leadingArrangement_shiftedBCHAction ℒ ℳ p
     (f := B.activeNormal K) (c := B.activeOffset K)

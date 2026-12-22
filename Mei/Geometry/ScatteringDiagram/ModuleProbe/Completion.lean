@@ -42,18 +42,18 @@ variable {R M Γ : Type*} [CommRing R] [AddCommGroup M] [Module R M]
   [SetLike.GradedBracket ℒ ℳ] [DirectSum.Decomposition ℳ] [Algebra ℚ R]
 
 private def moduleBCHComponent (k : ℕ) :
-    Multiplicative (d.shiftedFiltration ℳ p).completion →*
+    Multiplicative (d.shiftedFiltrationM ℳ p).completion →*
       TauCeti.BCHGroup ((positiveDegrees d p).truncatedLie (grading d ℳ p ℒ) k) :=
   (((positiveDegrees d p).truncationMap (grading d ℳ p ℒ)
       (Nat.le_succ k)).bchGroupMap.comp (moduleBCHInclusion d ℳ p ℒ k)).comp
-    ((d.shiftedFiltration ℳ p).projection k).toAddMonoidHom.toMultiplicative
+    ((d.shiftedFiltrationM ℳ p).projection k).toAddMonoidHom.toMultiplicative
 
 private theorem moduleBCHComponent_apply (k : ℕ)
-    (a : Multiplicative (d.shiftedFiltration ℳ p).completion) :
+    (a : Multiplicative (d.shiftedFiltrationM ℳ p).completion) :
     moduleBCHComponent d ℳ p ℒ k a =
       TauCeti.BCHGroup.exp ((positiveDegrees d p).truncationMap (grading d ℳ p ℒ)
         (Nat.le_succ k) (moduleQuotientInclusion d ℳ p ℒ k
-          ((d.shiftedFiltration ℳ p).projection k a.toAdd))) := by
+          ((d.shiftedFiltrationM ℳ p).projection k a.toAdd))) := by
   simp [moduleBCHComponent, AddMonoidHom.toMultiplicative]
 
 private theorem moduleBCHComponent_compatible (k l : ℕ) (h : k ≤ l) :
@@ -74,7 +74,7 @@ private theorem moduleBCHComponent_compatible (k l : ℕ) (h : k ≤ l) :
 
 /-- Exponentiation includes completed shifted coefficients as charge-one probe labels. -/
 def completedModuleBCHInclusion :
-    Multiplicative (d.shiftedFiltration ℳ p).completion →*
+    Multiplicative (d.shiftedFiltrationM ℳ p).completion →*
       (positiveDegrees d p).completedBCHGroup (grading d ℳ p ℒ) :=
   TauCeti.CompletedGroup.lift (moduleBCHComponent d ℳ p ℒ)
     (moduleBCHComponent_compatible d ℳ p ℒ)
@@ -83,22 +83,22 @@ def completedModuleBCHInclusion :
 relative order-`k` coefficient. -/
 @[simp]
 theorem projection_completedModuleBCHInclusion (k : ℕ)
-    (a : Multiplicative (d.shiftedFiltration ℳ p).completion) :
+    (a : Multiplicative (d.shiftedFiltrationM ℳ p).completion) :
     TauCeti.CompletedGroup.projection (k + 1) (completedModuleBCHInclusion d ℳ p ℒ a) =
       moduleBCHInclusion d ℳ p ℒ k
-        (Multiplicative.ofAdd ((d.shiftedFiltration ℳ p).projection k a.toAdd)) := by
+        (Multiplicative.ofAdd ((d.shiftedFiltrationM ℳ p).projection k a.toAdd)) := by
   have hp := TauCeti.CompletedGroup.projection_lift
     (F := (positiveDegrees d p).bchTower (grading d ℳ p ℒ))
     (moduleBCHComponent d ℳ p ℒ)
     (moduleBCHComponent_compatible d ℳ p ℒ) (k + 1) a
   have hc : moduleBCHComponent d ℳ p ℒ (k + 1) a =
       moduleBCHInclusion d ℳ p ℒ k
-        (Multiplicative.ofAdd ((d.shiftedFiltration ℳ p).projection k a.toAdd)) := by
+        (Multiplicative.ofAdd ((d.shiftedFiltrationM ℳ p).projection k a.toAdd)) := by
     rw [moduleBCHComponent_apply, moduleBCHInclusion_apply, toAdd_ofAdd]
     exact congrArg TauCeti.BCHGroup.exp
       ((truncationMap_moduleQuotientInclusion d ℳ p ℒ (Nat.le_succ k) _).trans
         (congrArg (moduleQuotientInclusion d ℳ p ℒ k)
-          ((d.shiftedFiltration ℳ p).transition_projection (Nat.le_succ k) a.toAdd)))
+          ((d.shiftedFiltrationM ℳ p).transition_projection (Nat.le_succ k) a.toAdd)))
   exact hp.trans hc
 
 /-- Distinct completed coefficients give distinct completed probe labels. -/
@@ -116,7 +116,7 @@ theorem completedModuleBCHInclusion_injective :
 @[simp]
 theorem completedModuleBCHInclusion_of (a : shiftedSubmodule ℳ d.monoid p) :
     completedModuleBCHInclusion d ℳ p ℒ
-        (Multiplicative.ofAdd ((d.shiftedFiltration ℳ p).of a)) =
+        (Multiplicative.ofAdd ((d.shiftedFiltrationM ℳ p).of a)) =
       (positiveDegrees d p).expToCompletion (grading d ℳ p ℒ)
         (moduleInclusion d ℳ p ℒ ((moduleCoefficientsEquiv d ℳ p).symm a)) := by
   apply TauCeti.CompletedGroup.ext
@@ -148,11 +148,11 @@ variable {R Γ : Type*} {M L : Type u} [CommRing R] [AddCommGroup M] [Module R M
 /-- Conjugation of a completed coefficient label by a completed charge-zero label
 is exactly the integrated BCH coefficient action. -/
 theorem base_conj_completedModuleBCHInclusion (g : d.completedBCHGroup ℒ)
-    (a : Multiplicative (d.shiftedFiltration ℳ p).completion) :
+    (a : Multiplicative (d.shiftedFiltrationM ℳ p).completion) :
     (baseGradedLieHom d ℳ p ℒ).completedMap g * completedModuleBCHInclusion d ℳ p ℒ a *
         ((baseGradedLieHom d ℳ p ℒ).completedMap g)⁻¹ =
       completedModuleBCHInclusion d ℳ p ℒ (Multiplicative.ofAdd
-        ((d.shiftedLieFiltration ℒ ℳ p).completedBCHAction d ℒ g a.toAdd)) := by
+        ((d.shiftedLieFiltrationM ℒ ℳ p).completedBCHAction d ℒ g a.toAdd)) := by
   apply TauCeti.CompletedGroup.ext
   intro k
   cases k with
@@ -170,12 +170,12 @@ theorem base_conj_completedModuleBCHInclusion (g : d.completedBCHGroup ℒ)
     have hg := d.bchGroupMap_projection ℒ (Nat.le_succ k) g
     have hc := base_conj_moduleBCHInclusion d ℳ p ℒ k
       (TauCeti.CompletedGroup.projection (k + 1) g)
-      (Multiplicative.ofAdd ((d.shiftedFiltration ℳ p).projection k a.toAdd))
+      (Multiplicative.ofAdd ((d.shiftedFiltrationM ℳ p).projection k a.toAdd))
     rw [hg] at hc
     rw [map_mul, map_mul, map_inv, hb, projection_completedModuleBCHInclusion,
       projection_completedModuleBCHInclusion]
     rw [toAdd_ofAdd,
-      (d.shiftedLieFiltration ℒ ℳ p).projection_completedBCHAction d ℒ g a.toAdd k]
+      (d.shiftedLieFiltrationM ℒ ℳ p).projection_completedBCHAction d ℒ g a.toAdd k]
     exact hc
 
 end Mei.ModuleProbe

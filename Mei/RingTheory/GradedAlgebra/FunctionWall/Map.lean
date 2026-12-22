@@ -5,7 +5,7 @@ Authors: Codex
 -/
 module
 
-public import Mei.RingTheory.GradedAlgebra.FunctionWall.Completion
+public import TauCeti.Geometry.ScatteringDiagram.FunctionWall.Completion
 public import TauCeti.RingTheory.FilteredAlgebra.Map
 
 /-!
@@ -32,7 +32,7 @@ noncomputable section
 
 namespace TauCeti.AlgFiltration
 
-open Mei.GradedAlgebra
+open TauCeti.GradedAlgebra
 
 variable {R S A B : Type*} [CommRing R] [CommRing S]
   [CommRing A] [CommRing B] [Algebra R A] [Algebra S B]
@@ -41,14 +41,7 @@ variable {R S A B : Type*} [CommRing R] [CommRing S]
   (ℬ : ∀ k : ℕ, ℤ → Submodule S (B ⧸ G.ideal (k + 1)))
   [∀ k, GradedAlgebra (𝒜 k)] [∀ k, GradedAlgebra (ℬ k)]
   (f : ∀ k, (𝒜 k 0)ˣ) (g : ∀ k, (ℬ k 0)ˣ)
-  (hf : ∀ {k l : ℕ} (h : k ≤ l),
-    Ideal.Quotient.factor (F.antitone (Nat.add_le_add_right h 1))
-      (algebraMap (𝒜 l 0) _ (f l : 𝒜 l 0)) =
-        algebraMap (𝒜 k 0) _ (f k : 𝒜 k 0))
-  (hg : ∀ {k l : ℕ} (h : k ≤ l),
-    Ideal.Quotient.factor (G.antitone (Nat.add_le_add_right h 1))
-      (algebraMap (ℬ l 0) _ (g l : ℬ l 0)) =
-        algebraMap (ℬ k 0) _ (g k : ℬ k 0))
+  (hf : WallFunctionCompatible F 𝒜 f) (hg : WallFunctionCompatible G ℬ g)
   (φ : A →+* B) (l : ℕ → ℕ) (hl : Monotone l)
   (hφ : ∀ k, F.ideal (l k + 1) ≤ (G.ideal (k + 1)).comap φ)
   (hfg : ∀ k, Ideal.quotientMap (G.ideal (k + 1)) φ (hφ k)
@@ -61,8 +54,8 @@ completed target wall function. Weight preservation is not required for this
 identity of units. -/
 theorem mapCompletion_completedWallFunction :
     Units.map (F.mapCompletion G φ l hl hφ).toMonoidHom
-        (F.completedWallFunction 𝒜 f hf) =
-      G.completedWallFunction ℬ g hg := by
+        (completedWallFunction F 𝒜 f hf) =
+      completedWallFunction G ℬ g hg := by
   apply Units.ext
   apply G.completion_ext
   intro k
@@ -84,8 +77,8 @@ include hfg hgraded in
 order `k` only source order `l k` is used; the map may have a kernel and the two
 algebras need not share a scalar ring. -/
 theorem mapCompletion_completedFunctionWallAction (x : F.completion) :
-    F.mapCompletion G φ l hl hφ (F.completedFunctionWallAction 𝒜 h𝒜 f hf x) =
-      G.completedFunctionWallAction ℬ hℬ g hg (F.mapCompletion G φ l hl hφ x) := by
+    F.mapCompletion G φ l hl hφ (completedFunctionWallAction F 𝒜 h𝒜 f hf x) =
+      completedFunctionWallAction G ℬ hℬ g hg (F.mapCompletion G φ l hl hφ x) := by
   apply G.completion_ext
   intro k
   let ψ : 𝒜 (l k) →+*ᵍ ℬ k :=
@@ -95,8 +88,8 @@ theorem mapCompletion_completedFunctionWallAction (x : F.completion) :
     apply Units.ext
     apply Subtype.ext
     exact hfg k
-  rw [F.projection_mapCompletion, F.projection_completedFunctionWallAction,
-    G.projection_completedFunctionWallAction, F.projection_mapCompletion]
+  rw [F.projection_mapCompletion, projection_completedFunctionWallAction F,
+    projection_completedFunctionWallAction G, F.projection_mapCompletion]
   exact (map_functionWallAction (𝒜 (l k)) (ℬ k) ψ (f (l k))
     (F.projection (l k) x)).trans (congrArg
       (fun u => functionWallAction (ℬ k) u

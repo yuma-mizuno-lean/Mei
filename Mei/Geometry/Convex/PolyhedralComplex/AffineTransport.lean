@@ -52,7 +52,7 @@ def pathImage : WallComplement (fun P : C.walls => (P : Set V)) ⥤q
     WallComplement (fun Q : (C.image e).walls => (Q : Set V')) := by
   letI := h.finiteDimensional
   exact ContinuousAffineEquiv.wallComplementMap e.toAffineEquiv.toContinuousAffineEquiv
-    (C.wallImageEquiv e) (fun P => (C.wallImageEquiv_coe e P).trans (by
+    (C.wallImageEquiv e) (fun P => (C.wallImageEquiv_apply_coe e P).trans (by
       rw [AffineEquiv.coe_toContinuousAffineEquiv]))
 
 @[simp]
@@ -69,7 +69,7 @@ def pathPreimage : WallComplement (fun Q : (C.image e).walls => (Q : Set V')) �
   letI := h.finiteDimensional
   letI := h'.finiteDimensional
   exact ContinuousAffineEquiv.wallComplementMap e.symm.toAffineEquiv.toContinuousAffineEquiv
-    (C.wallImageEquiv e).symm (fun Q => (C.wallImageEquiv_symm_coe e Q).trans (by
+    (C.wallImageEquiv e).symm (fun Q => (C.wallImageEquiv_symm_apply_coe e Q).trans (by
       rw [AffineEquiv.coe_toContinuousAffineEquiv]))
 
 @[simp]
@@ -106,7 +106,7 @@ theorem mem_crossings_pathImage
     (C.wallImageEquiv e P, t) ∈
       WallComplement.crossings ((C.pathImage e).obj x) ((C.pathImage e).obj y) ↔
         (P, t) ∈ WallComplement.crossings x y := by
-  simp only [WallComplement.mem_crossings, pathImage_obj_val, wallImageEquiv_coe]
+  simp only [WallComplement.mem_crossings, pathImage_obj_val, wallImageEquiv_apply_coe]
   have hl := e.toAffineEquiv.apply_lineMap x.val y.val t
   rw [← hl, e.toAffineEquiv.injective.mem_set_image]
 
@@ -164,7 +164,8 @@ def chamberEquiv : Chamber (fun P : C.walls => (P : Set V)) ≃
     Chamber (fun Q : (C.image e).walls => (Q : Set V')) := by
   letI := h.finiteDimensional
   exact WallComplement.chamberEquiv e.toAffineEquiv.toContinuousAffineEquiv.toHomeomorph
-    (C.wallImageEquiv e) (fun P => (C.wallImageEquiv_coe e P).trans (by rw [coe_toHomeomorph]))
+    (C.wallImageEquiv e) (fun P =>
+      (C.wallImageEquiv_apply_coe e P).trans (by rw [coe_toHomeomorph]))
 
 /-- The identification of chambers sends the chamber of an allowed point to the chamber of
 its image. -/
@@ -192,7 +193,7 @@ theorem chamberEquiv_positiveChamber (P : C.walls) (ν : V →ₗ[ℝ] ℝ)
     ?_ fun q hq v hv => eventually_add_smul_mem_positiveChamber hν' hq hv
   intro q' hq' v' hv'
   let := h.finiteDimensional
-  rw [wallImageEquiv_coe, ← AffineEquiv.coe_toContinuousAffineEquiv e.toAffineEquiv,
+  rw [wallImageEquiv_apply_coe, ← AffineEquiv.coe_toContinuousAffineEquiv e.toAffineEquiv,
     ContinuousAffineEquiv.intrinsicInterior_image] at hq'
   obtain ⟨q, hq, rfl⟩ := hq'
   have hv : 0 < ν (e.toAffineEquiv.linear.symm v') := by
@@ -258,7 +259,7 @@ theorem ker_imageNormal (ν : C.walls → V →ₗ[ℝ] ℝ)
     LinearMap.ker (C.imageNormal e ν Q) = (affineSpan ℝ (Q : Set V')).direction := by
   obtain ⟨P, rfl⟩ := (C.wallImageEquiv e).surjective Q
   rw [imageNormal_apply, Equiv.symm_apply_apply, LinearMap.ker_comp, hν,
-    C.wallImageEquiv_coe]
+    C.wallImageEquiv_apply_coe]
   have hd : (affineSpan ℝ (e '' (P : Set V))).direction =
       ((affineSpan ℝ (P : Set V)).direction).map e.toAffineEquiv.linear.toLinearMap := by
     simpa only [AffineEquiv.linear_toAffineMap, AffineEquiv.coe_toAffineMap] using

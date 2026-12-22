@@ -40,38 +40,6 @@ namespace TauCeti.CommonWallComplement
 variable {V J : Type*} {I : J → Type*}
   [NormedAddCommGroup V] [NormedSpace ℝ V] {W : ∀ j, I j → Set V}
 
-/-- Forget the families outside a chosen reindexing. The geometric vertices stay fixed. -/
--- Objects compute in dependent path types, as for `projectPrefunctor`.
-@[expose]
-def reindexPrefunctor {K : Type*} (a : K → J) :
-    CommonWallComplement W ⥤q CommonWallComplement (fun k => W (a k)) where
-  obj x := ⟨x.val, fun k => x.notMem (a k)⟩
-  map e := ⟨fun k => e.down (a k)⟩
-
-@[simp]
-theorem reindexPrefunctor_obj_val {K : Type*} (a : K → J) (x : CommonWallComplement W) :
-    ((reindexPrefunctor a).obj x).val = x.val := (rfl)
-
-/-- Reindexing a common path retains its ambient vertex list. -/
-theorem vertices_reindex {K : Type*} (a : K → J) {x y : CommonWallComplement W}
-    (p : Quiver.Path x y) :
-    ((reindexPrefunctor a).mapPath p).vertices.map CommonWallComplement.val =
-      p.vertices.map CommonWallComplement.val := by
-  simp only [Prefunctor.vertices_mapPath, List.map_map, Function.comp_def,
-    reindexPrefunctor_obj_val]
-
-/-- Projecting a reindexed path agrees with projecting directly to that family. -/
-@[simp]
-theorem projection_reindex_mapPath {K : Type*} (a : K → J) (k : K)
-    {x y : CommonWallComplement W} (p : Quiver.Path x y) :
-    (projectPrefunctor k).mapPath ((reindexPrefunctor a).mapPath p) =
-      (projectPrefunctor (a k)).mapPath p := by
-  exact (Prefunctor.mapPath_comp_apply (reindexPrefunctor a) (projectPrefunctor k) p).symm
-
-/-- Reindexing preserves reversal of edges, hence also reversal of paths. -/
-instance {J' : Type*} (f : J' → J) : (reindexPrefunctor (W := W) f).MapReverse where
-  map_reverse' _ := PLift.ext (Subsingleton.elim _ _)
-
 /-- Any nonempty list of interior vertices can be approximated by a path
 admissible for countably many finite polyhedral wall families simultaneously.
 The endpoints stay fixed, and no extra vertices are inserted. -/
@@ -116,39 +84,13 @@ theorem exists_forall₂_dist_lt [Countable J]
       rw [hcomp, List.cons_append]
       exact .cons (by simpa using hε) (.cons hz (List.forall₂_cons.mp hq).2)
 
-/-- A prescribed list with an interior vertex can be approximated by a common
-admissible path while moving both endpoints as well. The new endpoints avoid every
-wall, including walls of families for which the original endpoints were not allowed. -/
-theorem exists_forall₂_dist_lt_free_endpoints [FiniteDimensional ℝ V] [Countable J]
-    [∀ j, Finite (I j)]
-    (hpoly : ∀ j i, TauCeti.IsConvexPolyhedron (W j i))
-    (hdim : ∀ j i, Module.finrank ℝ (affineSpan ℝ (W j i)).direction + 1 =
-      Module.finrank ℝ V)
-    (x y : V) {l : List V} (hl : l ≠ []) {ε : ℝ} (hε : 0 < ε) :
-    ∃ (x' y' : CommonWallComplement W) (p : Quiver.Path x' y'),
-      List.Forall₂ (fun a b => dist a b < ε) (x :: (l ++ [y]))
-        (p.vertices.map CommonWallComplement.val) := by
-  have hpoint (v : V) : ∃ z : CommonWallComplement W, dist v z.val < ε / 2 := by
-    obtain ⟨z, hz, havoid⟩ := AffineSubspace.exists_dist_lt_genericLocus
-      (fun p : Σ j, I j => affineSpan ℝ (W p.1 p.2))
-      (fun p => (affineSpan ℝ (W p.1 p.2)).ne_top_of_finrank_direction_add_one_eq
-        (hdim p.1 p.2)) v (half_pos hε)
-    exact ⟨⟨z, fun j i hi => havoid ⟨j, i⟩ (subset_affineSpan ℝ _ hi)⟩,
-      by simpa only [dist_comm] using hz⟩
-  obtain ⟨x', hx⟩ := hpoint x
-  obtain ⟨y', hy⟩ := hpoint y
-  obtain ⟨p, hp⟩ := exists_forall₂_dist_lt hpoly hdim hl (half_pos hε) x' y'
-  have hstart : List.Forall₂ (fun a b => dist a b < ε / 2)
-      (x :: (l ++ [y])) (x'.val :: (l ++ [y'.val])) :=
-    .cons hx (List.rel_append
-      (List.forall₂_same.mpr (fun _ _ => by simpa using half_pos hε)) (.cons hy .nil))
-  refine ⟨x', y', p, List.forall₂_of_length_eq_of_get
-    (hstart.length_eq.trans hp.length_eq) ?_⟩
-  intro n hn hn'
-  have hm : n < (x'.val :: (l ++ [y'.val])).length := by
-    simpa only [List.length_cons, List.length_append, List.length_singleton] using hn
-  exact (dist_triangle _ _ _).trans_lt
-    (by linarith [hstart.get hn hm, hp.get hm hn'])
+omit [NormedSpace ℝ V] in
+/-- A small common translation approximates every vertex, including repeated endpoints. -/
+theorem forall₂_dist_lt_translate (l : List V) {w : V} {ε : ℝ} (hw : ‖w‖ < ε) :
+    List.Forall₂ (fun a b => dist a b < ε) l (l.map (· + w)) := by
+  induction l with
+  | nil => exact .nil
+  | cons a l ih => exact .cons (by simpa [dist_eq_norm] using hw) ih
 
 /-- Countably many finite polyhedral wall families admit a common two-edge path
 between any common allowed endpoints. -/

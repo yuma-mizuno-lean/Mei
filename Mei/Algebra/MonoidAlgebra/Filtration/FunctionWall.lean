@@ -29,7 +29,7 @@ open TauCeti (homogeneousComponent homogeneousComponent_apply)
 
 namespace Mei.GradedAlgebra
 
-open AddMonoidAlgebra
+open AddMonoidAlgebra TauCeti.GradedAlgebra
 
 variable {R Γ : Type*} [CommRing R] [AddCommMonoid Γ] [DecidableEq Γ]
   (𝒜 : ℤ → Submodule R R[Γ]) [GradedAlgebra 𝒜]

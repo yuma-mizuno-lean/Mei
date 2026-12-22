@@ -35,7 +35,7 @@ private def homogeneousGlobalMap (p : Γ) : 𝒜 p →ₗ[R] d.ShiftedDirectLimi
   let s := Classical.choose (d.exists_coefficientOrigin_of_spanning hspan p)
   let hs := Classical.choose_spec (d.exists_coefficientOrigin_of_spanning hspan p)
   (d.toShiftedDirectLimitOfChart 𝒜 p s hs).comp
-    ((d.shiftedFiltration 𝒜 p).of.comp
+    ((d.shiftedFiltrationM 𝒜 p).of.comp
       (Submodule.inclusion (by
         simpa only [add_zero] using le_shiftedSubmodule 𝒜 d.monoid p d.monoid.zero_mem)))
 
@@ -51,8 +51,8 @@ private theorem components_mul_of (p q : Γ) (s t : Multiset d.monoid)
     (hq : q - d.coefficientOrigin t ∈ d.monoid)
     (a : shiftedSubmodule 𝒜 d.monoid p) (b : shiftedSubmodule 𝒜 d.monoid q) (u : Γ) :
     d.shiftedDirectLimitComponents 𝒜
-        (d.toShiftedDirectLimitOfChart 𝒜 p s hp ((d.shiftedFiltration 𝒜 p).of a) *
-          d.toShiftedDirectLimitOfChart 𝒜 q t hq ((d.shiftedFiltration 𝒜 q).of b)) u =
+        (d.toShiftedDirectLimitOfChart 𝒜 p s hp ((d.shiftedFiltrationM 𝒜 p).of a) *
+          d.toShiftedDirectLimitOfChart 𝒜 q t hq ((d.shiftedFiltrationM 𝒜 q).of b)) u =
       DirectSum.decompose 𝒜 ((a : A) * b) u := by
   rw [toShiftedDirectLimitOfChart_mul, shiftedCompletionMul_of,
     shiftedDirectLimitComponents_toShiftedDirectLimitOfChart, shiftedHomogeneousComponent_of,
@@ -127,7 +127,7 @@ theorem toShiftedDirectLimitAlgHom_injective :
 theorem toShiftedDirectLimitAlgHom_of_supported (p : Γ) (s : Multiset d.monoid)
     (hp : p - d.coefficientOrigin s ∈ d.monoid) (a : shiftedSubmodule 𝒜 d.monoid p) :
     d.toShiftedDirectLimitAlgHom 𝒜 hspan (a : A) =
-      d.toShiftedDirectLimitOfChart 𝒜 p s hp ((d.shiftedFiltration 𝒜 p).of a) := by
+      d.toShiftedDirectLimitOfChart 𝒜 p s hp ((d.shiftedFiltrationM 𝒜 p).of a) := by
   apply d.shiftedDirectLimitComponents_injective 𝒜
   funext u
   rw [shiftedDirectLimitComponents_toShiftedDirectLimitAlgHom,

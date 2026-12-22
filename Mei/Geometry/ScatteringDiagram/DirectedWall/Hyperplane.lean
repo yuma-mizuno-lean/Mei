@@ -6,8 +6,7 @@ Authors: Codex
 module
 
 public import Mei.Geometry.ScatteringDiagram.DirectedWall.Basic
-public import TauCeti.Analysis.Convex.Polyhedron.SignCell.Rational
-public import Mei.Geometry.Convex.Polyhedron.Rational
+import all TauCeti.Geometry.ScatteringDiagram.DirectedWall.Basic
 
 /-!
 # Walls supported on full hyperplanes
@@ -17,11 +16,8 @@ wall group determine an incoming wall on the entire affine hyperplane `{x | ℓ 
 `ℓ` is the real extension of `m` (`DirectedWall.ofAffineHyperplane`). The offset zero gives the
 walls on the kernel of the real normal. These walls provide full-hyperplane inputs, in particular
 the coefficient probe wall and the cylinders over the affine incoming lines of rank-two
-polynomial inputs. Every level set of `ℓ` is nonempty, since `ℓ` is nonzero
-(`TauCeti.Toric.IsIntegralLattice.exists_realCharacter_eq`).
-
-We use `TauCeti.isRationalNormalPolyhedron_setOf_le` for the support and Mathlib's
-`AffineSubspace.mk'` for its affine direction.
+polynomial inputs. The geometry comes from Tau Ceti's `DirectedWall.ofAffineHyperplane`.
+The original label is retained over the coefficient ring.
 -/
 
 public section
@@ -30,26 +26,6 @@ open TauCeti (PositiveDegrees IsPositiveGrading SupportedRay)
 
 open TauCeti (DirectedWallSpaces)
 noncomputable section
-
-namespace TauCeti.Toric.IsIntegralLattice
-
-variable {Λ V : Type*} [AddCommGroup Λ] [NormedAddCommGroup V] [NormedSpace ℝ V]
-  {i : Λ →+ V} (h : IsIntegralLattice i)
-
-/-- The real extension of a nonzero integral functional is nonzero at some point. -/
-theorem exists_realCharacter_ne_zero {m : Λ →+ ℤ} (hm : m ≠ 0) :
-    ∃ x, h.realCharacter m x ≠ 0 := by
-  by_contra! hx
-  exact hm (h.realCharacter_injective (by rw [map_zero]; exact LinearMap.ext hx))
-
-/-- Every level set `{ℓ = c}` of the real extension `ℓ` of a nonzero integral functional is
-nonempty. -/
-theorem exists_realCharacter_eq {m : Λ →+ ℤ} (hm : m ≠ 0) (c : ℝ) :
-    ∃ x, h.realCharacter m x = c := by
-  obtain ⟨x, hx⟩ := h.exists_realCharacter_ne_zero hm
-  exact ⟨(c / h.realCharacter m x) • x, by simp [hx]⟩
-
-end TauCeti.Toric.IsIntegralLattice
 
 namespace Mei.DirectedWall
 
@@ -65,33 +41,9 @@ variable {Γ Λ R L V : Type*} [AddCommGroup Γ] [AddCommGroup Λ]
 /-- The full affine hyperplane `{x | ℓ x = c}`, `ℓ` the real extension of the integral normal,
 with a specified tangent ray and wall-group label. The offset `c` is an arbitrary real number. -/
 def ofAffineHyperplane (m : Λ →+ ℤ) (hm : m ≠ 0) (c : ℝ) (w : SupportedRay d)
-    (hw : m (ρ w.generator) = 0) (g : H.wallGroupOver w m) : DirectedWall (d := d) h H where
-  normal := m
-  normal_ne_zero := hm
-  ray := w
-  normal_direction := hw
-  support := {x | h.realCharacter m x = c}
-  support_nonempty := h.exists_realCharacter_eq hm c
-  rational_support := by
-    let := h.finiteDimensional
-    let ℓ := (h.realCharacter m).toContinuousLinearMap
-    have hℓ : TauCeti.Toric.IsRationalFunctional h ℓ.toLinearMap :=
-      TauCeti.Toric.IsRationalFunctional.realCharacter h m.toIntLinearMap
-    have he : {x | h.realCharacter m x = c} = {x | ℓ x ≤ c} ∩ {x | (-ℓ) x ≤ -c} := by
-      ext x
-      simp [ℓ, le_antisymm_iff]
-    rw [he]
-    exact (TauCeti.isRationalNormalPolyhedron_setOf_le ℓ hℓ c).inter
-      (TauCeti.isRationalNormalPolyhedron_setOf_le (-ℓ) (by simpa using hℓ.neg) (-c))
-  direction_support := by
-    obtain ⟨p, hp⟩ := h.exists_realCharacter_eq hm c
-    have he : {x | h.realCharacter m x = c} =
-        (AffineSubspace.mk' p (LinearMap.ker (h.realCharacter m)) : Set V) := by
-      ext y
-      simp [AffineSubspace.mem_mk', hp, sub_eq_zero]
-    rw [he, AffineSubspace.affineSpan_coe, AffineSubspace.direction_mk']
-  label := g
-  label_mem := g.property
+    (hw : m (ρ w.generator) = 0) (g : H.wallGroupOver w m) : DirectedWall (d := d) h H :=
+  withLabelOver (TauCeti.DirectedWall.ofAffineHyperplane h H m hm c w hw
+    ⟨_, (H.mem_wallGroupOver_iff _ _ _).mp g.property⟩) g g.property
 
 /-- The normal of an affine hyperplane wall is the given integral normal. -/
 @[simp]
@@ -123,9 +75,9 @@ translation, including zero spatial directions. -/
 theorem ofAffineHyperplane_incoming (m : Λ →+ ℤ) (hm : m ≠ 0) (c : ℝ) (w : SupportedRay d)
     (hw : m (ρ w.generator) = 0) (g : H.wallGroupOver w m) :
     (ofAffineHyperplane h H m hm c w hw g).Incoming := by
-  rw [incoming_iff]
-  intro x hx t _
-  simp only [ofAffineHyperplane_support, Set.mem_ofPred_eq] at hx ⊢
-  simp [hx, hw]
+  apply (incoming_iff _).mpr
+  exact (TauCeti.DirectedWall.incoming_iff _).mp
+    (TauCeti.DirectedWall.incoming_ofAffineHyperplane (h := h) (H := H) m hm c w hw
+      ⟨_, (H.mem_wallGroupOver_iff _ _ _).mp g.property⟩)
 
 end Mei.DirectedWall

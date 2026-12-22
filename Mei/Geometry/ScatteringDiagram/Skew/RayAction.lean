@@ -143,7 +143,7 @@ theorem principalGradedLieHom_completedMap_rayExp (q : T) (hq : q.val = D.princi
     (u : (G).completionIdeal 1) (hu : u.val = (G).toCompletion (single q 1)) :
     (D.principalGradedLieHom d).completedMap
         (SkewLieAlgebra.rayExp β hβ hn hn0 (κ • a)) =
-      (e).completedBCHExp ℳ
+      (e).filtrationBCHExp ℳ
         (completedTropicalTangentField e ρ χ ((G).completedAeval u (X * d⁄dX a))) := by
   apply TauCeti.CompletedGroup.ext
   intro k
@@ -160,7 +160,7 @@ theorem principalGradedLieHom_completedMap_rayExp (q : T) (hq : q.val = D.princi
   have hm' := congrArg TauCeti.BCHGroup.exp hm
   simp only [← LieIdeal.mkQ_apply] at hm'
   refine hm'.trans ?_
-  have he := (e).projection_completedBCHExp ℳ k
+  have he := (e).projection_filtrationBCHExp ℳ k
     (completedTropicalTangentField e ρ χ ((G).completedAeval u (X * d⁄dX a)))
   exact (congrArg TauCeti.BCHGroup.exp
     (D.principal_rayPartialSum_projection (R := R) d hn hn0 s a (X * d⁄dX a) rfl q hq u hu k)).trans
@@ -174,7 +174,7 @@ private theorem principal_rayLog (f : PowerSeries R) (hf : constantCoeff f = 1)
     (u : (G).completionIdeal 1) (hu : u.val = (G).toCompletion (single q 1)) :
     (D.principalGradedLieHom d).completedMap
         (SkewLieAlgebra.rayExp β hβ hn hn0 (κ • eulerDerivInv (logOf f))) =
-      (e).completedBCHExp ℳ (completedTropicalTangentField e ρ χ
+      (e).filtrationBCHExp ℳ (completedTropicalTangentField e ρ χ
         ((G).completedLog ⟨(G).completedAeval u f,
           (G).completedAeval_sub_one_mem_first u f hf⟩)) := by
   have hlabel := D.principalGradedLieHom_completedMap_rayExp (R := R) d hn hn0 s
@@ -183,7 +183,7 @@ private theorem principal_rayLog (f : PowerSeries R) (hf : constantCoeff f = 1)
     (X_mul_derivative_eulerDerivInv (logOf f) (constantCoeff_logOf hf))).trans
       ((G).completedAeval_logOf u f hf)
   exact hlabel.trans (congrArg (fun x =>
-    (e).completedBCHExp ℳ (completedTropicalTangentField e ρ χ x)) hlog)
+    (e).filtrationBCHExp ℳ (completedTropicalTangentField e ρ χ x)) hlog)
 
 
 open TropicalVertexCoefficientAction
@@ -244,7 +244,7 @@ theorem completedBCHAction_completedMap_rayExp_eulerDerivInv_logOf
     exact (IsUnit.unit_spec _).trans (hinc.trans hfQ.symm)
   simpa only [hunit, AddMonoidHom.id_apply, LinearMap.toAddMonoidHom_coe,
     LinearMap.smul_apply, smul_eq_mul] using
-    completedBCHAction_completedBCHExp_completedTropicalTangentField_completedLog
+    completedBCHAction_filtrationBCHExp_completedTropicalTangentField_completedLog
       e ρ Q ((s • D.principalNormal n).toAddMonoidHom) hg p c
 
 end Mei.SkewLatticeDatum

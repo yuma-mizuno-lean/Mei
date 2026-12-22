@@ -74,14 +74,14 @@ namespace IndexedWallPresentation
 variable {ι : Type*} (D : IndexedWallPresentation s d ℒ ι)
 
 private def presentation (j : ι) : RationalAffinePolyhedron h :=
-  Classical.choose (D.wall j).exists_presentation_map_zero
+  Classical.choose (D.wall j).toTauCeti.exists_rationalAffinePolyhedron_offset_zero
 
 private theorem presentation_carrier (j : ι) : (D.presentation j).carrier = (D.wall j).support :=
-  (Classical.choose_spec (D.wall j).exists_presentation_map_zero).1
+  (Classical.choose_spec (D.wall j).toTauCeti.exists_rationalAffinePolyhedron_offset_zero).1
 
 private theorem presentation_inequality_zero (j : ι) (m) :
     (D.presentation j).inequality m 0 = 0 :=
-  (Classical.choose_spec (D.wall j).exists_presentation_map_zero).2 m
+  (Classical.choose_spec (D.wall j).toTauCeti.exists_rationalAffinePolyhedron_offset_zero).2 m
 
 /-- The conical ambient subdivision cut out by every inequality of fixed linear presentations
 of the active supports at order `k`. It covers the whole KS space. -/
@@ -141,7 +141,7 @@ theorem exists_mem_levelComplex_walls_subset (k : ℕ) (j : D.active k) {x : V}
   have hdim : Module.finrank ℝ (affineSpan ℝ (D.presentation j.val).carrier).direction + 1 =
       Module.finrank ℝ V := by
     rw [D.presentation_carrier]
-    exact (D.wall j).finrank_direction_add_one
+    exact (D.wall j).toTauCeti.finrank_direction_add_one
   have he := FinitePolyhedralComplex.exists_mem_ambientSubdivision_walls_subset
     (fun a : D.active k => D.presentation a.val) j hdim (by rwa [D.presentation_carrier])
   rw [D.presentation_carrier] at he
@@ -178,7 +178,7 @@ private theorem affineSpan_eq_of_subset {k : ℕ} {Q : Set V} (hQ : Q ∈ (D.lev
     (j : ι) (hsub : Q ⊆ (D.wall j).support) :
     affineSpan ℝ Q = affineSpan ℝ (D.wall j).support :=
   (D.levelComplex k).affineSpan_eq_of_subset_of_mem_walls hQ hsub
-    (D.wall j).finrank_direction_add_one
+    (D.wall j).toTauCeti.finrank_direction_add_one
 
 private theorem wallCover (k : ℕ) :
     ∀ (j : D.active k) x, x ∈ (D.wall j).support →
@@ -195,7 +195,7 @@ theorem singularSupport_active_subset (k : ℕ) :
     singularSupport (fun j : D.active k => (D.wall j).support) ⊆
       singularSupport (fun Q : (D.levelComplex k).walls => (Q : Set V)) :=
   TauCeti.singularSupport_subset_of_wall_cover
-    (fun j : D.active k => (D.wall j).isConvexPolyhedron.isClosed) (D.wallCover k)
+    (fun j : D.active k => (D.wall j).rational_support.isConvexPolyhedron.isClosed) (D.wallCover k)
 
 /-- All indexed walls containing a wall of the order-`k` complex lie on one supported ray. -/
 theorem ray_eq_of_subset [Module.Free ℤ N] {k : ℕ} {Q : Set V} (hQ : Q ∈ (D.levelComplex k).walls)
@@ -208,7 +208,8 @@ theorem ray_eq_of_subset [Module.Free ℤ N] {k : ℕ} {Q : Set V} (hQ : Q ∈ (
 def pathPrefunctor (k : ℕ) :
     WallComplement (fun Q : (D.levelComplex k).walls => (Q : Set V)) ⥤q
       WallComplement (fun j : D.active k => (D.wall j).support) :=
-  WallComplement.wallCoverPrefunctor (fun j => (D.wall j).isConvexPolyhedron.isClosed)
+  WallComplement.wallCoverPrefunctor
+    (fun j => (D.wall j).rational_support.isConvexPolyhedron.isClosed)
     (D.wallCover k)
 
 /-- Forgetting the extra cuts preserves each ambient point. -/
@@ -261,7 +262,7 @@ theorem wallIndices_pairwise_commute {k : ℕ} {Q : Set V} (hQ : Q ∈ (D.levelC
         (projection k (D.wall b).label)) := by
   intro a ha b hb _
   have hab := D.ray_eq_of_subset hQ (D.mem_wallIndices.mp ha) (D.mem_wallIndices.mp hb)
-  exact (d.commute_of_mem_completedRaySubgroup ℒ (D.wall a).label_mem
+  exact (d.commute_of_mem_completedRayGroupOver ℒ (D.wall a).label_mem
     (hab ▸ (D.wall b).label_mem)).map (projection k)
 
 /-- At a regular point of the active family, the incident projected labels
@@ -287,7 +288,8 @@ def toKSComplex (k : ℕ) : KSComplex s d ℒ (D.levelComplex k) k where
     SupportedRay.ne_zero_of_mem_rayDegrees (D.wallRay Q).rayDegrees_nonempty.some_mem⟩
   normal_eq_zero Q θ hθ := by
     rw [KSSpace.normal_apply]
-    exact (D.wall _).evaluation_eq_zero_of_mem_rayDegrees (D.wallRay Q).rayDegrees_nonempty.some_mem
+    exact (D.wall _).toTauCeti.evaluation_eq_zero_of_mem_rayDegrees
+      (D.wallRay Q).rayDegrees_nonempty.some_mem
       ((D.exists_subset_support_of_mem_levelComplex_walls Q.property).choose_spec hθ)
   label Q := (D.wallIndices k Q).noncommProd (fun j => projection k (D.wall j).label)
     (D.wallIndices_pairwise_commute Q.property)
@@ -298,10 +300,10 @@ def toKSComplex (k : ℕ) : KSComplex s d ℒ (D.levelComplex k) k where
     have hray : projection k (D.wall j).label ∈
         (TauCeti.rayLieSubalgebra (d.truncatedGrading ℒ k) (D.wall j).ray).bchSubgroupOver := by
       exact (LieSubalgebra.mem_bchSubgroupOver _ _).mpr
-        ((d.mem_completedRaySubgroup ℒ _ _).mp (D.wall j).label_mem k)
+        ((d.mem_completedRayGroupOver ℒ _ _).mp (D.wall j).label_mem k)
     exact LieSubalgebra.bchSubgroup_le_bchSubgroup.mpr
       (s.rayLieSubalgebra_le_orthogonalLieSubalgebra (d.truncatedGrading ℒ k) hn
-        (fun θ hθ => (D.wall j).evaluation_eq_zero_of_mem_rayDegrees hn
+        (fun θ hθ => (D.wall j).toTauCeti.evaluation_eq_zero_of_mem_rayDegrees hn
           (D.mem_wallIndices.mp hj hθ))) hray
 
 /-- Each wall carries the unordered product of the projected labels of the active indexed walls
@@ -317,12 +319,13 @@ theorem toKSComplex_degree_mem_rayDegrees (k : ℕ) (Q : (D.levelComplex k).wall
     ((D.toKSComplex k).degree Q).val ∈ (D.wallRay Q).rayDegrees :=
   (D.wallRay Q).rayDegrees_nonempty.some_mem
 
-private theorem commute_toFiniteWallDiagram_label (k : ℕ) (Q Q' : (D.levelComplex k).walls)
+private theorem commute_toMeiDiagram_label (k : ℕ) (Q Q' : (D.levelComplex k).walls)
     (hQQ' : affineSpan ℝ (Q : Set V) = affineSpan ℝ (Q' : Set V)) :
-    Commute ((D.toKSComplex k).toFiniteWallDiagram.label Q)
-      ((D.toKSComplex k).toFiniteWallDiagram.label Q') := by
-  simpa only [TauCeti.KSComplex.toFiniteWallDiagram_label] using
-    (D.toKSComplex k).commute_label_of_affineSpan_eq Q Q' hQQ'
+    Commute ((D.toKSComplex k).toMeiDiagram.label Q)
+      ((D.toKSComplex k).toMeiDiagram.label Q') := by
+  let : HasUniqueDiv N := Mei.hasUniqueDiv_of_free
+  simpa only [TauCeti.KSComplex.toMeiDiagram_label] using
+    (D.toKSComplex k).commute_label_of_affineSpan_eq (D.toKSComplex k) Q Q' hQQ'
 
 /-- An active indexed wall containing a wall of the order-`k` complex is crossed with the sign
 of that wall's coorientation. -/
@@ -367,8 +370,8 @@ private theorem crossingEventProduct_toKSComplex (k : ℕ)
     {x' y' : WallComplement (fun j : D.active k => (D.wall j).support)}
     (e : x ⟶ y) (e' : x' ⟶ y') (hx : x.val = x'.val) (hy : y.val = y'.val)
     {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) :
-    crossingEventProduct (D.toKSComplex k).toFiniteWallDiagram.normal
-        (D.toKSComplex k).toFiniteWallDiagram.label (D.commute_toFiniteWallDiagram_label k) e t =
+    crossingEventProduct (D.toKSComplex k).toMeiDiagram.normal
+        (D.toKSComplex k).toMeiDiagram.label (D.commute_toMeiDiagram_label k) e t =
       crossingEventProduct (fun j : D.active k => s.normal (D.wall j).ray.generator)
         (fun j => projection k (D.wall j).label) (D.activeLabels_commute k)
         e' t := by
@@ -382,8 +385,8 @@ private theorem crossingEventProduct_toKSComplex (k : ℕ)
     set σ : ℤ := crossingExponent (s.normal ((D.toKSComplex k).degree Q) (y.val - x.val))
       with hσ
     have hKS := (D.levelComplex k).signedCrossingEvent_eq_singleton
-      (D.toKSComplex k).toFiniteWallDiagram.normal e ((mem_crossings _ _ _ _).mpr ⟨ht, hzQ⟩)
-    rw [TauCeti.KSComplex.toFiniteWallDiagram_normal, ← hσ] at hKS
+      (D.toKSComplex k).toMeiDiagram.normal e ((mem_crossings _ _ _ _).mpr ⟨ht, hzQ⟩)
+    rw [TauCeti.KSComplex.toMeiDiagram_normal, ← hσ] at hKS
     have hpres := D.signedCrossingEvent_eq_map_wallIndices ht Q (hz ▸ hint)
     rw [← hx, ← hy] at hpres
     rw [crossingEventProduct_singleton _ _ _ e t _ hKS,
@@ -391,7 +394,7 @@ private theorem crossingEventProduct_toKSComplex (k : ℕ)
         (signedCrossingEvent_pairwise _ _ (D.activeLabels_commute k) e' t),
       Finset.noncommProd_congr hpres (fun _ _ => rfl)]
     refine Eq.trans ?_ (Finset.noncommProd_map _ _ _ _).symm
-    simp only [Function.Embedding.coeFn_mk, TauCeti.KSComplex.toFiniteWallDiagram_label,
+    simp only [Function.Embedding.coeFn_mk, TauCeti.KSComplex.toMeiDiagram_label,
       toKSComplex_label, ← hσ]
     -- The common sign is `±1`; inversion distributes over the commuting labels.
     rcases (show σ = -1 ∨ σ = 1 by rw [hσ, crossingExponent]; split_ifs <;> simp) with hs | hs
@@ -402,7 +405,7 @@ private theorem crossingEventProduct_toKSComplex (k : ℕ)
       exact (zpow_one _).trans (Finset.noncommProd_congr rfl (fun _ _ => (zpow_one _).symm) _)
   · -- No wall is crossed, hence no active support is met either.
     simp only [not_exists] at hQ
-    have hKS : signedCrossingEvent (D.toKSComplex k).toFiniteWallDiagram.normal x y t = ∅ := by
+    have hKS : signedCrossingEvent (D.toKSComplex k).toMeiDiagram.normal x y t = ∅ := by
       ext ⟨Q', s'⟩
       simp only [mem_signedCrossingEvent, mem_crossings, Finset.notMem_empty, iff_false]
       exact fun h => hQ Q' h.1.2
@@ -423,8 +426,8 @@ theorem pathProduct_toKSComplex (k : ℕ)
     {x' y' : WallComplement (fun j : D.active k => (D.wall j).support)}
     (p : AdmissiblePLPath x y) (q : AdmissiblePLPath x' y')
     (hpq : p.vertices.map WallComplement.val = q.vertices.map WallComplement.val) :
-    (D.toKSComplex k).toFiniteWallDiagram.pathProduct p = D.levelPathProduct k q := by
-  rw [FiniteWallDiagram.pathProduct_eq_wallPathProduct _ (D.commute_toFiniteWallDiagram_label k),
+    (D.toKSComplex k).toMeiDiagram.pathProduct p = D.levelPathProduct k q := by
+  rw [FiniteWallDiagram.pathProduct_eq_wallPathProduct _ (D.commute_toMeiDiagram_label k),
     D.levelPathProduct_eq_wallPathProduct k q (D.activeLabels_commute k)]
   exact Quiver.Path.wallPathProduct_eq_of_segmentPathProduct_eq _ _ _ _ _ _
     (fun e e' hx hy => segmentPathProduct_eq_of_crossingEventProduct_eq _ _ _ _ _ _ e e'
@@ -435,7 +438,7 @@ same path with the extra cuts forgotten. -/
 theorem pathProduct_toKSComplex_eq_levelPathProduct_mapPath (k : ℕ)
     {x y : WallComplement (fun Q : (D.levelComplex k).walls => (Q : Set V))}
     (p : AdmissiblePLPath x y) :
-    (D.toKSComplex k).toFiniteWallDiagram.pathProduct p =
+    (D.toKSComplex k).toMeiDiagram.pathProduct p =
       D.levelPathProduct k ((D.pathPrefunctor k).mapPath p) :=
   D.pathProduct_toKSComplex k p _ (by
     simp only [Prefunctor.vertices_mapPath, List.map_map, Function.comp_def,

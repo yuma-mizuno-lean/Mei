@@ -31,7 +31,7 @@ degrees tangent to `μ_i` to degrees tangent to `ν_i`
 function-wall label of `1 + ∑_α c_α z^{n_α}` on a hyperplane to that of
 `1 + ∑_α c_α z^{T n_α}` (`HyperplaneTermInput.completedMap_label`). This is the case
 `c = r = 1` of
-`GradedLieHom.completedMap_completedBCHExp_completedTropicalTangentField_completedLog`. If
+`GradedLieHom.completedMap_filtrationBCHExp_completedTropicalTangentField_completedLog`. If
 moreover `P` sends the normal `μ_i` to `ν_i` and its spatial map pulls `ν_i` back to `μ_i`, the
 pushforward of the ray presentation is equivalent to the ray presentation of the image input
 (`HyperplaneTermInput.diagram_pushforward_equivalent`): on every hyperplane both have the
@@ -153,7 +153,7 @@ theorem completedMap_label (i : ι) :
       (((I.map P.degreeMap t hPT ν hν).coe_tangentExponent (R := R) i α).trans
         (I.map_exponent _ t hPT ν hν α)).symm
   exact (congrArg _ (I.label_def c i)).trans <|
-    (GradedLieHom.completedMap_completedBCHExp_completedTropicalTangentField_completedLog
+    (GradedLieHom.completedMap_filtrationBCHExp_completedTropicalTangentField_completedLog
       P.lieHom (I.map_tropicalTangentMonoid_le t ν hν P hPT i) (c := 1)
       (fun _ _ x hx => (hP i x hx).trans (one_smul R _).symm) (r := 1) (by simp) _ _
       hf₀).trans ((I.map P.degreeMap t hPT ν hν).label_def c i).symm

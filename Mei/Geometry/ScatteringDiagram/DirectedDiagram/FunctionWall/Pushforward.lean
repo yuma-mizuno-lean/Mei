@@ -34,7 +34,7 @@ that `π' ∘ T = π` on allowed degrees, that the pushed normals of the walls a
 the group has the function-wall label `exp(log(f₀) ∂_n)`, that `q n = r` and that
 `T_* f₀ = f₁ ^ r`. Then the pushed group has the label `exp(log(f₁) ∂_{n'})` for any integral
 normal `n'` with `n' ∘ t = q n • n`, for instance `ν n`. The proof applies
-`Mei.DirectedWall.Pushforward.ofFiniteIndex_lieHom_completedMap_completedBCHExp_completedLog` to
+`Mei.DirectedWall.Pushforward.ofFiniteIndex_lieHom_completedMap_filtrationBCHExp_completedLog` to
 the group label. Crossing germs of a group are carried to crossing germs of the pushed group by
 the spatial map (`FunctionWallGrouping.IsCrossingGerm.pushforward`). Hence a diagram equivalent
 to the pushforward has the same label `exp(log(f₁) ∂_{n'})` on any group whose crossing germs at
@@ -399,14 +399,14 @@ theorem label_pushforward_ofFiniteIndex (hπ : ∀ x ∈ d.monoid, π' ((P).degr
     (hprim : ∀ j, TauCeti.IsPrimitive ((P).normalMap (D.wall j).normal))
     (f₀ : {u : (F).completion // u - 1 ∈ (F).completionIdeal 1})
     (f₁ : {u : (F').completion // u - 1 ∈ (F').completionIdeal 1})
-    (hg : G.label g = d.completedBCHExp _ (completedTropicalTangentField d ρ
+    (hg : G.label g = d.filtrationBCHExp _ (completedTropicalTangentField d ρ
       ((Int.castAddHom R).comp n) ((F).completedLog f₀)))
     (hf : completedTropicalTangentMap T (map_tropicalTangentMonoid_intCast_le T hρ hn') f₀ =
       (f₁ : (F').completion) ^ r) :
-    (G.pushforward hπ hprim).label g = e.completedBCHExp _ (completedTropicalTangentField e ρ'
+    (G.pushforward hπ hprim).label g = e.filtrationBCHExp _ (completedTropicalTangentField e ρ'
       ((Int.castAddHom R).comp n') ((F').completedLog f₁)) := by
   rw [label_pushforward, hg]
-  exact DirectedWall.Pushforward.ofFiniteIndex_lieHom_completedMap_completedBCHExp_completedLog
+  exact DirectedWall.Pushforward.ofFiniteIndex_lieHom_completedMap_filtrationBCHExp_completedLog
     T t ht hρ ν q hq hν n hn' hr f₀ f₁ hf
 
 include hr in
@@ -423,7 +423,7 @@ theorem label_eq_of_equivalent_pushforward_ofFiniteIndex
     (hprim : ∀ j, TauCeti.IsPrimitive ((P).normalMap (D.wall j).normal))
     (f₀ : {u : (F).completion // u - 1 ∈ (F).completionIdeal 1})
     (f₁ : {u : (F').completion // u - 1 ∈ (F').completionIdeal 1})
-    (hg : G.label g = d.completedBCHExp _ (completedTropicalTangentField d ρ
+    (hg : G.label g = d.filtrationBCHExp _ (completedTropicalTangentField d ρ
       ((Int.castAddHom R).comp n) ((F).completedLog f₀)))
     (hf : completedTropicalTangentMap T (map_tropicalTangentMonoid_intCast_le T hρ hn') f₀ =
       (f₁ : (F').completion) ^ r)
@@ -432,7 +432,7 @@ theorem label_eq_of_equivalent_pushforward_ofFiniteIndex
     (hDE : (D.pushforward (P)).Equivalent E) (G' : E.FunctionWallGrouping π'' κ') {g' : κ'}
     (hgerm : ∀ k, ∃ θ v, G.IsCrossingGerm g (T.modulus k) θ v ∧
       G'.IsCrossingGerm g' k ((P).spatialMap θ) ((P).spatialMap.toAffineEquiv.linear v)) :
-    G'.label g' = e.completedBCHExp _ (completedTropicalTangentField e ρ'
+    G'.label g' = e.filtrationBCHExp _ (completedTropicalTangentField e ρ'
       ((Int.castAddHom R).comp n') ((F').completedLog f₁)) :=
   (label_eq_of_equivalent hDE fun k => by
     obtain ⟨θ, v, hθ, hθ'⟩ := hgerm k

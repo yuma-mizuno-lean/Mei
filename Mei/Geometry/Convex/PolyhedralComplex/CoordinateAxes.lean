@@ -5,6 +5,8 @@ Authors: Claude
 -/
 module
 
+public import TauCeti.Geometry.ScatteringDiagram.Path.CoordinateAxes
+import all TauCeti.Geometry.ScatteringDiagram.Path.CoordinateAxes
 public import Mei.Geometry.Convex.PolyhedralComplex.AmbientSubdivision
 public import Mei.Geometry.Convex.PolyhedralComplex.Filling.Joint
 public import Mei.Geometry.Convex.Polyhedron.AdmissiblePath
@@ -25,10 +27,8 @@ when one of its coordinates vanishes, and the only singular point of the wall fa
 origin (`FinitePolyhedralComplex.singularSupport_coordinateAxes`). Consequently a segment along
 which one coordinate keeps a strict sign is admissible.
 
-The complex is `FinitePolyhedralComplex.ofArrangement` of the coordinate rows. The wall
-classification uses `TauCeti.Convex.exists_zero_sign_of_affineSpan_ne_top`, and the singular
-support is computed from
-`FinitePolyhedralComplex.singularSupport_walls_subset_support_codimensionAtLeast`.
+The complex, wall axes and square loop come from Tau Ceti. The arrangement description
+below lets us use the sign cells to locate each wall in a closed half-plane.
 -/
 
 public section
@@ -44,18 +44,12 @@ open Set Mei.Convex
 
 namespace TauCeti.FinitePolyhedralComplex
 
-/-- The coordinate functionals of the plane: `axisRow false` is the first coordinate and
-`axisRow true` the second, so `axisRow true` vanishes on the horizontal axis. -/
-def axisRow (j : Bool) : (ℝ × ℝ) →L[ℝ] ℝ :=
-  bif j then ContinuousLinearMap.snd ℝ ℝ ℝ else ContinuousLinearMap.fst ℝ ℝ ℝ
+/-- The coordinate projection indexed by a Boolean, with `false` selecting the first coordinate. -/
+noncomputable abbrev axisRow := coordinateAxesRow
 
-/-- The row `false` is the first coordinate. -/
-@[simp]
-theorem axisRow_false_apply (v : ℝ × ℝ) : axisRow false v = v.1 := (rfl)
-
-/-- The row `true` is the second coordinate. -/
-@[simp]
-theorem axisRow_true_apply (v : ℝ × ℝ) : axisRow true v = v.2 := (rfl)
+alias axisRow_false_apply := coordinateAxesRow_false_apply
+alias axisRow_true_apply := coordinateAxesRow_true_apply
+alias isRationalFunctional_axisRow := isRationalFunctional_coordinateAxesRow
 
 /-- Both coordinate functionals are nonzero. -/
 theorem axisRow_ne_zero (j : Bool) : axisRow j ≠ 0 := by
@@ -96,34 +90,19 @@ theorem sign_axisRow_eq_of_dist_lt {j : Bool} {v θ : ℝ × ℝ} (hv : dist v �
   · rw [abs_of_pos hp] at hd
     rw [sign_pos hp, sign_pos (by linarith [(abs_sub_lt_iff.mp hd).2])]
 
-/-- The two coordinate axes are different lines. -/
-private theorem ker_axisRow_true_ne :
-    LinearMap.ker (axisRow true).toLinearMap ≠ LinearMap.ker (axisRow false).toLinearMap := by
-  intro he
-  have h10 : ((1, 0) : ℝ × ℝ) ∈ LinearMap.ker (axisRow true).toLinearMap := by simp
-  rw [he] at h10
-  simp at h10
-
 variable (h : TauCeti.Toric.IsIntegralLattice ((Int.castAddHom ℝ).prodMap (Int.castAddHom ℝ)))
 
-/-- The coordinate rows are rational for the standard lattice. -/
-theorem isRationalFunctional_axisRow (j : Bool) :
-    TauCeti.Toric.IsRationalFunctional h (axisRow j).toLinearMap := by
-  cases j
-  · convert TauCeti.Toric.IsRationalFunctional.realCharacter h (LinearMap.fst ℤ ℤ ℤ) using 1
-    exact h.eq_realCharacter (by intro x; simp)
-  · convert TauCeti.Toric.IsRationalFunctional.realCharacter h (LinearMap.snd ℤ ℤ ℤ) using 1
-    exact h.eq_realCharacter (by intro x; simp)
-
-/-- The subdivision of the plane by its two coordinate axes. -/
-noncomputable def coordinateAxes : FinitePolyhedralComplex h :=
-  ofArrangement (fun j => (axisRow j).toContinuousAffineMap) (isRationalFunctional_axisRow h)
+/-- The polyhedral complex of the four quadrants and their faces. -/
+noncomputable abbrev coordinateAxes := coordinateAxesComplex h
 
 /-- The coordinate-axes complex is the arrangement complex of the two coordinate rows. -/
 theorem coordinateAxes_eq_ofArrangement :
     coordinateAxes h =
-      ofArrangement (fun j => (axisRow j).toContinuousAffineMap) (isRationalFunctional_axisRow h) :=
-  (rfl)
+      ofArrangement (fun j => (axisRow j).toContinuousAffineMap)
+        (isRationalFunctional_coordinateAxesRow h) := by
+  unfold coordinateAxes coordinateAxesComplex
+  rw [hyperplanePairComplex_def]
+  congr 1
 
 /-- The coordinate axes subdivide the entire plane. -/
 @[simp]
@@ -134,67 +113,27 @@ theorem support_coordinateAxes : (coordinateAxes h).support = Set.univ := by
 /-- Every wall of the coordinate-axes complex lies in a coordinate axis. -/
 theorem exists_subset_axisRow_eq_zero_of_mem_coordinateAxes_walls {P : Set (ℝ × ℝ)}
     (hP : P ∈ (coordinateAxes h).walls) : ∃ j, P ⊆ {v | axisRow j v = 0} := by
-  have hd := (coordinateAxes h).finrank_direction_add_one_of_mem_walls hP
-  have hPC := (coordinateAxes h).mem_cells_of_mem_walls hP
-  rw [coordinateAxes_eq_ofArrangement] at hPC
-  obtain ⟨σ, hσ, rfl⟩ := mem_cells_ofArrangement.mp hPC
-  have hspan : affineSpan ℝ
-      (closure (signCell (fun j => (axisRow j).toContinuousAffineMap) σ)) ≠ ⊤ :=
-    AffineSubspace.ne_top_of_finrank_direction_add_one_eq _ hd
-  obtain ⟨j, hj⟩ := exists_zero_sign_of_affineSpan_ne_top hσ hspan
-  refine ⟨j, fun v hv => ?_⟩
-  rw [closure_signCell hσ] at hv
-  simpa using (TauCeti.Convex.mem_weakSignCell.mp hv j).1 hj
+  exact ⟨_, coordinateAxesWallAxis_spec h ⟨P, hP⟩⟩
 
 /-- Each point of a coordinate axis lies on a wall contained in that axis. -/
 theorem exists_mem_coordinateAxes_walls_subset_of_axisRow_eq_zero {j : Bool} {v : ℝ × ℝ}
     (hv : axisRow j v = 0) :
     ∃ P ∈ (coordinateAxes h).walls, v ∈ P ∧ P ⊆ {w | axisRow j w = 0} := by
-  rw [coordinateAxes_eq_ofArrangement]
-  have hne : (axisRow j).toContinuousAffineMap.toAffineMap.linear ≠ 0 := by
-    intro h0
-    apply axisRow_ne_zero j
-    apply ContinuousLinearMap.coe_injective
-    exact h0
-  simpa using exists_mem_ofArrangement_walls_subset_zeroLocus
-    (fun j => (axisRow j).toContinuousAffineMap) (isRationalFunctional_axisRow h) hne
-    (x := v) (by simpa using hv)
+  obtain ⟨P, hx, hp⟩ := exists_coordinateAxesComplex_wall h hv
+  exact ⟨P, P.property, hx, hp⟩
 
 /-- A wall in a coordinate axis has that axis as its direction. -/
 theorem direction_eq_ker_of_mem_coordinateAxes_walls {P : Set (ℝ × ℝ)}
     (hP : P ∈ (coordinateAxes h).walls)
     {j : Bool} (hPj : P ⊆ {v | axisRow j v = 0}) :
     (affineSpan ℝ P).direction = LinearMap.ker (axisRow j).toLinearMap := by
-  exact ((axisRow j).toLinearMap.ker_eq_direction_affineSpan
-    (by exact_mod_cast axisRow_ne_zero j) (fun v hv => hPj hv)
-    ((coordinateAxes h).finrank_direction_add_one_of_mem_walls hP)).symm
-
-/-- No wall lies in both coordinate axes. -/
-private theorem not_subset_axisRow_true_and_false {P : Set (ℝ × ℝ)}
-    (hP : P ∈ (coordinateAxes h).walls) (htrue : P ⊆ {v | axisRow true v = 0})
-    (hfalse : P ⊆ {v | axisRow false v = 0}) : False :=
-  ker_axisRow_true_ne ((direction_eq_ker_of_mem_coordinateAxes_walls h hP htrue).symm.trans
-    (direction_eq_ker_of_mem_coordinateAxes_walls h hP hfalse))
-
-open Classical in
-/-- The coordinate axis containing a wall: `true` for the horizontal axis, where the second
-coordinate vanishes, and `false` for the vertical axis. -/
-noncomputable def coordinateAxesWallAxis (P : (coordinateAxes h).walls) : Bool :=
-  decide ((P : Set (ℝ × ℝ)) ⊆ {v | axisRow true v = 0})
+  exact direction_affineSpan_coordinateAxesComplex_wall_eq_ker h (P := ⟨P, hP⟩) hPj
 
 /-- A wall lies in the axis named by `coordinateAxesWallAxis`, and in no other. -/
 theorem coordinateAxesWallAxis_eq_iff (P : (coordinateAxes h).walls) (j : Bool) :
     coordinateAxesWallAxis h P = j ↔ (P : Set (ℝ × ℝ)) ⊆ {v | axisRow j v = 0} := by
-  cases j
-  · simp only [coordinateAxesWallAxis, decide_eq_false_iff_not]
-    constructor
-    · intro htrue
-      obtain ⟨j, hj⟩ := exists_subset_axisRow_eq_zero_of_mem_coordinateAxes_walls h P.property
-      cases j
-      · exact hj
-      · exact (htrue hj).elim
-    · exact fun hfalse htrue => not_subset_axisRow_true_and_false h P.property htrue hfalse
-  · simp [coordinateAxesWallAxis]
+  exact ⟨fun he => he ▸ coordinateAxesWallAxis_spec h P,
+    fun hp => coordinateAxesWallAxis_eq_of_subset h hp⟩
 
 /-- Every wall lies in its named coordinate axis. -/
 theorem subset_axisRow_coordinateAxesWallAxis (P : (coordinateAxes h).walls) :
@@ -249,30 +188,13 @@ theorem support_codimensionAtLeast_two_coordinateAxes_subset :
   rw [hbot, Submodule.mem_bot, vsub_eq_sub, sub_zero] at hmem
   exact hmem
 
-/-- The only singular point of the walls of the coordinate axes is the origin. -/
-@[simp]
 theorem singularSupport_coordinateAxes :
-    singularSupport (fun P : (coordinateAxes h).walls => (P : Set (ℝ × ℝ))) = {0} := by
-  apply Subset.antisymm
-  · exact fun x hx => support_codimensionAtLeast_two_coordinateAxes_subset h
-      ((coordinateAxes h).singularSupport_walls_subset_support_codimensionAtLeast hx)
-  · rintro x rfl
-    obtain ⟨P, hP, hP0, hPt⟩ :=
-      exists_mem_coordinateAxes_walls_subset_of_axisRow_eq_zero h (j := true) (v := 0) (by simp)
-    obtain ⟨Q, hQ, hQ0, hQf⟩ :=
-      exists_mem_coordinateAxes_walls_subset_of_axisRow_eq_zero h (j := false) (v := 0) (by simp)
-    refine mem_singularSupport.mpr (Or.inr ⟨⟨P, hP⟩, ⟨Q, hQ⟩, ?_, hP0, hQ0⟩)
-    rw [direction_eq_ker_of_mem_coordinateAxes_walls h hP hPt,
-      direction_eq_ker_of_mem_coordinateAxes_walls h hQ hQf]
-    exact ker_axisRow_true_ne
+    singularSupport (fun P : (coordinateAxes h).walls => (P : Set (ℝ × ℝ))) = {0} :=
+  singularSupport_coordinateAxesComplex h
 
-/-- Both coordinates of an off-wall point are nonzero. -/
 theorem axisRow_val_ne_zero
     (x : WallComplement (fun P : (coordinateAxes h).walls => (P : Set (ℝ × ℝ)))) (j : Bool) :
-    axisRow j x.val ≠ 0 := by
-  intro hj
-  obtain ⟨P, hP, hxP, -⟩ := exists_mem_coordinateAxes_walls_subset_of_axisRow_eq_zero h hj
-  exact x.notMem ⟨P, hP⟩ hxP
+    axisRow j x.val ≠ 0 := coordinateAxesRow_val_ne_zero h x j
 
 /-- A segment between off-wall points along whose endpoints one coordinate has the same sign
 is admissible: it avoids the origin, the only singular point. -/
@@ -287,21 +209,8 @@ theorem admissibleSegment_coordinateAxes_of_sign_eq
   apply axisRow_lineMap_ne_zero_of_sign_eq hxy (axisRow_val_ne_zero h x j) ht
   rw [h0, map_zero]
 
-/-- A point of the plane with both coordinates nonzero, as a vertex of admissible paths
-through the coordinate axes. -/
-def offAxisPoint (v : ℝ × ℝ) (h₁ : v.1 ≠ 0) (h₂ : v.2 ≠ 0) :
-    WallComplement (fun P : (coordinateAxes h).walls => (P : Set (ℝ × ℝ))) where
-  val := v
-  notMem P hv := by
-    obtain ⟨j, hj⟩ := (exists_mem_coordinateAxes_walls_iff h).mp ⟨P, hv⟩
-    cases j
-    · exact h₁ hj
-    · exact h₂ hj
-
-/-- An off-axis vertex sits at the given point. -/
-@[simp]
-theorem offAxisPoint_val (v : ℝ × ℝ) (h₁ : v.1 ≠ 0) (h₂ : v.2 ≠ 0) :
-    (offAxisPoint h v h₁ h₂).val = v := (rfl)
+/-- A point in the complement of both coordinate axes, given two nonzero coordinates. -/
+noncomputable abbrev offAxisPoint := coordinateAxesOffAxisPoint h
 
 variable {h} in
 /-- A segment along which the coordinate `!j` keeps its sign crosses only walls of the axis
@@ -355,44 +264,6 @@ theorem crossings_eq_singleton_of_mem_crossings {j : Bool}
       (by rw [h0, map_zero])
   · rintro ⟨rfl, rfl⟩
     exact hc
-
-/-- The counterclockwise square loop `(1,1) → (-1,1) → (-1,-1) → (1,-1) → (1,1)` around the
-origin, as an admissible path through the coordinate axes. Each edge keeps one coordinate
-fixed, so it crosses one half-axis transversally. -/
-noncomputable def coordinateAxesSquareLoop :
-    AdmissiblePLPath (offAxisPoint h (1, 1) one_ne_zero one_ne_zero)
-      (offAxisPoint h (1, 1) one_ne_zero one_ne_zero) :=
-  (((Quiver.Hom.toPath
-    (⟨admissibleSegment_coordinateAxes_of_sign_eq h (j := true) (by simp)⟩ :
-      offAxisPoint h (1, 1) one_ne_zero one_ne_zero ⟶
-        offAxisPoint h (-1, 1) (by norm_num) one_ne_zero)).cons
-    (⟨admissibleSegment_coordinateAxes_of_sign_eq h (j := false) (by simp)⟩ :
-      _ ⟶ offAxisPoint h (-1, -1) (by norm_num) (by norm_num))).cons
-    (⟨admissibleSegment_coordinateAxes_of_sign_eq h (j := true) (by simp)⟩ :
-      _ ⟶ offAxisPoint h (1, -1) one_ne_zero (by norm_num))).cons
-    (⟨admissibleSegment_coordinateAxes_of_sign_eq h (j := false) (by simp)⟩ :
-      _ ⟶ offAxisPoint h (1, 1) one_ne_zero one_ne_zero)
-
-/-- The square loop is the concatenation of its four counterclockwise edges. -/
-theorem coordinateAxesSquareLoop_def :
-    coordinateAxesSquareLoop h =
-      (((Quiver.Hom.toPath
-        (⟨admissibleSegment_coordinateAxes_of_sign_eq h (j := true) (by simp)⟩ :
-          offAxisPoint h (1, 1) one_ne_zero one_ne_zero ⟶
-            offAxisPoint h (-1, 1) (by norm_num) one_ne_zero)).cons
-        (⟨admissibleSegment_coordinateAxes_of_sign_eq h (j := false) (by simp)⟩ :
-          _ ⟶ offAxisPoint h (-1, -1) (by norm_num) (by norm_num))).cons
-        (⟨admissibleSegment_coordinateAxes_of_sign_eq h (j := true) (by simp)⟩ :
-          _ ⟶ offAxisPoint h (1, -1) one_ne_zero (by norm_num))).cons
-        (⟨admissibleSegment_coordinateAxes_of_sign_eq h (j := false) (by simp)⟩ :
-          _ ⟶ offAxisPoint h (1, 1) one_ne_zero one_ne_zero) := (rfl)
-
-/-- The ambient vertices of the counterclockwise square loop around the origin. -/
-@[simp]
-theorem coordinateAxesSquareLoop_vertices :
-    (coordinateAxesSquareLoop h).vertices.map WallComplement.val =
-      [(1, 1), (-1, 1), (-1, -1), (1, -1), (1, 1)] := by
-  simp [coordinateAxesSquareLoop, Quiver.Path.vertices_cons, Quiver.Path.vertices_toPath]
 
 /-- A wall through a point off the horizontal axis lies in the vertical axis, so it misses
 `(1, 0)`. -/

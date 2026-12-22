@@ -40,18 +40,18 @@ omit [DecidableEq Γ] [DirectSum.Decomposition 𝒜] in
 private theorem coe_shiftedOne : (d.shiftedOne 𝒜 : A) = 1 := (rfl)
 
 private theorem shiftedHomogeneousComponent_unit_products (p u : Γ)
-    (x : d.ShiftedCoefficients 𝒜 p) :
+    (x : d.ShiftedCompletion 𝒜 p) :
     d.shiftedHomogeneousComponent 𝒜 (0 + p) u
-        (d.shiftedCompletionMul 𝒜 0 p ((d.shiftedFiltration 𝒜 0).of (d.shiftedOne 𝒜)) x) =
+        (d.shiftedCompletionMul 𝒜 0 p ((d.shiftedFiltrationM 𝒜 0).of (d.shiftedOne 𝒜)) x) =
       d.shiftedHomogeneousComponent 𝒜 p u x ∧
     d.shiftedHomogeneousComponent 𝒜 (p + 0) u
-        (d.shiftedCompletionMul 𝒜 p 0 x ((d.shiftedFiltration 𝒜 0).of (d.shiftedOne 𝒜))) =
+        (d.shiftedCompletionMul 𝒜 p 0 x ((d.shiftedFiltrationM 𝒜 0).of (d.shiftedOne 𝒜))) =
       d.shiftedHomogeneousComponent 𝒜 p u x := by
   let k := (d.degree (u - p)).toNat
   have hk : d.degree (u - p) ≤ k := Int.self_le_toNat _
-  obtain ⟨v, hv⟩ := ((d.shiftedFiltration 𝒜 p).submodule (k + 1)).mkQ_surjective
-    ((d.shiftedFiltration 𝒜 p).projection k x)
-  have h1 := ((d.shiftedFiltration 𝒜 0).projection_of k (d.shiftedOne 𝒜)).symm
+  obtain ⟨v, hv⟩ := ((d.shiftedFiltrationM 𝒜 p).submodule (k + 1)).mkQ_surjective
+    ((d.shiftedFiltrationM 𝒜 p).projection k x)
+  have h1 := ((d.shiftedFiltrationM 𝒜 0).projection_of k (d.shiftedOne 𝒜)).symm
   constructor
   · have hk' : d.degree (u - (0 + p)) ≤ k := by simpa only [zero_add] using hk
     rw [d.shiftedHomogeneousComponent_eq 𝒜 (0 + p) u k hk',
@@ -71,7 +71,7 @@ private theorem shiftedHomogeneousComponent_unit_products (p u : Γ)
 /-- The image of the original algebra unit in the chart indexed by the empty multiset (origin 0). -/
 def shiftedDirectLimitOne : d.ShiftedDirectLimit 𝒜 :=
   d.toShiftedDirectLimitOfChart 𝒜 0 0 d.zero_coefficientOrigin_mem
-    ((d.shiftedFiltration 𝒜 0).of (d.shiftedOne 𝒜))
+    ((d.shiftedFiltrationM 𝒜 0).of (d.shiftedOne 𝒜))
 
 /-- The original degree-zero unit acts as a left unit on every global coefficient. -/
 theorem shiftedDirectLimitOne_mul (x : d.ShiftedDirectLimit 𝒜) :
@@ -123,7 +123,7 @@ instance instAlgebraShiftedDirectLimit : Algebra R (d.ShiftedDirectLimit 𝒜) :
 theorem toShiftedDirectLimitOfChart_of_eq_one (p : Γ) (s : Multiset d.monoid)
     (hp : p - d.coefficientOrigin s ∈ d.monoid)
     (a : shiftedSubmodule 𝒜 d.monoid p) (ha : (a : A) = 1) :
-    d.toShiftedDirectLimitOfChart 𝒜 p s hp ((d.shiftedFiltration 𝒜 p).of a) = 1 := by
+    d.toShiftedDirectLimitOfChart 𝒜 p s hp ((d.shiftedFiltrationM 𝒜 p).of a) = 1 := by
   apply d.shiftedDirectLimitComponents_injective 𝒜
   funext u
   rw [shiftedDirectLimitComponents_toShiftedDirectLimitOfChart,

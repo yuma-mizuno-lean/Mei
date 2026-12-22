@@ -53,7 +53,7 @@ local notation "H" i => TropicalVertexCoefficientAction.filtration (R := R) d (T
 /-- The actual initial logarithmic label formed inside the cylinder-normal
 subalgebra, which is the domain of the principal coefficient Lie map. -/
 def initialSubalgebraLabel (i : B.unfrozenIndex) : (d).completedBCHGroup ℳ :=
-  (d).completedBCHExp ℳ
+  (d).filtrationBCHExp ℳ
     (completedTropicalTangentFieldToSubalgebra d ρ U
       ⟨χ i, I.alphabetNormal_mem_span R i⟩
       ((H i).completedLog ⟨(H i).toCompletion (I.tangentInitialFunction i),
@@ -62,13 +62,13 @@ def initialSubalgebraLabel (i : B.unfrozenIndex) : (d).completedBCHGroup ℳ :=
 /-- The logarithmic coordinate is the restricted tangent field of the logarithm
 of the original initial polynomial. -/
 @[simp]
-theorem completedBCHExp_symm_initialSubalgebraLabel (i : B.unfrozenIndex) :
-    ((d).completedBCHExp ℳ).symm (I.initialSubalgebraLabel (R := R) i) =
+theorem filtrationBCHExp_symm_initialSubalgebraLabel (i : B.unfrozenIndex) :
+    ((d).filtrationBCHExp ℳ).symm (I.initialSubalgebraLabel (R := R) i) =
       completedTropicalTangentFieldToSubalgebra d ρ U
         ⟨χ i, I.alphabetNormal_mem_span R i⟩
         ((H i).completedLog ⟨(H i).toCompletion (I.tangentInitialFunction i),
           I.toCompletion_tangentInitialFunction_sub_one_mem i⟩) :=
-  ((d).completedBCHExp ℳ).symm_apply_apply _
+  ((d).filtrationBCHExp ℳ).symm_apply_apply _
 
 /-- Inclusion recovers the existing unsplit polynomial label, rather than a
 label specified only by its coefficient action. -/
@@ -77,7 +77,7 @@ theorem completedMap_initialSubalgebraLabel (i : B.unfrozenIndex) :
     (TropicalPairing.id d ρ U).gradedLieHom.completedMap
         (I.initialSubalgebraLabel (R := R) i) = I.initialLabel i := by
   dsimp only [initialSubalgebraLabel]
-  exact (completedMap_completedBCHExp_completedTropicalTangentFieldToSubalgebra d ρ U
+  exact (completedMap_filtrationBCHExp_completedTropicalTangentFieldToSubalgebra d ρ U
     ⟨χ i, I.alphabetNormal_mem_span R i⟩ _).trans (I.initialLabel_def (R := R) i).symm
 
 /-- The restricted initial label has exactly the original coefficient action,

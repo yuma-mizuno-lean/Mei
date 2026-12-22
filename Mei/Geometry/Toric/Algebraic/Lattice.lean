@@ -51,20 +51,6 @@ theorem realCharacter_prod_apply_inr (h : IsIntegralLattice (i.prodMap i'))
   simpa only [AddMonoidHom.coe_prodMap, Prod.map_apply, map_zero] using
     h.realCharacter_apply m (0, n)
 
-/-- The first coordinate character of `ℤ²` extends to the first real coordinate. -/
-@[simp]
-theorem realCharacter_fst
-    (h : IsIntegralLattice ((Int.castAddHom ℝ).prodMap (Int.castAddHom ℝ))) :
-    h.realCharacter (AddMonoidHom.fst ℤ ℤ) = LinearMap.fst ℝ ℝ ℝ :=
-  (h.eq_realCharacter (by intro x; simp)).symm
-
-/-- The second coordinate character of `ℤ²` extends to the second real coordinate. -/
-@[simp]
-theorem realCharacter_snd
-    (h : IsIntegralLattice ((Int.castAddHom ℝ).prodMap (Int.castAddHom ℝ))) :
-    h.realCharacter (AddMonoidHom.snd ℤ ℤ) = LinearMap.snd ℝ ℝ ℝ :=
-  (h.eq_realCharacter (by intro x; simp)).symm
-
 end Prod
 
 section Equiv

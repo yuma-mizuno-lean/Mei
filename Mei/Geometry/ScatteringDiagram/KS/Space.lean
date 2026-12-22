@@ -66,7 +66,7 @@ theorem continuousDual_evaluation {W : Type*} [NormedAddCommGroup W] [NormedSpac
 /-- The negated degree point is negative on every nonzero allowed degree. -/
 theorem evaluation_neg_degreePoint_neg_of_mem_monoid (d : PositiveDegrees N) {n : N}
     (hn : n ∈ d.monoid) (hn0 : n ≠ 0) : s.evaluation (-s.degreePoint d) n < 0 := by
-  rw [map_neg, AddMonoidHom.neg_apply, ← s.normal_apply]
+  rw [map_neg, neg_apply, ← s.normal_apply]
   exact neg_neg_of_pos (s.normal_degreePoint_pos d hn hn0)
 
 /-- The zero degree has the zero normal. -/
@@ -74,45 +74,6 @@ theorem evaluation_neg_degreePoint_neg_of_mem_monoid (d : PositiveDegrees N) {n 
 theorem normal_zero : s.normal 0 = 0 := by
   ext θ
   simp
-
-/-- In a projective degree group, for instance a free one, a degree with zero normal is zero:
-real characters separate its points. -/
-@[simp]
-theorem normal_eq_zero_iff [Module.Projective ℤ N] {n : N} : s.normal n = 0 ↔ n = 0 := by
-  refine ⟨fun hn => ?_, fun hn => hn ▸ s.normal_zero⟩
-  by_contra hne
-  obtain ⟨f, hf⟩ := Module.Projective.exists_dual_ne_zero ℤ hne
-  have he := LinearMap.congr_fun hn
-    (s.evaluation.symm ((Int.castAddHom ℝ).comp f.toAddMonoidHom))
-  simp only [normal_apply, LinearEquiv.apply_symm_apply, AddMonoidHom.coe_comp,
-    Function.comp_apply, LinearMap.toAddMonoidHom_coe, Int.coe_castAddHom,
-    LinearMap.zero_apply, Int.cast_eq_zero] at he
-  exact hf he
-
-/-- Two nonzero allowed degrees whose normals have nested kernels have equal positive
-natural multiples. The multipliers are read off at the degree point, on which both normals
-are positive. -/
-theorem exists_nsmul_eq_nsmul_of_ker_normal_le [Module.Projective ℤ N] (d : PositiveDegrees N)
-    {n m : N} (hn : n ∈ d.monoid) (hn0 : n ≠ 0) (hm : m ∈ d.monoid) (hm0 : m ≠ 0)
-    (hker : LinearMap.ker (s.normal n) ≤ LinearMap.ker (s.normal m)) :
-    ∃ a b : ℕ, 0 < a ∧ 0 < b ∧ a • m = b • n := by
-  obtain ⟨c, -, hc⟩ := LinearMap.exists_pos_smul_eq_of_ker_le_ker (s.normal n) (s.normal m)
-    hker (s.normal_degreePoint_pos d hn hn0) (s.normal_degreePoint_pos d hm hm0)
-  have hdn := d.degree_pos hn hn0
-  have hdm := d.degree_pos hm hm0
-  have hcd : c * d.degree n = d.degree m := by
-    simpa only [LinearMap.smul_apply, smul_eq_mul, normal_apply, evaluation_degreePoint] using
-      LinearMap.congr_fun hc (s.degreePoint d)
-  refine ⟨(d.degree n).toNat, (d.degree m).toNat, by omega, by omega, ?_⟩
-  rw [← sub_eq_zero, ← s.normal_eq_zero_iff]
-  ext θ
-  have hθ : c * s.evaluation θ n = s.evaluation θ m := by
-    simpa using LinearMap.congr_fun hc θ
-  have hn' : ((d.degree n).toNat : ℝ) = d.degree n := by exact_mod_cast Int.toNat_of_nonneg hdn.le
-  have hm' : ((d.degree m).toNat : ℝ) = d.degree m := by exact_mod_cast Int.toNat_of_nonneg hdm.le
-  simp only [normal_apply, map_sub, map_nsmul, nsmul_eq_mul, hn', hm', ← hθ, ← hcd,
-    LinearMap.zero_apply]
-  ring
 
 /-- In rank one, vanishing on any nonzero degree forces the spatial point to be zero. -/
 theorem evaluation_eq_zero_iff_of_int_ne_zero
@@ -180,16 +141,16 @@ theorem eventually_sign_evaluation_add_smul_degreePoint (d : PositiveDegrees N)
         rw [← s.normal_apply]
         exact s.normal_degreePoint_pos d (d.mem_cutoff.mp n.property.1).1 n.property.2
       exact Filter.Eventually.of_forall fun a => by
-        simp only [map_add, map_smul, AddMonoidHom.add_apply, AddMonoidHom.smul_apply,
+        simp only [map_add, map_smul, add_apply, AddMonoidHom.smul_apply,
           hz, zero_add, smul_eq_mul, sign_mul, sign_pos hp, mul_one, ↓reduceIte]
     · have hc : Continuous (fun a : ℝ => s.evaluation (θ + a • s.degreePoint d) n) := by
-        simp only [map_add, map_smul, AddMonoidHom.add_apply, AddMonoidHom.smul_apply,
+        simp only [map_add, map_smul, add_apply, AddMonoidHom.smul_apply,
           smul_eq_mul]
         fun_prop
       have ht := (continuousAt_sign_of_ne_zero hz).tendsto.comp
         (by simpa using hc.tendsto 0)
       simpa only [nhds_discrete, Filter.tendsto_pure, Function.comp_def, hz, ↓reduceIte,
-        map_add, map_smul, AddMonoidHom.add_apply, AddMonoidHom.smul_apply, smul_eq_mul,
+        map_add, map_smul, add_apply, AddMonoidHom.smul_apply, smul_eq_mul,
         KSSpace.evaluation_degreePoint] using ht
   filter_upwards [Filter.eventually_all.mpr hrow] with a ha n hn
   exact ha ⟨n, hn⟩

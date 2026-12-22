@@ -32,38 +32,6 @@ namespace TauCeti
 
 open Mei
 
-variable {Γ Λ Λ' Λ'' R L : Type*} [AddCommMonoid Γ]
-  [AddCommMonoid Λ] [AddCommMonoid Λ'] [AddCommMonoid Λ'']
-  [CommRing R] [LieRing L] [LieAlgebra R L]
-
-namespace DirectedWallSpaces
-
-variable {ρ : Γ →+ Λ} {ℒ : Γ → Submodule R L}
-  (H : DirectedWallSpaces ρ ℒ)
-
-/-- Projection by the identity preserves the wall-space datum. -/
-@[simp]
-theorem mapTangent_id : H.mapTangent (AddMonoidHom.id Λ) = H := by
-  ext n m
-  simp
-
-/-- Successive spatial projections compose. -/
-@[simp]
-theorem mapTangent_mapTangent (π : Λ →+ Λ') (π' : Λ' →+ Λ'') :
-    (H.mapTangent π).mapTangent π' = H.mapTangent (π'.comp π) := by
-  ext n m
-  simp only [mapTangent_wall, AddMonoidHom.comp_assoc]
-
-/-- A wall-annihilating action remains so after projection of directions. -/
-instance mapTangent_isWallAnnihilating {M : Type*} [AddCommGroup M] [Module R M]
-    [LieRingModule L M] (𝒜 : Γ → Submodule R M) [IsWallAnnihilating H 𝒜]
-    (π : Λ →+ Λ') : IsWallAnnihilating (H.mapTangent π) 𝒜 where
-  lie_eq_zero hx ha hm := by
-    rw [mapTangent_wall] at hx
-    exact IsWallAnnihilating.lie_eq_zero (H := H) (𝒜 := 𝒜) hx ha hm
-
-end DirectedWallSpaces
-
 namespace DirectedWallSpaces
 
 variable {Γ Λ Λ' R L : Type*} [AddCommGroup Γ]
@@ -87,7 +55,7 @@ variable [Algebra ℚ R] [LieAlgebra ℚ L] [IsScalarTower ℚ R L]
 /-- Spatial projection preserves the completed wall group as an actual subgroup
 of the same completed BCH group, with its original cutoff projections. -/
 @[simp]
-theorem mapTangent_wallGroup (w : SupportedRay d) (m : Λ' →+ ℤ) :
+theorem mapTangent_wallGroupOver (w : SupportedRay d) (m : Λ' →+ ℤ) :
     (H.mapTangent π).wallGroupOver w m = H.wallGroupOver w (m.comp π) := by
   ext g
   simp only [mem_wallGroup, mapTangent_truncatedRayLieSubalgebra]

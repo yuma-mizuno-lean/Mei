@@ -67,7 +67,6 @@ theorem exists_pos_levelPathProduct_eq_of_forall₂_dist_lt (k : ℕ)
   let := h.finiteDimensional
   obtain ⟨ε, hε, hp⟩ := p.exists_pos_wallPathProduct_eq_of_forall₂_dist_lt
     (G := d.truncatedGroup ℒ k)
-    (fun j : D.active k => (D.wall j).isConvexPolyhedron.isClosed)
     (fun j => h.realCharacter (D.wall j).normal)
     (fun j => (D.wall j).direction_support.symm.le)
     (fun j => TauCeti.CompletedGroup.projection k (D.wall j).label) (D.activeLabels_commute k)
@@ -152,23 +151,6 @@ theorem levelEquivalent_of_levelPathProduct_map {k : ℕ}
   rw [hprodD, hprodF]
   exact congrArg f (hDE _ _ (hπ p q hpq))
 
-/-- Prefixing a stationary segment at the start gives a path with a repeated initial
-vertex and the same finite-order product. -/
-theorem exists_vertices_eq_cons_levelPathProduct_eq (D : DirectedDiagram (d := d) h H ι) (k : ℕ)
-    {x y : WallComplement (fun j : D.active k => (D.wall j).support)}
-    (p : AdmissiblePLPath x y) :
-    ∃ q : AdmissiblePLPath x y,
-      q.vertices.map WallComplement.val = x.val :: x.val :: p.vertices.map WallComplement.val ∧
-      D.levelPathProduct k q = D.levelPathProduct k p := by
-  obtain ⟨q, hv, hp⟩ := p.exists_vertices_eq_cons_wallPathProduct_eq
-    (fun j : D.active k => (D.wall j).isConvexPolyhedron.isClosed)
-    (fun j => h.realCharacter (D.wall j).normal)
-    (fun j => TauCeti.CompletedGroup.projection k (D.wall j).label) (D.activeLabels_commute k)
-  refine ⟨q, hv, ?_⟩
-  rw [D.levelPathProduct_eq_wallPathProduct k q (D.activeLabels_commute k),
-    D.levelPathProduct_eq_wallPathProduct k p (D.activeLabels_commute k)]
-  exact hp
-
 /-- A loop can be moved into the complement of any finite family of codimension-one
 convex polyhedra, preserving its finite-order product on every admissible path
 with the new ambient vertex list. The basepoint moves with both ends of the loop. -/
@@ -185,19 +167,11 @@ theorem exists_loop_levelPathProduct_eq_of_vertices_eq
         (s : AdmissiblePLPath x' y'),
         s.vertices.map WallComplement.val = q.vertices.map WallComplement.val →
           D.levelPathProduct k s = D.levelPathProduct k p := by
-  let := h.finiteDimensional
-  -- Stationary padding also covers the loop with no edges.
-  obtain ⟨p', hvp, hprod⟩ := D.exists_vertices_eq_cons_levelPathProduct_eq k p
-  obtain ⟨ε, hε, hp⟩ := D.exists_pos_levelPathProduct_eq_of_forall₂_dist_lt k p'
-  have hv : p'.vertices.map WallComplement.val =
-      x.val :: ((x.val :: p.vertices.dropLast.map WallComplement.val) ++ [x.val]) := by
-    have hend := congrArg (List.map WallComplement.val) p.dropLast_append_end_eq
-    simp only [List.map_append, List.map_singleton] at hend
-    simp only [hvp, List.cons_append, hend]
-  obtain ⟨z, q, hq⟩ := AdmissiblePLPath.exists_loop_forall₂_dist_lt hpoly hdim x.val
-    (l := x.val :: p.vertices.dropLast.map WallComplement.val) hε
-  refine ⟨z, q, fun s hs => ?_⟩
-  exact (hp s (by rwa [hv, hs])).trans hprod
+  obtain ⟨ε, hε, hp⟩ := D.exists_pos_levelPathProduct_eq_of_forall₂_dist_lt k p
+  obtain ⟨z, q, hq⟩ := AdmissiblePLPath.exists_closed_forall₂_dist_lt hpoly hdim
+    (l := p.vertices.map WallComplement.val) (by simp [p.vertices_ne_nil])
+    (by simp [List.getLast?_eq_some_getLast p.vertices_ne_nil]) hε
+  exact ⟨z, q, fun s hs => hp s (by rwa [hs])⟩
 
 variable (D F) in
 /-- Two finite-order tests with the same ambient vertices can be realized in any
@@ -224,12 +198,10 @@ theorem exists_common_levelPathProduct_eq (k l : ℕ)
           F.levelPathProduct l s = F.levelPathProduct l q) := by
   let := h.finiteDimensional
   obtain ⟨a, b, r, hP, hQ⟩ := p.exists_common_wallPathProduct_eq
-    (fun j : D.active k => (D.wall j).isConvexPolyhedron.isClosed)
-    (fun j => h.realCharacter (D.wall j).normal)
+    (fun j : D.active k => h.realCharacter (D.wall j).normal)
     (fun j => (D.wall j).direction_support.symm)
     (fun j => TauCeti.CompletedGroup.projection k (D.wall j).label) (D.activeLabels_commute k)
-    (fun j : F.active l => (F.wall j).isConvexPolyhedron.isClosed)
-    (fun j => h.realCharacter (F.wall j).normal)
+    (fun j : F.active l => h.realCharacter (F.wall j).normal)
     (fun j => (F.wall j).direction_support.symm)
     (fun j => TauCeti.CompletedGroup.projection l (F.wall j).label) (F.activeLabels_commute l)
     hpoly hdim q hpq

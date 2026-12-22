@@ -219,7 +219,7 @@ theorem shiftedCompletionMul_positiveCompletionShiftEquiv_skew
           (completedMonomialRightConjSkew q β d.monoid d.degree
             (fun _ h => d.degree_nonneg h) s a * b)) := by
   classical
-  apply (d.shiftedFiltration (grade q β) (p + s)).completion_ext
+  apply (d.shiftedFiltrationM (grade q β) (p + s)).completion_ext
   intro k
   let a₀ : positiveSubalgebra q β d.monoid := Quotient.out ((D).projection k a)
   let b₀ : positiveSubalgebra q β d.monoid := Quotient.out ((D).projection k b)
@@ -250,7 +250,7 @@ theorem shiftedCompletionMul_positiveCompletionShiftEquiv_skew
     (positiveShiftEquiv q β d p a₀) (positiveShiftEquiv q β d s b₀)
     hpa.symm hpb.symm
   have hcoord := congrArg (fun z : shiftedSubmodule (grade q β) d.monoid (p + s) =>
-    (Submodule.Quotient.mk z : (d.shiftedFiltration (grade q β) (p + s)).quotient k))
+    (Submodule.Quotient.mk z : (d.shiftedFiltrationM (grade q β) (p + s)).quotient k))
     (shiftedMul_positiveShiftEquiv_skew q β d p s a₀ b₀)
   have hr := projection_positiveCompletionShiftEquiv_of_projection q β d (p + s) k _ _ hab
   exact hprod.trans (hcoord.trans hr.symm)

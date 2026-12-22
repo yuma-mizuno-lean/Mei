@@ -33,11 +33,11 @@ variable {Γ R M : Type*} [AddCommGroup Γ] [Ring R] [AddCommGroup M] [Module R 
 
 /-- The finite quotient map induced by containment of shifted supports. -/
 def shiftedQuotientMap (k : ℕ) :
-    (d.shiftedFiltration ℳ p).quotient k →ₗ[R] (d.shiftedFiltration ℳ q).quotient k :=
-  ((d.shiftedFiltration ℳ p).submodule (k + 1)).mapQ
-    ((d.shiftedFiltration ℳ q).submodule (k + 1))
+    (d.shiftedFiltrationM ℳ p).quotient k →ₗ[R] (d.shiftedFiltrationM ℳ q).quotient k :=
+  ((d.shiftedFiltrationM ℳ p).submodule (k + 1)).mapQ
+    ((d.shiftedFiltrationM ℳ q).submodule (k + 1))
     (shiftedSupportInclusion ℳ d.monoid p q hpq)
-    (d.shiftedSupportInclusion_filtered ℳ p q hpq (k + 1))
+    (d.shiftedFiltration_le_comap_shiftedSupportInclusion ℳ p q hpq (k + 1))
 
 /-- The finite quotient map keeps the representative's ambient coefficients. -/
 @[simp]
@@ -47,38 +47,38 @@ theorem shiftedQuotientMap_mk (k : ℕ) (x : shiftedSubmodule ℳ d.monoid p) :
   Submodule.mapQ_apply _ _ _ x
 
 /-- The identity cutoff extends origin inclusion to shifted completions. -/
-def shiftedCompletedInclusion : d.ShiftedCoefficients ℳ p →ₗ[R] d.ShiftedCoefficients ℳ q :=
-  (d.shiftedFiltration ℳ p).completionMap (d.shiftedFiltration ℳ q)
+def shiftedCompletedInclusion : d.ShiftedCompletion ℳ p →ₗ[R] d.ShiftedCompletion ℳ q :=
+  (d.shiftedFiltrationM ℳ p).completionMap (d.shiftedFiltrationM ℳ q)
     (shiftedSupportInclusion ℳ d.monoid p q hpq) id monotone_id
-    (fun k => d.shiftedSupportInclusion_filtered ℳ p q hpq (k + 1))
+    (fun k => d.shiftedFiltration_le_comap_shiftedSupportInclusion ℳ p q hpq (k + 1))
 
 /-- The support inclusion is the completion map with identity cutoff modulus. -/
 theorem shiftedCompletedInclusion_def :
     d.shiftedCompletedInclusion ℳ p q hpq =
-      (d.shiftedFiltration ℳ p).completionMap (d.shiftedFiltration ℳ q)
+      (d.shiftedFiltrationM ℳ p).completionMap (d.shiftedFiltrationM ℳ q)
         (shiftedSupportInclusion ℳ d.monoid p q hpq) id monotone_id
-        (fun k => d.shiftedSupportInclusion_filtered ℳ p q hpq (k + 1)) := (rfl)
+        (fun k => d.shiftedFiltration_le_comap_shiftedSupportInclusion ℳ p q hpq (k + 1)) := (rfl)
 
 /-- The completed inclusion has the corresponding finite quotient maps as projections. -/
 @[simp]
-theorem projection_shiftedCompletedInclusion (k : ℕ) (x : d.ShiftedCoefficients ℳ p) :
-    (d.shiftedFiltration ℳ q).projection k (d.shiftedCompletedInclusion ℳ p q hpq x) =
-      d.shiftedQuotientMap ℳ p q hpq k ((d.shiftedFiltration ℳ p).projection k x) :=
+theorem projection_shiftedCompletedInclusion (k : ℕ) (x : d.ShiftedCompletion ℳ p) :
+    (d.shiftedFiltrationM ℳ q).projection k (d.shiftedCompletedInclusion ℳ p q hpq x) =
+      d.shiftedQuotientMap ℳ p q hpq k ((d.shiftedFiltrationM ℳ p).projection k x) :=
   ModuleFiltration.projection_completionMap _ _ _ _ _ _ k x
 
 /-- The completed inclusion extends inclusion of ordinary shifted coefficients. -/
 @[simp]
 theorem shiftedCompletedInclusion_of (x : shiftedSubmodule ℳ d.monoid p) :
-    d.shiftedCompletedInclusion ℳ p q hpq ((d.shiftedFiltration ℳ p).of x) =
-      (d.shiftedFiltration ℳ q).of (shiftedSupportInclusion ℳ d.monoid p q hpq x) :=
+    d.shiftedCompletedInclusion ℳ p q hpq ((d.shiftedFiltrationM ℳ p).of x) =
+      (d.shiftedFiltrationM ℳ q).of (shiftedSupportInclusion ℳ d.monoid p q hpq x) :=
   ModuleFiltration.completionMap_of _ _ _ _ _ _ x
 
 /-- The identity-cutoff inclusion preserves every completed filtration order. -/
 theorem shiftedCompletedInclusion_mem_completedFiltration (k : ℕ)
-    {x : d.ShiftedCoefficients ℳ p}
-    (hx : x ∈ (d.shiftedFiltration ℳ p).completedFiltration.submodule k) :
+    {x : d.ShiftedCompletion ℳ p}
+    (hx : x ∈ (d.shiftedFiltrationM ℳ p).completedFiltration.submodule k) :
     d.shiftedCompletedInclusion ℳ p q hpq x ∈
-      (d.shiftedFiltration ℳ q).completedFiltration.submodule k := by
+      (d.shiftedFiltrationM ℳ q).completedFiltration.submodule k := by
   cases k with
   | zero => simp
   | succ k =>
@@ -87,7 +87,7 @@ theorem shiftedCompletedInclusion_mem_completedFiltration (k : ℕ)
 omit hpq q in
 /-- Inclusion from a shifted support into itself is the identity. -/
 @[simp]
-theorem shiftedCompletedInclusion_refl (x : d.ShiftedCoefficients ℳ p) :
+theorem shiftedCompletedInclusion_refl (x : d.ShiftedCompletion ℳ p) :
     d.shiftedCompletedInclusion ℳ p p (by simp) x = x := by
   have hi : shiftedSupportInclusion ℳ d.monoid p p (by simp) = LinearMap.id := by
     ext a
@@ -97,7 +97,7 @@ theorem shiftedCompletedInclusion_refl (x : d.ShiftedCoefficients ℳ p) :
 
 /-- Nested support inclusions compose. -/
 theorem shiftedCompletedInclusion_trans (r : Γ) (hqr : q - r ∈ d.monoid)
-    (hpr : p - r ∈ d.monoid) (x : d.ShiftedCoefficients ℳ p) :
+    (hpr : p - r ∈ d.monoid) (x : d.ShiftedCompletion ℳ p) :
     d.shiftedCompletedInclusion ℳ q r hqr (d.shiftedCompletedInclusion ℳ p q hpq x) =
       d.shiftedCompletedInclusion ℳ p r hpr x := by
   have hi : (shiftedSupportInclusion ℳ d.monoid q r hqr).comp
@@ -106,11 +106,11 @@ theorem shiftedCompletedInclusion_trans (r : Γ) (hqr : q - r ∈ d.monoid)
     ext a
     simp only [LinearMap.comp_apply, coe_shiftedSupportInclusion]
   have h := ModuleFiltration.completionMap_comp
-    (d.shiftedFiltration ℳ p) (d.shiftedFiltration ℳ q)
+    (d.shiftedFiltrationM ℳ p) (d.shiftedFiltrationM ℳ q)
     (shiftedSupportInclusion ℳ d.monoid p q hpq) id monotone_id
-    (fun k => d.shiftedSupportInclusion_filtered ℳ p q hpq (k + 1))
-    (d.shiftedFiltration ℳ r) (shiftedSupportInclusion ℳ d.monoid q r hqr)
-    id monotone_id (fun k => d.shiftedSupportInclusion_filtered ℳ q r hqr (k + 1))
+    (fun k => d.shiftedFiltration_le_comap_shiftedSupportInclusion ℳ p q hpq (k + 1))
+    (d.shiftedFiltrationM ℳ r) (shiftedSupportInclusion ℳ d.monoid q r hqr)
+    id monotone_id (fun k => d.shiftedFiltration_le_comap_shiftedSupportInclusion ℳ q r hqr (k + 1))
   simpa only [hi, Function.id_comp, LinearMap.comp_apply, shiftedCompletedInclusion] using
     (congrArg (fun f => f x) h).symm
 
@@ -118,7 +118,7 @@ variable [DecidableEq Γ] [DirectSum.Decomposition ℳ]
 
 /-- Origin inclusion preserves every ambient homogeneous component. -/
 @[simp]
-theorem shiftedHomogeneousComponent_inclusion (u : Γ) (x : d.ShiftedCoefficients ℳ p) :
+theorem shiftedHomogeneousComponent_inclusion (u : Γ) (x : d.ShiftedCompletion ℳ p) :
     d.shiftedHomogeneousComponent ℳ q u (d.shiftedCompletedInclusion ℳ p q hpq x) =
       d.shiftedHomogeneousComponent ℳ p u x := by
   have hhom (n : Γ) (a : shiftedSubmodule ℳ d.monoid p)
@@ -131,10 +131,10 @@ theorem shiftedHomogeneousComponent_inclusion (u : Γ) (x : d.ShiftedCoefficient
       (mem_shiftedGrading ℳ d.monoid p).mp ha
   have h := d.completionComponent_completionMap_of_injective d
     (shiftedGrading ℳ d.monoid p) (shiftedGrading ℳ d.monoid q)
-    (d.shiftedFiltration ℳ p) (d.shiftedFiltration ℳ q)
-    (d.shiftedFiltration_succ ℳ p) (d.shiftedFiltration_succ ℳ q)
+    (d.shiftedFiltrationM ℳ p) (d.shiftedFiltrationM ℳ q)
+    (d.shiftedFiltrationM_succ ℳ p) (d.shiftedFiltrationM_succ ℳ q)
     (shiftedSupportInclusion ℳ d.monoid p q hpq) (fun n => p + n - q) hhom
-    id monotone_id (fun k => d.shiftedSupportInclusion_filtered ℳ p q hpq (k + 1))
+    id monotone_id (fun k => d.shiftedFiltration_le_comap_shiftedSupportInclusion ℳ p q hpq (k + 1))
     (by intro a b h; simpa using congrArg (fun n : Γ => n + q) h) (u - p) x
   apply Subtype.ext
   have h' := congrArg (fun a : shiftedSubmodule ℳ d.monoid q => (a : M)) h

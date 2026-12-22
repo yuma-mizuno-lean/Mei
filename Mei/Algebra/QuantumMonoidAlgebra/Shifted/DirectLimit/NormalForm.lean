@@ -37,7 +37,7 @@ theorem shiftedCompletedMonomialEquiv_positiveCompletionShiftEquiv_zero (p : Γ)
     (a : (F).completion) :
     shiftedCompletedMonomialEquiv q β p 0 d (positiveCompletionShiftEquiv q β d 0 a) =
       positiveCompletionShiftEquiv q β d (p + 0) a := by
-  apply (d.shiftedFiltration (grade q β) (p + 0)).completion_ext
+  apply (d.shiftedFiltrationM (grade q β) (p + 0)).completion_ext
   intro k
   refine (Ideal.Quotient.mk_surjective ((F).projection k a)).elim fun b hb => ?_
   have h0 := projection_positiveCompletionShiftEquiv_of_projection q β d 0 k a b hb.symm

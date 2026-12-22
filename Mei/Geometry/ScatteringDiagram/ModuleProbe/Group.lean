@@ -97,8 +97,8 @@ multiples of the normal reduce to this case by `DirectedWallSpaces.wallGroupOver
 @[simp]
 theorem wallGroup_moduleRay (q : Γ) (hq : q - p ∈ d.monoid) :
     (wallSpaces d ℳ p ℒ H).wallGroupOver (moduleRay d p q hq) probeNormal =
-      (positiveDegrees d p).completedRaySubgroup (grading d ℳ p ℒ) (moduleRay d p q hq) := by
-  apply DirectedWallSpaces.wallGroup_eq_completedRaySubgroup
+      (positiveDegrees d p).completedRayGroupOver (grading d ℳ p ℒ) (moduleRay d p q hq) := by
+  apply DirectedWallSpaces.wallGroup_eq_completedRayGroupOver
   have h := wallSubmodule_module d ℳ p ℒ H q 1 one_ne_zero
   rw [one_smul] at h
   rw [raySubmodule_moduleRay, wallSpaces_wall, h, moduleRayLieSubalgebra_toSubmodule]
@@ -118,8 +118,8 @@ theorem wallGroup_eq_bot_of_notMem (w : SupportedRay (positiveDegrees d p))
     (m : (Λ × ℤ) →+ ℤ) :
     (wallSpaces d ℳ p ℒ H).wallGroupOver w m = ⊥ := by
   apply le_antisymm _ bot_le
-  exact ((wallSpaces d ℳ p ℒ H).wallGroup_le_completedRaySubgroup w m).trans
-    (completedRaySubgroup_eq_bot_of_notMem d ℳ p ℒ w hw hq).le
+  exact ((wallSpaces d ℳ p ℒ H).wallGroup_le_completedRayGroupOver w m).trans
+    (completedRayGroupOver_eq_bot_of_notMem d ℳ p ℒ w hw hq).le
 
 /-- Charge-one wall labels at the probe normal are exactly additive homogeneous
 coefficients. -/

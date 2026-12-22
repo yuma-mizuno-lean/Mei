@@ -6,7 +6,7 @@ Authors: Codex
 module
 
 public import Mei.Geometry.ScatteringDiagram.DirectedDiagram.Basic
-public import Mei.Geometry.Convex.Polyhedron.Path.LocalCrossing
+import all TauCeti.Geometry.ScatteringDiagram.Path.Product
 
 /-!
 # Combined labels at regular directed wall germs
@@ -22,7 +22,8 @@ when replacing an indexed wall presentation by an adapted polyhedral complex.
 
 The construction uses `DirectedDiagram.activeLabels_commute`, the grouped products
 of `WallComplement.segmentPathProduct`, and the short-segment isolation theorem
-`WallComplement.eventually_exists_crossings_iff`. The logarithm formula uses
+`WallComplement.eventually_exists_segmentPathProduct_eq_germCrossingProduct`.
+The logarithm formula uses
 `TauCeti.BCHGroup.exp_sum_of_lie_eq_zero`. The sign convention follows
 Travis Mandel, *Scattering diagrams, theta functions, and refined tropical curve
 counts*, [arXiv:1503.06183v5](https://arxiv.org/abs/1503.06183v5), equation (8).
@@ -69,18 +70,10 @@ The vector is the crossing velocity: positive normal evaluation contributes the
 inverse label. In geometric applications it is transverse to the incident walls. -/
 def combinedLabel (k : ℕ) (θ v : V)
     (hθ : θ ∉ singularSupport (fun j : D.active k => (D.wall j).support)) :
-    d.truncatedGroup ℒ k := by
-  classical
-  let S := (Set.toFinite {j : D.active k | θ ∈ (D.wall j).support}).toFinset
-  exact S.noncommProd
-    (fun j => TauCeti.CompletedGroup.projection k (D.wall j).label ^
-      (if 0 < h.realCharacter (D.wall j).normal v then -1 else 1 : ℤ)) (by
-    intro a ha b hb _
-    have ha : θ ∈ (D.wall a).support := by simpa [S] using ha
-    have hb : θ ∈ (D.wall b).support := by simpa [S] using hb
-    exact (D.activeLabels_commute k a b
-      (affineSpan_eq_of_notMem_singularSupport
-        (W := fun j : D.active k => (D.wall j).support) hθ ha hb)).zpow_zpow _ _)
+    d.truncatedGroup ℒ k :=
+  germCrossingProduct (fun j : D.active k => h.realCharacter (D.wall j).normal)
+    (fun j => TauCeti.CompletedGroup.projection k (D.wall j).label) (D.activeLabels_commute k)
+    θ v hθ
 
 /-- Any finite set containing exactly the active incident indices computes the
 combined label, independently of the proof of commutation. -/
@@ -95,11 +88,7 @@ theorem combinedLabel_eq_noncommProd (k : ℕ) (θ v : V)
     D.combinedLabel k θ v hθ = S.noncommProd
       (fun j => TauCeti.CompletedGroup.projection k (D.wall j).label ^
         (if 0 < h.realCharacter (D.wall j).normal v then -1 else 1 : ℤ)) comm := by
-  classical
-  unfold combinedLabel
-  apply Finset.noncommProd_congr _ (fun _ _ => rfl)
-  ext j
-  simpa using (hS j).symm
+  exact germCrossingProduct_eq_noncommProd _ _ (D.activeLabels_commute k) (v := v) hθ S hS comm
 
 /-- Every enumeration without repetitions of the active incident walls gives the
 same combined label. Repeated supports with distinct indices remain separate factors. -/
@@ -110,12 +99,7 @@ theorem combinedLabel_eq_prod (k : ℕ) (θ v : V)
     D.combinedLabel k θ v hθ =
       (l.map fun j : D.active k => TauCeti.CompletedGroup.projection k (D.wall j).label ^
         (if 0 < h.realCharacter (D.wall j).normal v then -1 else 1 : ℤ)).prod := by
-  classical
-  unfold combinedLabel
-  have hs : (Set.toFinite {j : D.active k | θ ∈ (D.wall j).support}).toFinset =
-      l.toFinset := by ext j; simpa using (hm j).symm
-  exact (Finset.noncommProd_congr hs (fun _ _ => rfl) _).trans
-    (Finset.noncommProd_toFinset l _ _ hl)
+  exact germCrossingProduct_eq_prod _ _ (D.activeLabels_commute k) (v := v) hθ l hl hm
 
 open scoped Classical in
 /-- At a regular germ, the logarithm of the combined label is the signed sum of
@@ -196,7 +180,7 @@ theorem truncation_combinedLabel {k l : ℕ} (hkl : k ≤ l) (θ v : V)
       TauCeti.CompletedGroup.projection k (D.wall a).label :=
     TauCeti.CompletedGroup.map_projection k l hkl (D.wall a).label
   rw [← d.groupTower_map_hom ℒ arrow]
-  unfold combinedLabel
+  unfold combinedLabel germCrossingProduct crossingExponent
   -- Give the finite wall sets explicitly so the homomorphism can map their products.
   change F (S.noncommProd _ _) = T.noncommProd _ _
   refine (Finset.map_noncommProd S _ _ F).trans ?_
@@ -222,12 +206,7 @@ theorem combinedLabel_eq_one_of_forall_notMem (k : ℕ) (θ v : V)
 theorem combinedLabel_smul_pos (k : ℕ) (θ v : V)
     (hθ : θ ∉ singularSupport (fun j : D.active k => (D.wall j).support))
     {r : ℝ} (hr : 0 < r) : D.combinedLabel k θ (r • v) hθ = D.combinedLabel k θ v hθ := by
-  classical
-  unfold combinedLabel
-  apply Finset.noncommProd_congr rfl
-  intro j _
-  simp only [map_smul, smul_eq_mul, mul_pos_iff_of_pos_left hr]
-  rfl
+  exact germCrossingProduct_smul_direction _ _ (D.activeLabels_commute k) hθ hr
 
 /-- Reversing a transverse crossing direction inverts the combined label. -/
 @[simp]
@@ -237,7 +216,7 @@ theorem combinedLabel_neg (k : ℕ) (θ v : V)
       h.realCharacter (D.wall j).normal v ≠ 0) :
     D.combinedLabel k θ (-v) hθ = (D.combinedLabel k θ v hθ)⁻¹ := by
   classical
-  unfold combinedLabel
+  unfold combinedLabel germCrossingProduct crossingExponent
   refine (Finset.noncommProd_congr rfl
     (g := fun j : D.active k =>
       (TauCeti.CompletedGroup.projection k (D.wall j).label ^
@@ -249,7 +228,8 @@ theorem combinedLabel_neg (k : ℕ) (θ v : V)
       -(if 0 < h.realCharacter (D.wall j).normal v then -1 else 1 : ℤ) := by
     rw [map_neg]
     split_ifs <;> norm_num <;> grind
-  rw [hsign, zpow_neg]
+  rw [hsign]
+  exact zpow_neg (TauCeti.CompletedGroup.projection k (D.wall j).label) _
 
 /-- At any parameter of an admissible segment, the simultaneous crossing
 product is the combined label at the corresponding point, with the segment's
@@ -262,22 +242,7 @@ theorem crossingEventProduct_eq_combinedLabel (k : ℕ)
         (D.activeLabels_commute k) e t =
       D.combinedLabel k (AffineMap.lineMap x.val y.val t) (y.val - x.val)
         (e.down.regular t ht) := by
-  classical
-  let S := crossingWalls x y t
-  let f := fun j : D.active k =>
-    (j, (if 0 < h.realCharacter (D.wall j).normal (y.val - x.val) then -1 else 1 : ℤ))
-  rw [D.combinedLabel_eq_prod k _ _ _ S.toList S.nodup_toList (fun j => by
-    simp only [Finset.mem_toList, S, mem_crossingWalls, mem_crossings, ht, true_and])]
-  rw [crossingEventProduct_eq_prod _ _ _ e t (S.toList.map f)
-    (S.nodup_toList.map (fun _ _ he => (Prod.mk.inj he).1)) (fun ⟨j, r⟩ => by
-      simp only [List.mem_map, Finset.mem_toList, S, mem_crossingWalls, f,
-        Prod.mk.injEq, mem_signedCrossingEvent]
-      constructor
-      · rintro ⟨a, ha, rfl, hr⟩
-        exact ⟨ha, hr.symm⟩
-      · rintro ⟨ha, hr⟩
-        exact ⟨j, ha, rfl, hr.symm⟩)]
-  simp only [List.map_map, f, Function.comp_def]
+  exact crossingEventProduct_eq_germCrossingProduct _ _ (D.activeLabels_commute k) e ht
 
 /-- A segment meeting precisely one regular wall germ computes its combined label
 in the direction of the segment, including all coincident indexed walls. -/
@@ -287,12 +252,10 @@ theorem levelPathProduct_toPath_eq_combinedLabel (k : ℕ)
     (t : ℝ) (hcross : ∀ j s, (j, s) ∈ crossings x y ↔
       θ ∈ (D.wall j).support ∧ s = t) :
     D.levelPathProduct k e.toPath = D.combinedLabel k θ (y.val - x.val) hθ := by
-  classical
   rw [D.levelPathProduct_eq_wallPathProduct k e.toPath (D.activeLabels_commute k),
     Quiver.Path.wallPathProduct_toPath]
-  unfold combinedLabel
-  apply segmentPathProduct_eq_noncommProd_of_crossings
-  simpa using hcross
+  exact segmentPathProduct_eq_germCrossingProduct _ _ (D.activeLabels_commute k)
+    hθ e zero_lt_one (one_smul ℝ _).symm hcross
 
 /-- Arbitrarily short transverse segments through a regular point realize its
 combined label at the given cutoff. -/
@@ -309,13 +272,9 @@ theorem eventually_exists_levelPathProduct_eq_combinedLabel (k : ℕ) (θ v : V)
       v ∉ (affineSpan ℝ (D.wall j).support).direction := by
     rw [(D.wall j).direction_support, LinearMap.mem_ker]
     exact hv j hj
-  filter_upwards [eventually_exists_crossings_iff
-    (fun j : D.active k => (D.wall j).isConvexPolyhedron.isClosed) hθ htrans,
-    self_mem_nhdsWithin] with a ha ha0
-  obtain ⟨x, y, e, hx, hy, hcross⟩ := ha
-  refine ⟨x, y, e, hx, hy, ?_⟩
-  rw [D.levelPathProduct_toPath_eq_combinedLabel k e θ hθ (1 / 2) hcross]
-  have hd : y.val - x.val = (2 * a) • v := by rw [hx, hy]; module
-  rw [hd, D.combinedLabel_smul_pos k θ v hθ (by have ha0 : 0 < a := ha0; positivity)]
+  simp only [D.levelPathProduct_eq_wallPathProduct k _ (D.activeLabels_commute k),
+    Quiver.Path.wallPathProduct_toPath, combinedLabel]
+  exact eventually_exists_segmentPathProduct_eq_germCrossingProduct _ _
+    (D.activeLabels_commute k) (fun j => (D.wall j).isConvexPolyhedron.isClosed) hθ htrans
 
 end Mei.DirectedDiagram

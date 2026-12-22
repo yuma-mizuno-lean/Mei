@@ -70,10 +70,10 @@ variable [DirectSum.Decomposition ℳ] [Algebra ℚ R]
 
 /-- If the charge-one generator is not allowed, its entire completed ray group
 is trivial, even if higher multiples belong to the positive monoid. -/
-theorem completedRaySubgroup_eq_bot_of_notMem (w : SupportedRay (positiveDegrees d p))
+theorem completedRayGroupOver_eq_bot_of_notMem (w : SupportedRay (positiveDegrees d p))
     {q : Γ} (hw : w.generator = (q, 1)) (hq : q - p ∉ d.monoid) :
-    (positiveDegrees d p).completedRaySubgroup (grading d ℳ p ℒ) w = ⊥ := by
-  apply (positiveDegrees d p).completedRaySubgroup_eq_bot_of_rayLieSubalgebra_eq_bot
+    (positiveDegrees d p).completedRayGroupOver (grading d ℳ p ℒ) w = ⊥ := by
+  apply (positiveDegrees d p).completedRayGroupOver_eq_bot_of_rayLieSubalgebra_eq_bot
   apply LieSubalgebra.toSubmodule_injective
   rw [TauCeti.rayLieSubalgebra_toSubmodule, LieSubalgebra.bot_toSubmodule]
   apply iSup_eq_bot.mpr
@@ -88,7 +88,7 @@ theorem completedRaySubgroup_eq_bot_of_notMem (w : SupportedRay (positiveDegrees
 No completion of the individual homogeneous piece is needed. -/
 def moduleRayGroupEquiv (q : Γ) (hq : q - p ∈ d.monoid) :
     Multiplicative (shiftedGrading ℳ d.monoid p (q - p)) ≃*
-      (positiveDegrees d p).completedRaySubgroup (grading d ℳ p ℒ) (moduleRay d p q hq) :=
+      (positiveDegrees d p).completedRayGroupOver (grading d ℳ p ℒ) (moduleRay d p q hq) :=
   (moduleGradingEquiv d ℳ p ℒ q).toAddEquiv.toMultiplicative.trans
     ((positiveDegrees d p).completedRaySingleEquiv (grading d ℳ p ℒ)
       (moduleRay d p q hq) (q, 1) (by simp)
@@ -112,7 +112,7 @@ theorem coe_moduleRayGroupEquiv (q : Γ) (hq : q - p ∈ d.monoid)
 and forgets the semidirect inclusion. -/
 @[simp]
 theorem coe_moduleRayGroupEquiv_symm (q : Γ) (hq : q - p ∈ d.monoid)
-    (g : (positiveDegrees d p).completedRaySubgroup (grading d ℳ p ℒ)
+    (g : (positiveDegrees d p).completedRayGroupOver (grading d ℳ p ℒ)
       (moduleRay d p q hq)) :
     (((moduleRayGroupEquiv d ℳ p ℒ q hq).symm g).toAdd :
       shiftedSubmodule ℳ d.monoid p) =

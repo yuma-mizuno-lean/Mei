@@ -41,6 +41,7 @@ open TauCeti (homogeneousComponent)
 namespace Mei.Convex.AdmissibleRayRealization
 
 open AddMonoidAlgebra Mei.GradedAlgebra Mei.NodeAlgebra
+open TauCeti.GradedAlgebra
 
 variable {R M V J₀ J₁ K O : Type*} [CommRing R] [AddCommMonoid M] [DecidableEq M]
   [NormedAddCommGroup V] [NormedSpace ℝ V] [Finite J₀] [Finite J₁]

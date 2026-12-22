@@ -57,7 +57,7 @@ def homogeneousFactor (W : IndexedWall s d ℒ) (n : N) : IndexedWall s d ℒ wh
   rational_support := W.rational_support
   direction_support := W.direction_support
   label := d.homogeneousFactor ℒ W.label n
-  label_mem := d.homogeneousFactor_mem_completedRaySubgroup ℒ W.label_mem n
+  label_mem := d.homogeneousFactor_mem_completedRayGroupOver ℒ W.label_mem n
 
 @[simp]
 theorem homogeneousFactor_ray (W : IndexedWall s d ℒ) (n : N) :
@@ -187,9 +187,9 @@ theorem projection_eq_noncommProd_homogeneousPresentation (k : ℕ) (j : ι) :
           (D.homogeneousPresentation.wall ⟨j, n⟩).label)
         (fun n _ m _ _ => by
           simpa only [homogeneousPresentation_wall, IndexedWall.homogeneousFactor_label] using
-            (d.commute_of_mem_completedRaySubgroup ℒ
-              (d.homogeneousFactor_mem_completedRaySubgroup ℒ (D.wall j).label_mem n.val)
-              (d.homogeneousFactor_mem_completedRaySubgroup ℒ (D.wall j).label_mem m.val)).map
+            (d.commute_of_mem_completedRayGroupOver ℒ
+              (d.homogeneousFactor_mem_completedRayGroupOver ℒ (D.wall j).label_mem n.val)
+              (d.homogeneousFactor_mem_completedRayGroupOver ℒ (D.wall j).label_mem m.val)).map
                 (TauCeti.CompletedGroup.projection k)) := by
   classical
   let e : (D.wall j).ray.rayDegrees ↪ N := ⟨Subtype.val, Subtype.val_injective⟩

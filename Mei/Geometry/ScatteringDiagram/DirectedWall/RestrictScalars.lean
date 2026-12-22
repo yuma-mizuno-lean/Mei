@@ -56,34 +56,20 @@ variable (K) in
 the same normal, supported ray and support, and the label transported by the inverse
 scalar-restriction comparison of completed BCH groups. -/
 def restrictScalars (W : DirectedWall (d := d) h H) :
-    DirectedWall (d := d) h (H.restrictScalars K) where
-  normal := W.normal
-  normal_ne_zero := W.normal_ne_zero
-  ray := W.ray
-  normal_direction := W.normal_direction
-  support := W.support
-  support_nonempty := W.support_nonempty
-  rational_support := W.rational_support
-  direction_support := W.direction_support
-  label := (d.completedBCHRestrictScalarsEquiv (R := K) ℒ).symm W.label
-  label_mem := (H.mem_wallGroup_restrictScalars_iff W.ray W.normal _).mp (by
-    rw [MulEquiv.apply_symm_apply]
-    exact W.label_mem)
+    DirectedWall (d := d) h (H.restrictScalars K) :=
+  { W with
+    label := (d.completedBCHRestrictScalarsEquiv (R := K) ℒ).symm W.label
+    label_mem := (H.mem_wallGroup_restrictScalars_iff W.ray W.normal _).mp (by
+      rw [MulEquiv.apply_symm_apply]
+      exact W.label_mem) }
 
 /-- Regard a directed wall for the restricted wall spaces as a wall for the original wall
 spaces, with the label transported by the scalar-restriction comparison. -/
 def ofRestrictScalars (W : DirectedWall (d := d) h (H.restrictScalars K)) :
-    DirectedWall (d := d) h H where
-  normal := W.normal
-  normal_ne_zero := W.normal_ne_zero
-  ray := W.ray
-  normal_direction := W.normal_direction
-  support := W.support
-  support_nonempty := W.support_nonempty
-  rational_support := W.rational_support
-  direction_support := W.direction_support
-  label := d.completedBCHRestrictScalarsEquiv (R := K) ℒ W.label
-  label_mem := (H.mem_wallGroup_restrictScalars_iff W.ray W.normal _).mpr W.label_mem
+    DirectedWall (d := d) h H :=
+  { W with
+    label := d.completedBCHRestrictScalarsEquiv (R := K) ℒ W.label
+    label_mem := (H.mem_wallGroup_restrictScalars_iff W.ray W.normal _).mpr W.label_mem }
 
 variable (W : DirectedWall (d := d) h H) (W' : DirectedWall (d := d) h (H.restrictScalars K))
 

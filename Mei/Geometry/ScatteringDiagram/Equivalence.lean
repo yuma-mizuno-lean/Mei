@@ -6,7 +6,7 @@ Authors: Codex
 module
 
 public import Mei.Geometry.ScatteringDiagram.Restriction
-public import Mei.Geometry.Convex.PolyhedralComplex.CommonPerturbation
+public import TauCeti.Geometry.ScatteringDiagram.FiniteWallDiagram.Equivalence
 
 /-!
 # Equivalence of finite wall diagrams
@@ -17,18 +17,11 @@ is transitive even when a test path's vertices lie on walls of the intermediate
 diagram: perturb the whole list into general position for all three families,
 preserving the crossing words in the two original diagrams.
 
-The argument uses simultaneous crossing-word-preserving perturbation from
-`Mei.Geometry.Convex.PolyhedralComplex.CommonPerturbation` and loop
-approximation from `Mei.Geometry.Convex.Polyhedron.Perturbation`.
-Restriction deleting identity labels, positive rescaling and simultaneous
-reversal of normals and labels give equivalent diagrams. Equivalent diagrams
-have the same consistency behavior, by approximating loops while preserving
-their closedness.
+Pass from chosen normals to coorientation rays with `FiniteWallDiagram.toTauCeti`.
+Tau Ceti supplies transitivity and invariance of consistency on these diagrams.
 -/
 
 public section
-
-open TauCeti (CommonWallComplement)
 
 open TauCeti (FinitePolyhedralComplex)
 
@@ -51,13 +44,7 @@ theorem pathProduct_eq_of_vertices_eq (D : FiniteWallDiagram C H)
     (p : AdmissiblePLPath x y) (q : AdmissiblePLPath x' y')
     (hpq : p.vertices.map WallComplement.val = q.vertices.map WallComplement.val) :
     D.pathProduct p = D.pathProduct q := by
-  obtain ⟨ε, hε, hp⟩ := p.exists_pos_crossingWord_eq_of_forall₂_dist_lt D.normal
-          (fun P => (D.ker_normal P).le)
-  have hnear : List.Forall₂ (fun a b => dist a b < ε)
-      (p.vertices.map WallComplement.val) (q.vertices.map WallComplement.val) := by
-    rw [hpq]
-    exact List.forall₂_same.mpr fun _ _ => by simpa using hε
-  simp only [pathProduct_def, hp q hnear]
+  simpa only [toTauCeti_pathProduct] using D.toTauCeti.pathProduct_eq_of_vertices_eq p q hpq
 
 /-- Agreement on every geometric polygonal path admissible for both diagrams.
 The equality of ambient vertex lists includes the endpoints and all segments. -/
@@ -76,6 +63,11 @@ theorem equivalent_def (D : FiniteWallDiagram C H) (E : FiniteWallDiagram C' H) 
         (p : AdmissiblePLPath x y) (q : AdmissiblePLPath x' y'),
         p.vertices.map WallComplement.val = q.vertices.map WallComplement.val →
           D.pathProduct p = E.pathProduct q := Iff.rfl
+
+/-- Common-path equivalence ignores the choice of coorientation representatives. -/
+theorem equivalent_toTauCeti_iff (D : FiniteWallDiagram C H) (E : FiniteWallDiagram C' H) :
+    D.toTauCeti.Equivalent E.toTauCeti ↔ D.Equivalent E := by
+  simp only [TauCeti.FiniteWallDiagram.equivalent_iff, equivalent_def, toTauCeti_pathProduct]
 
 /-- Every finite wall diagram is equivalent to itself. -/
 @[refl]
@@ -97,63 +89,8 @@ test path for the intermediate diagram. -/
 @[trans]
 theorem Equivalent.trans (hDE : D.Equivalent E) (hEF : E.Equivalent F) :
     D.Equivalent F := by
-  intro x y x' y' p q hpq
-  -- Use all three complexes, preserving the two given crossing words.
-  let A : Option Bool → FinitePolyhedralComplex h :=
-    fun j => j.elim C' (fun b => if b then C'' else C)
-  let ν : (b : Bool) → (A (some b)).walls → V →ₗ[ℝ] ℝ := fun b => by
-    cases b
-    · exact D.normal
-    · exact F.normal
-  have hν : ∀ b P, LinearMap.ker (ν b P) = (affineSpan ℝ (P : Set V)).direction := by
-    intro b
-    cases b
-    · exact D.ker_normal
-    · exact F.ker_normal
-  let X : (b : Bool) → WallComplement (fun P : (A (some b)).walls => (P : Set V)) :=
-    fun b => by
-      cases b
-      · exact x
-      · exact x'
-  let Y : (b : Bool) → WallComplement (fun P : (A (some b)).walls => (P : Set V)) :=
-    fun b => by
-      cases b
-      · exact y
-      · exact y'
-  let tests : ∀ b, AdmissiblePLPath (X b) (Y b) := fun b => by
-    cases b
-    · exact p
-    · exact q
-  have htests : ∀ b, (tests b).vertices.map WallComplement.val =
-      (tests false).vertices.map WallComplement.val := by
-    intro b
-    cases b
-    · rfl
-    · exact hpq.symm
-  obtain ⟨a, b, r, hr⟩ :=
-    CommonWallComplement.exists_free_endpoints_crossingWord_eq_of_vertices_eq
-      A some ν hν tests false htests
-  -- The three indices compute to the original complexes.
-  let r₁ := (CommonWallComplement.projectPrefunctor (some false)).mapPath r
-  let r₂ := (CommonWallComplement.projectPrefunctor none).mapPath r
-  let r₃ := (CommonWallComplement.projectPrefunctor (some true)).mapPath r
-  have hv₁ : r₁.vertices.map WallComplement.val = r.vertices.map CommonWallComplement.val :=
-    CommonWallComplement.vertices_projectPrefunctor (some false) r
-  have hv₂ : r₂.vertices.map WallComplement.val = r.vertices.map CommonWallComplement.val :=
-    CommonWallComplement.vertices_projectPrefunctor none r
-  have hv₃ : r₃.vertices.map WallComplement.val = r.vertices.map CommonWallComplement.val :=
-    CommonWallComplement.vertices_projectPrefunctor (some true) r
-  have hp' : r₁.crossingWord D.normal = p.crossingWord D.normal := hr false
-  have hq' : r₃.crossingWord F.normal = q.crossingWord F.normal := hr true
-  calc
-    D.pathProduct p = D.pathProduct r₁ := by
-      rw [D.pathProduct_def p, D.pathProduct_def r₁]
-      exact congrArg (FreeGroup.lift D.label) hp'.symm
-    _ = E.pathProduct r₂ := hDE r₁ r₂ (hv₁.trans hv₂.symm)
-    _ = F.pathProduct r₃ := hEF r₂ r₃ (hv₂.trans hv₃.symm)
-    _ = F.pathProduct q := by
-      rw [F.pathProduct_def r₃, F.pathProduct_def q]
-      exact congrArg (FreeGroup.lift F.label) hq'
+  exact (equivalent_toTauCeti_iff D F).mp
+    (((equivalent_toTauCeti_iff D E).mpr hDE).trans ((equivalent_toTauCeti_iff E F).mpr hEF))
 
 /-- Relabelling preserves equivalence. -/
 theorem Equivalent.relabel (hDE : D.Equivalent E) (f : H →* K) :
@@ -164,59 +101,8 @@ theorem Equivalent.relabel (hDE : D.Equivalent E) (f : H →* K) :
 /-- Consistency is preserved by equivalence, including loops whose basepoint
 lies on a wall of the other diagram. -/
 theorem Equivalent.consistent (hDE : D.Equivalent E) (hc : D.Consistent) : E.Consistent := by
-  have := h.finiteDimensional
-  apply E.consistent_iff_loops.mpr
-  intro x p
-  cases p with
-  | nil => simp
-  | @cons y _ p e =>
-    cases p with
-    | nil =>
-      -- A one-edge loop is a constant segment and crosses no wall.
-      simp [pathProduct_def]
-    | @cons z _ p f =>
-      let loop := (p.cons f).cons e
-      obtain ⟨ε, hε, hp⟩ :=
-        loop.exists_pos_crossingWord_eq_of_forall₂_dist_lt E.normal
-          (fun P => (E.ker_normal P).le)
-      obtain ⟨l, hl⟩ := List.head?_eq_some_iff.mp p.vertices_head?
-      have hv : loop.vertices.map WallComplement.val =
-          x.val :: ((l.map WallComplement.val ++ [y.val]) ++ [x.val]) := by
-        simp only [loop, Quiver.Path.vertices_cons, List.concat_eq_append, List.map_append,
-          List.map_cons, List.map_nil, hl, List.cons_append]
-      let W : C'.walls ⊕ C.walls → Set V :=
-        Sum.elim (fun P => (P : Set V)) (fun P => (P : Set V))
-      have hpoly : ∀ a, TauCeti.IsConvexPolyhedron (W a) := by
-        rintro (P | P)
-        · exact C'.isConvexPolyhedron (C'.mem_cells_of_mem_walls P.property)
-        · exact C.isConvexPolyhedron (C.mem_cells_of_mem_walls P.property)
-      have hdim : ∀ a, Module.finrank ℝ (affineSpan ℝ (W a)).direction + 1 =
-          Module.finrank ℝ V := by
-        rintro (P | P)
-        · exact C'.finrank_direction_add_one_of_mem_walls P.property
-        · exact C.finrank_direction_add_one_of_mem_walls P.property
-      -- Keep the new basepoint common, and perturb the interior vertices.
-      obtain ⟨a, q, hq⟩ := AdmissiblePLPath.exists_loop_forall₂_dist_lt hpoly hdim x.val
-        (l := l.map WallComplement.val ++ [y.val]) hε
-      let qE : AdmissiblePLPath
-          (⟨a.val, fun P => a.notMem (.inl P)⟩ :
-            WallComplement (fun P : C'.walls => (P : Set V)))
-          ⟨a.val, fun P => a.notMem (.inl P)⟩ :=
-        (WallComplement.restrictPrefunctor W Sum.inl).mapPath q
-      let qD : AdmissiblePLPath
-          (⟨a.val, fun P => a.notMem (.inr P)⟩ :
-            WallComplement (fun P : C.walls => (P : Set V)))
-          ⟨a.val, fun P => a.notMem (.inr P)⟩ :=
-        (WallComplement.restrictPrefunctor W Sum.inr).mapPath q
-      have hvE : qE.vertices.map WallComplement.val = q.vertices.map WallComplement.val :=
-        WallComplement.vertices_restrictPrefunctor W Sum.inl q
-      have hvD : qD.vertices.map WallComplement.val = q.vertices.map WallComplement.val :=
-        WallComplement.vertices_restrictPrefunctor W Sum.inr q
-      have hw := hp qE (by rwa [hv, hvE])
-      calc
-        E.pathProduct loop = E.pathProduct qE := by simp only [pathProduct_def, hw]
-        _ = D.pathProduct qD := (hDE qD qE (hvD.trans hvE.symm)).symm
-        _ = 1 := (D.consistent_iff_loops.mp hc) _ qD
+  exact E.consistent_toTauCeti_iff.mp
+    (((equivalent_toTauCeti_iff D E).mpr hDE).isConsistent (D.consistent_toTauCeti_iff.mpr hc))
 
 /-- Equivalent diagrams have the same consistency behavior. -/
 theorem Equivalent.consistent_iff (hDE : D.Equivalent E) : D.Consistent ↔ E.Consistent :=
@@ -249,15 +135,7 @@ when restricting to a subcomplex containing every nonidentity wall. -/
 theorem equivalent_restrict (D : FiniteWallDiagram C H) (hW : C'.walls ⊆ C.walls)
     (hlabel : ∀ P : C.walls, P.val ∉ C'.walls → D.label P = 1) :
     D.Equivalent (D.restrict hW) := by
-  intro x y x' y' p q hpq
-  let r := (WallComplement.restrictPrefunctor (fun P : C.walls => (P : Set V))
-    (fun P : C'.walls => (⟨P.val, hW P.property⟩ : C.walls))).mapPath p
-  have hr : r.vertices.map WallComplement.val = p.vertices.map WallComplement.val :=
-    WallComplement.vertices_restrictPrefunctor _ _ p
-  calc
-    D.pathProduct p = (D.restrict hW).pathProduct r :=
-      (D.pathProduct_restrict hW hlabel p).symm
-    _ = (D.restrict hW).pathProduct q :=
-      (D.restrict hW).pathProduct_eq_of_vertices_eq r q (hr.trans hpq)
+  rw [← equivalent_toTauCeti_iff, toTauCeti_restrict]
+  exact D.toTauCeti.equivalent_restrict hW (by simpa [toTauCeti] using hlabel)
 
 end Mei.FiniteWallDiagram

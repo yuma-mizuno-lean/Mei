@@ -5,6 +5,7 @@ Authors: Codex
 -/
 module
 
+import all TauCeti.Geometry.ScatteringDiagram.DirectedWall.Cylinder
 public import Mei.Geometry.ScatteringDiagram.DirectedWall.Basic
 public import Mei.Geometry.ScatteringDiagram.WallSpace.Projection
 public import Mei.Geometry.Affine.Span
@@ -27,7 +28,6 @@ Appendix B, arXiv:1411.1394v2. We use `DirectedWallSpaces.mapTangent` for labels
 
 public section
 
-open TauCeti (isRationalNormalPolyhedron_iff)
 
 open TauCeti (PositiveDegrees IsPositiveGrading)
 
@@ -53,35 +53,9 @@ variable {Γ Λ K R L V E : Type*} [AddCommGroup Γ] [AddCommGroup Λ] [AddCommG
 
 /-- Lift a projected wall to the cylinder over its support, using the original
 wall spaces on the product tangent lattice. -/
-def cylinder : DirectedWall (d := d) (h.prod h') H where
-  normal := W.normal.comp (AddMonoidHom.fst Λ K)
-  normal_ne_zero := by
-    intro hz
-    apply W.normal_ne_zero
-    ext a
-    exact DFunLike.congr_fun hz (a, 0)
-  ray := W.ray
-  normal_direction := W.normal_direction
-  support := W.support ×ˢ (univ : Set E)
-  support_nonempty := W.support_nonempty.prod univ_nonempty
-  rational_support := by
-    obtain ⟨P, hP⟩ := isRationalNormalPolyhedron_iff.mp W.rational_support
-    let f := (ContinuousLinearMap.fst ℝ V E).toContinuousAffineMap
-    have hf : TauCeti.Toric.IsRationalLinearMap (h.prod h') h f.toAffineMap.linear :=
-      TauCeti.Toric.IsRationalLinearMap.fst h h'
-    apply isRationalNormalPolyhedron_iff.mpr
-    refine ⟨P.preimage f hf, (P.carrier_preimage f hf).trans ?_⟩
-    rw [hP]
-    ext x
-    simp [f]
-  direction_support := by
-    rw [Mei.direction_affineSpan_prod_univ W.support_nonempty, W.direction_support,
-      (h.prod h').realCharacter_comp h (AddMonoidHom.fst Λ K)
-        (LinearMap.fst ℝ V E) (fun _ => rfl)]
-    ext x
-    simp
-  label := W.label
-  label_mem := (H.mapTangent_wallGroup (AddMonoidHom.fst Λ K) W.ray W.normal) ▸ W.label_mem
+def cylinder : DirectedWall (d := d) (h.prod h') H :=
+  withLabelOver (W.toTauCeti.cylinder h') W.label
+    ((H.mapTangent_wallGroupOver (AddMonoidHom.fst Λ K) W.ray W.normal) ▸ W.label_mem)
 
 @[simp]
 theorem cylinder_normal : (W.cylinder h').normal = W.normal.comp (AddMonoidHom.fst Λ K) :=
@@ -114,11 +88,8 @@ projected directions. The unrestricted coordinate creates no recession condition
 @[simp]
 theorem cylinder_incoming_iff : (W.cylinder h').Incoming ↔ W.Incoming := by
   rw [incoming_iff, incoming_iff]
-  constructor
-  · intro hw x hx t ht
-    exact (hw (x, 0) ⟨hx, mem_univ _⟩ t ht).1
-  · intro hw x hx t ht
-    exact ⟨hw x.1 hx.1 t ht, mem_univ _⟩
+  exact (W.toTauCeti.cylinder h').incoming_iff.symm.trans
+    ((W.toTauCeti.incoming_cylinder_iff h').trans W.toTauCeti.incoming_iff)
 
 /-- Cylinder lifting also preserves and reflects outgoingness. -/
 @[simp]

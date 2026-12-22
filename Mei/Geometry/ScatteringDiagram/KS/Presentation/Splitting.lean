@@ -72,9 +72,9 @@ private theorem homogeneousFiber_product (k : ℕ) (j : D.active k) (σ : ℤ)
     projection k (D.homogeneousPresentation.wall ⟨j.val, n⟩).label
   have hc (n m : (D.wall j).ray.rayDegrees) : Commute (f n) (f m) := by
     simpa only [f, homogeneousPresentation_wall, IndexedWall.homogeneousFactor_label] using
-      (d.commute_of_mem_completedRaySubgroup ℒ
-      (d.homogeneousFactor_mem_completedRaySubgroup ℒ (D.wall j).label_mem n.val)
-      (d.homogeneousFactor_mem_completedRaySubgroup ℒ (D.wall j).label_mem m.val)).map
+      (d.commute_of_mem_completedRayGroupOver ℒ
+      (d.homogeneousFactor_mem_completedRayGroupOver ℒ (D.wall j).label_mem n.val)
+      (d.homogeneousFactor_mem_completedRayGroupOver ℒ (D.wall j).label_mem m.val)).map
         (projection k)
   have he : (D.homogeneousIndices k j).noncommProd (fun n => f n ^ σ)
       (fun n _ m _ _ => (hc n m).zpow_zpow _ _) =

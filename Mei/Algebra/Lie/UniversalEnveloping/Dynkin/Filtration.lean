@@ -5,7 +5,7 @@ Authors: Codex
 -/
 module
 
-public import Mei.RingTheory.HopfAlgebra.Dynkin
+public import TauCeti.Algebra.HopfAlgebra.Dynkin
 public import Mei.RingTheory.HopfAlgebra.Ideal
 public import Mei.RingTheory.FilteredAlgebra.TensorProduct.Basic
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Derivation.Basic
@@ -66,10 +66,10 @@ theorem dynkinContraction_mem_augmentation_pow {N : ℕ} {t : U ⊗[R] U} (ht : 
 the corresponding augmentation power. -/
 theorem dynkinOperator_sub_mem_augmentation_pow {N : ℕ} {a : U}
     (ha : Coalgebra.comul (R := R) a - 1 ⊗ₜ[R] a - a ⊗ₜ[R] 1 ∈ T N) :
-    Mei.HopfAlgebra.dynkinOperator Y a - (Y : Module.End R U) a ∈ J ^ N := by
+    TauCeti.HopfAlgebra.dynkinOperator Y a - (Y : Module.End R U) a ∈ J ^ N := by
   have h := dynkinContraction_mem_augmentation_pow R L D ha
   simpa only [map_sub, TensorProduct.map_tmul, LinearMap.mul'_apply,
     _root_.HopfAlgebra.antipode_one, TauCeti.derivationLieAlgebra.apply_one_eq_zero,
-    one_mul, mul_zero, sub_zero, ← Mei.HopfAlgebra.dynkinOperator_apply] using h
+    one_mul, mul_zero, sub_zero, ← TauCeti.HopfAlgebra.dynkinOperator_apply] using h
 
 end Mei.UniversalEnvelopingAlgebra

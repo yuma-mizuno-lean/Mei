@@ -58,24 +58,24 @@ variable {C C' : FinitePolyhedralComplex h} {k : ℕ}
 /-- Equivalent KS complexes have equal labels at common regular wall points.
 The supported rays and coorienting degrees need not be chosen identically. -/
 theorem label_eq_of_equivalent
-    (hDE : D.toFiniteWallDiagram.Equivalent E.toFiniteWallDiagram)
+    (hDE : D.toMeiDiagram.Equivalent E.toMeiDiagram)
     (P : C.walls) (Q : C'.walls) {θ : V}
     (hθP : θ ∈ (P : Set V)) (hθQ : θ ∈ (Q : Set V))
     (hθD : θ ∉ singularSupport (fun S : C.walls => (S : Set V)))
     (hθE : θ ∉ singularSupport (fun S : C'.walls => (S : Set V))) :
     D.label P = E.label Q := by
-  simpa only [toFiniteWallDiagram_label] using
+  simpa only [toMeiDiagram_label] using
     hDE.label_eq P Q hθP hθQ hθD hθE
-      (D.toFiniteWallDiagram_normal_degreePoint_pos P)
-      (E.toFiniteWallDiagram_normal_degreePoint_pos Q)
+      (D.toMeiDiagram_normal_degreePoint_pos P)
+      (E.toMeiDiagram_normal_degreePoint_pos Q)
 
 /-- A regular KS wall missing from an equivalent complex has identity label. -/
 theorem label_eq_one_of_equivalent
-    (hDE : D.toFiniteWallDiagram.Equivalent E.toFiniteWallDiagram)
+    (hDE : D.toMeiDiagram.Equivalent E.toMeiDiagram)
     (P : C.walls) {θ : V} (hθP : θ ∈ (P : Set V))
     (hθD : θ ∉ singularSupport (fun S : C.walls => (S : Set V)))
     (hθE : ∀ Q : C'.walls, θ ∉ (Q : Set V)) : D.label P = 1 := by
-  simpa only [toFiniteWallDiagram_label] using
+  simpa only [toMeiDiagram_label] using
     hDE.label_eq_one P hθP hθD hθE
 
 end TauCeti.KSComplex

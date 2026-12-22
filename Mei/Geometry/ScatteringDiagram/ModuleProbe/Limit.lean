@@ -59,7 +59,7 @@ variable {R Γ Λ V E ι : Type*} {M L : Type u} [CommRing R] [Algebra ℚ R]
   {j : ℤ →+ E} (h' : TauCeti.Toric.IsIntegralLattice j)
   (D : DirectedDiagram (d := positiveDegrees d p) (h.prod h') (wallSpaces d ℳ p ℒ H) ι)
 
-local notation "F" => d.shiftedFiltration ℳ p
+local notation "F" => d.shiftedFiltrationM ℳ p
 
 /-- The compatible finite probe coefficients at an endpoint generic at every
 cutoff, viewed in the completed shifted module. No consistency is needed: the
@@ -124,11 +124,11 @@ theorem completedCoefficientField_eq_completedBCHAction_pathProduct {κ : Type*}
     (hx : ∀ k, (coefficientArrangement d ℳ p ℒ H h h' D k).IsGeneric x.val)
     (hy : ∀ k, (coefficientArrangement d ℳ p ℒ H h h' D k).IsGeneric y.val) :
     completedCoefficientField d ℳ p ℒ H h h' D y.val hy =
-      (d.shiftedLieFiltration ℒ ℳ p).completedBCHAction d ℒ (B.pathProduct γ)
+      (d.shiftedLieFiltrationM ℒ ℳ p).completedBCHAction d ℒ (B.pathProduct γ)
         (completedCoefficientField d ℳ p ℒ H h h' D x.val hx) := by
   apply (F).completion_ext
   intro k
-  rw [(d.shiftedLieFiltration ℒ ℳ p).projection_completedBCHAction,
+  rw [(d.shiftedLieFiltrationM ℒ ℳ p).projection_completedBCHAction,
     projection_completedCoefficientField, projection_completedCoefficientField,
     B.projection_pathProduct]
   exact coefficientField_eq_truncatedBCHAction_levelPathProduct d ℳ p ℒ H h h' D B k
@@ -149,7 +149,7 @@ theorem completedCoefficientField_eq_completedBCHAction_transport_of_isOutgoingC
     (hx : ∀ k, (coefficientArrangement d ℳ p ℒ H h h' P k).IsGeneric x.val)
     (hy : ∀ k, (coefficientArrangement d ℳ p ℒ H h h' P k).IsGeneric y.val) :
     completedCoefficientField d ℳ p ℒ H h h' P y.val hy =
-      (d.shiftedLieFiltration ℒ ℳ p).completedBCHAction d ℒ (C.transport hC.consistent x y)
+      (d.shiftedLieFiltrationM ℒ ℳ p).completedBCHAction d ℒ (C.transport hC.consistent x y)
         (completedCoefficientField d ℳ p ℒ H h h' P x.val hx) := by
   obtain ⟨γ⟩ := C.exists_path x y
   rw [C.transport_eq_pathProduct hC.consistent γ]

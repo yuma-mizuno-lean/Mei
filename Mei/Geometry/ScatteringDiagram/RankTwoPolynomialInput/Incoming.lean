@@ -40,7 +40,7 @@ polynomials of `Mei.Geometry.ScatteringDiagram.WallSpace.Logarithmic.RayFactor`
 (`exists_nsmul_eq_nsmul_of_rayFactor_completedLog_ne_one`,
 `mem_raysAtOrder_and_exists_degree_le_of_projection_rayFactor_ne_one`,
 `hasFiniteSupport_rayFactor_sigma` and
-`projection_completedBCHExp_completedTropicalTangentField_eq_noncommProd_tangentRayFactor`),
+`projection_filtrationBCHExp_completedTropicalTangentField_eq_noncommProd_tangentRayFactor`),
 shared with the BLM inputs of `Mei.Geometry.ScatteringDiagram.Skew.PolynomialInput.Incoming`.
 The diagram is the ray presentation `DirectedDiagram.ofHyperplaneRayFactors`. The rank-two
 polynomial inputs and their ray presentations follow Burcroff–Lee–Mou, *Positivity of
@@ -100,13 +100,13 @@ local notation "H" => tropicalVertexWallSpaces (R := R) d ρ
 /-- The unsplit function-wall label `exp(log(f_j) ∂_{ν_j ∘ π})` in the completed tropical
 vertex group. -/
 def initialLabel (c : I.Variable → R) (j : ι) : d.completedBCHGroup ℒ :=
-  d.completedBCHExp ℒ (completedTropicalTangentField d ρ (χ j)
+  d.filtrationBCHExp ℒ (completedTropicalTangentField d ρ (χ j)
     ((F j).completedLog ⟨(F j).toCompletion (I.tangentInitialFunction c j),
       I.toCompletion_tangentInitialFunction_sub_one_mem c j⟩))
 
 /-- The defining logarithmic tangent field of the unsplit label. -/
 theorem initialLabel_def (c : I.Variable → R) (j : ι) :
-    I.initialLabel c j = d.completedBCHExp ℒ (completedTropicalTangentField d ρ (χ j)
+    I.initialLabel c j = d.filtrationBCHExp ℒ (completedTropicalTangentField d ρ (χ j)
       ((F j).completedLog ⟨(F j).toCompletion (I.tangentInitialFunction c j),
         I.toCompletion_tangentInitialFunction_sub_one_mem c j⟩)) := (rfl)
 
@@ -144,13 +144,13 @@ theorem exists_projection_eq_of_logComponent_initialLabel_ne_zero (c : I.Variabl
 @[simp high]
 theorem rayFactor_initialLabel_mem_wallGroup (c : I.Variable → R) (j : ι) (w : SupportedRay d) :
     d.rayFactor ℒ (I.initialLabel c j) w ∈ (H).wallGroupOver w (I.wallNormal j) :=
-  rayFactor_completedBCHExp_completedTropicalTangentField_mem_wallGroup _ _ _ _ _
+  rayFactor_filtrationBCHExp_completedTropicalTangentField_mem_wallGroup _ _ _ _ _
 
 /-- Nontangent rays have identity labels. -/
 @[simp]
 theorem rayFactor_initialLabel_eq_one (c : I.Variable → R) (j : ι) {w : SupportedRay d}
     (hw : I.wallNormal j w.generator ≠ 0) : d.rayFactor ℒ (I.initialLabel c j) w = 1 :=
-  rayFactor_completedBCHExp_completedTropicalTangentField_eq_one _ _ _ _ hw
+  rayFactor_filtrationBCHExp_completedTropicalTangentField_eq_one _ _ _ _ hw
 
 /-- The ray factors of a fixed line commute. -/
 theorem commute_rayFactor_initialLabel (c : I.Variable → R) (j : ι) (v w : SupportedRay d) :
@@ -255,7 +255,7 @@ theorem projection_initialLabel_eq_noncommProd_incomingDiagram (i : ι) (k : ℕ
           exact (I.commute_rayFactor_initialLabel c i v.val w.val).map _) := by
   let := h.free
   rw [initialLabel_def,
-    projection_completedBCHExp_completedTropicalTangentField_eq_noncommProd_tangentRayFactor d ρ
+    projection_filtrationBCHExp_completedTropicalTangentField_eq_noncommProd_tangentRayFactor d ρ
       (I.wallNormal i) _ k s hs]
   exact Finset.noncommProd_congr rfl (fun w _ => by rw [incomingDiagram_label, initialLabel_def]) _
 
@@ -306,7 +306,7 @@ theorem completedBCHAction_initialLabel (j : ι) (p : Q) (r : R) :
     (G).completedBCHActionR d ℒ (I.initialLabel c j) ((G).toCompletion (single p r)) =
       (I.completedInitialFunction c Q j ^ I.wallNormal j p.val : (G).completionˣ) *
         (G).toCompletion (single p r) := by
-  exact completedBCHAction_completedBCHExp_completedTropicalTangentField_completedLog
+  exact completedBCHAction_filtrationBCHExp_completedTropicalTangentField_completedLog
       d ρ Q (I.wallNormal j) (I.toCompletion_tangentInitialFunction_sub_one_mem c j) p r
 
 end Action

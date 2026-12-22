@@ -22,7 +22,8 @@ handled separately in recursions for broken-line coefficients. Homogeneous
 quotient classes tangent to the wall are fixed, with normal degree computed
 after adding the ambient shift.
 
-The finite comparison uses `DirectedWallSpaces.decompose_lie_eq_zero_of_mem_ray_of_normal_eq_zero`
+The finite comparison uses
+`DirectedWallSpaces.decompose_lie_eq_zero_of_mem_raySubmodule_of_normal_apply_eq_zero`
 and Mathlib's `Module.End.commute_exp_left_of_commute`. The completed comparison
 uses the existing shifted component maps and the levelwise BCH action. The
 annihilation condition and its application to zero-direction coefficients follow
@@ -57,11 +58,11 @@ theorem shiftedQuotientComponent_truncatedExpLieAction_of_normal_eq_zero
     {w : SupportedRay d} {m : Λ →+ ℤ} {k : ℕ} {x : d.truncatedLie ℒ k}
     (hx : x ∈ H.truncatedRayLieSubalgebra w m k) {q : Γ}
     (hq : m (ρ q) = 0) (hk : d.degree (q - p) ≤ k)
-    (a : (d.shiftedLieFiltration ℒ ℳ p).quotient k) :
+    (a : (d.shiftedLieFiltrationM ℒ ℳ p).quotient k) :
     d.shiftedQuotientComponent ℳ p q k hk
-        ((d.shiftedLieFiltration ℒ ℳ p).truncatedExpLieAction d ℒ k x a) =
+        ((d.shiftedLieFiltrationM ℒ ℳ p).truncatedExpLieAction d ℒ k x a) =
       d.shiftedQuotientComponent ℳ p q k hk a := by
-  let F := d.shiftedLieFiltration ℒ ℳ p
+  let F := d.shiftedLieFiltrationM ℒ ℳ p
   let f := d.shiftedQuotientComponent ℳ p q k hk
   let : Module ℚ (F.quotient k) := Module.compHom _ (algebraMap ℚ R)
   let : Module ℚ (ℳ q) := Module.compHom _ (algebraMap ℚ R)
@@ -78,7 +79,7 @@ theorem shiftedQuotientComponent_truncatedExpLieAction_of_normal_eq_zero
       (⁅y, b⁆ : d.shiftedLieSubmodule ℒ ℳ p)
     rw [LieSubmodule.coe_bracket] at hb
     exact (hb.trans
-      (H.decompose_lie_eq_zero_of_mem_ray_of_normal_eq_zero ℳ hy hq (b : M))).symm
+      (H.decompose_lie_eq_zero_of_mem_raySubmodule_of_normal_apply_eq_zero ℳ hy hq (b : M))).symm
   have he := LinearMap.congr_fun
     (Module.End.commute_exp_left_of_commute
       ⟨k + 1, d.truncatedLieAction_pow_eq_zero ℒ F.submodule F.antitone F.zero_eq_top k x⟩
@@ -93,11 +94,11 @@ arbitrary completed shifted coefficient, without a finite logarithm hypothesis. 
 theorem shiftedHomogeneousComponent_completedBCHAction_of_normal_eq_zero
     {w : SupportedRay d} {m : Λ →+ ℤ} {g : d.completedBCHGroup ℒ}
     (hg : g ∈ H.wallGroupOver w m) {q : Γ} (hq : m (ρ q) = 0)
-    (a : d.ShiftedCoefficients ℳ p) :
+    (a : d.ShiftedCompletion ℳ p) :
     d.shiftedHomogeneousComponent ℳ p q
-        ((d.shiftedLieFiltration ℒ ℳ p).completedBCHAction d ℒ g a) =
+        ((d.shiftedLieFiltrationM ℒ ℳ p).completedBCHAction d ℒ g a) =
       d.shiftedHomogeneousComponent ℳ p q a := by
-  let F := d.shiftedLieFiltration ℒ ℳ p
+  let F := d.shiftedLieFiltrationM ℒ ℳ p
   let k := (d.degree (q - p)).toNat
   let gk : TauCeti.BCHGroup (d.truncatedLie ℒ k) := TauCeti.CompletedGroup.projection k g
   have hk : d.degree (q - p) ≤ k := Int.self_le_toNat _
@@ -123,8 +124,8 @@ theorem shiftedHomogeneousComponent_completedBCHAction_eq_zero_of_direction_eq_z
     (hg : g ∈ H.wallGroupOver w m) {r q : Γ} (hrq : r ≠ q) (hq : ρ q = 0)
     (a : shiftedSubmodule ℳ d.monoid p) (ha : (a : M) ∈ ℳ r) :
     d.shiftedHomogeneousComponent ℳ p q
-        ((d.shiftedLieFiltration ℒ ℳ p).completedBCHAction d ℒ g
-          ((d.shiftedFiltration ℳ p).of a)) = 0 := by
+        ((d.shiftedLieFiltrationM ℒ ℳ p).completedBCHAction d ℒ g
+          ((d.shiftedFiltrationM ℳ p).of a)) = 0 := by
   rw [H.shiftedHomogeneousComponent_completedBCHAction_of_normal_eq_zero ℳ p hg
     (by simp [hq]), d.shiftedHomogeneousComponent_of]
   apply Subtype.ext
@@ -152,11 +153,11 @@ to the wall. Normal degree is evaluated after adding the ambient shift. -/
 theorem shiftedBCHAction_eq_self_of_normal_eq_zero
     {w : SupportedRay d} {m : Λ →+ ℤ} {k : ℕ} {g : d.truncatedGroup ℒ k}
     (hg : TauCeti.BCHGroup.log g ∈ H.truncatedRayLieSubalgebra w m k)
-    {r : Γ} {a : (d.shiftedLieFiltration ℒ ℳ p).quotient k}
+    {r : Γ} {a : (d.shiftedLieFiltrationM ℒ ℳ p).quotient k}
     (ha : a ∈ (d.shiftedQuotientGrading ℳ p k).piece r)
     (hr : m (ρ (p + r)) = 0) :
-    (d.shiftedLieFiltration ℒ ℳ p).truncatedBCHAction d ℒ k g a = a := by
-  let F := d.shiftedLieFiltration ℒ ℳ p
+    (d.shiftedLieFiltrationM ℒ ℳ p).truncatedBCHAction d ℒ k g a = a := by
+  let F := d.shiftedLieFiltrationM ℒ ℳ p
   obtain ⟨b, hb, rfl⟩ := (d.mem_shiftedQuotientGrading_iff ℳ p).mp ha
   rw [ModuleFiltration.truncatedBCHAction_apply]
   exact H.truncatedExpLieAction_mk_eq_self_of_normal_eq_zero

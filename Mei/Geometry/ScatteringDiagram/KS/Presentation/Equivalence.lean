@@ -85,18 +85,16 @@ theorem exists_common_toKSComplex_pathProduct_eq (k : ℕ)
       (a' b' : WallComplement (fun Q : (E.levelComplex k).walls => (Q : Set V)))
       (p' : AdmissiblePLPath a b) (q' : AdmissiblePLPath a' b'),
       p'.vertices.map WallComplement.val = q'.vertices.map WallComplement.val ∧
-      (D.toKSComplex k).toFiniteWallDiagram.pathProduct p' = D.levelPathProduct k p ∧
-      (E.toKSComplex k).toFiniteWallDiagram.pathProduct q' = E.levelPathProduct k q := by
+      (D.toKSComplex k).toMeiDiagram.pathProduct p' = D.levelPathProduct k p ∧
+      (E.toKSComplex k).toMeiDiagram.pathProduct q' = E.levelPathProduct k q := by
   let := h.finiteDimensional
   let C : Bool → FinitePolyhedralComplex h :=
     fun b => if b then E.levelComplex k else D.levelComplex k
   obtain ⟨a, b, r, hP, hQ⟩ := p.exists_common_wallPathProduct_eq
-    (fun j : D.active k => (D.wall j).isConvexPolyhedron.isClosed)
-    (fun j => s.normal (D.wall j).ray.generator)
+    (fun j : D.active k => s.normal (D.wall j).ray.generator)
     (fun j => (D.wall j).direction_support.symm)
     (fun j => TauCeti.CompletedGroup.projection k (D.wall j).label) (D.activeLabels_commute k)
-    (fun j : E.active k => (E.wall j).isConvexPolyhedron.isClosed)
-    (fun j => s.normal (E.wall j).ray.generator)
+    (fun j : E.active k => s.normal (E.wall j).ray.generator)
     (fun j => (E.wall j).direction_support.symm)
     (fun j => TauCeti.CompletedGroup.projection k (E.wall j).label) (E.activeLabels_commute k)
     (A := fun b => fun Q : (C b).walls => (Q : Set V))
@@ -135,7 +133,7 @@ theorem exists_common_toKSComplex_pathProduct_eq (k : ℕ)
 /-- Conversion to finite KS complexes preserves and reflects equivalence at each
 cutoff, including tests whose vertices lie on the auxiliary cuts. -/
 theorem levelEquivalent_iff_toKSComplex (k : ℕ) : D.LevelEquivalent E k ↔
-    (D.toKSComplex k).toFiniteWallDiagram.Equivalent (E.toKSComplex k).toFiniteWallDiagram := by
+    (D.toKSComplex k).toMeiDiagram.Equivalent (E.toKSComplex k).toMeiDiagram := by
   rw [levelEquivalent_def, FiniteWallDiagram.equivalent_def]
   constructor
   · intro hDE x y x' y' p q hpq

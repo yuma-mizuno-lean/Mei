@@ -38,7 +38,7 @@ variable {Γ R L M : Type*} [AddCommGroup Γ] [CommRing R] [Algebra ℚ R]
   (ℳ : Γ → Submodule R M) [GradedLieAlgebra ℒ] [IsPositiveGrading d ℒ]
   [DirectSum.Decomposition ℳ] [SetLike.GradedBracket ℒ ℳ] (p : Γ)
 
-local notation "F" => d.shiftedLieFiltration ℒ ℳ p
+local notation "F" => d.shiftedLieFiltrationM ℒ ℳ p
 
 /-- The highest retained component of a BCH correction is the finite sum of
 the action on all strictly lower homogeneous input components. The
@@ -102,7 +102,7 @@ theorem shiftedQuotientComponent_truncatedBCHAction_eq_add_sum
                     (by simpa only [add_sub_cancel_left] using
                       (d.mem_cutoff.mp ((d.finite_cutoff k).mem_toFinset.mp
                         n.property)).2)
-                    ((d.shiftedFiltration ℳ p).transition (Nat.le_succ k) x))))) := by
+                    ((d.shiftedFiltrationM ℳ p).transition (Nat.le_succ k) x))))) := by
   rw [(F).truncatedBCHAction_eq_add_correction d ℒ k g x, map_add,
     d.shiftedQuotientComponent_truncatedBCHCorrection_eq_sum ℒ ℳ p k g _ q hq]
 
@@ -110,7 +110,7 @@ theorem shiftedQuotientComponent_truncatedBCHAction_eq_add_sum
 plus contributions from strictly lower input degrees. The sum is finite on the
 actual positive monoid, which need not be saturated or finitely generated. -/
 theorem shiftedHomogeneousComponent_completedBCHAction_eq_add_sum
-    (g : d.completedBCHGroup ℒ) (x : d.ShiftedCoefficients ℳ p) (q : Γ) (k : ℕ)
+    (g : d.completedBCHGroup ℒ) (x : d.ShiftedCompletion ℳ p) (q : Γ) (k : ℕ)
     (hq : d.degree (q - p) = k + 1) :
     d.shiftedHomogeneousComponent ℳ p q ((F).completedBCHAction d ℒ g x) =
       d.shiftedHomogeneousComponent ℳ p q x +

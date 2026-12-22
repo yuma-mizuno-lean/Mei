@@ -49,7 +49,7 @@ variable {R Γ Λ V : Type*} {M L : Type u} {κ : Type*}
   {i : Λ →+ V} (h : TauCeti.Toric.IsIntegralLattice i)
   (B : DirectedDiagram (d := d) h H κ)
 
-local notation "F" => d.shiftedFiltration ℳ p
+local notation "F" => d.shiftedFiltrationM ℳ p
 
 attribute [local instance] coefficientMulAction
 

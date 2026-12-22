@@ -52,21 +52,16 @@ variable (W : DirectedWall (d := d) h H) {x : V}
 /-- The tangent wall at a point of the support: the support becomes its tangent cone at
 that point, and all other data are unchanged. -/
 def tangentAt (W : DirectedWall (d := d) h H) (x : V) (hx : x ∈ W.support) :
-    DirectedWall (d := d) h H where
-  normal := W.normal
-  normal_ne_zero := W.normal_ne_zero
-  ray := W.ray
-  normal_direction := W.normal_direction
-  support := posTangentConeAt W.support x
-  support_nonempty := ⟨0, by
-    simpa using W.isConvexPolyhedron.convex.sub_mem_posTangentConeAt hx hx⟩
-  rational_support := W.rational_support.posTangentConeAt hx
-  direction_support := by
-    have := h.finiteDimensional
-    rw [W.isConvexPolyhedron.convex.direction_affineSpan_posTangentConeAt hx,
-      W.direction_support]
-  label := W.label
-  label_mem := W.label_mem
+    DirectedWall (d := d) h H :=
+  { W with
+    support := posTangentConeAt W.support x
+    support_nonempty := ⟨0, by
+      simpa using W.isConvexPolyhedron.convex.sub_mem_posTangentConeAt hx hx⟩
+    rational_support := W.rational_support.posTangentConeAt hx
+    direction_support := by
+      have := h.finiteDimensional
+      rw [W.isConvexPolyhedron.convex.direction_affineSpan_posTangentConeAt hx,
+        W.direction_support] }
 
 /-- The support of the tangent wall is the tangent cone of the support. -/
 @[simp]

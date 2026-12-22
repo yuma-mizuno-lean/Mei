@@ -6,7 +6,8 @@ Authors: Claude Code
 module
 
 public import TauCeti.Geometry.Convex.PolyhedralCochain.Basic
-public import Mei.Geometry.Convex.Polyhedron.Rational.Cone
+public import TauCeti.Analysis.Convex.Polyhedron.Rational.Cone
+public import Mei.Geometry.Convex.Polyhedron.Rational
 import Mei.Algebra.BigOperators.Group.Finset.Involution
 
 /-!

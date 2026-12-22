@@ -64,7 +64,7 @@ def coefficientMap : SkewLieAlgebra β hβ →ₗ⁅K⁆ SkewLieAlgebra γ hγ :
       | hs n r =>
         induction y using induction_on β hβ with
         | h0 => simp
-        | hs m s => simp [single_bracket_single, coefficientLinearMap_single, hφ]
+        | hs m s => simp [single_lie_single, coefficientLinearMap_single, hφ]
         | ha y z hy hz => simp_all
       | ha x z hx hz => simp_all }
 
@@ -117,7 +117,8 @@ theorem coefficientMap_mem_positiveLieAlgebra (d : PositiveDegrees Γ)
 /-- Coefficient specialization on the positive skew algebra, retaining its degree
 and cutoff and restricting scalars to the common base ring. -/
 def coefficientGradedLieHom (d : PositiveDegrees Γ) :
-    GradedLieHom (PositiveDegreeMap.id d)
+    GradedLieHom (R := K) (L := positiveLieAlgebra β hβ d) (L' := positiveLieAlgebra γ hγ d)
+      (PositiveDegreeMap.id d)
       (fun n => (positiveGrading β hβ d n).restrictScalars K)
       (fun n => (positiveGrading γ hγ d n).restrictScalars K) where
   toLieHom :=
@@ -133,8 +134,8 @@ def coefficientGradedLieHom (d : PositiveDegrees Γ) :
     simp only [Submodule.restrictScalars_mem, mem_positiveGrading_iff] at hx
     simp only [PositiveDegreeMap.id_apply, Submodule.restrictScalars_mem,
       mem_positiveGrading_iff]
-    obtain ⟨r, hr⟩ := (mem_grade_iff β hβ n x.val).mp hx
-    exact (mem_grade_iff γ hγ n _).mpr
+    obtain ⟨r, hr⟩ := (mem_grading_iff β hβ n x.val).mp hx
+    exact (mem_grading_iff γ hγ n _).mpr
       ⟨φ r, (coefficientMap_single β hβ γ hγ φ hφ n r).symm.trans
         (congrArg (coefficientMap β hβ γ hγ φ hφ) hr)⟩
 
@@ -149,7 +150,8 @@ theorem coe_coefficientGradedLieHom (d : PositiveDegrees Γ)
 @[simp]
 theorem coefficientGradedLieHom_id (d : PositiveDegrees Γ) :
     coefficientGradedLieHom β hβ β hβ (AlgHom.id K R) (fun _ _ => by simp) d =
-      GradedLieHom.id (fun n => (positiveGrading β hβ d n).restrictScalars K) := by
+      GradedLieHom.id (d := d) (R := K) (L := positiveLieAlgebra β hβ d)
+        (fun n => (positiveGrading β hβ d n).restrictScalars K) := by
   apply GradedLieHom.ext
   intro x
   apply Subtype.ext

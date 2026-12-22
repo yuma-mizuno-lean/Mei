@@ -5,6 +5,7 @@ Authors: Codex
 -/
 module
 
+public import TauCeti.Geometry.ScatteringDiagram.DirectedWall.AffineTransport
 public import Mei.Geometry.Convex.Polyhedron.Rational.Map
 public import Mei.Geometry.ScatteringDiagram.DirectedWall.Pushforward
 public import Mei.Geometry.ScatteringDiagram.WallSpace.CoordinateChange
@@ -23,7 +24,7 @@ pushforward along `DirectedWall.Pushforward.ofCoordinateChange`, whose normal
 comparison scalars are all one.
 
 The construction combines `TauCeti.DirectedWallSpaces.CoordinateChange` and its
-`completedMap_mem_wallGroup_iff` with the existing integral affine image of
+`completedMap_mem_wallGroupOver_iff` with the existing integral affine image of
 rational-normal polyhedra. Recession directions are transported using
 `AffineEquiv.linear_mem_recessionCone_image`. No additional wall carrier or
 completion is introduced.
@@ -61,20 +62,6 @@ variable {Γ Γ' Γ'' Λ Λ' Λ'' R V V' V'' : Type*} {L L' L'' : Type u}
   {h'' : TauCeti.Toric.IsIntegralLattice i''}
   {H : DirectedWallSpaces ρ ℒ} {H' : DirectedWallSpaces ρ' ℳ}
   {H'' : DirectedWallSpaces ρ'' ℋ}
-
-/-- Compatible spatial and algebraic coordinate changes pull real normals back
-along the inverse linear map. -/
-theorem _root_.TauCeti.DirectedWallSpaces.CoordinateChange.realCharacter_comp_tangentEquiv_symm
-    (E : DirectedWallSpaces.CoordinateChange (d := d) (e := d') H H')
-    (e : TauCeti.Toric.IntegralAffineEquiv h h') (hE : E.tangentEquiv = e.latticeEquiv)
-    (m : Λ →+ ℤ) :
-    h'.realCharacter (m.comp E.tangentEquiv.symm) =
-      (h.realCharacter m).comp e.toAffineEquiv.linear.symm.toLinearMap := by
-  rw [hE]
-  simpa only [TauCeti.Toric.IntegralAffineEquiv.symm_latticeEquiv,
-    TauCeti.Toric.IntegralAffineEquiv.symm_toAffineEquiv, AffineEquiv.linear_symm] using
-    h'.realCharacter_comp h e.symm.latticeEquiv
-      e.symm.toAffineEquiv.linear.toLinearMap e.symm.map_lattice m
 
 /-- Compatible spatial and algebraic coordinate changes, with inverse-dual normals. -/
 def DirectedWall.Pushforward.ofCoordinateChange (e : TauCeti.Toric.IntegralAffineEquiv h h')
@@ -156,44 +143,26 @@ theorem Pushforward.ofCoordinateChange_lieHom_completedMap :
 
 /-- Transport all directed wall data through compatible spatial and algebraic
 coordinate changes. The two positive degree functions need not agree. -/
-def image : DirectedWall (d := d') h' H' where
-  normal := W.normal.comp E.tangentEquiv.symm
-  normal_ne_zero := by
-    intro hz
-    apply W.normal_ne_zero
-    ext n
-    have hn := DFunLike.congr_fun hz (E.tangentEquiv n)
-    simpa using hn
-  ray := E.rayEquiv W.ray
-  normal_direction := by
-    simp [E.rayEquiv_generator, ← E.map_direction, W.normal_direction]
-  support := e '' W.support
-  support_nonempty := W.support_nonempty.image e
-  rational_support := W.rational_support.image e
-  direction_support := by
-    have hd : (affineSpan ℝ (e '' W.support)).direction =
-        (affineSpan ℝ W.support).direction.map e.toAffineEquiv.linear.toLinearMap := by
-      simpa only [AffineEquiv.linear_toAffineMap, AffineEquiv.coe_toAffineMap] using
-        e.toAffineEquiv.toAffineMap.direction_affineSpan_image W.support
-    rw [hd, W.direction_support, E.realCharacter_comp_tangentEquiv_symm e hE,
-      LinearMap.ker_comp, Submodule.map_equiv_eq_comap_symm]
-  label := E.completedEquiv W.label
-  label_mem := by
-    rw [E.completedEquiv_apply]
-    exact (E.completedMap_mem_wallGroup_iff W.ray W.normal W.label).mpr W.label_mem
+def image : DirectedWall (d := d') h' H' :=
+  withLabelOver (W.toTauCeti.image e E hE) (E.completedEquiv W.label) (by
+    rw [TauCeti.DirectedWall.image_ray, TauCeti.DirectedWall.image_normal, E.completedEquiv_apply]
+    exact (E.completedMap_mem_wallGroupOver_iff W.ray W.normal W.label).mpr W.label_mem)
 
 /-- The transported integral normal is the inverse-dual normal. -/
 @[simp]
 theorem image_normal :
-    (W.image e E hE).normal = W.normal.comp (E.tangentEquiv.symm : Λ' →+ Λ) := (rfl)
+    (W.image e E hE).normal = W.normal.comp (E.tangentEquiv.symm : Λ' →+ Λ) :=
+  W.toTauCeti.image_normal e E hE
 
 /-- The transported degree ray uses the degree isomorphism, not the spatial map. -/
 @[simp]
-theorem image_ray : (W.image e E hE).ray = E.rayEquiv W.ray := (rfl)
+theorem image_ray : (W.image e E hE).ray = E.rayEquiv W.ray :=
+  W.toTauCeti.image_ray e E hE
 
 /-- The transported support is the exact affine image of the original support. -/
 @[simp]
-theorem image_support : (W.image e E hE).support = e '' W.support := (rfl)
+theorem image_support : (W.image e E hE).support = e '' W.support :=
+  W.toTauCeti.image_support e E hE
 
 /-- The transported label is the existing completed coordinate comparison. -/
 @[simp]
@@ -225,22 +194,10 @@ theorem image_support_eq_hyperplane {a : ℝ}
     (W.image e E hE).support =
       {y | h'.realCharacter (W.image e E hE).normal y =
         a + h'.realCharacter (W.image e E hE).normal (e 0)} := by
-  have hval (x : V) : h'.realCharacter (W.image e E hE).normal (e x) =
-      h.realCharacter W.normal x + h'.realCharacter (W.image e E hE).normal (e 0) := by
-    have hx := e.toAffineEquiv.map_vadd (0 : V) x
-    simp only [vadd_eq_add, add_zero] at hx
-    rw [hx, map_add, W.realCharacter_image_normal e E hE]
-  rw [image_support, ha]
-  ext y
-  constructor
-  · rintro ⟨x, hx, rfl⟩
-    exact (hval x).trans (congrArg (· + _) hx)
-  · intro hy
-    refine ⟨e.toAffineEquiv.symm y, ?_, e.toAffineEquiv.apply_symm_apply y⟩
-    have hv := hval (e.toAffineEquiv.symm y)
-    simp only [AffineEquiv.apply_symm_apply] at hv
-    simp only [Set.mem_ofPred_eq] at hy ⊢
-    linarith
+  rw [image_support, image_normal]
+  have ht := W.toTauCeti.image_support_eq_hyperplane e E hE ha
+  rw [TauCeti.DirectedWall.image_support, TauCeti.DirectedWall.image_normal] at ht
+  exact ht
 
 /-- The geometric degree direction transforms by the linear part, including when zero. -/
 theorem geometricDirection_image :

@@ -9,6 +9,7 @@ public import Mei.Algebra.Lie.Filtered.Action
 public import Mei.Algebra.Lie.Graded.Completion
 public import Mei.Algebra.Lie.Graded.PositiveDegreeHom
 public import Mei.LinearAlgebra.ModuleFiltration.Map
+public import Mei.LinearAlgebra.ModuleFiltration.QuotientTower
 public import TauCeti.Algebra.Lie.Filtered.Module
 
 /-!
@@ -22,8 +23,8 @@ reflected. Equivariant filtration-preserving coefficient maps intertwine the exp
 before and after completion. No derivation rule or multiplication on the coefficient
 module is required.
 
-The construction uses Tau Ceti's `PositiveDegrees.truncatedExpLieAction` on the finite
-quotients and `ModuleFiltration.lift` on compatible families.
+Transport Tau Ceti's `PositiveDegrees.completedExpLieAction` along the Lie
+and module completion equivalences.
 -/
 
 public section
@@ -84,38 +85,28 @@ theorem transition_truncatedExpLieAction {k l : ℕ} (h : k ≤ l)
 local notation "π" =>
   Mei.LieIdeal.completionProjection (d.degreeIdeal ℒ) (d.degreeIdeal_antitone ℒ)
 
-private noncomputable def completedExpEnd (x : d.filtrationCompletedLie ℒ) :
-    Module.End R F.completion :=
-  F.lift (fun k => (F.truncatedExpLieAction d ℒ k (π k x)).toLinearMap.comp (F.projection k))
-    (by
-      intro k l h
-      apply LinearMap.ext
-      intro a
-      simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
-        transition_truncatedExpLieAction, transition_projection]
-      rw [PositiveDegrees.truncationMap_eq_factor, Mei.LieIdeal.factor_completionProjection])
+local notation "E" =>
+  Mei.LieIdeal.completionLieEquivLimit (d.degreeIdeal ℒ) (d.degreeIdeal_antitone ℒ)
 
-/-- Every degree-completed Lie element exponentiates to a linear automorphism of the
-completed coefficient module, computed independently at each finite order. -/
+/-- Transport the action on the quotient tower to the filtration completion. -/
 noncomputable def completedExpLieAction (x : d.filtrationCompletedLie ℒ) :
     F.completion ≃ₗ[R] F.completion :=
-  LinearEquiv.ofLinearMap (F.completedExpEnd d ℒ x) (F.completedExpEnd d ℒ (-x))
-    (by
-      apply LinearMap.ext
-      intro a
-      apply F.completion_ext
-      intro k
-      simp only [LinearMap.comp_apply, LinearMap.id_apply, completedExpEnd,
-        projection_lift, LinearEquiv.coe_toLinearMap, map_neg, truncatedExpLieAction_neg,
-        LinearEquiv.apply_symm_apply])
-    (by
-      apply LinearMap.ext
-      intro a
-      apply F.completion_ext
-      intro k
-      simp only [LinearMap.comp_apply, LinearMap.id_apply, completedExpEnd,
-        projection_lift, LinearEquiv.coe_toLinearMap, map_neg, truncatedExpLieAction_neg,
-        LinearEquiv.symm_apply_apply])
+  F.completionEquivTowerLimit.trans
+    ((d.completedExpLieAction ℒ F.submodule F.antitone F.zero_eq_top ((E) x)).trans
+      F.completionEquivTowerLimit.symm)
+
+local notation "q" => (fun k : ℕ => TauCeti.ModuleTower.quotientsLiftEquiv
+  (fun k => F.submodule (k + 1)) F.quotientAntitone k
+  (Submodule.mkQ (F.submodule (k + 1))) (Submodule.ker_mkQ _) (Submodule.mkQ_surjective _))
+
+omit [Algebra ℚ R] in
+private theorem quotient_projection (k : ℕ) (a : F.completion) :
+    (q) k ((F.completionEquivTowerLimit a).val k) = F.projection k a := by
+  rw [← TauCeti.ModuleTower.limπ_apply, limπ_completionEquivTowerLimit]
+  obtain ⟨m, hm⟩ := (F.submodule (k + 1)).mkQ_surjective (F.projection k a)
+  rw [← hm, Submodule.mkQ_apply, quotientEquivTower_mk,
+    TauCeti.ModuleTower.quotientsLiftEquiv_quotientsπ]
+  rfl
 
 /-- The completed exponential is characterized by its finite-order actions. -/
 @[simp]
@@ -123,7 +114,11 @@ theorem projection_completedExpLieAction (x : d.filtrationCompletedLie ℒ)
     (a : F.completion) (k : ℕ) :
     F.projection k (F.completedExpLieAction d ℒ x a) =
       F.truncatedExpLieAction d ℒ k (π k x) (F.projection k a) := by
-  simp [completedExpLieAction, completedExpEnd]
+  rw [← quotient_projection, completedExpLieAction, LinearEquiv.trans_apply,
+    LinearEquiv.trans_apply, LinearEquiv.apply_symm_apply,
+    TauCeti.PositiveDegrees.coe_completedExpLieAction_apply,
+    Mei.LieIdeal.projection_limit, quotient_projection, Mei.LieIdeal.completionProjection_apply]
+  rfl
 
 /-- The projection formula uniquely determines the completed linear automorphism. -/
 theorem completedExpLieAction_unique (x : d.filtrationCompletedLie ℒ)

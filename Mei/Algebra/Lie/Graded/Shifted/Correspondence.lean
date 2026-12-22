@@ -48,12 +48,12 @@ variable {Γ : Type} {R L M : Type*} [AddCommGroup Γ] [CommRing R] [Algebra ℚ
 /-- The graph of the finite BCH action on a shifted coefficient module.
 Taking the inverse label gives the opposite sign of the ordinary wall action. -/
 abbrev shiftedBCHCorrespondence (k : ℕ) (g : TauCeti.BCHGroup (d.truncatedLie ℒ k)) :
-    GradedCorrespondence (B := (d.shiftedLieFiltration ℒ ℳ p).quotient k)
+    GradedCorrespondence (B := (d.shiftedLieFiltrationM ℒ ℳ p).quotient k)
       (d.shiftedQuotientGrading ℳ p k).piece (d.shiftedQuotientGrading ℳ p k).piece
       Set.univ Set.univ :=
   GradedCorrespondence.graph
     (d.shiftedQuotientGrading ℳ p k).piece (d.shiftedQuotientGrading ℳ p k).piece
-    ((d.shiftedLieFiltration ℒ ℳ p).truncatedBCHAction d ℒ k g)
+    ((d.shiftedLieFiltrationM ℒ ℳ p).truncatedBCHAction d ℒ k g)
 
 /-- Coefficient truncation is a morphism of the graph correspondences of compatible
 finite wall labels. It intertwines both forward transfers and inverse lifts. -/
@@ -61,16 +61,16 @@ def shiftedBCHCorrespondenceHom {k l : ℕ} (h : k ≤ l)
     (g : TauCeti.BCHGroup (d.truncatedLie ℒ l)) :
     GradedCorrespondence.Hom (d.shiftedBCHCorrespondence ℒ ℳ p l g)
       (d.shiftedBCHCorrespondence ℒ ℳ p k ((d.truncationMap ℒ h).bchGroupMap g)) id id where
-  middle := (d.shiftedLieFiltration ℒ ℳ p).transition h
-  left := (d.shiftedLieFiltration ℒ ℳ p).transition h
-  right := (d.shiftedLieFiltration ℒ ℳ p).transition h
+  middle := (d.shiftedLieFiltrationM ℒ ℳ p).transition h
+  left := (d.shiftedLieFiltrationM ℒ ℳ p).transition h
+  right := (d.shiftedLieFiltrationM ℒ ℳ p).transition h
   left_comm := by simp
   right_comm := by
     apply LinearMap.ext
     intro a
     simpa only [LinearMap.comp_apply, GradedCorrespondence.graph_right,
       LinearEquiv.coe_toLinearMap] using
-      (d.shiftedLieFiltration ℒ ℳ p).transition_truncatedBCHAction d ℒ h g a
+      (d.shiftedLieFiltrationM ℒ ℳ p).transition_truncatedBCHAction d ℒ h g a
   left_mem n a ha := d.transition_mem_shiftedQuotientGrading ℳ p h ha
   right_mem n a ha := d.transition_mem_shiftedQuotientGrading ℳ p h ha
   admissible_left _ _ := trivial
@@ -79,69 +79,69 @@ def shiftedBCHCorrespondenceHom {k l : ℕ} (h : k ≤ l)
     simp only [shiftedBCHCorrespondence, GradedCorrespondence.graph_liftLeft,
       Submodule.subtype_apply]
   middle_liftRight j a := by
-    apply ((d.shiftedLieFiltration ℒ ℳ p).truncatedBCHAction d ℒ k
+    apply ((d.shiftedLieFiltrationM ℒ ℳ p).truncatedBCHAction d ℒ k
       ((d.truncationMap ℒ h).bchGroupMap g)).injective
     simpa only [shiftedBCHCorrespondence, GradedCorrespondence.graph_liftRight,
       LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, Submodule.subtype_apply,
       LinearEquiv.apply_symm_apply] using
-      ((d.shiftedLieFiltration ℒ ℳ p).transition_truncatedBCHAction d ℒ h g
-        (((d.shiftedLieFiltration ℒ ℳ p).truncatedBCHAction d ℒ l g).symm a)).symm
+      ((d.shiftedLieFiltrationM ℒ ℳ p).transition_truncatedBCHAction d ℒ h g
+        (((d.shiftedLieFiltrationM ℒ ℳ p).truncatedBCHAction d ℒ l g).symm a)).symm
 
 /-- The middle map of the cutoff comparison is coefficient truncation. -/
 @[simp]
 theorem shiftedBCHCorrespondenceHom_middle {k l : ℕ} (h : k ≤ l)
     (g : TauCeti.BCHGroup (d.truncatedLie ℒ l)) :
     (d.shiftedBCHCorrespondenceHom ℒ ℳ p h g).middle =
-      (d.shiftedLieFiltration ℒ ℳ p).transition h := (rfl)
+      (d.shiftedLieFiltrationM ℒ ℳ p).transition h := (rfl)
 
 /-- The left chamber map of the cutoff comparison is coefficient truncation. -/
 @[simp]
 theorem shiftedBCHCorrespondenceHom_left {k l : ℕ} (h : k ≤ l)
     (g : TauCeti.BCHGroup (d.truncatedLie ℒ l)) :
     (d.shiftedBCHCorrespondenceHom ℒ ℳ p h g).left =
-      (d.shiftedLieFiltration ℒ ℳ p).transition h := (rfl)
+      (d.shiftedLieFiltrationM ℒ ℳ p).transition h := (rfl)
 
 /-- The right chamber map of the cutoff comparison is coefficient truncation. -/
 @[simp]
 theorem shiftedBCHCorrespondenceHom_right {k l : ℕ} (h : k ≤ l)
     (g : TauCeti.BCHGroup (d.truncatedLie ℒ l)) :
     (d.shiftedBCHCorrespondenceHom ℒ ℳ p h g).right =
-      (d.shiftedLieFiltration ℒ ℳ p).transition h := (rfl)
+      (d.shiftedLieFiltrationM ℒ ℳ p).transition h := (rfl)
 
 /-- Cutting off coefficients commutes with the negative-side terminal total
 for a compatible finite BCH wall label, including mixed normal signs. -/
 theorem transition_terminalGraphLift_shiftedBCHAction {k l : ℕ} (h : k ≤ l)
     (g : TauCeti.BCHGroup (d.truncatedLie ℒ l)) (w : Γ → ℤ) :
-    ((d.shiftedLieFiltration ℒ ℳ p).transition h).comp
+    ((d.shiftedLieFiltrationM ℒ ℳ p).transition h).comp
         (GradedCorrespondence.terminalGraphLeft (d.shiftedQuotientGrading ℳ p l).piece
-          ((d.shiftedLieFiltration ℒ ℳ p).truncatedBCHAction d ℒ l g) w) =
+          ((d.shiftedLieFiltrationM ℒ ℳ p).truncatedBCHAction d ℒ l g) w) =
       (GradedCorrespondence.terminalGraphLeft (d.shiftedQuotientGrading ℳ p k).piece
-        ((d.shiftedLieFiltration ℒ ℳ p).truncatedBCHAction d ℒ k
+        ((d.shiftedLieFiltrationM ℒ ℳ p).truncatedBCHAction d ℒ k
           ((d.truncationMap ℒ h).bchGroupMap g)) w).comp
-            ((d.shiftedLieFiltration ℒ ℳ p).transition h) := by
+            ((d.shiftedLieFiltrationM ℒ ℳ p).transition h) := by
   refine GradedCorrespondence.comp_terminalGraphLeft_of_pos
     _ _ w _ _ w _ id ?_ ?_ (fun _ => Iff.rfl)
   · intro i a ha
     exact d.transition_mem_shiftedQuotientGrading ℳ p h ha
   · exact LinearMap.ext
-      ((d.shiftedLieFiltration ℒ ℳ p).transition_truncatedBCHAction d ℒ h g)
+      ((d.shiftedLieFiltrationM ℒ ℳ p).transition_truncatedBCHAction d ℒ h g)
 
 /-- Cutting off coefficients commutes with the positive-side terminal total
 for a compatible finite BCH wall label, including mixed normal signs. -/
 theorem transition_terminalGraphRight_shiftedBCHAction {k l : ℕ} (h : k ≤ l)
     (g : TauCeti.BCHGroup (d.truncatedLie ℒ l)) (w : Γ → ℤ) :
-    ((d.shiftedLieFiltration ℒ ℳ p).transition h).comp
+    ((d.shiftedLieFiltrationM ℒ ℳ p).transition h).comp
         (GradedCorrespondence.terminalGraphRight (d.shiftedQuotientGrading ℳ p l).piece
-          ((d.shiftedLieFiltration ℒ ℳ p).truncatedBCHAction d ℒ l g) w) =
+          ((d.shiftedLieFiltrationM ℒ ℳ p).truncatedBCHAction d ℒ l g) w) =
       (GradedCorrespondence.terminalGraphRight (d.shiftedQuotientGrading ℳ p k).piece
-        ((d.shiftedLieFiltration ℒ ℳ p).truncatedBCHAction d ℒ k
+        ((d.shiftedLieFiltrationM ℒ ℳ p).truncatedBCHAction d ℒ k
           ((d.truncationMap ℒ h).bchGroupMap g)) w).comp
-            ((d.shiftedLieFiltration ℒ ℳ p).transition h) := by
+            ((d.shiftedLieFiltrationM ℒ ℳ p).transition h) := by
   refine GradedCorrespondence.comp_terminalGraphRight_of_neg
     _ _ w _ _ w _ id ?_ ?_ (fun _ => Iff.rfl)
   · intro i a ha
     exact d.transition_mem_shiftedQuotientGrading ℳ p h ha
   · exact LinearMap.ext
-      ((d.shiftedLieFiltration ℒ ℳ p).transition_truncatedBCHAction d ℒ h g)
+      ((d.shiftedLieFiltrationM ℒ ℳ p).transition_truncatedBCHAction d ℒ h g)
 
 end TauCeti.PositiveDegrees

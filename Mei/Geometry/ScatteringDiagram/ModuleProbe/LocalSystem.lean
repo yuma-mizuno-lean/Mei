@@ -56,26 +56,26 @@ variable {R Γ Λ V E ι κ : Type*} {M L : Type u} [CommRing R] [Algebra ℚ R]
   (D : DirectedDiagram (d := positiveDegrees d p) (h.prod h') (wallSpaces d ℳ p ℒ H) ι)
   (B : DirectedDiagram (d := d) h H κ)
 
-local notation "F" => d.shiftedFiltration ℳ p
+local notation "F" => d.shiftedFiltrationM ℳ p
 
 /-- The existing finite BCH representation, expressed as the action needed by
 the coefficient local system. -/
 abbrev coefficientMulAction (k : ℕ) :
     MulAction (d.truncatedGroup ℒ k) ((F).quotient k) :=
-  MulAction.compHom _ ((d.shiftedLieFiltration ℒ ℳ p).truncatedBCHAction d ℒ k)
+  MulAction.compHom _ ((d.shiftedLieFiltrationM ℒ ℳ p).truncatedBCHAction d ℒ k)
 
 attribute [local instance] coefficientMulAction
 
 /-- The finite coefficient action preserves addition through its linear BCH representation. -/
 instance coefficientDistribMulAction (k : ℕ) :
     DistribMulAction (d.truncatedGroup ℒ k) ((F).quotient k) :=
-  DistribMulAction.compHom _ ((d.shiftedLieFiltration ℒ ℳ p).truncatedBCHAction d ℒ k)
+  DistribMulAction.compHom _ ((d.shiftedLieFiltrationM ℒ ℳ p).truncatedBCHAction d ℒ k)
 
 /-- The finite coefficient action commutes with the coefficient scalars. -/
 instance coefficientSMulCommClass (k : ℕ) :
     SMulCommClass (d.truncatedGroup ℒ k) R ((F).quotient k) :=
   SMul.comp.smulCommClass (β := R)
-    ((d.shiftedLieFiltration ℒ ℳ p).truncatedBCHAction d ℒ k)
+    ((d.shiftedLieFiltrationM ℒ ℳ p).truncatedBCHAction d ℒ k)
 
 /-- Generic probe endpoints among the coefficient points of the adapted base
 complex. Genericity is required only for the initial coefficient field. -/

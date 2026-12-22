@@ -41,32 +41,32 @@ variable {Γ R L M : Type*} [AddCommGroup Γ] [CommRing R] [Algebra ℚ R]
 def shiftedDirectLimitBCHAction : d.completedBCHGroup ℒ →*
     (d.ShiftedDirectLimit ℳ ≃ₗ[R] d.ShiftedDirectLimit ℳ) :=
   d.shiftedDirectLimitAction ℳ
-    (fun p => (d.shiftedLieFiltration ℒ ℳ p).completedBCHAction d ℒ)
+    (fun p => (d.shiftedLieFiltrationM ℒ ℳ p).completedBCHAction d ℒ)
     (d.shiftedCompletedInclusion_completedBCHAction ℒ ℳ)
 
 /-- The BCH action is the common descent of its translated completion actions. -/
 theorem shiftedDirectLimitBCHAction_eq_shiftedDirectLimitAction :
     d.shiftedDirectLimitBCHAction ℒ ℳ =
       d.shiftedDirectLimitAction ℳ
-        (fun p => (d.shiftedLieFiltration ℒ ℳ p).completedBCHAction d ℒ)
+        (fun p => (d.shiftedLieFiltrationM ℒ ℳ p).completedBCHAction d ℒ)
         (d.shiftedCompletedInclusion_completedBCHAction ℒ ℳ) := (rfl)
 
 /-- The direct-limit action restricts to the original action in every multiset chart. -/
 @[simp]
 theorem shiftedDirectLimitBCHAction_toShiftedDirectLimit (H : d.completedBCHGroup ℒ)
-    (s : Multiset d.monoid) (x : d.ShiftedCoefficients ℳ (d.coefficientOrigin s)) :
+    (s : Multiset d.monoid) (x : d.ShiftedCompletion ℳ (d.coefficientOrigin s)) :
     shiftedDirectLimitBCHAction d ℒ ℳ H (d.toShiftedDirectLimit ℳ s x) =
       d.toShiftedDirectLimit ℳ s
-        ((d.shiftedLieFiltration ℒ ℳ (d.coefficientOrigin s)).completedBCHAction d ℒ H x) :=
+        ((d.shiftedLieFiltrationM ℒ ℳ (d.coefficientOrigin s)).completedBCHAction d ℒ H x) :=
   d.shiftedDirectLimitAction_toShiftedDirectLimit ℳ _ _ H s x
 
 /-- Any containing chart gives an equivariant embedding of the arbitrary-origin action. -/
 theorem shiftedDirectLimitBCHAction_toShiftedDirectLimitOfChart (H : d.completedBCHGroup ℒ)
     (p : Γ) (s : Multiset d.monoid) (hp : p - d.coefficientOrigin s ∈ d.monoid)
-    (x : d.ShiftedCoefficients ℳ p) :
+    (x : d.ShiftedCompletion ℳ p) :
     shiftedDirectLimitBCHAction d ℒ ℳ H (d.toShiftedDirectLimitOfChart ℳ p s hp x) =
       d.toShiftedDirectLimitOfChart ℳ p s hp
-        ((d.shiftedLieFiltration ℒ ℳ p).completedBCHAction d ℒ H x) :=
+        ((d.shiftedLieFiltrationM ℒ ℳ p).completedBCHAction d ℒ H x) :=
   d.shiftedDirectLimitAction_toShiftedDirectLimitOfChart ℳ _ _ H p s hp x
 
 /-- Inverse labels induce the inverse direct-limit action. -/

@@ -67,38 +67,38 @@ theorem label_mem_orthogonal (P : C.walls) :
   exact D.label_mem P
 
 /-- Forget the grading while retaining the actual complex, normals and group labels. -/
-def toFiniteWallDiagram : FiniteWallDiagram C (d.truncatedGroup ℒ k) where
+def toMeiDiagram : Mei.FiniteWallDiagram C (d.truncatedGroup ℒ k) where
   normal P := s.normal (D.degree P)
   ker_normal := D.ker_normal
   label := D.label
 
 /-- The underlying coorientation is evaluation at the chosen degree. -/
 @[simp]
-theorem toFiniteWallDiagram_normal (P : C.walls) :
-    D.toFiniteWallDiagram.normal P = s.normal (D.degree P) := (rfl)
+theorem toMeiDiagram_normal (P : C.walls) :
+    D.toMeiDiagram.normal P = s.normal (D.degree P) := (rfl)
 
 /-- Forgetting the grading preserves every label. -/
 @[simp]
-theorem toFiniteWallDiagram_label (P : C.walls) :
-    D.toFiniteWallDiagram.label P = D.label P := (rfl)
+theorem toMeiDiagram_label (P : C.walls) :
+    D.toMeiDiagram.label P = D.label P := (rfl)
 
 /-- Forgetting the grading turns cutoff change into ordinary relabelling. -/
 @[simp]
-theorem toFiniteWallDiagram_truncate (D : KSComplex s d ℒ C l) (hkl : k ≤ l) :
-    (D.truncate hkl).toFiniteWallDiagram =
-      D.toFiniteWallDiagram.relabel (d.truncationMap ℒ hkl).bchGroupMap := by
+theorem toMeiDiagram_truncate (D : KSComplex s d ℒ C l) (hkl : k ≤ l) :
+    (D.truncate hkl).toMeiDiagram =
+      D.toMeiDiagram.relabel (d.truncationMap ℒ hkl).bchGroupMap := by
   ext <;> simp [BCHGroup.truncationMap_eq_map, LieHom.bchGroupMap_eq_map]
 
 /-- Cutoff projections preserve consistency of the actual geometric path products. -/
 theorem consistent_truncate (D : KSComplex s d ℒ C l) (hkl : k ≤ l)
-    (hD : D.toFiniteWallDiagram.Consistent) :
-    (D.truncate hkl).toFiniteWallDiagram.Consistent := by
-  rw [toFiniteWallDiagram_truncate]
+    (hD : D.toMeiDiagram.Consistent) :
+    (D.truncate hkl).toMeiDiagram.Consistent := by
+  rw [toMeiDiagram_truncate]
   exact hD.relabel _
 
 /-- Every KS wall normal is positive at the degree point. -/
-theorem toFiniteWallDiagram_normal_degreePoint_pos (P : C.walls) :
-    0 < D.toFiniteWallDiagram.normal P (s.degreePoint d) :=
+theorem toMeiDiagram_normal_degreePoint_pos (P : C.walls) :
+    0 < D.toMeiDiagram.normal P (s.degreePoint d) :=
   D.normal_degreePoint_pos P
 
 end TauCeti.KSComplex

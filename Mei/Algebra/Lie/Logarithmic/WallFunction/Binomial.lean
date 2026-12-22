@@ -86,14 +86,14 @@ local notation "G" => TropicalVertexCoefficientAction.filtration (R := R) d
 degree `n` with `μ(ρ n) = 0`, and a coefficient `c`, in the completed tropical vertex group. -/
 def binomialLabel {n : Γ} (hn : n ∈ d.monoid) (hn0 : n ≠ 0) (hμ : μ (ρ n) = 0) (c : R) :
     d.completedBCHGroup ℒ :=
-  d.completedBCHExp ℒ (completedTropicalTangentField d ρ ((Int.castAddHom R).comp μ)
+  d.filtrationBCHExp ℒ (completedTropicalTangentField d ρ ((Int.castAddHom R).comp μ)
     ((G).completedLog ⟨(G).toCompletion (1 + single (binomialExponent d ρ μ hn hμ) c),
       toCompletion_one_add_single_binomialExponent_sub_one_mem d ρ μ hn hn0 hμ c⟩))
 
 /-- The defining logarithmic tangent field of the binomial label. -/
 theorem binomialLabel_def {n : Γ} (hn : n ∈ d.monoid) (hn0 : n ≠ 0) (hμ : μ (ρ n) = 0) (c : R) :
     binomialLabel d ρ μ hn hn0 hμ c =
-      d.completedBCHExp ℒ (completedTropicalTangentField d ρ ((Int.castAddHom R).comp μ)
+      d.filtrationBCHExp ℒ (completedTropicalTangentField d ρ ((Int.castAddHom R).comp μ)
         ((G).completedLog ⟨(G).toCompletion (1 + single (binomialExponent d ρ μ hn hμ) c),
           toCompletion_one_add_single_binomialExponent_sub_one_mem d ρ μ hn hn0 hμ c⟩)) :=
   (rfl)
@@ -152,7 +152,7 @@ theorem completedBCHAction_binomialLabel {n : Γ} (hn : n ∈ d.monoid) (hn0 : n
       ((binomialUnit d Q hn hn0 c ^ μ (ρ p) : (F).completionˣ) : (F).completion) *
         (F).toCompletion (single p r) := by
   rw [binomialLabel_def,
-    completedBCHAction_completedBCHExp_completedTropicalTangentField_completedLog]
+    completedBCHAction_filtrationBCHExp_completedTropicalTangentField_completedLog]
   congr 3
   apply Units.ext
   rw [IsUnit.unit_spec, coe_binomialUnit, completedTropicalTangentInclusion_toCompletion, map_add,
@@ -191,7 +191,7 @@ theorem _root_.TauCeti.GradedLieHom.completedMap_binomialLabel
     (hTn : T n = n') (c : R) :
     f.completedMap (binomialLabel d ρ μ hn hn0 hμ c) = binomialLabel e ρ' μ' hn' hn0' hμ' c := by
   rw [binomialLabel_def, binomialLabel_def]
-  refine f.completedMap_completedBCHExp_completedTropicalTangentField_completedLog hT
+  refine f.completedMap_filtrationBCHExp_completedTropicalTangentField_completedLog hT
     (c := 1) (fun q hq x hx => by rw [one_smul]; exact hf q hq x hx) (r := 1)
     (by rw [Nat.cast_one, one_mul]) _ _ ?_
   rw [pow_one, completedTropicalTangentMap_toCompletion, map_add, map_one,
@@ -239,7 +239,7 @@ theorem binomialLabel_neg {n : Γ} (hn : n ∈ d.monoid) (hn0 : n ≠ 0) (hμ : 
             ((Int.castAddHom R).comp (-μ)) := by
     intro q _ x hx
     simp [← hx, hneg]
-  have h := GradedLieHom.completedMap_completedBCHExp_completedTropicalTangentField
+  have h := GradedLieHom.completedMap_filtrationBCHExp_completedTropicalTangentField
     (GradedLieHom.id (d := d) (tropicalVertexGrading (R := R) d ρ)) hT hf
     ((G).completedLog ⟨(G).toCompletion (1 + single (binomialExponent d ρ μ hn hμ) c),
       toCompletion_one_add_single_binomialExponent_sub_one_mem d ρ μ hn hn0 hμ c⟩)
@@ -258,7 +258,7 @@ theorem binomialLabel_neg {n : Γ} (hn : n ∈ d.monoid) (hn0 : n ≠ 0) (hμ : 
     exact Subtype.ext (by simp)
   dsimp only at h
   rw [he, MonoidHom.id_apply, map_smul, neg_one_smul] at h
-  rw [binomialLabel_def, binomialLabel_def, h, PositiveDegrees.completedBCHExp_neg, inv_inv]
+  rw [binomialLabel_def, binomialLabel_def, h, PositiveDegrees.filtrationBCHExp_neg, inv_inv]
 
 end Neg
 

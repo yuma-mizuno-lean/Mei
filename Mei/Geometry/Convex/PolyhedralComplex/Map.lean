@@ -50,43 +50,6 @@ theorem image_cells (C : FinitePolyhedralComplex h) (e : TauCeti.Toric.IntegralA
   ext P
   rw [mem_cells_image, Finset.mem_image]
 
-variable {N'' U : Type*} [AddCommGroup N''] [NormedAddCommGroup U] [NormedSpace ℝ U]
-  {i'' : N'' →+ U} {h'' : TauCeti.Toric.IsIntegralLattice i''}
-
-/-- Transporting by an equivalence and its inverse recovers the complex. -/
-@[simp]
-theorem image_symm (C : FinitePolyhedralComplex h) (e : TauCeti.Toric.IntegralAffineEquiv h h') :
-    (C.image e).image e.symm = C := by
-  rw [image_trans]
-  simp
-
-/-- The bijection from original walls to their actual affine image carriers. -/
-noncomputable def wallImageEquiv (C : FinitePolyhedralComplex h)
-    (e : TauCeti.Toric.IntegralAffineEquiv h h') : C.walls ≃ (C.image e).walls :=
-  Equiv.ofBijective
-    (fun P => ⟨e '' (P : Set V), (C.mem_cellsOfCodimension_image e 1 _).mpr
-      ⟨P, P.property, rfl⟩⟩)
-    ⟨fun P Q he => Subtype.ext (e.toAffineEquiv.injective.image_injective
-        (congrArg Subtype.val he)),
-      fun Q => by
-        obtain ⟨P, hP, hPQ⟩ := (C.mem_cellsOfCodimension_image e 1 Q).mp Q.property
-        exact ⟨⟨P, hP⟩, Subtype.ext hPQ⟩⟩
-
-@[simp]
-theorem wallImageEquiv_coe (C : FinitePolyhedralComplex h)
-    (e : TauCeti.Toric.IntegralAffineEquiv h h') (P : C.walls) :
-    (C.wallImageEquiv e P : Set W) = e '' (P : Set V) := (rfl)
-
-/-- The inverse wall bijection takes the inverse image carrier. -/
-@[simp]
-theorem wallImageEquiv_symm_coe (C : FinitePolyhedralComplex h)
-    (e : TauCeti.Toric.IntegralAffineEquiv h h') (Q : (C.image e).walls) :
-    ((C.wallImageEquiv e).symm Q : Set V) = e.symm '' (Q : Set W) := by
-  have he := C.wallImageEquiv_coe e ((C.wallImageEquiv e).symm Q)
-  rw [Equiv.apply_symm_apply] at he
-  have hi := congrArg (fun P : Set W => e.symm '' P) he
-  simpa only [TauCeti.Toric.IntegralAffineEquiv.symm_image_image] using hi.symm
-
 end FinitePolyhedralComplex
 
 end TauCeti

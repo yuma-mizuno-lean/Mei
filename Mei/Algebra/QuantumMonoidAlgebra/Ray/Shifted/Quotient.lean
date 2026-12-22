@@ -27,7 +27,7 @@ variable {R Γ : Type*} [CommRing R] [AddCommGroup Γ]
   (q : Rˣ) (β : LinearMap.BilinForm ℤ Γ) (d : PositiveDegrees Γ)
   (n : d.monoid) (hn : 0 < d.degree n) (p : Γ)
 
-local notation "S" => d.shiftedFiltration (grade q β) p
+local notation "S" => d.shiftedFiltrationM (grade q β) p
 
 private def quotientRayMap (H : (PowerSeries R)ˣ) (k : ℕ) :
     Module.End R ((S).quotient k) :=

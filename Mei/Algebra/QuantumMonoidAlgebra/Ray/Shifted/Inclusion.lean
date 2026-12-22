@@ -85,30 +85,30 @@ private theorem inclusion_action_coordinates
 /-- Ray actions commute with inclusions for arbitrary completed shifted coefficients. -/
 theorem shiftedCompletedInclusion_shiftedRayAction
     (n : d.monoid) (hn : 0 < d.degree n) (p s : Γ) (hps : p - s ∈ d.monoid)
-    (H : (PowerSeries R)ˣ) (a : d.ShiftedCoefficients (grade q β) p) :
+    (H : (PowerSeries R)ˣ) (a : d.ShiftedCompletion (grade q β) p) :
     d.shiftedCompletedInclusion (grade q β) p s hps
         (shiftedRayAction q β d n hn p H a) =
       shiftedRayAction q β d n hn s H
         (d.shiftedCompletedInclusion (grade q β) p s hps a) := by
   have he := (positiveCompletionShiftEquiv q β d p).apply_symm_apply a
   calc
-    _ = _ := (congrArg (fun z : d.ShiftedCoefficients (grade q β) p =>
+    _ = _ := (congrArg (fun z : d.ShiftedCompletion (grade q β) p =>
       d.shiftedCompletedInclusion (grade q β) p s hps (shiftedRayAction q β d n hn p H z))
       he).symm
     _ = _ := inclusion_action_coordinates q β d n hn p s hps H
       ((positiveCompletionShiftEquiv q β d p).symm a)
-    _ = _ := congrArg (fun z : d.ShiftedCoefficients (grade q β) p =>
+    _ = _ := congrArg (fun z : d.ShiftedCompletion (grade q β) p =>
       shiftedRayAction q β d n hn s H
         (d.shiftedCompletedInclusion (grade q β) p s hps z)) he
 
 /-- For a nonnegative shift, the natural positive inclusion intertwines the algebra ray action. -/
 theorem shiftedToPositiveCompletion_shiftedRayAction
     (n : d.monoid) (hn : 0 < d.degree n) (p : d.monoid)
-    (H : (PowerSeries R)ˣ) (a : d.ShiftedCoefficients (grade q β) p) :
+    (H : (PowerSeries R)ˣ) (a : d.ShiftedCompletion (grade q β) p) :
     shiftedToPositiveCompletion q β d p (shiftedRayAction q β d n hn p H a) =
       completedRayAction q β d.monoid d.degree (fun _ h => d.degree_nonneg h) n hn H
         (shiftedToPositiveCompletion q β d p a) := by
-  have hi (z : d.ShiftedCoefficients (grade q β) p) :
+  have hi (z : d.ShiftedCompletion (grade q β) p) :
       positiveCompletionShiftEquiv q β d 0 (shiftedToPositiveCompletion q β d p z) =
         d.shiftedCompletedInclusion (grade q β) p 0
           (by simpa only [sub_zero] using p.property) z :=
@@ -127,7 +127,7 @@ theorem shiftedToPositiveCompletion_shiftedRayAction
 /-- Reverse ray crossings also commute with inclusions of translated supports. -/
 theorem shiftedCompletedInclusion_shiftedRayAction_symm
     (n : d.monoid) (hn : 0 < d.degree n) (p s : Γ) (hps : p - s ∈ d.monoid)
-    (H : (PowerSeries R)ˣ) (a : d.ShiftedCoefficients (grade q β) p) :
+    (H : (PowerSeries R)ˣ) (a : d.ShiftedCompletion (grade q β) p) :
     d.shiftedCompletedInclusion (grade q β) p s hps
         ((shiftedRayAction q β d n hn p H).symm a) =
       (shiftedRayAction q β d n hn s H).symm
@@ -138,7 +138,7 @@ theorem shiftedCompletedInclusion_shiftedRayAction_symm
 /-- Reverse crossings intertwine the natural positive-completion inclusion as well. -/
 theorem shiftedToPositiveCompletion_shiftedRayAction_symm
     (n : d.monoid) (hn : 0 < d.degree n) (p : d.monoid)
-    (H : (PowerSeries R)ˣ) (a : d.ShiftedCoefficients (grade q β) p) :
+    (H : (PowerSeries R)ˣ) (a : d.ShiftedCompletion (grade q β) p) :
     shiftedToPositiveCompletion q β d p ((shiftedRayAction q β d n hn p H).symm a) =
       (completedRayAction q β d.monoid d.degree (fun _ h => d.degree_nonneg h) n hn H).symm
         (shiftedToPositiveCompletion q β d p a) := by
@@ -150,12 +150,12 @@ theorem shiftedToPositiveCompletion_shiftedRayAction_symm
 theorem shiftedQuotientMap_shiftedRayQuotientAction
     (n : d.monoid) (hn : 0 < d.degree n) (p s : Γ) (hps : p - s ∈ d.monoid)
     (k : ℕ) (H : (PowerSeries R)ˣ)
-    (a : (d.shiftedFiltration (grade q β) p).quotient k) :
+    (a : (d.shiftedFiltrationM (grade q β) p).quotient k) :
     d.shiftedQuotientMap (grade q β) p s hps k
         (shiftedRayQuotientAction q β d n hn p k H a) =
       shiftedRayQuotientAction q β d n hn s k H
         (d.shiftedQuotientMap (grade q β) p s hps k a) := by
-  obtain ⟨b, rfl⟩ := (d.shiftedFiltration (grade q β) p).projection_surjective k a
+  obtain ⟨b, rfl⟩ := (d.shiftedFiltrationM (grade q β) p).projection_surjective k a
   simp only [shiftedRayQuotientAction_projection, ← d.projection_shiftedCompletedInclusion,
     shiftedCompletedInclusion_shiftedRayAction q β d]
 
@@ -164,7 +164,7 @@ theorem shiftedQuotientMap_shiftedRayQuotientAction
 theorem shiftedQuotientMap_shiftedRayQuotientAction_symm
     (n : d.monoid) (hn : 0 < d.degree n) (p s : Γ) (hps : p - s ∈ d.monoid)
     (k : ℕ) (H : (PowerSeries R)ˣ)
-    (a : (d.shiftedFiltration (grade q β) p).quotient k) :
+    (a : (d.shiftedFiltrationM (grade q β) p).quotient k) :
     d.shiftedQuotientMap (grade q β) p s hps k
         ((shiftedRayQuotientAction q β d n hn p k H).symm a) =
       (shiftedRayQuotientAction q β d n hn s k H).symm

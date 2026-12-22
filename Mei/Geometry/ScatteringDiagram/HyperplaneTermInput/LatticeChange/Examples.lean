@@ -131,7 +131,7 @@ theorem exists_diagonal_germLabel_smul_eq_of_toClass_eq {κ₀ : Type}
         D.toClass = ((latticeLineInput det_pos K).diagram h c).Scat
           (fun _ => ofHyperplaneRayFactors_full ..) →
         ∀ {t : ℝ} (_ : 0 < t) (htθ : D.IsGenericPoint (line h (1, 1)) (t • θ)),
-          D.germLabel (t • θ) v htθ.isRegular = ℕ².completedBCHExp _
+          D.germLabel (t • θ) v htθ.isRegular = ℕ².filtrationBCHExp _
             (completedTropicalTangentField ℕ² (coord (1, 0) (1, 3))
               ((Int.castAddHom ℚ).comp (normal (1, 1))) ((F₀).completedLog f₀))) ∧
       (∀ {ι : Type} {E : DirectedDiagram (d := ℕ²) h (tropicalVertexWallSpaces (R := ℚ) ℕ²
@@ -144,7 +144,7 @@ theorem exists_diagonal_germLabel_smul_eq_of_toClass_eq {κ₀ : Type}
             (t • (latticeChangePushforward h).spatialMap θ)),
           E.germLabel (t • (latticeChangePushforward h).spatialMap θ)
               ((latticeChangePushforward h).spatialMap.toAffineEquiv.linear v) htθ.isRegular =
-            ℕ².completedBCHExp _ (completedTropicalTangentField ℕ² (sublatticeCoord (1, 0) (1, 3))
+            ℕ².filtrationBCHExp _ (completedTropicalTangentField ℕ² (sublatticeCoord (1, 0) (1, 3))
               ((Int.castAddHom ℚ).comp (normal (2, 1))) ((F₁).completedLog f₁))) :=
   exists_germLabel_smul_eq_of_toClass_eq det_pos (normalScalar_pos det_pos)
     (normalMap_apply_change det_pos) three_nsmul_one_one c (normalMap_lineNormal det_pos)
@@ -176,9 +176,9 @@ theorem diagonal_germLabel_eq_iff_of_toClass_eq {κ ι : Type}
     (hf : Φ f₀ = (f₁ : (F₁).completion) ^ 3) :
     E.germLabel ((latticeChangePushforward h).spatialMap θ)
         ((latticeChangePushforward h).spatialMap.toAffineEquiv.linear v) hθ'.isRegular =
-        ℕ².completedBCHExp _ (completedTropicalTangentField ℕ² (sublatticeCoord (1, 0) (1, 3))
+        ℕ².filtrationBCHExp _ (completedTropicalTangentField ℕ² (sublatticeCoord (1, 0) (1, 3))
           ((Int.castAddHom ℚ).comp (normal (2, 1))) ((F₁).completedLog f₁)) ↔
-      D.germLabel θ v hθ.isRegular = ℕ².completedBCHExp _ (completedTropicalTangentField ℕ²
+      D.germLabel θ v hθ.isRegular = ℕ².filtrationBCHExp _ (completedTropicalTangentField ℕ²
         (coord (1, 0) (1, 3)) ((Int.castAddHom ℚ).comp (normal (1, 1))) ((F₀).completedLog f₀)) :=
   germLabel_eq_iff_of_toClass_eq det_pos (normalScalar_pos det_pos)
     (normalMap_apply_change det_pos) three_nsmul_one_one c (normalMap_lineNormal det_pos)

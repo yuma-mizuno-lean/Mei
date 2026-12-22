@@ -5,7 +5,7 @@ Authors: Claude
 -/
 module
 
-public import Mei.Algebra.Lie.Skew.Radical
+public import Mei.Algebra.Lie.Skew.Grading
 public import Mei.Geometry.ScatteringDiagram.Skew.Comparison.Basic
 public import Mei.Geometry.ScatteringDiagram.Skew.LieAlgebra
 

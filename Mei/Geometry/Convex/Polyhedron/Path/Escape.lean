@@ -161,12 +161,10 @@ theorem wallCrossingSum_eq_zero_of_notMem_recessionCone
       ((restrictPrefunctor W (Subtype.val : S → ι)).obj y)
       ((restrictPrefunctor W (Subtype.val : S → ι)).obj x)
   -- Move the return path into general position for all walls, keeping those crossings.
-  have hclosed' : ∀ s : S, IsClosed ((W ∘ (Subtype.val : S → ι)) s) :=
-    fun s => (hpoly s.val).isClosed
   have hν' : ∀ s : S, LinearMap.ker ((ν ∘ (Subtype.val : S → ι)) s) =
       (affineSpan ℝ ((W ∘ (Subtype.val : S → ι)) s)).direction := fun s => hν s.val s.property
   obtain ⟨ε, hε, hev⟩ := r'.exists_pos_signedCrossingEvents_eq_of_forall₂_dist_lt
-    hclosed' (ν ∘ Subtype.val) (fun i => (hν' i).le)
+    (ν ∘ Subtype.val) (fun i => (hν' i).le)
   obtain ⟨r, hr⟩ := AdmissiblePLPath.exists_forall₂_dist_lt hpoly hdim hl hε y x
   have hq := hev ((restrictPrefunctor W (Subtype.val : S → ι)).mapPath r)
     (by rwa [vertices_restrictPrefunctor, hr'v])

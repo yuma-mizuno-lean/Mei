@@ -30,21 +30,21 @@ variable {R Γ : Type*} [CommRing R] [AddCommGroup Γ] [DecidableEq Γ]
 omit [DecidableEq Γ] in
 /-- Multiplication by the completed origin monomial is completed translation. -/
 theorem shiftedCompletionMul_originMonomial (p s : Γ)
-    (x : d.ShiftedCoefficients (grade q β) s) :
+    (x : d.ShiftedCompletion (grade q β) s) :
     d.shiftedCompletionMul (grade q β) p s
-        ((d.shiftedFiltration (grade q β) p).of (shiftedMonomial q β d.monoid p 0)) x =
+        ((d.shiftedFiltrationM (grade q β) p).of (shiftedMonomial q β d.monoid p 0)) x =
       shiftedCompletedMonomialEquiv q β p s d x := by
   classical
-  apply (d.shiftedFiltration (grade q β) (p + s)).completion_ext
+  apply (d.shiftedFiltrationM (grade q β) (p + s)).completion_ext
   intro k
   let y : shiftedSubmodule (grade q β) d.monoid s :=
-    Quotient.out ((d.shiftedFiltration (grade q β) s).projection k x)
+    Quotient.out ((d.shiftedFiltrationM (grade q β) s).projection k x)
   have hy : Submodule.Quotient.mk y =
-      (d.shiftedFiltration (grade q β) s).projection k x := Quotient.out_eq _
-  have h0 := ((d.shiftedFiltration (grade q β) p).projection_of k
+      (d.shiftedFiltrationM (grade q β) s).projection k x := Quotient.out_eq _
+  have h0 := ((d.shiftedFiltrationM (grade q β) p).projection_of k
     (shiftedMonomial q β d.monoid p 0)).symm
   have hleft := d.projection_shiftedCompletionMul (grade q β) p s k
-    ((d.shiftedFiltration (grade q β) p).of (shiftedMonomial q β d.monoid p 0)) x
+    ((d.shiftedFiltrationM (grade q β) p).of (shiftedMonomial q β d.monoid p 0)) x
     (shiftedMonomial q β d.monoid p 0) y h0 hy
   have hright := projection_shiftedCompletedMonomialEquiv q β p s d k x
   simp only [← hy, Submodule.mapQ_apply, LinearEquiv.coe_toLinearMap] at hright
@@ -62,7 +62,7 @@ theorem directLimitMonomial_eq_toShiftedDirectLimitOfChart (p : Γ)
     (s : Multiset d.monoid) (hp : p - d.coefficientOrigin s ∈ d.monoid) :
     directLimitMonomial q β d hspan p =
       d.toShiftedDirectLimitOfChart (grade q β) p s hp
-        ((d.shiftedFiltration (grade q β) p).of (shiftedMonomial q β d.monoid p 0)) := by
+        ((d.shiftedFiltrationM (grade q β) p).of (shiftedMonomial q β d.monoid p 0)) := by
   simpa only [directLimitMonomial_eq, coe_shiftedMonomial, AddSubmonoid.coe_zero, add_zero] using
     d.toShiftedDirectLimitAlgHom_of_supported (grade q β) hspan p s hp
       (shiftedMonomial q β d.monoid p 0)
@@ -71,7 +71,7 @@ theorem directLimitMonomial_eq_toShiftedDirectLimitOfChart (p : Γ)
 theorem directLimitMonomial_mul_toShiftedDirectLimitOfChart (p s : Γ)
     (t u : Multiset d.monoid) (hs : s - d.coefficientOrigin t ∈ d.monoid)
     (hps : p + s - d.coefficientOrigin u ∈ d.monoid)
-    (x : d.ShiftedCoefficients (grade q β) s) :
+    (x : d.ShiftedCompletion (grade q β) s) :
     directLimitMonomial q β d hspan p *
         d.toShiftedDirectLimitOfChart (grade q β) s t hs x =
       d.toShiftedDirectLimitOfChart (grade q β) (p + s) u hps
@@ -84,7 +84,7 @@ theorem directLimitMonomial_mul_toShiftedDirectLimitOfChart (p s : Γ)
         (p - d.coefficientOrigin v) + (s - d.coefficientOrigin t) := by abel
     rw [he]
     exact d.monoid.add_mem hv hs
-  let z := (d.shiftedFiltration (grade q β) p).of (shiftedMonomial q β d.monoid p 0)
+  let z := (d.shiftedFiltrationM (grade q β) p).of (shiftedMonomial q β d.monoid p 0)
   let E := d.toShiftedDirectLimitOfChart (grade q β) (p + s) (v + t) hsum
   let y := d.toShiftedDirectLimitOfChart (grade q β) s t hs x
   have h1 := congrArg (fun a : d.ShiftedDirectLimit (grade q β) => a * y)

@@ -109,12 +109,12 @@ theorem diagonal_label_pushforward {κ M κ' : Type*} [AddCommGroup M] {π : ℤ
     (hprim : ∀ j,
       TauCeti.IsPrimitive (RankTwoLatticeChange.normalMap (1, 0) (1, 2) (D.wall j).normal))
     {g : κ'} (a : ℚ)
-    (hg : G.label g = ℕ².completedBCHExp _ (completedTropicalTangentField ℕ² latticeCoord
+    (hg : G.label g = ℕ².filtrationBCHExp _ (completedTropicalTangentField ℕ² latticeCoord
       ((Int.castAddHom ℚ).comp diagonalNormal)
       ((F latticeCoord).completedLog (squaredDiagonalFunction a)))) :
     (G.pushforward (P := primitiveLatticeChangePushforward ℚ h) (π' := π)
         (fun x _ => by simp) (fun j => by simpa using hprim j)).label g =
-      ℕ².completedBCHExp _ (completedTropicalTangentField ℕ² halfLatticeCoord
+      ℕ².filtrationBCHExp _ (completedTropicalTangentField ℕ² halfLatticeCoord
         ((Int.castAddHom ℚ).comp diagonalNormal) ((F halfLatticeCoord).completedLog
           (diagonalFunction halfLatticeCoord diagonalNormal_halfLatticeCoord a))) := by
   rw [FunctionWallGrouping.label_pushforward, hg]
@@ -140,7 +140,7 @@ theorem diagonal_label_of_toClass_eq {κ M κ' ι' M' κ'' : Type} [AddCommGroup
     (hprim : ∀ j,
       TauCeti.IsPrimitive (RankTwoLatticeChange.normalMap (1, 0) (1, 2) (D.wall j).normal))
     {g : κ'} (a : ℚ)
-    (hg : G.label g = ℕ².completedBCHExp _ (completedTropicalTangentField ℕ² latticeCoord
+    (hg : G.label g = ℕ².filtrationBCHExp _ (completedTropicalTangentField ℕ² latticeCoord
       ((Int.castAddHom ℚ).comp diagonalNormal)
       ((F latticeCoord).completedLog (squaredDiagonalFunction a))))
     {E : DirectedDiagram (d := ℕ²) h (tropicalVertexWallSpaces (R := ℚ) ℕ² halfLatticeCoord) ι'}
@@ -151,7 +151,7 @@ theorem diagonal_label_of_toClass_eq {κ M κ' ι' M' κ'' : Type} [AddCommGroup
       G'.IsCrossingGerm g' k ((primitiveLatticeChangePushforward ℚ h).spatialMap θ)
         ((primitiveLatticeChangePushforward ℚ h).spatialMap.toAffineEquiv.linear v)) :
     G'.label g' =
-      ℕ².completedBCHExp _ (completedTropicalTangentField ℕ² halfLatticeCoord
+      ℕ².filtrationBCHExp _ (completedTropicalTangentField ℕ² halfLatticeCoord
         ((Int.castAddHom ℚ).comp diagonalNormal) ((F halfLatticeCoord).completedLog
           (diagonalFunction halfLatticeCoord diagonalNormal_halfLatticeCoord a))) := by
   /- `E` is equivalent to the pushforward of `D`, whose group `g` carries the target label by
@@ -188,13 +188,13 @@ theorem diagonal_germLabel_of_toClass_eq {κ ι' : Type} (c : Fin 2 × Fin K →
       (primitiveLatticeChangePushforward ℚ h).spatialMap.toAffineEquiv.toAffineMap)
       ((primitiveLatticeChangePushforward ℚ h).spatialMap θ))
     (hv : h.realCharacter diagonalNormal v < 0) (a : ℚ)
-    (hg : D.germLabel θ v hθ.isRegular = ℕ².completedBCHExp _
+    (hg : D.germLabel θ v hθ.isRegular = ℕ².filtrationBCHExp _
       (completedTropicalTangentField ℕ² latticeCoord ((Int.castAddHom ℚ).comp diagonalNormal)
         ((F latticeCoord).completedLog (squaredDiagonalFunction a)))) :
     E.germLabel ((primitiveLatticeChangePushforward ℚ h).spatialMap θ)
         ((primitiveLatticeChangePushforward ℚ h).spatialMap.toAffineEquiv.linear v)
         hθ'.isRegular =
-      ℕ².completedBCHExp _ (completedTropicalTangentField ℕ² halfLatticeCoord
+      ℕ².filtrationBCHExp _ (completedTropicalTangentField ℕ² halfLatticeCoord
         ((Int.castAddHom ℚ).comp diagonalNormal) ((F halfLatticeCoord).completedLog
           (diagonalFunction halfLatticeCoord diagonalNormal_halfLatticeCoord a))) :=
   (RankTwoLatticeChange.germLabel_eq_iff_of_toClass_eq det_generators_pos
@@ -222,7 +222,7 @@ theorem diagonal_germLabel_smul_of_toClass_eq {κ ι' : Type} (c : Fin 2 × Fin 
       c).Scat (fun _ => ofHyperplaneRayFactors_full ..))
     {θ v : ℝ × ℝ} (hθ : D.IsGenericPoint (RankTwoLatticeChange.line h (1, 1)) θ)
     (hv : h.realCharacter diagonalNormal v < 0) (a : ℚ)
-    (hg : D.germLabel θ v hθ.isRegular = ℕ².completedBCHExp _
+    (hg : D.germLabel θ v hθ.isRegular = ℕ².filtrationBCHExp _
       (completedTropicalTangentField ℕ² latticeCoord ((Int.castAddHom ℚ).comp diagonalNormal)
         ((F latticeCoord).completedLog (squaredDiagonalFunction a))))
     {t : ℝ} (ht : 0 < t)
@@ -232,7 +232,7 @@ theorem diagonal_germLabel_smul_of_toClass_eq {κ ι' : Type} (c : Fin 2 × Fin 
     E.germLabel (t • (primitiveLatticeChangePushforward ℚ h).spatialMap θ)
         ((primitiveLatticeChangePushforward ℚ h).spatialMap.toAffineEquiv.linear v)
         htθ.isRegular =
-      ℕ².completedBCHExp _ (completedTropicalTangentField ℕ² halfLatticeCoord
+      ℕ².filtrationBCHExp _ (completedTropicalTangentField ℕ² halfLatticeCoord
         ((Int.castAddHom ℚ).comp diagonalNormal) ((F halfLatticeCoord).completedLog
           (diagonalFunction halfLatticeCoord diagonalNormal_halfLatticeCoord a))) := by
   /- The pushforward of `D` represents the class over `½M₀` and is generic at `S θ`, where its

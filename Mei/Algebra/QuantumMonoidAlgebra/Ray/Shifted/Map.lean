@@ -160,7 +160,7 @@ private theorem map_action_coordinates
 /-- Scalar and exponent maps intertwine quantum ray actions on every shifted coefficient. -/
 theorem mapShiftedCompletion_shiftedRayAction
     (n : d.monoid) (hn : 0 < d.degree n)
-    (p : Γ) (H : (PowerSeries R)ˣ) (a : d.ShiftedCoefficients (grade q β) p) :
+    (p : Γ) (H : (PowerSeries R)ˣ) (a : d.ShiftedCompletion (grade q β) p) :
     mapShiftedCompletion d e T φ h p (shiftedRayAction q β d n hn p H a) =
     shiftedRayAction q' β' e ⟨T n, T.map_mem n.property⟩
       (mappedRay_degree_pos d e T n hn) (T p)
@@ -180,7 +180,7 @@ theorem mapShiftedCompletion_shiftedRayAction
 /-- The same coefficient transport intertwines reverse quantum wall crossings. -/
 theorem mapShiftedCompletion_shiftedRayAction_symm
     (n : d.monoid) (hn : 0 < d.degree n)
-    (p : Γ) (H : (PowerSeries R)ˣ) (a : d.ShiftedCoefficients (grade q β) p) :
+    (p : Γ) (H : (PowerSeries R)ˣ) (a : d.ShiftedCompletion (grade q β) p) :
     mapShiftedCompletion d e T φ h p ((shiftedRayAction q β d n hn p H).symm a) =
     (shiftedRayAction q' β' e ⟨T n, T.map_mem n.property⟩
       (mappedRay_degree_pos d e T n hn) (T p)
@@ -193,14 +193,14 @@ theorem mapShiftedCompletion_shiftedRayAction_symm
 theorem mapShiftedQuotient_shiftedRayQuotientAction
     (n : d.monoid) (hn : 0 < d.degree n)
     (p : Γ) (k : ℕ) (H : (PowerSeries R)ˣ)
-    (a : (d.shiftedFiltration (grade q β) p).quotient (T.modulus k)) :
+    (a : (d.shiftedFiltrationM (grade q β) p).quotient (T.modulus k)) :
     mapShiftedQuotient d e T φ h p k
       (shiftedRayQuotientAction q β d n hn p (T.modulus k) H a) =
     shiftedRayQuotientAction q' β' e ⟨T n, T.map_mem n.property⟩
       (mappedRay_degree_pos d e T n hn) (T p) k
       (Units.map (PowerSeries.map φ).toMonoidHom H)
       (mapShiftedQuotient d e T φ h p k a) := by
-  obtain ⟨b, rfl⟩ := (d.shiftedFiltration (grade q β) p).projection_surjective (T.modulus k) a
+  obtain ⟨b, rfl⟩ := (d.shiftedFiltrationM (grade q β) p).projection_surjective (T.modulus k) a
   simp only [shiftedRayQuotientAction_projection, mapShiftedQuotient_projection,
     mapShiftedCompletion_shiftedRayAction d e T φ h]
 
@@ -208,7 +208,7 @@ theorem mapShiftedQuotient_shiftedRayQuotientAction
 theorem mapShiftedQuotient_shiftedRayQuotientAction_symm
     (n : d.monoid) (hn : 0 < d.degree n)
     (p : Γ) (k : ℕ) (H : (PowerSeries R)ˣ)
-    (a : (d.shiftedFiltration (grade q β) p).quotient (T.modulus k)) :
+    (a : (d.shiftedFiltrationM (grade q β) p).quotient (T.modulus k)) :
     mapShiftedQuotient d e T φ h p k
       ((shiftedRayQuotientAction q β d n hn p (T.modulus k) H).symm a) =
     (shiftedRayQuotientAction q' β' e ⟨T n, T.map_mem n.property⟩

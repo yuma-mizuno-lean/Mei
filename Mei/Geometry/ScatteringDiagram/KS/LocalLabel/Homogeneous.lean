@@ -39,6 +39,8 @@ open TauCeti (FinitePolyhedralComplex singularSupport)
 
 public noncomputable section
 
+attribute [local instance] Mei.hasUniqueDiv_of_free
+
 open TauCeti (PositiveDegrees IsPositiveGrading)
 
 open Set Mei.Convex

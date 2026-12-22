@@ -21,7 +21,7 @@ image of the original product. Neither consistency nor injectivity is required.
 This is the coefficient-change operation for the abelian-ray presentations in
 Gross–Hacking–Keel–Kontsevich, *Canonical bases for cluster algebras*, §1.1
 (arXiv:1411.1394v2). The construction uses
-`GradedLieHom.completedMap_mem_completedRaySubgroup` and
+`GradedLieHom.completedMap_mem_completedRayGroupOver` and
 `GradedLieHom.hasFiniteSupport_completedMap`. The product calculation uses
 `Quiver.Path.map_wallPathProduct_restrict`.
 -/
@@ -66,7 +66,7 @@ def map : IndexedWall s d ℳ where
   rational_support := W.rational_support
   direction_support := W.direction_support
   label := f.completedMap W.label
-  label_mem := f.completedMap_mem_completedRaySubgroup
+  label_mem := f.completedMap_mem_completedRayGroupOver
     (fun _ hn => by simpa only [PositiveDegreeMap.id_apply] using hn) W.label_mem
 
 @[simp]

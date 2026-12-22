@@ -26,13 +26,13 @@ Let `f` be a graded Lie map between tropical vertex Lie algebras sending every t
 from `T`. Then `f` sends `v ∂_m` to `(c • T_* v) ∂_{m'}`
 (`TauCeti.GradedLieHom.map_tropicalTangentField`) and the completed function-wall label
 `exp(u ∂_m)` to `exp((c • T_* u) ∂_{m'})`
-(`TauCeti.GradedLieHom.completedMap_completedBCHExp_completedTropicalTangentField`).
+(`TauCeti.GradedLieHom.completedMap_filtrationBCHExp_completedTropicalTangentField`).
 
 If moreover `r * c = 1` for a natural number `r` and `T_* f₀ = f₁ ^ r`, then `exp(log(f₀) ∂_m)`
 is sent to `exp(log(f₁) ∂_{m'})`
-(`TauCeti.GradedLieHom.completedMap_completedBCHExp_completedTropicalTangentField_completedLog`).
+(`TauCeti.GradedLieHom.completedMap_filtrationBCHExp_completedTropicalTangentField_completedLog`).
 These labels act on coefficients by `z^p ↦ z^p f₀^{m(ρ p)}` and `z^p ↦ z^p f₁^{m'(ρ' p)}`
-(`Mei.completedBCHAction_completedBCHExp_completedTropicalTangentField_completedLog`), so for
+(`Mei.completedBCHAction_filtrationBCHExp_completedTropicalTangentField_completedLog`), so for
 primitive integral normals `m` and `m'` the image of the wall function `f₀` is the `r`-th power
 of the wall function `f₁`. The finite-index pushforwards of
 `Mei.DirectedWall.Pushforward.ofFiniteIndex` are maps of this kind, with `c` the inverse of the
@@ -246,12 +246,12 @@ local notation "G'" => TropicalVertexCoefficientAction.filtration (R := R) e
 include hf in
 /-- A graded Lie map sending each tangent field `z^q ∂_m` to `c • z^{T q} ∂_{m'}` sends the
 completed function-wall label `exp(u ∂_m)` to `exp((c • T_* u) ∂_{m'})`. -/
-theorem completedMap_completedBCHExp_completedTropicalTangentField (u : (G).completion) :
-    f.completedMap (d.completedBCHExp ℒ (completedTropicalTangentField d ρ m u)) =
-      e.completedBCHExp ℒ'
+theorem completedMap_filtrationBCHExp_completedTropicalTangentField (u : (G).completion) :
+    f.completedMap (d.filtrationBCHExp ℒ (completedTropicalTangentField d ρ m u)) =
+      e.filtrationBCHExp ℒ'
         (completedTropicalTangentField e ρ' m' (c • completedTropicalTangentMap T hT u)) := by
-  apply (e.completedBCHExp ℒ').symm.injective
-  rw [completedBCHExp_symm_completedMap, Equiv.symm_apply_apply, Equiv.symm_apply_apply]
+  apply (e.filtrationBCHExp ℒ').symm.injective
+  rw [filtrationBCHExp_symm_completedMap, Equiv.symm_apply_apply, Equiv.symm_apply_apply]
   apply ModuleFiltration.completion_ext
   intro k
   let a := max (T₀.modulus k) (T.modulus k)
@@ -274,14 +274,14 @@ include hf in
 `z^q ∂_m` to `c • z^{T q} ∂_{m'}`, where `r * c = 1` for a natural number `r`. If the tangent
 monomial map sends `f₀` to `f₁ ^ r`, the function-wall label `exp(log(f₀) ∂_m)` is sent to
 `exp(log(f₁) ∂_{m'})`. -/
-theorem completedMap_completedBCHExp_completedTropicalTangentField_completedLog {r : ℕ}
+theorem completedMap_filtrationBCHExp_completedTropicalTangentField_completedLog {r : ℕ}
     (hr : (r : R) * c = 1) (f₀ : {u : (G).completion // u - 1 ∈ (G).completionIdeal 1})
     (f₁ : {u : (G').completion // u - 1 ∈ (G').completionIdeal 1})
     (hf₀ : completedTropicalTangentMap T hT f₀ = (f₁ : (G').completion) ^ r) :
     f.completedMap
-        (d.completedBCHExp ℒ (completedTropicalTangentField d ρ m ((G).completedLog f₀))) =
-      e.completedBCHExp ℒ' (completedTropicalTangentField e ρ' m' ((G').completedLog f₁)) := by
-  rw [f.completedMap_completedBCHExp_completedTropicalTangentField hT hf,
+        (d.filtrationBCHExp ℒ (completedTropicalTangentField d ρ m ((G).completedLog f₀))) =
+      e.filtrationBCHExp ℒ' (completedTropicalTangentField e ρ' m' ((G').completedLog f₁)) := by
+  rw [f.completedMap_filtrationBCHExp_completedTropicalTangentField hT hf,
     completedTropicalTangentMap_completedLog]
   have he : (⟨completedTropicalTangentMap T hT f₀,
       completedTropicalTangentMap_sub_one_mem T hT f₀.property⟩ :

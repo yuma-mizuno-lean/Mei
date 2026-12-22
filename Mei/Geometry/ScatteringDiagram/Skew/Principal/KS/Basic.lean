@@ -200,7 +200,7 @@ def projectedWall (W : IndexedWall s d ℒ) :
     W.direction_support W.ray.generator_ne_zero
   label := d.graphBCHGroupEquiv ℒ p₁ W.label
   label_mem := by
-    rw [← D.map_completedRaySubgroup_eq_projectedPrincipalGraphWallGroup d W.ray]
+    rw [← D.map_completedRayGroupOver_eq_projectedPrincipalGraphWallGroup d W.ray]
     exact ⟨W.label, W.label_mem, rfl⟩
 
 variable (W : IndexedWall s d
@@ -318,7 +318,9 @@ theorem projectedDiagram_active (k : ℕ) : (A.projectedDiagram P).active k = P.
   rw [DirectedDiagram.mem_active, IndexedWallPresentation.mem_active, projectedDiagram_wall,
     projectedWall_label, PositiveDegrees.projection_graphBCHGroupEquiv]
   -- The finite graph comparison is injective; its source is the categorical tower group.
-  exact not_congr (MulEquiv.map_eq_one_iff _)
+  exact not_congr (@MulEquiv.map_eq_one_iff (d.truncatedGroup ℒ k)
+    ((d.swappedGraph p₁).truncatedGroup (graphGrading ℒ p₁) k) _ _
+    (d.graphTruncatedGroupEquiv ℒ p₁ k) (projection k (P.wall a).label))
 
 /-- The finite path quiver map from the active projected walls to the active KS walls,
 applying the restriction to spatial points. -/
@@ -426,8 +428,10 @@ theorem levelPathProduct_projectedDiagram (k : ℕ)
     (fun a : P.active k => s.normal (P.wall a).ray.generator)
     (fun a : P.active k => projection k (P.wall a).label)
     (P.activeLabels_commute k) (A.commute_projection_label P k) p).symm)
-  exact (Quiver.Path.map_wallPathProduct _ _ _ (d.graphTruncatedGroupEquiv ℒ p₁ k).toMonoidHom
-    p).symm
+  let φ := @MulEquiv.toMonoidHom (d.truncatedGroup ℒ k)
+    ((d.swappedGraph p₁).truncatedGroup (graphGrading ℒ p₁) k) _ _
+    (d.graphTruncatedGroupEquiv ℒ p₁ k)
+  exact (Quiver.Path.map_wallPathProduct _ _ _ φ p).symm
 
 /-- A lifted KS path has the graph image of the KS path product. -/
 theorem levelPathProduct_levelLift (k : ℕ)

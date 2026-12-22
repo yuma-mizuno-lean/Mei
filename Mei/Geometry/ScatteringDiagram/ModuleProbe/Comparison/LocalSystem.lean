@@ -61,7 +61,7 @@ variable {R Λ V E ι κ κ' : Type*} {Γ : Type} {M L : Type u} [CommRing R] [A
 
 attribute [local instance] coefficientMulAction
 
-local notation "F" => d.shiftedFiltration ℳ p
+local notation "F" => d.shiftedFiltrationM ℳ p
 local notation "field" => extendedCoefficientField d ℳ p ℒ H h h' D B
 
 /-- Actual weighted ray values on a dense generic locus obey every adapted

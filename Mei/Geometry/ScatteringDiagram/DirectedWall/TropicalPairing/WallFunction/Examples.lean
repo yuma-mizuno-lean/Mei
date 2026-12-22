@@ -218,13 +218,13 @@ label of `(1 + c z^{(1,1)})²` with normal `n°` over `M` to the function-wall l
 `1 + c z^{(1,1)}` with normal `n°` over `½M₀`. -/
 theorem latticeChangePushforward_completedMap (c : ℚ) :
     (latticeChangePushforward h).lieHom.completedMap
-        (ℕ².completedBCHExp _ (completedTropicalTangentField ℕ² latticeCoord
+        (ℕ².filtrationBCHExp _ (completedTropicalTangentField ℕ² latticeCoord
           ((Int.castAddHom ℚ).comp diagonalNormal)
           ((G latticeCoord).completedLog (squaredDiagonalFunction c)))) =
-      ℕ².completedBCHExp _ (completedTropicalTangentField ℕ² halfLatticeCoord
+      ℕ².filtrationBCHExp _ (completedTropicalTangentField ℕ² halfLatticeCoord
         ((Int.castAddHom ℚ).comp diagonalNormal) ((G halfLatticeCoord).completedLog
           (diagonalFunction halfLatticeCoord diagonalNormal_halfLatticeCoord c))) :=
-  Pushforward.ofFiniteIndex_lieHom_completedMap_completedBCHExp_completedLog _ _ _ _ _ _ _ _ _
+  Pushforward.ofFiniteIndex_lieHom_completedMap_filtrationBCHExp_completedLog _ _ _ _ _ _ _ _ _
     diagonalNormal_latticeChange (r := 2) (by norm_num) _ _
     (completedTropicalTangentMap_squaredDiagonalFunction _ c)
 
@@ -268,10 +268,10 @@ labelled by the ray factor of the function-wall label of `(1 + c z^{(1,1)})²`. 
 def diagonalWall (c : ℚ) :
     DirectedWall (d := ℕ²) h (tropicalVertexWallSpaces (R := ℚ) ℕ² latticeCoord) :=
   ofAffineHyperplane _ _ diagonalNormal diagonalNormal_ne_zero 0 diagonalRay (by simp)
-    ⟨ℕ².rayFactor _ (ℕ².completedBCHExp _ (completedTropicalTangentField ℕ² latticeCoord
+    ⟨ℕ².rayFactor _ (ℕ².filtrationBCHExp _ (completedTropicalTangentField ℕ² latticeCoord
       ((Int.castAddHom ℚ).comp diagonalNormal)
       ((G latticeCoord).completedLog (squaredDiagonalFunction c)))) diagonalRay,
-      rayFactor_completedBCHExp_completedTropicalTangentField_mem_wallGroup _ _ _ _ _⟩
+      rayFactor_filtrationBCHExp_completedTropicalTangentField_mem_wallGroup _ _ _ _ _⟩
 
 @[simp]
 theorem diagonalWall_normal (c : ℚ) : (diagonalWall h c).normal = diagonalNormal :=
@@ -288,7 +288,7 @@ theorem diagonalWall_support (c : ℚ) :
 
 @[simp]
 theorem diagonalWall_label (c : ℚ) :
-    (diagonalWall h c).label = ℕ².rayFactor _ (ℕ².completedBCHExp _
+    (diagonalWall h c).label = ℕ².rayFactor _ (ℕ².filtrationBCHExp _
       (completedTropicalTangentField ℕ² latticeCoord ((Int.castAddHom ℚ).comp diagonalNormal)
         ((G latticeCoord).completedLog (squaredDiagonalFunction c)))) diagonalRay :=
   ofAffineHyperplane_label ..
@@ -298,7 +298,7 @@ ray factor of `(1 + c z^{(1,1)})²` is pushed to the wall on the same ray labell
 factor of `1 + c z^{(1,1)}` over `½M₀`. -/
 theorem diagonalWall_pushforward_label (c : ℚ) :
     ((diagonalWall h c).pushforward (latticeChangePushforward h)).label =
-      ℕ².rayFactor _ (ℕ².completedBCHExp _ (completedTropicalTangentField ℕ² halfLatticeCoord
+      ℕ².rayFactor _ (ℕ².filtrationBCHExp _ (completedTropicalTangentField ℕ² halfLatticeCoord
         ((Int.castAddHom ℚ).comp diagonalNormal) ((G halfLatticeCoord).completedLog
           (diagonalFunction halfLatticeCoord diagonalNormal_halfLatticeCoord c)))) diagonalRay :=
   (pushforward_ofFiniteIndex_id_label _ _ _ _ _ _ _ _ diagonalNormal_latticeChange (r := 2)

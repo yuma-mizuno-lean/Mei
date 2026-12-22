@@ -31,7 +31,7 @@ injective completed map (`GradedLieHom.completedMap_injective`). For noninjectiv
 logarithmic coefficients instead add over degree fibers.
 These comparisons use `PositiveDegrees.completionComponent_completionMap_eq_sum`
 and `PositiveDegrees.completionComponent_completionMap_of_injective` through
-`GradedLieHom.completedBCHExp_symm_completedMap`.
+`GradedLieHom.filtrationBCHExp_symm_completedMap`.
 
 A label lies in the degree filtration above order `a` exactly when its coefficients vanish in
 degrees at most `a`. For labels above orders `a` and `b`, the coefficients in degrees at most
@@ -41,7 +41,7 @@ finite product leaves a residual label in the filtration term when the `¬p` fac
 that term. In degrees at most `a + 1`, its coefficients are the sums of those of the `¬p` factors.
 
 The coefficients are `TauCeti.PositiveDegrees.filtrationCompletionComponent` of the exponential
-coordinate `TauCeti.PositiveDegrees.completedBCHExp`; the finite products are Mathlib's
+coordinate `TauCeti.PositiveDegrees.filtrationBCHExp`; the finite products are Mathlib's
 `Finset.noncommProd`, related to finite sums by `TauCeti.BCHGroup.exp_sum_of_lie_eq_zero`. The
 filtration statements use the commutator bound
 `TauCeti.PositiveDegrees.commutator_top_degreeFiltration_le`.
@@ -70,13 +70,13 @@ local notation "F" =>
 /-- The degree-`n` coefficient of the exponential coordinate of a completed label. -/
 def logComponent (g : d.completedBCHGroup ℒ) (n : N) : ℒ n :=
   d.filtrationCompletionComponent ℒ F (fun k => d.degreeIdeal_toSubmodule ℒ k) n
-    ((d.completedBCHExp ℒ).symm g)
+    ((d.filtrationBCHExp ℒ).symm g)
 
 /-- Read a logarithmic coefficient from the completed exponential coordinate. -/
 theorem logComponent_def (g : d.completedBCHGroup ℒ) (n : N) :
     d.logComponent ℒ g n =
       d.filtrationCompletionComponent ℒ F (fun k => d.degreeIdeal_toSubmodule ℒ k) n
-        ((d.completedBCHExp ℒ).symm g) := (rfl)
+        ((d.filtrationBCHExp ℒ).symm g) := (rfl)
 
 /-- The homogeneous factor of degree `n`: the completed exponential of the degree-`n`
 logarithmic coefficient. -/
@@ -107,8 +107,8 @@ theorem projection_homogeneousFactor_ne_one_iff (g : d.completedBCHGroup ℒ) (n
 
 /-- The coefficients of a completed exponential are the coefficients of its coordinate. -/
 @[simp]
-theorem logComponent_completedBCHExp (x : d.filtrationCompletedLie ℒ) (n : N) :
-    d.logComponent ℒ (d.completedBCHExp ℒ x) n =
+theorem logComponent_filtrationBCHExp (x : d.filtrationCompletedLie ℒ) (n : N) :
+    d.logComponent ℒ (d.filtrationBCHExp ℒ x) n =
       d.filtrationCompletionComponent ℒ F (fun k => d.degreeIdeal_toSubmodule ℒ k) n x := by
   rw [logComponent, Equiv.symm_apply_apply]
 
@@ -120,7 +120,7 @@ theorem logComponent_eq_decompose (g : d.completedBCHGroup ℒ) {n : N} {k : ℕ
       TauCeti.BCHGroup.log (L := d.truncatedLie ℒ k) (projection k g)) :
     d.logComponent ℒ g n = DirectSum.decompose ℒ x n := by
   rw [logComponent, filtrationCompletionComponent_eq_quotientComponent d ℒ F _ n k hn,
-    ← Mei.LieIdeal.completionProjection_apply, completionProjection_completedBCHExp_symm, ← hx,
+    ← Mei.LieIdeal.completionProjection_apply, completionProjection_filtrationBCHExp_symm, ← hx,
     LieIdeal.mkQ_apply]
   exact d.filtrationQuotientComponent_mk ℒ F _ k n hn x
 
@@ -150,7 +150,7 @@ theorem logComponent_eq_zero_of_projection_eq_one {g : d.completedBCHGroup ℒ}
 /-- A completed label is determined by its logarithmic coefficients. -/
 theorem ext_logComponent {g g' : d.completedBCHGroup ℒ}
     (h : ∀ n, d.logComponent ℒ g n = d.logComponent ℒ g' n) : g = g' := by
-  apply (d.completedBCHExp ℒ).symm.injective
+  apply (d.filtrationBCHExp ℒ).symm.injective
   apply (d.filtrationCompletionEquivPi ℒ F (fun k => d.degreeIdeal_toSubmodule ℒ k)
     (fun n hn => IsPositiveGrading.eq_bot n (Or.inl hn))).injective
   funext n
@@ -183,13 +183,13 @@ theorem logComponent_homogeneousFactor_of_ne (g : d.completedBCHGroup ℒ) {n m 
 /-- The coefficients of the identity label vanish. -/
 @[simp]
 theorem logComponent_one (n : N) : d.logComponent ℒ 1 n = 0 := by
-  rw [logComponent, completedBCHExp_symm_one, map_zero]
+  rw [logComponent, filtrationBCHExp_symm_one, map_zero]
 
 /-- Inverting a completed label negates each logarithmic coefficient. -/
 @[simp]
 theorem logComponent_inv (g : d.completedBCHGroup ℒ) (n : N) :
     d.logComponent ℒ g⁻¹ n = -d.logComponent ℒ g n := by
-  rw [logComponent, completedBCHExp_symm_inv, map_neg, logComponent]
+  rw [logComponent, filtrationBCHExp_symm_inv, map_neg, logComponent]
 
 /-- Coefficients vanish in degrees carrying no homogeneous piece. -/
 theorem logComponent_eq_zero_of_notMem_monoid (g : d.completedBCHGroup ℒ) {n : N}
@@ -251,8 +251,8 @@ theorem log_projection_eq_mkQ_sum (g : d.completedBCHGroup ℒ) (k : ℕ) :
         (∑ n ∈ (d.finite_cutoff k).toFinset, (d.logComponent ℒ g n : L)) := by
   let e := d.filtrationCompletionEquivPi ℒ F (fun k => d.degreeIdeal_toSubmodule ℒ k)
     (fun n hn => IsPositiveGrading.eq_bot n (Or.inl hn))
-  rw [← completionProjection_completedBCHExp_symm, Mei.LieIdeal.completionProjection_apply,
-    ← e.symm_apply_apply ((d.completedBCHExp ℒ).symm g),
+  rw [← completionProjection_filtrationBCHExp_symm, Mei.LieIdeal.completionProjection_apply,
+    ← e.symm_apply_apply ((d.filtrationBCHExp ℒ).symm g),
     projection_filtrationCompletionEquivPi_symm]
   simp only [e, filtrationCompletionEquivPi_apply, LieIdeal.mkQ_apply, logComponent]
 
@@ -514,7 +514,7 @@ theorem logComponent_completedMap_eq_sum (f : GradedLieHom T ℒ ℳ)
     (e.logComponent ℳ (f.completedMap g) m : L') =
       ∑ n ∈ (d.finite_cutoff (T.modulus k)).toFinset with T n = m,
         f (d.logComponent ℒ g n : L) := by
-  simp only [PositiveDegrees.logComponent_def, f.completedBCHExp_symm_completedMap]
+  simp only [PositiveDegrees.logComponent_def, f.filtrationBCHExp_symm_completedMap]
   exact d.completionComponent_completionMap_eq_sum e ℒ ℳ F G
     (fun k => d.degreeIdeal_toSubmodule ℒ k) (fun k => e.degreeIdeal_toSubmodule ℳ k)
     f.toLieHom.toLinearMap T (fun _ _ hx => f.map_mem hx) T.modulus T.monotone_modulus
@@ -527,7 +527,7 @@ theorem logComponent_completedMap_of_injective (f : GradedLieHom T ℒ ℳ)
     (hT : Function.Injective T) (g : d.completedBCHGroup ℒ) (n : N) :
     (e.logComponent ℳ (f.completedMap g) (T n) : L') =
       f (d.logComponent ℒ g n : L) := by
-  simp only [PositiveDegrees.logComponent_def, f.completedBCHExp_symm_completedMap]
+  simp only [PositiveDegrees.logComponent_def, f.filtrationBCHExp_symm_completedMap]
   exact d.completionComponent_completionMap_of_injective e ℒ ℳ F G
     (fun k => d.degreeIdeal_toSubmodule ℒ k) (fun k => e.degreeIdeal_toSubmodule ℳ k)
     f.toLieHom.toLinearMap T (fun _ _ hx => f.map_mem hx) T.modulus T.monotone_modulus

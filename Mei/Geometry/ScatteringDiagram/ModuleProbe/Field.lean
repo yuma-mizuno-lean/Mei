@@ -51,7 +51,7 @@ variable {R Γ Λ V E ι : Type*} {M L : Type u} [CommRing R] [Algebra ℚ R]
   (D : DirectedDiagram (d := positiveDegrees d p) (h.prod h') (wallSpaces d ℳ p ℒ H) ι)
 
 local notation "v" => (0, j 1)
-local notation "F" => d.shiftedFiltration ℳ p
+local notation "F" => d.shiftedFiltrationM ℳ p
 
 /-- The relative order-`k` probe coefficient at a generic endpoint `Q`, extracted
 from the upward crossing at the zero-slice point `(Q, 0)`. -/

@@ -33,14 +33,14 @@ variable {Γ Γ' R S A B : Type*} [AddCommGroup Γ] [AddCommGroup Γ']
   (hT : ∀ {n}, n ∈ d.monoid → T n ∈ e.monoid)
   (𝒜 : Γ → Submodule R A) (ℬ : Γ' → Submodule S B)
   [SetLike.GradedMul 𝒜] [SetLike.GradedMul ℬ]
-  (F : ∀ p, d.ShiftedCoefficients 𝒜 p → e.ShiftedCoefficients ℬ (T p))
+  (F : ∀ p, d.ShiftedCompletion 𝒜 p → e.ShiftedCompletion ℬ (T p))
   (Φ : d.ShiftedDirectLimit 𝒜 → e.ShiftedDirectLimit ℬ)
   (hchart : ∀ p s (hs : p - d.coefficientOrigin s ∈ d.monoid) t
-    (ht : T p - e.coefficientOrigin t ∈ e.monoid) (x : d.ShiftedCoefficients 𝒜 p),
+    (ht : T p - e.coefficientOrigin t ∈ e.monoid) (x : d.ShiftedCompletion 𝒜 p),
     Φ (d.toShiftedDirectLimitOfChart 𝒜 p s hs x) =
       e.toShiftedDirectLimitOfChart ℬ (T p) t ht (F p x))
-  (hmul : ∀ p q (x : d.ShiftedCoefficients 𝒜 p) (y : d.ShiftedCoefficients 𝒜 q),
-    cast (congrArg (e.ShiftedCoefficients ℬ) (map_add T p q))
+  (hmul : ∀ p q (x : d.ShiftedCompletion 𝒜 p) (y : d.ShiftedCompletion 𝒜 q),
+    cast (congrArg (e.ShiftedCompletion ℬ) (map_add T p q))
       (F (p + q) (d.shiftedCompletionMul 𝒜 p q x y)) =
         e.shiftedCompletionMul ℬ (T p) (T q) (F p x) (F q y))
 
@@ -51,8 +51,8 @@ private theorem map_mul_charts (p r : Γ) (s t : Multiset d.monoid)
     (hr : r - d.coefficientOrigin t ∈ d.monoid) (u v : Multiset e.monoid)
     (hu : T p - e.coefficientOrigin u ∈ e.monoid)
     (hv : T r - e.coefficientOrigin v ∈ e.monoid)
-    (x : d.ShiftedCoefficients 𝒜 p)
-    (y : d.ShiftedCoefficients 𝒜 r) :
+    (x : d.ShiftedCompletion 𝒜 p)
+    (y : d.ShiftedCompletion 𝒜 r) :
     Φ
         (d.toShiftedDirectLimitOfChart 𝒜 p s hp x *
           d.toShiftedDirectLimitOfChart 𝒜 r t hr y) =

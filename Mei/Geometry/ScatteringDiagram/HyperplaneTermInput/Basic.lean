@@ -150,13 +150,13 @@ local notation "H" => tropicalVertexWallSpaces (R := R) d ρ
 /-- The function-wall label `exp(log(f_i) ∂_{μ_i})` of the hyperplane `i`, for the wall function
 `f_i = 1 + ∑_{wallIndex α = i} c_α z^{n_α}`. -/
 def label (c : E → R) (i : ι) : d.completedBCHGroup ℒ :=
-  d.completedBCHExp ℒ (completedTropicalTangentField d ρ (χ i) ((F i).completedLog
+  d.filtrationBCHExp ℒ (completedTropicalTangentField d ρ (χ i) ((F i).completedLog
     ⟨(F i).toCompletion (1 + ∑ α : I.Term i, single (I.tangentExponent i α) (c α)),
       I.toCompletion_wallFunction_sub_one_mem c i⟩))
 
 /-- The label is the exponential of the logarithmic tangent field of the wall function. -/
 theorem label_def (c : E → R) (i : ι) :
-    I.label c i = d.completedBCHExp ℒ (completedTropicalTangentField d ρ (χ i)
+    I.label c i = d.filtrationBCHExp ℒ (completedTropicalTangentField d ρ (χ i)
       ((F i).completedLog
         ⟨(F i).toCompletion (1 + ∑ α : I.Term i, single (I.tangentExponent i α) (c α)),
           I.toCompletion_wallFunction_sub_one_mem c i⟩)) := (rfl)
@@ -164,7 +164,7 @@ theorem label_def (c : E → R) (i : ι) :
 /-- The ray factors of the label are wall labels with the hyperplane normal. -/
 theorem rayFactor_label_mem_wallGroup (c : E → R) (i : ι) (w : SupportedRay d) :
     d.rayFactor ℒ (I.label c i) w ∈ (H).wallGroupOver w (I.normal i) :=
-  rayFactor_completedBCHExp_completedTropicalTangentField_mem_wallGroup _ _ _ _ _
+  rayFactor_filtrationBCHExp_completedTropicalTangentField_mem_wallGroup _ _ _ _ _
 
 /-- With finitely many terms, only finitely many ray factors of the labels survive each cutoff. -/
 theorem hasFiniteSupport_rayFactor_label [Module.Free ℤ Γ] (c : E → R) :

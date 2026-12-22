@@ -58,7 +58,7 @@ noncomputable def bchExpHom (f : L →ₗ⁅ℚ⁆ A) (I : Ideal A) (hI : IsNilp
   toFun g := TauCeti.nilpotentExpUnit (I.isNilpotent_of_mem hI (hf (TauCeti.BCHGroup.log g)))
   map_one' := by
     apply Units.ext
-    simp [IsNilpotent.exp_zero]
+    simp
   map_mul' g h := by
     apply Units.ext
     simpa only [TauCeti.coe_nilpotentExpUnit, Units.val_mul, TauCeti.BCHGroup.log_mul] using

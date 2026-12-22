@@ -165,7 +165,7 @@ def projectedAdaptedPolynomialInput :
         rw [← D.principalEmbedding_apply, D.cast_principalNormal_principalEmbedding]
         simp)
       ⟨B.polynomialWallLabel ℓ a k, by
-        rw [DirectedWallSpaces.mapTangent_wallGroup, D.projectedPrincipalNormal_comp_fst]
+        rw [DirectedWallSpaces.mapTangent_wallGroupOver, D.projectedPrincipalNormal_comp_fst]
         exact (B.polynomialWallLabel ℓ a k).property⟩
 
 /-- The coorientation at `k` is the projected principal normal `κ(e_k)⟨e_k,-⟩`. -/

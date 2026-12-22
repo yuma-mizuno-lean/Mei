@@ -46,8 +46,8 @@ variable {Γ R H M L : Type*} [AddCommGroup Γ] [DecidableEq Γ]
   [IsPositiveGrading d ℒ] [SetLike.GradedBracket ℒ ℳ]
 
 local notation "𝒪" => lieGrading (H := H) ℳ ℒ
-local notation "F" => d.shiftedLieFiltration ℒ ℳ p
-local notation "Fop" => d.shiftedLieFiltration ℒ 𝒪 p
+local notation "F" => d.shiftedLieFiltrationM ℒ ℳ p
+local notation "Fop" => d.shiftedLieFiltrationM ℒ 𝒪 p
 local notation "E(" k ")" => quotientEquiv (H := TrivialLieModule R L H) d ℳ p k
 
 /-- The BCH action on the actual graded operator quotient becomes

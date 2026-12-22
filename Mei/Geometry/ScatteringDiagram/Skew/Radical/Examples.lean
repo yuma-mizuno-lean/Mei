@@ -381,7 +381,7 @@ theorem coe_radicalGenerator :
 /-- The radical generator is homogeneous of degree `e₀ + e₁`. -/
 theorem radicalGenerator_mem : radicalGenerator R ∈ 𝓛₃ radicalVector :=
   (SkewLieAlgebra.mem_positiveGrading_iff _ _ _ _ _).mpr
-    ((SkewLieAlgebra.mem_grade_iff _ _ _ _).mpr ⟨1, (coe_radicalGenerator R).symm⟩)
+    ((SkewLieAlgebra.mem_grading_iff _ _ _ _).mpr ⟨1, (coe_radicalGenerator R).symm⟩)
 
 /-- The completed exponential of `X_(e₀+e₁)`, a label in the group of the radical ray. -/
 def radicalLabel : rankThreeDegrees.completedBCHGroup 𝓛₃ :=
@@ -395,9 +395,9 @@ theorem radicalLabel_def :
 
 /-- The radical label lies in the completed group of the radical ray. -/
 theorem radicalLabel_mem :
-    radicalLabel R ∈ rankThreeDegrees.completedRaySubgroup 𝓛₃ radicalRay := by
+    radicalLabel R ∈ rankThreeDegrees.completedRayGroupOver 𝓛₃ radicalRay := by
   rw [radicalLabel_def]
-  refine rankThreeDegrees.expToCompletion_mem_completedRaySubgroup 𝓛₃
+  refine rankThreeDegrees.expToCompletion_mem_completedRayGroupOver 𝓛₃
     (TauCeti.le_rayLieSubalgebra 𝓛₃ ?_ (radicalGenerator_mem R))
   rw [← radicalRay_generator, SupportedRay.generator_mem_rayDegrees_iff, radicalRay_generator]
   exact radicalVector_mem_monoid

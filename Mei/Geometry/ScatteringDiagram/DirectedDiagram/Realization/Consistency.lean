@@ -18,10 +18,8 @@ Consequently a directed diagram is consistent at a cutoff exactly when its
 finite adapted wall diagram is consistent. This allows consistency arguments
 on finite polyhedral complexes to apply to all original indexed-wall paths.
 
-The loop replacement combines
-`AdmissiblePLPath.exists_loop_forall₂_dist_lt` with
-`DirectedDiagram.exists_pos_levelPathProduct_eq_of_forall₂_dist_lt`.
-Stationary padding handles constant paths without changing their transport.
+Use `DirectedDiagram.exists_loop_levelPathProduct_eq_of_vertices_eq` to move the
+loop into the adapted complex by a common translation.
 The product comparison is `DirectedDiagram.levelPathProduct_eq_adaptedDiagram`.
 The moving-basepoint argument follows `DirectedDiagram.LevelEquivalent.consistent`;
 no consistency, geometric joint relations, or commutativity of distinct wall
@@ -62,23 +60,15 @@ theorem exists_adapted_loop_levelPathProduct_eq (k : ℕ)
       (q : AdmissiblePLPath a a),
       D.levelPathProduct k ((D.adaptedPathPrefunctor k).mapPath q) =
         D.levelPathProduct k p := by
-  let := h.finiteDimensional
   let C := D.adaptedComplex k
-  obtain ⟨p', hvp, hprod⟩ := D.exists_vertices_eq_cons_levelPathProduct_eq k p
-  obtain ⟨ε, hε, hstable⟩ := D.exists_pos_levelPathProduct_eq_of_forall₂_dist_lt k p'
-  have hv : p'.vertices.map WallComplement.val =
-      x.val :: ((x.val :: p.vertices.dropLast.map WallComplement.val) ++ [x.val]) := by
-    have hend := congrArg (List.map WallComplement.val) p.dropLast_append_end_eq
-    simp only [List.map_append, List.map_singleton] at hend
-    simp only [hvp, List.cons_append, hend]
-  -- Perturb both occurrences of the basepoint to the same allowed point.
-  obtain ⟨a, q, hq⟩ := AdmissiblePLPath.exists_loop_forall₂_dist_lt
-    (fun Q : C.walls => C.isConvexPolyhedron (C.mem_cells_of_mem_walls Q.property))
-    (fun Q : C.walls => C.finrank_direction_add_one_of_mem_walls Q.property)
-    x.val (l := x.val :: p.vertices.dropLast.map WallComplement.val) hε
-  refine ⟨a, q, (hstable ((D.adaptedPathPrefunctor k).mapPath q) ?_).trans hprod⟩
-  simpa only [hv, Prefunctor.vertices_mapPath, List.map_map, Function.comp_def,
-    D.adaptedPathPrefunctor_obj_val] using hq
+  obtain ⟨a, q, hq⟩ := D.exists_loop_levelPathProduct_eq_of_vertices_eq k
+    (fun Q : C.walls => (Q : Set V))
+    (fun Q => C.isConvexPolyhedron (C.mem_cells_of_mem_walls Q.property))
+    (fun Q => C.finrank_direction_add_one_of_mem_walls Q.property) p
+  refine ⟨a, q, hq _ ?_⟩
+  simp only [Prefunctor.vertices_mapPath, List.map_map, Function.comp_def,
+    D.adaptedPathPrefunctor_obj_val]
+  rfl
 
 /-- Testing only loops admissible for the adapted complex detects consistency
 of the entire indexed diagram. In particular, basepoints on artificial adapted

@@ -109,10 +109,10 @@ theorem projectedPrincipalWallSpaces_wallGroup (w : SupportedRay d) (m : M° →
 
 /-- At the normalized projected normal `κ(n)⟨n,-⟩` of a supported primitive generator, the
 projected wall group is the whole supported ray group, including at radical degrees. -/
-theorem projectedPrincipalWallSpaces_wallGroup_eq_completedRaySubgroup (w : SupportedRay d) :
+theorem projectedPrincipalWallSpaces_wallGroup_eq_completedRayGroupOver (w : SupportedRay d) :
     (D.projectedPrincipalWallSpaces (R := R) d).wallGroupOver w
-        (D.projectedPrincipalNormal w.generator).toAddMonoidHom = d.completedRaySubgroup ℒ w := by
+        (D.projectedPrincipalNormal w.generator).toAddMonoidHom = d.completedRayGroupOver ℒ w := by
   rw [projectedPrincipalWallSpaces_wallGroup, projectedPrincipalNormal_comp_fst,
-    principalWallSpaces_wallGroup_eq_completedRaySubgroup]
+    principalWallSpaces_wallGroup_eq_completedRayGroupOver]
 
 end Mei.SkewLatticeDatum

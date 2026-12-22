@@ -42,9 +42,9 @@ private def shiftedFamily (x : ∀ q, ℳ q)
 
 /-- Reconstruct a shifted completion from a family vanishing outside its translated support. -/
 def shiftedCoefficientsOfComponents (x : ∀ q, ℳ q)
-    (hx : ∀ q, q - p ∉ d.monoid → x q = 0) : d.ShiftedCoefficients ℳ p :=
-  (d.filtrationCompletionEquivPi (shiftedGrading ℳ d.monoid p) (d.shiftedFiltration ℳ p)
-    (d.shiftedFiltration_succ ℳ p) (fun _ hn => shiftedGrading_eq_bot ℳ d.monoid p hn)).symm
+    (hx : ∀ q, q - p ∉ d.monoid → x q = 0) : d.ShiftedCompletion ℳ p :=
+  (d.filtrationCompletionEquivPi (shiftedGrading ℳ d.monoid p) (d.shiftedFiltrationM ℳ p)
+    (d.shiftedFiltrationM_succ ℳ p) (fun _ hn => shiftedGrading_eq_bot ℳ d.monoid p hn)).symm
       (shiftedFamily d ℳ p x hx)
 
 /-- Reconstruction has the prescribed ambient homogeneous components. -/
@@ -58,8 +58,8 @@ theorem shiftedHomogeneousComponent_ofComponents (x : ∀ q, ℳ q)
   calc
     _ = (d.shiftedHomogeneousComponent ℳ p (p + (q - p))
         (d.shiftedCoefficientsOfComponents ℳ p x hx) : M) := by rw [he]
-    _ = ((d.filtrationCompletionComponent (shiftedGrading ℳ d.monoid p) (d.shiftedFiltration ℳ p)
-        (d.shiftedFiltration_succ ℳ p) (q - p)
+    _ = ((d.filtrationCompletionComponent (shiftedGrading ℳ d.monoid p) (d.shiftedFiltrationM ℳ p)
+        (d.shiftedFiltrationM_succ ℳ p) (q - p)
         (d.shiftedCoefficientsOfComponents ℳ p x hx) : shiftedSubmodule ℳ d.monoid p) : M) :=
       (d.coe_completionComponent_shiftedGrading ℳ p (q - p) _).symm
     _ = (x (p + (q - p)) : M) := by
@@ -69,7 +69,7 @@ theorem shiftedHomogeneousComponent_ofComponents (x : ∀ q, ℳ q)
 
 /-- Reconstructing the homogeneous components of a completed coefficient returns it. -/
 @[simp]
-theorem shiftedCoefficientsOfComponents_homogeneous (x : d.ShiftedCoefficients ℳ p) :
+theorem shiftedCoefficientsOfComponents_homogeneous (x : d.ShiftedCompletion ℳ p) :
     d.shiftedCoefficientsOfComponents ℳ p (fun q => d.shiftedHomogeneousComponent ℳ p q x)
       (fun _ hq => d.shiftedHomogeneousComponent_eq_zero ℳ p hq x) = x := by
   apply d.shiftedCoefficients_ext ℳ p
@@ -79,7 +79,7 @@ theorem shiftedCoefficientsOfComponents_homogeneous (x : d.ShiftedCoefficients �
 /-- A supported family is realized by exactly one completed shifted coefficient. -/
 theorem existsUnique_shiftedCoefficients_components (x : ∀ q, ℳ q)
     (hx : ∀ q, q - p ∉ d.monoid → x q = 0) :
-    ∃! a : d.ShiftedCoefficients ℳ p, ∀ q, d.shiftedHomogeneousComponent ℳ p q a = x q := by
+    ∃! a : d.ShiftedCompletion ℳ p, ∀ q, d.shiftedHomogeneousComponent ℳ p q a = x q := by
   refine ⟨d.shiftedCoefficientsOfComponents ℳ p x hx, ?_, ?_⟩
   · intro q
     exact d.shiftedHomogeneousComponent_ofComponents ℳ p x hx q

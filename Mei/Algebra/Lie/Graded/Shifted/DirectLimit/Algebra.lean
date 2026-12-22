@@ -56,11 +56,11 @@ theorem shiftedDirectLimitBCHAlgAction_apply (g : d.completedBCHGroup ℒ)
 /-- Arbitrary-origin chart embeddings intertwine the completed algebra action. -/
 theorem shiftedDirectLimitBCHAlgAction_toShiftedDirectLimitOfChart (g : d.completedBCHGroup ℒ)
     (p : Γ) (s : Multiset d.monoid) (hp : p - d.coefficientOrigin s ∈ d.monoid)
-    (x : d.ShiftedCoefficients 𝒜 p) :
+    (x : d.ShiftedCompletion 𝒜 p) :
     d.shiftedDirectLimitBCHAlgAction ℒ 𝒜 g
         (d.toShiftedDirectLimitOfChart 𝒜 p s hp x) =
       d.toShiftedDirectLimitOfChart 𝒜 p s hp
-        ((d.shiftedLieFiltration ℒ 𝒜 p).completedBCHAction d ℒ g x) := by
+        ((d.shiftedLieFiltrationM ℒ 𝒜 p).completedBCHAction d ℒ g x) := by
   rw [shiftedDirectLimitBCHAlgAction_apply,
     shiftedDirectLimitBCHAction_toShiftedDirectLimitOfChart]
 

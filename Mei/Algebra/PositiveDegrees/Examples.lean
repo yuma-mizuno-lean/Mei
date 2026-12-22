@@ -5,6 +5,7 @@ Authors: Codex, Claude
 -/
 module
 
+public import TauCeti.Algebra.PositiveDegrees.Ray.Examples
 public import TauCeti.Algebra.PositiveDegrees.Examples
 public import TauCeti.Algebra.PositiveDegrees.FinitelyGenerated
 public import Mei.Algebra.PositiveDegrees.Ray.Basic
@@ -112,14 +113,14 @@ def evenOrthant : PositiveDegrees (ℤ × ℤ) where
       by_contra h
       push Not at h
       exact hne (Prod.ext h.1 h.2)
-    dsimp
+    change 0 < a + b
     omega
   finite_le k := by
     apply ((Set.finite_Icc (a := (0 : ℤ)) (b := k)).prod
       (Set.finite_Icc (a := (0 : ℤ)) (b := k))).subset
     rintro ⟨a, b⟩ ⟨hn, hk⟩
     obtain ⟨ha, hb, _⟩ := mem_evenOrthantMonoid.mp hn
-    dsimp at hk
+    change a + b ≤ _ at hk
     exact ⟨⟨ha, by omega⟩, ⟨hb, by omega⟩⟩
 
 /-- The allowed even-quadrant degrees. -/
@@ -159,83 +160,6 @@ theorem mem_evenHorizontalRay_iff {n : ℤ × ℤ} :
     refine ⟨?_, 2 * a, by omega, ?_⟩
     · simp [ha.le]
     · simp
-
-/-- The origin together with the integer points `1 ≤ a` and `|b| ≤ a²`. -/
-def parabolicMonoid : AddSubmonoid (ℤ × ℤ) where
-  carrier := {n | n = 0 ∨ 1 ≤ n.1 ∧ |n.2| ≤ n.1 ^ 2}
-  zero_mem' := Or.inl rfl
-  add_mem' := by
-    rintro x y (rfl | hx) (rfl | hy)
-    · exact Or.inl (by simp)
-    · simpa using Or.inr hy
-    · simpa using Or.inr hx
-    · refine Or.inr ⟨by dsimp; omega, ?_⟩
-      have hab := abs_add_le x.2 y.2
-      have hxy : 0 ≤ x.1 * y.1 := mul_nonneg (by omega) (by omega)
-      dsimp
-      nlinarith [hx.2, hy.2]
-
-/-- Membership in the parabolic monoid. -/
-@[simp]
-theorem mem_parabolicMonoid {n : ℤ × ℤ} :
-    n ∈ parabolicMonoid ↔ n = 0 ∨ 1 ≤ n.1 ∧ |n.2| ≤ n.1 ^ 2 := Iff.rfl
-
-/-- First-coordinate degree on the parabolic monoid has finite cutoffs. -/
-def parabolicDegrees : PositiveDegrees (ℤ × ℤ) where
-  monoid := parabolicMonoid
-  degree := AddMonoidHom.fst ℤ ℤ
-  degree_pos hn hne := by
-    obtain h | h := mem_parabolicMonoid.mp hn
-    · exact (hne h).elim
-    · dsimp
-      omega
-  finite_le k := by
-    apply ((Set.finite_Icc (a := (0 : ℤ)) (b := k)).prod
-      (Set.finite_Icc (a := -((k : ℤ) ^ 2)) (b := (k : ℤ) ^ 2))).subset
-    rintro ⟨a, b⟩ ⟨hn, hk⟩
-    obtain h | h := mem_parabolicMonoid.mp hn
-    · rw [h]
-      exact ⟨⟨le_rfl, Int.natCast_nonneg k⟩,
-        ⟨neg_nonpos.mpr (sq_nonneg _), sq_nonneg _⟩⟩
-    · dsimp at hk
-      dsimp at h
-      have hab := abs_le.mp h.2
-      have hak : a ^ 2 ≤ (k : ℤ) ^ 2 := by nlinarith
-      exact ⟨⟨by omega, hk⟩, ⟨by omega, by omega⟩⟩
-
-/-- The allowed parabolic degrees. -/
-@[simp]
-theorem parabolicDegrees_monoid : parabolicDegrees.monoid = parabolicMonoid := (rfl)
-
-/-- Parabolic degree is the first coordinate. -/
-@[simp]
-theorem parabolicDegrees_degree (n : ℤ × ℤ) : parabolicDegrees.degree n = n.1 := (rfl)
-
-/-- Every `(1,b)` is primitive and has a positive multiple in the parabolic monoid. -/
-def parabolicRay (b : ℤ) : SupportedRay parabolicDegrees where
-  generator := (1, b)
-  isPrimitive := TauCeti.isPrimitive_def.mpr ⟨LinearMap.fst ℤ ℤ ℤ, rfl⟩
-  supported := by
-    let a := |b| + 1
-    have ha : 0 < a := by dsimp [a]; have := abs_nonneg b; omega
-    refine ⟨a, ha, ?_⟩
-    apply mem_parabolicMonoid.mpr
-    right
-    simp only [Prod.smul_mk, zsmul_eq_mul, Int.cast_id, mul_one]
-    refine ⟨by omega, ?_⟩
-    rw [abs_mul, abs_of_pos ha]
-    dsimp [a]
-    nlinarith [abs_nonneg b]
-
-/-- The parabolic family has primitive generator `(1,b)`. -/
-@[simp]
-theorem parabolicRay_generator (b : ℤ) : (parabolicRay b).generator = (1, b) := (rfl)
-
-/-- Distinct slopes give distinct supported primitive rays. -/
-theorem parabolicRay_injective : Function.Injective parabolicRay := by
-  intro b c h
-  simpa only [parabolicRay_generator] using
-    congrArg (fun w : SupportedRay parabolicDegrees => w.generator.2) h
 
 /-- Finite cutoffs do not imply finitely many supported primitive generators of
 bounded degree: the parabolic monoid has infinitely many of degree one. -/

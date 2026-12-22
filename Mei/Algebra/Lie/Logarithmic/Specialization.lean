@@ -95,7 +95,7 @@ def coefficientMap :
           congr 1
           ext l
           simp only [AddMonoidHom.comp_apply, AddMonoidHom.smul_apply,
-            AddMonoidHom.sub_apply, smul_eq_mul, AlgHom.coe_toAddMonoidHom,
+            sub_apply, smul_eq_mul, AlgHom.coe_toAddMonoidHom,
             map_sub, ofAdd_add, map_mul]
           ring
         | ha y z hy hz => simp_all
@@ -284,7 +284,7 @@ private theorem monoidLinearMap_lie_single {n n' : Γ}
   congr 1
   ext l
   simp only [AddMonoidHom.comp_apply, AddMonoidHom.smul_apply,
-    AddMonoidHom.sub_apply, smul_eq_mul, AlgHom.coe_toAddMonoidHom,
+    sub_apply, smul_eq_mul, AlgHom.coe_toAddMonoidHom,
     map_sub, map_mul, monoidWeight_add Q χ hn hn']
   ring
 

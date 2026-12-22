@@ -13,7 +13,7 @@ public import Mei.Algebra.Lie.Logarithmic.WallFunction.Binomial
 
 Let `n` be a nonzero allowed degree tangent to an integral character `μ`, and `w` a supported ray
 with `n ∈ w`. The binomial label `exp(log(1 + c z^n) ∂_μ)` (`Mei.binomialLabel`) lies in the
-completed ray subgroup of `w` (`Mei.binomialLabel_mem_completedRaySubgroup`) and in the tropical
+completed ray subgroup of `w` (`Mei.binomialLabel_mem_completedRayGroupOver`) and in the tropical
 vertex wall group of `w` and `μ` (`Mei.binomialLabel_mem_wallGroup`). Hence it is its own ray
 factor on `w` (`Mei.rayFactor_binomialLabel_self`), and its ray factors on all other supported rays
 are trivial (`Mei.rayFactor_binomialLabel_of_ne`): the ray presentation of a binomial function
@@ -42,16 +42,16 @@ local notation "H" => tropicalVertexWallSpaces (R := R) d ρ
 
 include hw in
 /-- The binomial label `exp(log(1 + c z^n) ∂_μ)` lies on every supported ray through `n`. -/
-theorem binomialLabel_mem_completedRaySubgroup :
-    binomialLabel d ρ μ hn hn0 hμ c ∈ d.completedRaySubgroup ℒ w := by
-  rw [PositiveDegrees.mem_completedRaySubgroup_iff_logComponent]
+theorem binomialLabel_mem_completedRayGroupOver :
+    binomialLabel d ρ μ hn hn0 hμ c ∈ d.completedRayGroupOver ℒ w := by
+  rw [PositiveDegrees.mem_completedRayGroupOver_iff_logComponent]
   intro q hq
   by_contra hne
   have hq0 := (d.mem_monoid_and_ne_zero_of_logComponent_ne_zero ℒ hne).2
   apply hne
   -- The binomial is supported on the multiples `k n`, which lie on `w` for `k > 0`.
   rw [binomialLabel_def]
-  refine logComponent_completedBCHExp_completedTropicalTangentField_completedLog_eq_zero d ρ μ
+  refine logComponent_filtrationBCHExp_completedTropicalTangentField_completedLog_eq_zero d ρ μ
     (AddSubmonoid.closure {binomialExponent d ρ μ hn hμ})
     (1 + single ⟨_, AddSubmonoid.subset_closure rfl⟩ c) (by
       simp only [map_add, map_one, mapDomainRingHom_apply, mapDomain_single,
@@ -66,20 +66,20 @@ include hw in
 /-- The binomial label `exp(log(1 + c z^n) ∂_μ)` is a wall label of every supported ray through
 `n`, with the normal `μ`. -/
 theorem binomialLabel_mem_wallGroup : binomialLabel d ρ μ hn hn0 hμ c ∈ (H).wallGroupOver w μ := by
-  rw [← d.rayFactor_eq_self ℒ (binomialLabel_mem_completedRaySubgroup d ρ μ hn hn0 hμ c hw),
+  rw [← d.rayFactor_eq_self ℒ (binomialLabel_mem_completedRayGroupOver d ρ μ hn hn0 hμ c hw),
     binomialLabel_def]
-  exact rayFactor_completedBCHExp_completedTropicalTangentField_mem_wallGroup d ρ μ _ w
+  exact rayFactor_filtrationBCHExp_completedTropicalTangentField_mem_wallGroup d ρ μ _ w
 
 include hw in
 /-- The binomial label is its own ray factor on every supported ray through `n`. -/
 theorem rayFactor_binomialLabel_self :
     d.rayFactor ℒ (binomialLabel d ρ μ hn hn0 hμ c) w = binomialLabel d ρ μ hn hn0 hμ c :=
-  d.rayFactor_eq_self ℒ (binomialLabel_mem_completedRaySubgroup d ρ μ hn hn0 hμ c hw)
+  d.rayFactor_eq_self ℒ (binomialLabel_mem_completedRayGroupOver d ρ μ hn hn0 hμ c hw)
 
 include hw in
 /-- The ray factors of the binomial label on the supported rays not through `n` are trivial. -/
 theorem rayFactor_binomialLabel_of_ne [HasUniqueDiv Γ] {v : SupportedRay d} (hv : v ≠ w) :
     d.rayFactor ℒ (binomialLabel d ρ μ hn hn0 hμ c) v = 1 :=
-  d.rayFactor_eq_one ℒ (binomialLabel_mem_completedRaySubgroup d ρ μ hn hn0 hμ c hw) hv.symm
+  d.rayFactor_eq_one ℒ (binomialLabel_mem_completedRayGroupOver d ρ μ hn hn0 hμ c hw) hv.symm
 
 end Mei

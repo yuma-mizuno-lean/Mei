@@ -41,7 +41,7 @@ local notation "F" => positiveFiltration q β d.monoid d.degree (fun _ h => d.de
 /-- Unit ray series act linearly on every translated coefficient completion. -/
 def shiftedRayAction (n : d.monoid) (hn : 0 < d.degree n) (p : Γ) :
     (PowerSeries R)ˣ →*
-      (d.ShiftedCoefficients (grade q β) p ≃ₗ[R] d.ShiftedCoefficients (grade q β) p) where
+      (d.ShiftedCompletion (grade q β) p ≃ₗ[R] d.ShiftedCompletion (grade q β) p) where
   toFun H :=
     ((positiveCompletionShiftEquiv q β d p).symm.trans
       ((F).completedTwistedSeriesAction
@@ -95,7 +95,7 @@ bilinear forms and even negative ambient shifts. -/
 theorem shiftedRayAction_base_monomial (n : d.monoid)
     (hn : 0 < d.degree n) (p : Γ) (H : (PowerSeries R)ˣ) :
     shiftedRayAction q β d n hn p H
-        ((d.shiftedFiltration (grade q β) p).of
+        ((d.shiftedFiltrationM (grade q β) p).of
           (shiftedMonomial q β d.monoid p 0)) =
       positiveCompletionShiftEquiv q β d p
         ((F).completedAeval
@@ -138,10 +138,10 @@ theorem shiftedRayAction_inv (n : d.monoid)
 @[simp]
 theorem shiftedRayAction_mem_iff (n : d.monoid)
     (hn : 0 < d.degree n) (p : Γ) (H : (PowerSeries R)ˣ) (k : ℕ)
-    (a : d.ShiftedCoefficients (grade q β) p) :
+    (a : d.ShiftedCompletion (grade q β) p) :
     shiftedRayAction q β d n hn p H a ∈
-        (d.shiftedFiltration (grade q β) p).completedFiltration.submodule k ↔
-      a ∈ (d.shiftedFiltration (grade q β) p).completedFiltration.submodule k := by
+        (d.shiftedFiltrationM (grade q β) p).completedFiltration.submodule k ↔
+      a ∈ (d.shiftedFiltrationM (grade q β) p).completedFiltration.submodule k := by
   let e := positiveCompletionShiftEquiv q β d p
   let x := completedRayGenerator q β d.monoid d.degree (fun _ h => d.degree_nonneg h) n hn
   let c : R := ((q ^ (β n p - β p n) : Rˣ) : R)
@@ -150,7 +150,7 @@ theorem shiftedRayAction_mem_iff (n : d.monoid)
   have h₂ := (F).completedTwistedSeriesAction_mem_iff x c H k (e.symm a)
   have h₃ := positiveCompletionShiftEquiv_mem_iff q β d p k (e.symm a)
   have h₃' : e.symm a ∈ (F).completionIdeal k ↔
-      a ∈ (d.shiftedFiltration (grade q β) p).completedFiltration.submodule k := by
+      a ∈ (d.shiftedFiltrationM (grade q β) p).completedFiltration.submodule k := by
     simpa only [e, LinearEquiv.apply_symm_apply] using h₃.symm
   exact h₁.trans (h₂.trans h₃')
 

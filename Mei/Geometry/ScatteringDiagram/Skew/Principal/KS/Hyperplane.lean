@@ -55,7 +55,7 @@ variable {R : Type*} [CommRing R] [Algebra ℚ R] {d : PositiveDegrees D.unfroze
   (w : SupportedRay d)
   (g : d.completedBCHGroup
     (SkewLieAlgebra.positiveGrading (D.coefficientForm R) (D.isAlt_coefficientForm R) d))
-  (hg : g ∈ d.completedRaySubgroup _ w)
+  (hg : g ∈ d.completedRayGroupOver _ w)
 
 /-- The projected principal wall of the full KS hyperplane `n⊥` is the full hyperplane
 `ker κ(n)⟨n, -⟩` of `M°_ℝ`. -/

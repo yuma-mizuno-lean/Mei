@@ -57,7 +57,7 @@ theorem directLimitRaySkewAlgAction_apply (H : (PowerSeries R)ˣ)
 /-- Every arbitrary-origin coefficient embedding intertwines the algebra action. -/
 theorem directLimitRaySkewAlgAction_toShiftedDirectLimitOfChart (H : (PowerSeries R)ˣ)
     (p : Γ) (s : Multiset d.monoid) (hp : p - d.coefficientOrigin s ∈ d.monoid)
-    (x : d.ShiftedCoefficients (grade q β) p) :
+    (x : d.ShiftedCompletion (grade q β) p) :
     directLimitRaySkewAlgAction q β d n hn H
         (d.toShiftedDirectLimitOfChart (grade q β) p s hp x) =
       d.toShiftedDirectLimitOfChart (grade q β) p s hp

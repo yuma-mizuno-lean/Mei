@@ -35,8 +35,8 @@ variable {Γ Γ' R A B : Type*} [AddCommGroup Γ] [AddCommGroup Γ']
 
 /-- Degree-changing coefficient maps preserve products after identifying the sum of shifts. -/
 theorem shiftedCompletionMap_mul (hmul : ∀ a b, f (a * b) = f a * f b)
-    (p q : Γ) (x : d.ShiftedCoefficients 𝒜 p) (y : d.ShiftedCoefficients 𝒜 q) :
-    cast (congrArg (e.ShiftedCoefficients ℬ) (_root_.map_add T.toAddMonoidHom p q))
+    (p q : Γ) (x : d.ShiftedCompletion 𝒜 p) (y : d.ShiftedCompletion 𝒜 q) :
+    cast (congrArg (e.ShiftedCompletion ℬ) (_root_.map_add T.toAddMonoidHom p q))
       (T.shiftedCompletionMap 𝒜 ℬ (p + q) f hf (d.shiftedCompletionMul 𝒜 p q x y)) =
     e.shiftedCompletionMul ℬ (T p) (T q)
       (T.shiftedCompletionMap 𝒜 ℬ p f hf x) (T.shiftedCompletionMap 𝒜 ℬ q f hf y) := by

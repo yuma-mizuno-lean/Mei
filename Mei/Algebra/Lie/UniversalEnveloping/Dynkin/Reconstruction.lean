@@ -7,6 +7,7 @@ module
 
 public import Mei.Algebra.Lie.UniversalEnveloping.Dynkin.Degree
 public import Mei.Algebra.Lie.UniversalEnveloping.CompletedLie
+public import Mei.Algebra.Lie.UniversalEnveloping.Completion
 import Mathlib.Algebra.Algebra.Rat
 
 /-!
@@ -51,7 +52,7 @@ local notation "𝒰" => homogeneousSubmodule ℒ
 local notation "F" => degreeFiltration ℒ d hneg
 local notation "E" => LieDerivation.ofGrading ℒ (AddMonoidHom.comp (Int.castAddHom R) d)
 local notation "Y" => TauCeti.UniversalEnvelopingAlgebra.envelopingDerivation R L E
-local notation "T" => Mei.HopfAlgebra.dynkinOperator Y
+local notation "T" => TauCeti.HopfAlgebra.dynkinOperator Y
 
 private noncomputable def inverseEuler : L →ₗ[R] L :=
   (DirectSum.toModule R Γ L (fun n => (algebraMap ℚ R ((d n : ℚ)⁻¹)) • (ℒ n).subtype)).comp

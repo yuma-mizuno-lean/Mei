@@ -37,22 +37,6 @@ variable (R : Type*) [CommRing R] {S : Type*}
 
 local notation "F" => _root_.FreeLieAlgebra R S
 
--- Supply the endomorphism Lie ring required by `LieAlgebra.ad`.
-attribute [local instance] LieRing.ofAssociativeRing
-
-private theorem lie_mem_span_words_above {k l : ℕ} {x y : F}
-    (hx : x ∈ Submodule.span R (word R '' {w : FreeMagma S | k < w.length}))
-    (hy : y ∈ Submodule.span R (word R '' {w : FreeMagma S | l < w.length})) :
-    ⁅x, y⁆ ∈ Submodule.span R (word R '' {w : FreeMagma S | k + l + 1 < w.length}) := by
-  refine LinearMap.BilinMap.apply_apply_mem_of_mem_span
-    (Submodule.span R (word R '' {w : FreeMagma S | k + l + 1 < w.length})) _ _
-    (LieAlgebra.ad R F).toLinearMap ?_ x y hx hy
-  rintro _ ⟨u, hu, rfl⟩ _ ⟨v, hv, rfl⟩
-  rw [LieHom.coe_toLinearMap, LieAlgebra.ad_apply, ← word_mul]
-  exact Submodule.subset_span ⟨u * v, by
-    simp only [Set.mem_ofPred_eq, FreeMagma.length] at hu hv ⊢
-    omega, rfl⟩
-
 /-- The lower central series of a free Lie algebra is separated over every
 commutative ring. -/
 theorem iInf_lowerCentralSeries_eq_bot :

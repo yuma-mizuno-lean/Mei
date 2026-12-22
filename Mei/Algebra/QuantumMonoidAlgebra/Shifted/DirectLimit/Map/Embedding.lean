@@ -49,7 +49,7 @@ private theorem mapShiftedDirectLimit_finiteCoordinates (p : Γ)
     (d.toShiftedDirectLimitAlgHom_of_supported (grade q β) hd p s hs
       (positiveShiftEquiv q β d p b))
   have h₂ := mapShiftedDirectLimit_toShiftedDirectLimitOfChart d e T φ h p s hs t ht
-    ((d.shiftedFiltration (grade q β) p).of (positiveShiftEquiv q β d p b))
+    ((d.shiftedFiltrationM (grade q β) p).of (positiveShiftEquiv q β d p b))
   have h₃ := congrArg (e.toShiftedDirectLimitOfChart (grade q' β') (T p) t ht)
     (mapShiftedCompletion_of_coordinates d e T φ h p b)
   have h₄ := e.toShiftedDirectLimitAlgHom_of_supported (grade q' β') he (T p) t ht

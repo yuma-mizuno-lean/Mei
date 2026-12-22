@@ -112,6 +112,22 @@ def toTauCeti : TauCeti.DirectedWall (d := d) h H where
   label := (d.completedBCHRestrictScalarsEquiv (R := ℚ) ℒ).symm W.label
   label_mem := (H.mem_wallGroupOver_iff _ _ _).mp W.label_mem
 
+/-- Retain the geometry of an upstream wall and specify the label over the original ring. -/
+@[expose]
+def withLabelOver (U : TauCeti.DirectedWall (d := d) h H)
+    (g : d.completedBCHGroup ℒ) (hg : g ∈ H.wallGroupOver U.ray U.normal) :
+    DirectedWall (d := d) h H where
+  normal := U.normal
+  normal_ne_zero := U.normal_ne_zero
+  ray := U.ray
+  normal_direction := U.normal_direction
+  support := U.support
+  support_nonempty := U.support_nonempty
+  rational_support := U.rational_support
+  direction_support := U.direction_support
+  label := g
+  label_mem := hg
+
 /-- The support is a closed convex polyhedron on the existing polyhedral carrier. -/
 theorem isConvexPolyhedron : TauCeti.IsConvexPolyhedron W.support :=
   W.rational_support.isConvexPolyhedron
@@ -201,20 +217,15 @@ theorem normal_ker_eq_of_direction_eq (D E : DirectedWall (d := d) h H)
   simpa only [LinearMap.mem_ker, h.realCharacter_apply, Int.cast_eq_zero,
     AddMonoidHom.mem_ker] using hn
 
-/-- Walls with the same affine tangent direction have proportional integral normals. -/
-private theorem exists_ne_zero_zsmul_eq_normal_of_direction_eq (D E : DirectedWall (d := d) h H)
-    (he : (affineSpan ℝ D.support).direction = (affineSpan ℝ E.support).direction) :
-    ∃ c e : ℤ, c ≠ 0 ∧ e ≠ 0 ∧ c • D.normal = e • E.normal := by
-  exact D.normal.exists_ne_zero_zsmul_eq_of_ker_eq E.normal
-    (D.normal_ker_eq_of_direction_eq E he)
-
 /-- Labels commute whenever the affine tangent hyperplanes have the same direction.
 The wall supports need not meet and the supported primitive degrees may differ. -/
 theorem commute_label_of_direction_eq (D E : DirectedWall (d := d) h H)
     (he : (affineSpan ℝ D.support).direction = (affineSpan ℝ E.support).direction) :
     Commute D.label E.label := by
-  obtain ⟨c, e, hc, he, hn⟩ := exists_ne_zero_zsmul_eq_normal_of_direction_eq D E he
-  exact H.commute_of_mem_wallGroupOver D.label_mem E.label_mem hc he hn
+  let e := d.completedBCHRestrictScalarsEquiv (R := ℚ) ℒ
+  have hc : Commute (e.symm D.label) (e.symm E.label) :=
+    D.toTauCeti.commute_label_of_direction_eq E.toTauCeti he
+  simpa only [MulEquiv.apply_symm_apply] using hc.map e
 
 /-- Labels of walls whose affine tangent hyperplanes have the same direction have
 commuting logarithms at every finite order. -/
@@ -223,9 +234,8 @@ theorem lie_log_projection_eq_zero_of_direction_eq (D E : DirectedWall (d := d) 
     ⁅TauCeti.BCHGroup.log (L := d.truncatedLie ℒ k) (TauCeti.CompletedGroup.projection k D.label),
       TauCeti.BCHGroup.log (L := d.truncatedLie ℒ k)
         (TauCeti.CompletedGroup.projection k E.label)⁆ = 0 := by
-  obtain ⟨c, e, hc, he, hn⟩ := exists_ne_zero_zsmul_eq_normal_of_direction_eq D E he
-  exact H.lie_eq_zero_of_mem_truncatedRayLieSubalgebra
-    ((H.mem_wallGroup _ _ _).mp D.label_mem k) ((H.mem_wallGroup _ _ _).mp E.label_mem k) hc he hn
+  exact TauCeti.BCHGroup.commute_iff_lie_log_eq_zero.mp
+    ((D.commute_label_of_direction_eq E he).map (TauCeti.CompletedGroup.projection k))
 
 end DirectedWall
 end Mei

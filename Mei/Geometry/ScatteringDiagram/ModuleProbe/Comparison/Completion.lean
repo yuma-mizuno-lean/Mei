@@ -62,8 +62,8 @@ variable {R Λ V E ι κ κ' : Type*} {Γ : Type} {M L : Type u} [CommRing R] [A
   (B : DirectedDiagram (d := d) h H κ')
 
 
-local notation "F" => d.shiftedFiltration ℳ p
-local notation "action" => d.shiftedLieFiltration ℒ ℳ p
+local notation "F" => d.shiftedFiltrationM ℳ p
+local notation "action" => d.shiftedLieFiltrationM ℒ ℳ p
 
 variable (b : (k : ℕ) → (d.shiftedQuotientGrading ℳ p k).piece 0)
 

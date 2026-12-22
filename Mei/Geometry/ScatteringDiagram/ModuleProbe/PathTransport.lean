@@ -197,7 +197,7 @@ theorem coefficientField_eq_truncatedBCHAction_levelPathProduct (k : ℕ)
     (hx : (coefficientArrangement d ℳ p ℒ H h h' D k).IsGeneric x.val)
     (hy : (coefficientArrangement d ℳ p ℒ H h h' D k).IsGeneric y.val) :
     coefficientField d ℳ p ℒ H h h' D k y.val hy =
-      (d.shiftedLieFiltration ℒ ℳ p).truncatedBCHAction d ℒ k (B.levelPathProduct k γ)
+      (d.shiftedLieFiltrationM ℒ ℳ p).truncatedBCHAction d ℒ k (B.levelPathProduct k γ)
         (coefficientField d ℳ p ℒ H h h' D k x.val hx) := by
   -- Both zero-slice points are regular and vertically transverse.
   have hθ := regular_of_isGeneric d ℳ p ℒ H h h' D k x.val hx
@@ -262,7 +262,7 @@ theorem coefficientField_eq_truncatedBCHAction_levelPathProduct_of_isOutgoingCom
     (hx : (coefficientArrangement d ℳ p ℒ H h h' F k).IsGeneric x.val)
     (hy : (coefficientArrangement d ℳ p ℒ H h h' F k).IsGeneric y.val) :
     coefficientField d ℳ p ℒ H h h' F k y.val hy =
-      (d.shiftedLieFiltration ℒ ℳ p).truncatedBCHAction d ℒ k (C.levelPathProduct k γ)
+      (d.shiftedLieFiltrationM ℒ ℳ p).truncatedBCHAction d ℒ k (C.levelPathProduct k γ)
         (coefficientField d ℳ p ℒ H h h' F k x.val hx) :=
   coefficientField_eq_truncatedBCHAction_levelPathProduct d ℳ p ℒ H h h' F C k
     ((F.consistent_iff.mp hF.consistent) (k + 1))

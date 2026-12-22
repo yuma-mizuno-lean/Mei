@@ -5,6 +5,8 @@ Authors: Claude
 -/
 module
 
+import all TauCeti.Geometry.ScatteringDiagram.KS.IndexedWall.Hyperplane
+public import TauCeti.Geometry.ScatteringDiagram.KS.Basic
 public import Mei.Geometry.ScatteringDiagram.KS.IndexedWall
 
 /-!
@@ -36,26 +38,6 @@ namespace Mei
 variable {N V : Type*} [AddCommGroup N] [NormedAddCommGroup V] [NormedSpace ℝ V]
   {i : (N →+ ℤ) →+ V} {h : TauCeti.Toric.IsIntegralLattice i} (s : KSSpace h)
 
-namespace KSSpace
-
-/-- The hyperplane cut out by the normal of a degree has rational normals. -/
-theorem _root_.TauCeti.KSSpace.isRationalNormalPolyhedron_ker_normal (n : N) :
-    IsRationalNormalPolyhedron h (LinearMap.ker (s.normal n) : Set V) := by
-  let := h.finiteDimensional
-  let ℓ := (s.normal n).toContinuousLinearMap
-  have hℓ : TauCeti.Toric.IsRationalFunctional h ℓ.toLinearMap := by
-    convert TauCeti.Toric.IsRationalFunctional.realCharacter h (AddMonoidHom.eval n).toIntLinearMap
-      using 1
-    exact s.normal_eq_realCharacter n
-  have he : (LinearMap.ker (s.normal n) : Set V) = {x | ℓ x ≤ 0} ∩ {x | (-ℓ) x ≤ -0} := by
-    ext x
-    simp [ℓ, le_antisymm_iff]
-  rw [he]
-  exact (TauCeti.isRationalNormalPolyhedron_setOf_le ℓ hℓ 0).inter
-    (TauCeti.isRationalNormalPolyhedron_setOf_le (-ℓ) (by simpa using hℓ.neg) (-0))
-
-end KSSpace
-
 namespace IndexedWall
 
 variable {R L : Type*} [CommRing R] [Algebra ℚ R] [LieRing L] [LieAlgebra R L]
@@ -66,19 +48,13 @@ variable {R L : Type*} [CommRing R] [Algebra ℚ R] [LieRing L] [LieAlgebra R L]
 /-- The full hyperplane `w⊥` of a supported ray `w`, labelled by an element of the completed
 group of `w`. -/
 def hyperplane (w : SupportedRay d) (g : d.completedBCHGroup ℒ)
-    (hg : g ∈ d.completedRaySubgroup ℒ w) : IndexedWall s d ℒ where
-  ray := w
-  support := LinearMap.ker (s.normal w.generator)
-  isCone := ⟨PointedCone.ofSubmodule (LinearMap.ker (s.normal w.generator)),
-    PointedCone.coe_ofSubmodule _⟩
-  rational_support := s.isRationalNormalPolyhedron_ker_normal w.generator
-  direction_support := by
-    rw [← Submodule.coe_toAffineSubspace, AffineSubspace.affineSpan_coe,
-      Submodule.toAffineSubspace_direction]
-  label := g
-  label_mem := hg
+    (hg : g ∈ d.completedRayGroupOver ℒ w) : IndexedWall s d ℒ :=
+  let W := TauCeti.IndexedWall.hyperplane s w
+    ((d.completedBCHRestrictScalarsEquiv (R := ℚ) ℒ).symm g)
+    ((d.mem_completedRayGroupOver_iff ℒ w g).mp hg)
+  ⟨W.ray, W.support, W.exists_pointedCone_coe_eq, W.rational_support, W.direction_support, g, hg⟩
 
-variable (w : SupportedRay d) (g : d.completedBCHGroup ℒ) (hg : g ∈ d.completedRaySubgroup ℒ w)
+variable (w : SupportedRay d) (g : d.completedBCHGroup ℒ) (hg : g ∈ d.completedRayGroupOver ℒ w)
 
 /-- The full hyperplane wall lies on the given supported ray. -/
 @[simp]

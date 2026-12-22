@@ -5,7 +5,7 @@ Authors: Codex
 -/
 module
 
-public import Mei.RingTheory.GradedAlgebra.FunctionWall.Basic
+public import TauCeti.Geometry.ScatteringDiagram.FunctionWall.Basic
 public import Mei.RingTheory.GradedAlgebra.Homogeneous.Ideal
 public import Mei.LinearAlgebra.GradedModule.History.Basic
 public import Mei.RingTheory.Ideal.Operations
@@ -34,6 +34,8 @@ powers, and the existing whole-component maps `Mei.homogeneousHistory`.
 public noncomputable section
 
 namespace Mei.GradedAlgebra
+
+open TauCeti.GradedAlgebra
 
 variable {R A : Type*} [CommSemiring R]
 

@@ -90,9 +90,9 @@ theorem truncationMap_baseQuotientProjection {k l : ℕ} (h : k ≤ l)
 /-- The coefficient summand projects to zero in the base. -/
 @[simp]
 theorem baseQuotientProjection_module (k : ℕ)
-    (a : (d.shiftedFiltration ℳ p).quotient k) :
+    (a : (d.shiftedFiltrationM ℳ p).quotient k) :
     baseQuotientProjection d ℳ p ℒ (k + 1) (moduleQuotientInclusion d ℳ p ℒ k a) = 0 := by
-  obtain ⟨a, rfl⟩ := ((d.shiftedFiltration ℳ p).submodule (k + 1)).mkQ_surjective a
+  obtain ⟨a, rfl⟩ := ((d.shiftedFiltrationM ℳ p).submodule (k + 1)).mkQ_surjective a
   simp [LieSubmodule.Quotient.mk, moduleInclusion]
 
 /-- A finite probe with zero base component is recovered from its coefficient
@@ -166,10 +166,10 @@ theorem baseBCHProjection_eq_one_iff (k : ℕ)
 The base is truncated once more to act on relative order `k` coefficients. -/
 theorem conj_moduleBCHInclusion (k : ℕ)
     (g : TauCeti.BCHGroup ((positiveDegrees d p).truncatedLie (grading d ℳ p ℒ) (k + 1)))
-    (a : Multiplicative ((d.shiftedFiltration ℳ p).quotient k)) :
+    (a : Multiplicative ((d.shiftedFiltrationM ℳ p).quotient k)) :
     g * moduleBCHInclusion d ℳ p ℒ k a * g⁻¹ =
       moduleBCHInclusion d ℳ p ℒ k (Multiplicative.ofAdd
-      ((d.shiftedLieFiltration ℒ ℳ p).truncatedBCHAction d ℒ k
+      ((d.shiftedLieFiltrationM ℒ ℳ p).truncatedBCHAction d ℒ k
         ((d.truncationMap ℒ (Nat.le_succ k)).bchGroupMap
           ((baseQuotientProjection d ℳ p ℒ (k + 1)).bchGroupMap g))
         a.toAdd)) := by
@@ -261,11 +261,11 @@ theorem completedMap_chargeZeroGradedLieHom
 omit [LieAlgebra ℚ L] [IsScalarTower ℚ R L] in
 /-- Forgetting the module summand fixes every completed label on a lifted base ray,
 so such a label is the charge-zero inclusion of its base projection. -/
-theorem completedMap_chargeZeroGradedLieHom_of_mem_completedRaySubgroup (w : SupportedRay d)
+theorem completedMap_chargeZeroGradedLieHom_of_mem_completedRayGroupOver (w : SupportedRay d)
     {g : (positiveDegrees d p).completedBCHGroup (grading d ℳ p ℒ)}
-    (hg : g ∈ (positiveDegrees d p).completedRaySubgroup (grading d ℳ p ℒ) (baseRay d p w)) :
+    (hg : g ∈ (positiveDegrees d p).completedRayGroupOver (grading d ℳ p ℒ) (baseRay d p w)) :
     (chargeZeroGradedLieHom d ℳ p ℒ).completedMap g = g := by
-  apply GradedLieHom.completedMap_eq_self_of_mem_completedRaySubgroup _ _ hg
+  apply GradedLieHom.completedMap_eq_self_of_mem_completedRayGroupOver _ _ hg
   rintro ⟨n, c⟩ hn x hx
   obtain ⟨-, rfl⟩ := (mem_baseRay_rayDegrees d p w n c).mp hn
   obtain ⟨hl, -⟩ := (mem_grading_base d ℳ p ℒ n x).mp hx
@@ -295,7 +295,7 @@ theorem completedBaseProjection_expToCompletion (x : ProbeLie d ℳ p ℒ) :
 /-- Completed coefficient labels lie in the kernel of base projection. -/
 @[simp]
 theorem completedBaseProjection_module
-    (a : Multiplicative (d.shiftedFiltration ℳ p).completion) :
+    (a : Multiplicative (d.shiftedFiltrationM ℳ p).completion) :
     completedBaseProjection d ℳ p ℒ (completedModuleBCHInclusion d ℳ p ℒ a) = 1 := by
   apply TauCeti.CompletedGroup.ext
   intro k
@@ -332,7 +332,7 @@ theorem completedBaseProjection_eq_one_iff
       (TauCeti.BCHGroup.log (L := (positiveDegrees d p).truncatedLie
         (grading d ℳ p ℒ) (k + 1)) (TauCeti.CompletedGroup.projection (k + 1) g))
     -- Truncation compatibility glues these coefficients into one completed element.
-    have ha : (fun k : ℕᵒᵖ => a₀ k.unop) ∈ (d.shiftedFiltration ℳ p).completionSubmodule := by
+    have ha : (fun k : ℕᵒᵖ => a₀ k.unop) ∈ (d.shiftedFiltrationM ℳ p).completionSubmodule := by
       apply (ModuleFiltration.mem_completionSubmodule_iff _ _).mpr
       intro k l h
       have hp : ((positiveDegrees d p).truncationMap (grading d ℳ p ℒ)
@@ -364,7 +364,7 @@ theorem completedBaseProjection_eq_one_iff
     exact completedBaseProjection_module d ℳ p ℒ a
 
 local notation "G" => PositiveDegrees.completedBCHGroup (positiveDegrees d p) (grading d ℳ p ℒ)
-local notation "C" => ModuleFiltration.completion (d.shiftedFiltration ℳ p)
+local notation "C" => ModuleFiltration.completion (d.shiftedFiltrationM ℳ p)
 local notation "π" => completedBaseProjection d ℳ p ℒ
 local notation "ι" => completedModuleBCHInclusion d ℳ p ℒ
 
@@ -380,7 +380,7 @@ theorem range_completedModuleBCHInclusion : (ι).range = (π).ker := by
 projection, even when it has nonzero module components at infinitely many orders. -/
 theorem conj_completedModuleBCHInclusion (g : G) (a : Multiplicative C) :
     g * ι a * g⁻¹ = ι (Multiplicative.ofAdd
-      ((d.shiftedLieFiltration ℒ ℳ p).completedBCHAction d ℒ (π g) a.toAdd)) := by
+      ((d.shiftedLieFiltrationM ℒ ℳ p).completedBCHAction d ℒ (π g) a.toAdd)) := by
   have he := (π).conj_eq_of_apply_eq (ι)
     (le_of_eq (range_completedModuleBCHInclusion d ℳ p ℒ).symm)
     (completedBaseProjection_base d ℳ p ℒ (π g)).symm a
@@ -418,7 +418,7 @@ theorem coe_completedKernelEquiv_symm (a : Multiplicative C) :
 of the logarithm at extended order `k + 1`. -/
 @[simp]
 theorem projection_completedKernelEquiv (g : (π).ker) (k : ℕ) :
-    (d.shiftedFiltration ℳ p).projection k
+    (d.shiftedFiltrationM ℳ p).projection k
         (completedKernelEquiv d ℳ p ℒ g).toAdd =
       moduleQuotientProjection d ℳ p ℒ k
         (TauCeti.BCHGroup.log (L := (positiveDegrees d p).truncatedLie
@@ -434,7 +434,7 @@ coefficient, for an arbitrary transporting probe label. -/
 theorem completedKernelEquiv_conj (g : G) (a : (π).ker) :
     (completedKernelEquiv d ℳ p ℒ
       ⟨g * a.val * g⁻¹, by simp [MonoidHom.mem_ker.mp a.property]⟩).toAdd =
-      (d.shiftedLieFiltration ℒ ℳ p).completedBCHAction d ℒ (π g)
+      (d.shiftedLieFiltrationM ℒ ℳ p).completedBCHAction d ℒ (π g)
         (completedKernelEquiv d ℳ p ℒ a).toAdd := by
   apply Multiplicative.ofAdd.injective
   apply completedModuleBCHInclusion_injective d ℳ p ℒ

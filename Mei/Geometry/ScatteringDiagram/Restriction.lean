@@ -19,8 +19,7 @@ their vertices and affine segments. In particular, consistency of the restricted
 diagram implies consistency of the original diagram.
 
 Restriction respects successive wall inclusions and relabelling. The comparison
-uses `Quiver.Path.crossingWord_restrictPrefunctor` and Mathlib's universal property
-`FreeGroup.lift_unique`; no perturbation of the path is required.
+uses `TauCeti.FiniteWallDiagram.pathProduct_restrict` after passing to coorientation rays.
 -/
 
 public section
@@ -78,17 +77,10 @@ theorem restrict_relabel (D : FiniteWallDiagram C H) (hW : C'.walls ⊆ C.walls)
 
 variable (D : FiniteWallDiagram C H) (hW : C'.walls ⊆ C.walls)
 
-private theorem lift_label_wallDeletion
-    (hlabel : ∀ P : C.walls, P.val ∉ C'.walls → D.label P = 1)
-    (g : FreeGroup C.walls) :
-    FreeGroup.lift (D.restrict hW).label (C.wallDeletion C' g) =
-      FreeGroup.lift D.label g := by
-  apply FreeGroup.lift_unique ((FreeGroup.lift (D.restrict hW).label).comp (C.wallDeletion C'))
-  intro P
-  simp only [MonoidHom.comp_apply, FinitePolyhedralComplex.wallDeletion_of]
-  split_ifs with hP
-  · simp
-  · simp [hlabel P hP]
+omit [Group H] in
+/-- Restricting the wall family commutes with passing to coorientation rays. -/
+theorem toTauCeti_restrict : (D.restrict hW).toTauCeti = D.toTauCeti.restrict hW := by
+  ext P <;> simp [toTauCeti, TauCeti.FiniteWallDiagram.restrict_coorientation]
 
 /-- Deleting identity-labelled walls preserves every common admissible path product.
 The path on the smaller family has exactly the same vertices and affine segments. -/
@@ -101,11 +93,8 @@ theorem pathProduct_restrict
       ((WallComplement.restrictPrefunctor (fun P : C.walls => (P : Set V))
         (fun P : C'.walls => (⟨P.val, hW P.property⟩ : C.walls))).mapPath p) =
       D.pathProduct p := by
-  rw [pathProduct_def, pathProduct_def]
-  have hnormal : (D.restrict hW).normal =
-      fun P => D.normal ⟨P.val, hW P.property⟩ := funext (D.restrict_normal hW)
-  rw [hnormal, Quiver.Path.crossingWord_restrictPrefunctor]
-  exact D.lift_label_wallDeletion hW hlabel _
+  rw [← toTauCeti_pathProduct, toTauCeti_restrict, ← D.toTauCeti_pathProduct]
+  exact D.toTauCeti.pathProduct_restrict hW (by simpa [toTauCeti] using hlabel) p
 
 /-- A consistent restriction retaining all nonidentity labels makes the original
 diagram consistent. This direction requires no path perturbation theorem. -/

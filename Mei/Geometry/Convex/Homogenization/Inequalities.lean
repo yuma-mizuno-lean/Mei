@@ -34,19 +34,19 @@ theorem homogenizedInequality_nonpos [ContinuousSMul ℝ V] {P : Set V}
     (g : V →ᴬ[ℝ] ℝ) (hg : ∀ x ∈ P, g x ≤ 0) {z : V × ℝ}
     (hz : z ∈ Set.homogenization P) :
     homogenize g z ≤ 0 := by
-  let C := (PointedCone.positive ℝ ℝ).comap (-(homogenize g).toLinearMap)
+  let C := (PointedCone.nonneg ℝ ℝ).comap (-(homogenize g).toLinearMap)
   have hcoe : (C : Set (V × ℝ)) = {z | homogenize g z ≤ 0} := by
     ext z
-    simp only [C, SetLike.mem_coe, PointedCone.mem_comap, PointedCone.mem_positive,
+    simp only [C, SetLike.mem_coe, PointedCone.mem_comap, PointedCone.mem_nonneg,
       LinearMap.neg_apply, ContinuousLinearMap.coe_coe, neg_nonneg, Set.mem_ofPred_eq]
   have hclosed : IsClosed (C : Set (V × ℝ)) := by
     rw [hcoe]
     exact isClosed_le (homogenize g).continuous continuous_const
   have hle : Set.homogenization P ≤ C :=
     (Set.homogenization_le_iff hclosed).mpr fun x hx => by
-      simpa only [C, PointedCone.mem_comap, PointedCone.mem_positive, LinearMap.neg_apply,
+      simpa only [C, PointedCone.mem_comap, PointedCone.mem_nonneg, LinearMap.neg_apply,
         ContinuousLinearMap.coe_coe, neg_nonneg, homogenize_apply_one] using hg x hx
-  simpa only [C, PointedCone.mem_comap, PointedCone.mem_positive, LinearMap.neg_apply,
+  simpa only [C, PointedCone.mem_comap, PointedCone.mem_nonneg, LinearMap.neg_apply,
     ContinuousLinearMap.coe_coe, neg_nonneg] using hle hz
 
 end ContinuousAffineMap

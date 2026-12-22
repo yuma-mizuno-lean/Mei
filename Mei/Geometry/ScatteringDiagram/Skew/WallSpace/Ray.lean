@@ -16,7 +16,7 @@ At the normalized principal normal of a supported primitive generator, the
 principal wall spaces exhaust the skew ray algebra. Consequently every scalar
 ray exponential is a legal principal wall label, including at radical degrees.
 This connects `principalWallSpaces_wall_eq_piece` with
-`SkewLieAlgebra.rayExp_mem_completedRaySubgroup`.
+`SkewLieAlgebra.rayExp_mem_completedRayGroupOver`.
 
 The normalization follows Gross–Hacking–Keel–Kontsevich, *Canonical bases for
 cluster algebras*, §1 and Appendix B, arXiv:1411.1394v2.
@@ -39,10 +39,10 @@ local notation "ℒ" => SkewLieAlgebra.positiveGrading
 
 /-- At its normalized principal normal, the whole supported skew ray group
 is available as a wall group. No saturation of the positive monoid is required. -/
-theorem principalWallSpaces_wallGroup_eq_completedRaySubgroup (w : SupportedRay d) :
+theorem principalWallSpaces_wallGroup_eq_completedRayGroupOver (w : SupportedRay d) :
     (D.principalWallSpaces (R := R) d).wallGroupOver w
-        (D.principalNormal w.generator).toAddMonoidHom = d.completedRaySubgroup ℒ w := by
-  apply DirectedWallSpaces.wallGroup_eq_completedRaySubgroup
+        (D.principalNormal w.generator).toAddMonoidHom = d.completedRayGroupOver ℒ w := by
+  apply DirectedWallSpaces.wallGroup_eq_completedRayGroupOver
   rw [DirectedWallSpaces.raySubmodule_def, TauCeti.rayLieSubalgebra_toSubmodule]
   congr 1
   funext n
@@ -58,7 +58,7 @@ theorem rayExp_mem_principalWallGroup {w : SupportedRay d} {n : D.unfrozen}
         (w.rayDegrees_subset hn) (SupportedRay.ne_zero_of_mem_rayDegrees hn) f ∈
       (D.principalWallSpaces d).wallGroupOver w
         (D.principalNormal w.generator).toAddMonoidHom := by
-  rw [D.principalWallSpaces_wallGroup_eq_completedRaySubgroup]
-  exact SkewLieAlgebra.rayExp_mem_completedRaySubgroup _ _ _ _ hn f
+  rw [D.principalWallSpaces_wallGroup_eq_completedRayGroupOver]
+  exact SkewLieAlgebra.rayExp_mem_completedRayGroupOver _ _ _ _ hn f
 
 end Mei.SkewLatticeDatum

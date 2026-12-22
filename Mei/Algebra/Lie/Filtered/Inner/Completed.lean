@@ -66,12 +66,12 @@ variable [Algebra ℚ R] [LieAlgebra ℚ L] [IsScalarTower ℚ R L]
 include hinner in
 /-- Arbitrary completed Lie elements act by conjugation on arbitrary completed coefficients. -/
 theorem completedBCHAction_exp_eq_inner (x : d.filtrationCompletedLie ℒ) (a : F.completion) :
-    F.completedBCHActionR d ℒ (d.completedBCHExp ℒ x) a =
+    F.completedBCHActionR d ℒ (d.filtrationBCHExp ℒ x) a =
       F.completedExp (F.completedInnerElement d ℒ j hj x) * a *
         F.completedExp (-F.completedInnerElement d ℒ j hj x) := by
   apply F.completion_ext
   intro k
-  simp only [projection_completedBCHActionR, PositiveDegrees.projection_completedBCHExp,
+  simp only [projection_completedBCHActionR, PositiveDegrees.projection_filtrationBCHExp,
     TauCeti.BCHGroup.log_exp, map_mul, projection_completedExp, Submodule.coe_neg,
     coe_completedInnerElement, map_neg, projection_completedInnerMap]
   exact F.truncatedExpLieAction_eq_inner d ℒ j hj hinner k _ _
@@ -80,10 +80,10 @@ include hinner in
 /-- Every completed BCH label acts by the exponential of its completed logarithmic image. -/
 theorem completedBCHAction_eq_inner (g : d.completedBCHGroup ℒ) (a : F.completion) :
     F.completedBCHActionR d ℒ g a =
-      F.completedExp (F.completedInnerElement d ℒ j hj ((d.completedBCHExp ℒ).symm g)) *
+      F.completedExp (F.completedInnerElement d ℒ j hj ((d.filtrationBCHExp ℒ).symm g)) *
         a * F.completedExp
-          (-F.completedInnerElement d ℒ j hj ((d.completedBCHExp ℒ).symm g)) := by
+          (-F.completedInnerElement d ℒ j hj ((d.filtrationBCHExp ℒ).symm g)) := by
   simpa only [Equiv.apply_symm_apply] using
-    F.completedBCHAction_exp_eq_inner d ℒ j hj hinner ((d.completedBCHExp ℒ).symm g) a
+    F.completedBCHAction_exp_eq_inner d ℒ j hj hinner ((d.filtrationBCHExp ℒ).symm g) a
 
 end TauCeti.AlgFiltration

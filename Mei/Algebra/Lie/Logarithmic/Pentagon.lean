@@ -102,13 +102,13 @@ theorem binomialLabel_pentagon_quadrant (c₁ c₂ : R) :
   have e₂₀ : (AddMonoidHom.fst ℤ ℤ) ((AddMonoidHom.id (ℤ × ℤ)) (b 0)) = 1 := by simp
   have e₂₁ : (AddMonoidHom.fst ℤ ℤ) ((AddMonoidHom.id (ℤ × ℤ)) (b 1)) = 0 := by simp
   simp only [map_mul, AlgEquiv.mul_apply]
-  simp only [W₁, W₂, W₁₂, map_mul, Mei.map_units_zpow, AddMonoidHom.add_apply]
+  simp only [W₁, W₂, W₁₂, map_mul, Mei.map_units_zpow, add_apply]
   refine Units.pentagon (coe_binomialUnit ..) (coe_binomialUnit ..) hXY ?_ ?_ ?_ _ _ _
   · simp only [Units.coe_map, MonoidHom.coe_ofClass, coe_binomialUnit, map_add, map_one, W₂, e₂₀]
   · simp only [Units.coe_map, MonoidHom.coe_ofClass, coe_binomialUnit, map_add, map_one, W₁, e₁₀,
       e₁₁, zero_add]
   · simp only [Units.coe_map, MonoidHom.coe_ofClass, coe_binomialUnit, map_add, map_one, map_mul,
-      W₁, W₁₂, Mei.map_units_zpow, AddMonoidHom.add_apply, e₁₁, e₂₁, add_zero]
+      W₁, W₁₂, Mei.map_units_zpow, add_apply, e₁₁, e₂₁, add_zero]
 
 end Quadrant
 
@@ -121,7 +121,7 @@ variable {R Γ Λ : Type*} [CommRing R] [AddCommGroup Γ] [AddCommGroup Λ]
 def quadrantCharacterMap (μ₁ μ₂ : Λ →+ ℤ) : ((ℤ × ℤ) →+ R) →ₗ[R] (Λ →+ R) where
   toFun m := m (1, 0) • (Int.castAddHom R).comp μ₂ - m (0, 1) • (Int.castAddHom R).comp μ₁
   map_add' m m' := by
-    simp only [AddMonoidHom.add_apply, add_smul]
+    simp only [add_apply, add_smul]
     abel
   map_smul' r m := by
     simp only [AddMonoidHom.smul_apply, smul_eq_mul, mul_smul, RingHom.id_apply, smul_sub]

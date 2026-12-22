@@ -34,6 +34,8 @@ open TauCeti (FinitePolyhedralComplex singularSupport)
 
 public noncomputable section
 
+attribute [local instance] Mei.hasUniqueDiv_of_free
+
 open TauCeti (PositiveDegrees IsPositiveGrading)
 
 open Set Mei.Convex
@@ -63,16 +65,16 @@ theorem exists_germLabel_projection_eq (k : ℕ) (P : (C k).walls)
 
 /-- Every nonidentity finite wall label is realized by a completed germ on
 the same supported ray, with the point regular at every cutoff. -/
-theorem exists_germLabel_mem_completedRaySubgroup [Module.Free ℤ N]
+theorem exists_germLabel_mem_completedRayGroupOver [Module.Free ℤ N]
     (k : ℕ) (P : (C k).walls) (hP : (D.diagram k).label P ≠ 1) :
     ∃ θ ∈ intrinsicInterior ℝ (P : Set V),
       ∃ hθ : ∀ l, θ ∉ singularSupport (fun Q : (C l).walls => (Q : Set V)),
-        D.germLabel θ hθ ∈ d.completedRaySubgroup ℒ ((D.diagram k).wallRay P) ∧
+        D.germLabel θ hθ ∈ d.completedRayGroupOver ℒ ((D.diagram k).wallRay P) ∧
         TauCeti.CompletedGroup.projection k (D.germLabel θ hθ) = (D.diagram k).label P := by
   obtain ⟨θ, hθP, hθ⟩ :=
     (C k).exists_mem_intrinsicInterior_wall_notMem_singularSupport P C
   have hmem := intrinsicInterior_subset hθP
-  exact ⟨θ, hθP, hθ, D.germLabel_mem_completedRaySubgroup θ hθ k P hmem hP,
+  exact ⟨θ, hθP, hθ, D.germLabel_mem_completedRayGroupOver θ hθ k P hmem hP,
     D.projection_germLabel_of_mem θ hθ k P hmem⟩
 
 /-- Completed local labels detect triviality of every finite wall label,

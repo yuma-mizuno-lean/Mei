@@ -58,9 +58,9 @@ variable {Γ : Type} {Λ R L M E : Type*} [AddCommGroup Γ] [AddCommMonoid Λ]
   {w : SupportedRay d} {m : Λ →+ ℤ} {k : ℕ}
   (g : d.truncatedGroup ℒ k)
 
-local notation "F" => d.shiftedLieFiltration ℒ ℳ p
+local notation "F" => d.shiftedLieFiltrationM ℒ ℳ p
 local notation "𝓝" => TauCeti.InternalGrading.piece (d.shiftedQuotientGrading ℳ p k)
-local notation "θ" => ModuleFiltration.truncatedBCHAction (d.shiftedLieFiltration ℒ ℳ p) d ℒ k g
+local notation "θ" => ModuleFiltration.truncatedBCHAction (d.shiftedLieFiltrationM ℒ ℳ p) d ℒ k g
 local notation "weight" => fun r => m (ρ (p + r))
 
 /-- The independently formed terminal chamber sums for a finite ordinary wall

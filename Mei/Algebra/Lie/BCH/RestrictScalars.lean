@@ -20,10 +20,9 @@ including maps that regrade and change the cutoff, and identifies the degree
 filtrations and convergent ordered products.
 
 The finite comparisons use `TauCeti.PositiveDegrees.truncatedRestrictScalarsEquiv`
-and `LieEquiv.bchGroupEquiv`. Their inverse limit uses
-`TauCeti.CompletedGroup.congr`, on the compatible-family carrier coming from
-Mathlib's `GrpCat.sectionsSubgroup`. No freeness, flatness or nilpotence of the
-original Lie algebra is needed.
+and `LieEquiv.bchGroupEquiv`. The upstream scalar restriction equivalence
+preserves ordered products. The formulas below describe it at each finite cutoff.
+No freeness, flatness or nilpotence of the original Lie algebra is needed.
 -/
 
 public section
@@ -89,45 +88,5 @@ theorem bchGroupEquiv_projection_completedBCHRestrictScalarsEquiv_symm (k : ℕ)
     ((d.completedBCHRestrictScalarsEquiv (R := R) ℒ).symm x)
   rw [MulEquiv.apply_symm_apply] at hx
   rw [hx, ← LieEquiv.coe_bchGroupEquiv, MonoidHom.coe_ofClass]
-
-private theorem compatible_restriction :
-    TauCeti.CompletedGroup.IsCompatible (d.bchTower (fun n => (ℒ n).restrictScalars R))
-      (d.bchTower ℒ) OrderHom.id
-      (fun k => (d.truncatedBCHRestrictScalarsEquiv (R := R) ℒ k).toMonoidHom) :=
-  isCompatible_bchTower_iff.2 fun _ _ h x =>
-    (d.truncatedBCHRestrictScalarsEquiv_truncationMap ℒ h x).symm
-
-private theorem completedBCHRestrictScalarsEquiv_eq_congr :
-    d.completedBCHRestrictScalarsEquiv (R := R) ℒ =
-      TauCeti.CompletedGroup.congr _ (compatible_restriction (R := R) d ℒ) := by
-  ext x : 1
-  refine TauCeti.CompletedGroup.ext fun k => ?_
-  rw [projection_completedBCHRestrictScalarsEquiv]
-  exact (TauCeti.CompletedGroup.projection_congr _
-    (compatible_restriction (R := R) d ℒ) k x).symm
-
-variable {ι : Type*}
-
-/-- Scalar restriction preserves families with finite support in every truncation. -/
-theorem hasFiniteSupport_completedBCHRestrictScalarsEquiv
-    (x : ι → d.completedBCHGroup (fun n => (ℒ n).restrictScalars R))
-    (hx : TauCeti.CompletedGroup.HasFiniteSupport x) :
-    TauCeti.CompletedGroup.HasFiniteSupport (fun i => d.completedBCHRestrictScalarsEquiv (R := R) ℒ
-      (x i)) := by
-  simpa only [completedBCHRestrictScalarsEquiv_eq_congr] using
-    (TauCeti.CompletedGroup.hasFiniteSupport_congr_iff _
-      (compatible_restriction (R := R) d ℒ) x).mpr hx
-
-/-- Scalar restriction commutes with ordered products that converge at every cutoff. -/
-@[simp]
-theorem completedBCHRestrictScalarsEquiv_orderedProd [LinearOrder ι]
-    (x : ι → d.completedBCHGroup (fun n => (ℒ n).restrictScalars R))
-    (hx : TauCeti.CompletedGroup.HasFiniteSupport x) :
-    d.completedBCHRestrictScalarsEquiv (R := R) ℒ (TauCeti.CompletedGroup.orderedProd x hx) =
-      TauCeti.CompletedGroup.orderedProd
-        (fun i => d.completedBCHRestrictScalarsEquiv (R := R) ℒ (x i))
-        (d.hasFiniteSupport_completedBCHRestrictScalarsEquiv ℒ x hx) := by
-  simpa only [completedBCHRestrictScalarsEquiv_eq_congr] using
-    TauCeti.CompletedGroup.congr_orderedProd _ (compatible_restriction (R := R) d ℒ) x hx
 
 end TauCeti.PositiveDegrees

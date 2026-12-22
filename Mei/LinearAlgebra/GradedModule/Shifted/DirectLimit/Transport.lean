@@ -50,14 +50,14 @@ variable {R S M N : Type*} [Ring R] [Ring S]
   [AddCommGroup M] [AddCommGroup N] [Module R M] [Module S N]
   [DecidableEq Γ] [DecidableEq Γ']
   (ℳ : Γ → Submodule R M) (𝓝 : Γ' → Submodule S N) (σ : R →+* S)
-  (F : ∀ p, d.ShiftedCoefficients ℳ p →ₛₗ[σ] e.ShiftedCoefficients 𝓝 (T p))
-  (hF : ∀ p q (hpq : p - q ∈ d.monoid) (x : d.ShiftedCoefficients ℳ p),
+  (F : ∀ p, d.ShiftedCompletion ℳ p →ₛₗ[σ] e.ShiftedCompletion 𝓝 (T p))
+  (hF : ∀ p q (hpq : p - q ∈ d.monoid) (x : d.ShiftedCompletion ℳ p),
     F q (d.shiftedCompletedInclusion ℳ p q hpq x) =
       e.shiftedCompletedInclusion 𝓝 (T p) (T q)
         ((map_sub T p q) ▸ hT hpq) (F p x))
 
 private def mapGlobalChart (s : Multiset d.monoid) :
-    d.ShiftedCoefficients ℳ (d.coefficientOrigin s) →ₛₗ[σ]
+    d.ShiftedCompletion ℳ (d.coefficientOrigin s) →ₛₗ[σ]
       e.ShiftedDirectLimit 𝓝 :=
   (e.toShiftedDirectLimitOfChart 𝓝 (T (d.coefficientOrigin s))
     (coefficientImageChart d e T hT s) (coefficientImageChart_mem d e T hT s)).comp
@@ -65,7 +65,7 @@ private def mapGlobalChart (s : Multiset d.monoid) :
 
 omit [DecidableEq Γ] in
 private theorem mapGlobalChart_apply (s : Multiset d.monoid)
-    (x : d.ShiftedCoefficients ℳ (d.coefficientOrigin s)) :
+    (x : d.ShiftedCompletion ℳ (d.coefficientOrigin s)) :
     mapGlobalChart d e T hT ℳ 𝓝 σ F s x =
       e.toShiftedDirectLimitOfChart 𝓝 (T (d.coefficientOrigin s))
         (coefficientImageChart d e T hT s) (coefficientImageChart_mem d e T hT s)
@@ -76,7 +76,7 @@ private theorem mapGlobalChart_apply (s : Multiset d.monoid)
 include hF in
 omit [DecidableEq Γ] in
 private theorem mapGlobalChart_inclusion (s t : Multiset d.monoid) (hst : s ≤ t)
-    (x : d.ShiftedCoefficients ℳ (d.coefficientOrigin s)) :
+    (x : d.ShiftedCompletion ℳ (d.coefficientOrigin s)) :
     mapGlobalChart d e T hT ℳ 𝓝 σ F t (d.coefficientInclusion ℳ s t hst x) =
       mapGlobalChart d e T hT ℳ 𝓝 σ F s x := by
   simp only [mapGlobalChart, LinearMap.comp_apply, PositiveDegrees.coefficientInclusion_eq,
@@ -95,7 +95,7 @@ def shiftedDirectLimitLift :
     (mapGlobalChart d e T hT ℳ 𝓝 σ F) (mapGlobalChart_inclusion d e T hT ℳ 𝓝 σ F hF)
 
 private theorem shiftedDirectLimitLift_chart (s : Multiset d.monoid)
-    (x : d.ShiftedCoefficients ℳ (d.coefficientOrigin s)) :
+    (x : d.ShiftedCompletion ℳ (d.coefficientOrigin s)) :
     shiftedDirectLimitLift d e T hT ℳ 𝓝 σ F hF (d.toShiftedDirectLimit ℳ s x) =
       mapGlobalChart d e T hT ℳ 𝓝 σ F s x := by
   exact (congrArg (shiftedDirectLimitLift d e T hT ℳ 𝓝 σ F hF)
@@ -107,7 +107,7 @@ private theorem shiftedDirectLimitLift_chart (s : Multiset d.monoid)
 /-- Transport in a chart can use any target chart containing the mapped origin. -/
 theorem shiftedDirectLimitLift_toShiftedDirectLimit (s : Multiset d.monoid)
     (t : Multiset e.monoid) (ht : T (d.coefficientOrigin s) - e.coefficientOrigin t ∈ e.monoid)
-    (x : d.ShiftedCoefficients ℳ (d.coefficientOrigin s)) :
+    (x : d.ShiftedCompletion ℳ (d.coefficientOrigin s)) :
     shiftedDirectLimitLift d e T hT ℳ 𝓝 σ F hF (d.toShiftedDirectLimit ℳ s x) =
       e.toShiftedDirectLimitOfChart 𝓝 (T (d.coefficientOrigin s)) t ht
         (F (d.coefficientOrigin s) x) := by
@@ -122,7 +122,7 @@ theorem shiftedDirectLimitLift_toShiftedDirectLimit (s : Multiset d.monoid)
 theorem shiftedDirectLimitLift_toShiftedDirectLimitOfChart (p : Γ)
     (s : Multiset d.monoid) (hs : p - d.coefficientOrigin s ∈ d.monoid)
     (t : Multiset e.monoid) (ht : T p - e.coefficientOrigin t ∈ e.monoid)
-    (x : d.ShiftedCoefficients ℳ p) :
+    (x : d.ShiftedCompletion ℳ p) :
     shiftedDirectLimitLift d e T hT ℳ 𝓝 σ F hF (d.toShiftedDirectLimitOfChart ℳ p s hs x) =
       e.toShiftedDirectLimitOfChart 𝓝 (T p) t ht
         (F p x) := by

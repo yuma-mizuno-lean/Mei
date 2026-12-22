@@ -56,7 +56,7 @@ variable [NormedAddCommGroup V] [NormedSpace ℝ V]
 independent of the sign or integral scale chosen for the wall normal. -/
 def wallCoefficient : shiftedGrading ℳ d.monoid p (q - p) :=
   ((moduleRayGroupEquiv d ℳ p ℒ q hq).symm
-    ⟨W.label, hw ▸ (wallSpaces d ℳ p ℒ H).wallGroup_le_completedRaySubgroup
+    ⟨W.label, hw ▸ (wallSpaces d ℳ p ℒ H).wallGroup_le_completedRayGroupOver
       W.ray W.normal W.label_mem⟩).toAdd
 
 /-- Reconstruct a charge-one wall label by exponentiating its homogeneous
@@ -66,7 +66,7 @@ theorem label_eq_expToCompletion_wallCoefficient :
       (moduleInclusion d ℳ p ℒ ((moduleCoefficientsEquiv d ℳ p).symm
         (wallCoefficient d ℳ p ℒ H h h' W q hq hw).val)) := by
   have he := congrArg Subtype.val ((moduleRayGroupEquiv d ℳ p ℒ q hq).apply_symm_apply
-    ⟨W.label, hw ▸ (wallSpaces d ℳ p ℒ H).wallGroup_le_completedRaySubgroup
+    ⟨W.label, hw ▸ (wallSpaces d ℳ p ℒ H).wallGroup_le_completedRayGroupOver
       W.ray W.normal W.label_mem⟩)
   simpa only [coe_moduleRayGroupEquiv, wallCoefficient] using he.symm
 
@@ -182,8 +182,8 @@ theorem completedMap_chargeZeroGradedLieHom_label_of_normal_mem_range
   · rw [he, map_one]
   rcases wallGroup_cases_of_ne_one d ℳ p ℒ H W.label_mem he with
     ⟨v, m, hw, _⟩ | ⟨q, hq, c, hc, _, hm'⟩
-  · exact completedMap_chargeZeroGradedLieHom_of_mem_completedRaySubgroup d ℳ p ℒ v
-      (hw ▸ (wallSpaces d ℳ p ℒ H).wallGroup_le_completedRaySubgroup W.ray W.normal W.label_mem)
+  · exact completedMap_chargeZeroGradedLieHom_of_mem_completedRayGroupOver d ℳ p ℒ v
+      (hw ▸ (wallSpaces d ℳ p ℒ H).wallGroup_le_completedRayGroupOver W.ray W.normal W.label_mem)
   · obtain ⟨m, hm⟩ := hm
     exact (hc ((baseNormal_eq_smul_probeNormal_iff m c).mp (hm.trans hm')).2).elim
 

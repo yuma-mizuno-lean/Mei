@@ -35,7 +35,7 @@ private theorem shiftedRayAction_sub_mem_coordinates (n : d.monoid)
     {b : (F).completion} (hb : b ∈ (F).completionIdeal k) :
     shiftedRayAction q β d n hn p H (positiveCompletionShiftEquiv q β d p b) -
         positiveCompletionShiftEquiv q β d p b ∈
-      (d.shiftedFiltration (grade q β) p).completedFiltration.submodule (k + 1) := by
+      (d.shiftedFiltrationM (grade q β) p).completedFiltration.submodule (k + 1) := by
   let x := completedRayGenerator q β d.monoid d.degree (fun _ h => d.degree_nonneg h) n hn
   let c : R := ((q ^ (β n p - β p n) : Rˣ) : R)
   have hd := (F).completedTwistedSeriesAction_sub_mem x c H k hb
@@ -55,14 +55,14 @@ private theorem shiftedRayAction_sub_mem_coordinates (n : d.monoid)
 /-- A ray action on an arbitrary translate is the identity modulo the next relative order. -/
 theorem shiftedRayAction_sub_mem (n : d.monoid)
     (hn : 0 < d.degree n) (p : Γ) (H : (PowerSeries R)ˣ) (k : ℕ)
-    {a : d.ShiftedCoefficients (grade q β) p}
-    (ha : a ∈ (d.shiftedFiltration (grade q β) p).completedFiltration.submodule k) :
+    {a : d.ShiftedCompletion (grade q β) p}
+    (ha : a ∈ (d.shiftedFiltrationM (grade q β) p).completedFiltration.submodule k) :
     shiftedRayAction q β d n hn p H a - a ∈
-      (d.shiftedFiltration (grade q β) p).completedFiltration.submodule (k + 1) := by
+      (d.shiftedFiltrationM (grade q β) p).completedFiltration.submodule (k + 1) := by
   let e := positiveCompletionShiftEquiv q β d p
   have he : e (e.symm a) = a := e.apply_symm_apply a
   have ha' : e (e.symm a) ∈
-      (d.shiftedFiltration (grade q β) p).completedFiltration.submodule k := by
+      (d.shiftedFiltrationM (grade q β) p).completedFiltration.submodule k := by
     simpa only [he] using ha
   have hb := (positiveCompletionShiftEquiv_mem_iff q β d p k (e.symm a)).mp ha'
   simpa only [e, LinearEquiv.apply_symm_apply] using
@@ -71,10 +71,10 @@ theorem shiftedRayAction_sub_mem (n : d.monoid)
 /-- The inverse shifted action raises relative order by the same amount. -/
 theorem shiftedRayAction_symm_sub_mem (n : d.monoid)
     (hn : 0 < d.degree n) (p : Γ) (H : (PowerSeries R)ˣ) (k : ℕ)
-    {a : d.ShiftedCoefficients (grade q β) p}
-    (ha : a ∈ (d.shiftedFiltration (grade q β) p).completedFiltration.submodule k) :
+    {a : d.ShiftedCompletion (grade q β) p}
+    (ha : a ∈ (d.shiftedFiltrationM (grade q β) p).completedFiltration.submodule k) :
     (shiftedRayAction q β d n hn p H).symm a - a ∈
-      (d.shiftedFiltration (grade q β) p).completedFiltration.submodule (k + 1) := by
+      (d.shiftedFiltrationM (grade q β) p).completedFiltration.submodule (k + 1) := by
   simpa only [shiftedRayAction_inv] using
     shiftedRayAction_sub_mem q β d n hn p (H⁻¹) k ha
 

@@ -141,7 +141,7 @@ theorem map_completedExtendedCoefficientField
     PositiveDegrees.completionCoefficientMap d ℳ 𝒩 p f hf
         (completedExtendedCoefficientField d ℳ p ℒ H h h' D B hD hBc hB x) =
       completedExtendedCoefficientField d 𝒩 p ℒ H h h' D' B hD' hBc hB' x := by
-  apply (d.shiftedFiltration 𝒩 p).completion_ext
+  apply (d.shiftedFiltrationM 𝒩 p).completion_ext
   intro k
   rw [PositiveDegrees.projection_completionCoefficientMap,
     projection_completedExtendedCoefficientField, projection_completedExtendedCoefficientField]

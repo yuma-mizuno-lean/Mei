@@ -6,7 +6,8 @@ Authors: Codex
 module
 
 public import Mei.Geometry.ScatteringDiagram.Equivalence
-public import Mei.Geometry.Convex.PolyhedralComplex.LocalCrossing
+public import TauCeti.Geometry.ScatteringDiagram.Path.Crossing.Word
+public import TauCeti.Geometry.ScatteringDiagram.Path.Crossing.Germ
 import Mathlib.Algebra.Module.LinearMap.DivisionRing
 
 /-!
@@ -19,7 +20,7 @@ Neither diagram is required to be consistent. These comparisons allow local
 labels to be tracked when a subdivision introduces or deletes walls.
 
 The short-segment argument uses
-`FinitePolyhedralComplex.eventually_exists_orderedCrossings_eq_singleton` and
+`FinitePolyhedralComplex.eventually_exists_orderedCrossings_eq_singleton_midpoint` and
 `FiniteWallDiagram.pathProduct_toPath`, as in the local label recovery of
 `CompletedDiagram.label_eq_signFactorizationEquiv_symm_zero`. It is the regular
 wall-germ test for equivalence in Bridgeland, *Scattering diagrams, Hall algebras
@@ -52,10 +53,12 @@ theorem eventually_exists_pathProduct_eq_label (D : FiniteWallDiagram C H)
   have htrans : v ∉ (affineSpan ℝ (P : Set V)).direction := by
     rw [← D.ker_normal, LinearMap.mem_ker]
     exact hv.ne'
-  filter_upwards [C.eventually_exists_orderedCrossings_eq_singleton hθP hθ htrans,
+  filter_upwards [C.eventually_exists_orderedCrossings_eq_singleton_midpoint hθP hθ
+    (v := -v) (by simpa using htrans),
     self_mem_nhdsWithin] with a ha ha0
   have ha0 : 0 < a := ha0
   obtain ⟨x, y, e, hx, hy, he⟩ := ha
+  simp only [smul_neg, sub_neg_eq_add, ← sub_eq_add_neg] at hx hy
   refine ⟨x, y, e, hx, hy, ?_⟩
   have hd : y.val - x.val = (-2 * a) • v := by rw [hx, hy]; module
   have hneg : D.normal P (y.val - x.val) < 0 := by
@@ -97,7 +100,7 @@ theorem Equivalent.label_eq_one {D : FiniteWallDiagram C H} {E : FiniteWallDiagr
     obtain ⟨Q, hQ⟩ := Set.mem_iUnion.mp (singularSupport_subset_iUnion _
       (fun Q => (C'.isConvexPolyhedron (C'.mem_cells_of_mem_walls Q.property)).isClosed) hs)
     exact hθE Q hQ
-  have hshort := WallComplement.eventually_exists_crossings_iff
+  have hshort := WallComplement.eventually_exists_crossings_midpoint
     (fun Q : C'.walls =>
       (C'.isConvexPolyhedron (C'.mem_cells_of_mem_walls Q.property)).isClosed)
     (v := -v) hreg (fun Q hQ => (hθE Q hQ).elim)
