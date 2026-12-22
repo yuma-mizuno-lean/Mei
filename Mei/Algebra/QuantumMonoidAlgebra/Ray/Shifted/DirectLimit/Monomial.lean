@@ -45,7 +45,7 @@ theorem directLimitRayAction_monomial (p : Γ) (H : (PowerSeries R)ˣ) :
   refine (d.exists_coefficientOrigin_of_spanning hspan p).elim
     fun (s : Multiset d.monoid) hs => ?_
   let E := d.toShiftedDirectLimitOfChart (grade q β) p s hs
-  let a := (d.shiftedFiltration (grade q β) p).of (shiftedMonomial q β d.monoid p 0)
+  let a := (d.shiftedFiltrationM (grade q β) p).of (shiftedMonomial q β d.monoid p 0)
   have hm := directLimitMonomial_eq_toShiftedDirectLimitOfChart q β d hspan p s hs
   have ha := directLimitRayAction_toShiftedDirectLimitOfChart q β d n hn H p s hs a
   have hb := congrArg E (shiftedRayAction_base_monomial q β d n hn p H)

@@ -47,7 +47,7 @@ theorem shiftedDirectLimitBCHAction_map_mul (g : d.completedBCHGroup ℒ)
       d.shiftedDirectLimitBCHAction ℒ 𝒜 g x * d.shiftedDirectLimitBCHAction ℒ 𝒜 g y := by
   rw [shiftedDirectLimitBCHAction_eq_shiftedDirectLimitAction]
   exact d.shiftedDirectLimitAction_map_mul 𝒜
-    (fun p => (d.shiftedLieFiltration ℒ 𝒜 p).completedBCHAction d ℒ)
+    (fun p => (d.shiftedLieFiltrationM ℒ 𝒜 p).completedBCHAction d ℒ)
     (d.shiftedCompletedInclusion_completedBCHAction ℒ 𝒜)
     (d.completedBCHAction_shiftedCompletionMul ℒ 𝒜) g x y
 

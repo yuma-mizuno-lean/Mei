@@ -26,7 +26,7 @@ example the dilogarithm elements `Ψ[n]` of Gross–Hacking–Keel–Kontsevich,
 for cluster algebras*, §1.1, arXiv:1411.1394v2.
 
 The construction uses `ModuleFiltration.lift` for the compatible finite sums and
-`PositiveDegrees.completedBCHExp` for the levelwise exponentials; coefficients are read by
+`PositiveDegrees.filtrationBCHExp` for the levelwise exponentials; coefficients are read by
 `PositiveDegrees.logComponent_eq_decompose`.
 -/
 
@@ -150,10 +150,10 @@ variable [Algebra ℚ R]
 
 /-- The completed label `exp(∑_{j ≥ 1} f_j X_{jn})` of a power series `f`. -/
 def rayExp (f : R⟦X⟧) : d.completedBCHGroup ℒ :=
-  d.completedBCHExp ℒ (raySeries β hβ hn hn0 f)
+  d.filtrationBCHExp ℒ (raySeries β hβ hn hn0 f)
 
 theorem rayExp_def (f : R⟦X⟧) :
-    rayExp β hβ hn hn0 f = d.completedBCHExp ℒ (raySeries β hβ hn hn0 f) := (rfl)
+    rayExp β hβ hn hn0 f = d.filtrationBCHExp ℒ (raySeries β hβ hn hn0 f) := (rfl)
 
 omit hn hn0 in
 /-- Ray labels at equal degrees agree. -/
@@ -169,26 +169,26 @@ theorem rayExp_congr_degree {n₁ n₂ : Γ} (h : n₁ = n₂) (hn₁ : n₁ ∈
 theorem projection_rayExp (k : ℕ) (f : R⟦X⟧) :
     TauCeti.CompletedGroup.projection k (rayExp β hβ hn hn0 f) =
       TauCeti.BCHGroup.exp ((d.degreeIdeal ℒ k).mkQ (rayPartialSum β hβ hn hn0 k f)) := by
-  rw [rayExp, PositiveDegrees.projection_completedBCHExp, completionProjection_raySeries]
+  rw [rayExp, PositiveDegrees.projection_filtrationBCHExp, completionProjection_raySeries]
 
 @[simp]
 theorem rayExp_zero : rayExp β hβ hn hn0 0 = 1 := by
-  rw [rayExp, map_zero, PositiveDegrees.completedBCHExp_zero]
+  rw [rayExp, map_zero, PositiveDegrees.filtrationBCHExp_zero]
 
 /-- Ray labels multiply by adding their power series. -/
 theorem rayExp_add (f g : R⟦X⟧) :
     rayExp β hβ hn hn0 (f + g) = rayExp β hβ hn hn0 f * rayExp β hβ hn hn0 g := by
   simp only [rayExp_def, map_add]
-  exact PositiveDegrees.completedBCHExp_add_of_lie_eq_zero _ _
+  exact PositiveDegrees.filtrationBCHExp_add_of_lie_eq_zero _ _
     (raySeries_bracket_raySeries β hβ hn hn0 f g)
 
 @[simp]
 theorem rayExp_neg (f : R⟦X⟧) : rayExp β hβ hn hn0 (-f) = (rayExp β hβ hn hn0 f)⁻¹ := by
-  simp only [rayExp_def, map_neg, PositiveDegrees.completedBCHExp_neg]
+  simp only [rayExp_def, map_neg, PositiveDegrees.filtrationBCHExp_neg]
 
 theorem rayExp_zsmul (m : ℤ) (f : R⟦X⟧) :
     rayExp β hβ hn hn0 (m • f) = rayExp β hβ hn hn0 f ^ m := by
-  simp only [rayExp_def, map_zsmul, PositiveDegrees.completedBCHExp_zsmul]
+  simp only [rayExp_def, map_zsmul, PositiveDegrees.filtrationBCHExp_zsmul]
 
 /-- Ray labels of one degree commute. -/
 theorem commute_rayExp (f g : R⟦X⟧) :
@@ -201,9 +201,9 @@ theorem commute_rayExp_of_eq_zero {n' : Γ} (hn' : n' ∈ d.monoid) (hn0' : n' �
     Commute (rayExp β hβ hn hn0 f) (rayExp β hβ hn' hn0' g) := by
   have h' : β n' n = 0 := by rw [← hβ.neg n n', h, neg_zero]
   rw [Commute, SemiconjBy, rayExp_def, rayExp_def,
-    ← PositiveDegrees.completedBCHExp_add_of_lie_eq_zero _ _
+    ← PositiveDegrees.filtrationBCHExp_add_of_lie_eq_zero _ _
       (raySeries_bracket_raySeries_of_eq_zero β hβ hn hn0 hn' hn0' h f g),
-    ← PositiveDegrees.completedBCHExp_add_of_lie_eq_zero _ _
+    ← PositiveDegrees.filtrationBCHExp_add_of_lie_eq_zero _ _
       (raySeries_bracket_raySeries_of_eq_zero β hβ hn' hn0' hn hn0 h' g f), add_comm]
 
 /-- Logarithm of the order-`k` projection, for reading coefficients. -/
@@ -264,9 +264,9 @@ theorem projection_rayExp_eq_one_of_lt (f : R⟦X⟧) {k : ℕ}
       rayExp_mem_degreeFiltration β hβ hn hn0 f hk)
 
 /-- A ray label lies in the completed subgroup of the supported ray through `n`. -/
-theorem rayExp_mem_completedRaySubgroup {w : SupportedRay d} (hw : n ∈ w.rayDegrees)
-    (f : R⟦X⟧) : rayExp β hβ hn hn0 f ∈ d.completedRaySubgroup ℒ w := by
-  rw [PositiveDegrees.mem_completedRaySubgroup]
+theorem rayExp_mem_completedRayGroupOver {w : SupportedRay d} (hw : n ∈ w.rayDegrees)
+    (f : R⟦X⟧) : rayExp β hβ hn hn0 f ∈ d.completedRayGroupOver ℒ w := by
+  rw [PositiveDegrees.mem_completedRayGroupOver]
   intro k
   rw [← log_projection_rayExp, ← PositiveDegrees.map_mkQ_rayLieSubalgebra]
   refine ⟨_, ?_, rfl⟩

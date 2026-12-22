@@ -126,7 +126,7 @@ variable [DirectSum.Decomposition ℳ] (p : Γ) (k : ℕ)
 
 local notation "G" => TauCeti.InternalGrading.piece (d.shiftedQuotientGrading ℳ p k)
 local notation "T" => fun e : WallEvent (D.active k) => LinearEquiv.toLinearMap
-  (ModuleFiltration.truncatedBCHAction (d.shiftedLieFiltration ℒ ℳ p) d ℒ k
+  (ModuleFiltration.truncatedBCHAction (d.shiftedLieFiltrationM ℒ ℳ p) d ℒ k
     (DirectedDiagram.wallEventLabel D k e))
 local notation "v" => fun r : Γ => i (ρ (p + r))
 
@@ -144,7 +144,7 @@ theorem homogeneousHistory_wallEventLabel_normal_eq {n : ℕ}
     (fun j _ _ _ ha hq =>
       D.normal_eq_of_decompose_truncatedBCHAction_wallEventLabel_ne_zero
         (M := d.shiftedLieSubmodule ℒ ℳ p) (shiftedGrading ℳ d.monoid p)
-        (d.shiftedLieFiltration ℒ ℳ p) k G
+        (d.shiftedLieFiltrationM ℒ ℳ p) k G
         (d.shiftedQuotientGrading_piece ℳ p k) (e j) ha hq)
     r r₀ a hne j
   have hamb : (D.wall (e j).1.property.choose).normal (ρ (p + r j)) =
@@ -163,10 +163,10 @@ theorem mem_pathDecoratedHistorySupport_wallEventLabel_iff
       (Quiver.SingleObj.star (WallEvent (D.active k))))
     (dd : q.Degrees fun _ => Γ) (r₀ : Γ) (a : G r₀) :
     dd ∈ pathDecoratedHistorySupport (Q := Quiver.SingleObj (WallEvent (D.active k)))
-      (M := fun _ => (d.shiftedLieFiltration ℒ ℳ p).quotient k) (ι := fun _ => Γ)
+      (M := fun _ => (d.shiftedLieFiltrationM ℒ ℳ p).quotient k) (ι := fun _ => Γ)
       (fun e => T e) (fun _ => G) r₀ a (fun _ => v) (fun e => WallEvent.normal e (f k))
       (fun e => Prod.snd e) q ↔
-      q.homogeneousHistory (M := fun _ => (d.shiftedLieFiltration ℒ ℳ p).quotient k)
+      q.homogeneousHistory (M := fun _ => (d.shiftedLieFiltrationM ℒ ℳ p).quotient k)
         (fun e => T e) (fun _ => G) dd a ≠ 0 ∧
         ∀ j, SignType.sign (q.reverseArrowLabels (fun e => WallEvent.normal e (f k)) j
           (Quiver.Path.Degrees.reverseVertexLabels (fun _ => v) r₀ q dd j.castSucc)) =
@@ -183,7 +183,7 @@ theorem mem_pathDecoratedHistorySupport_wallEventLabel_iff
         (fun e => T e) q
     have hne' : homogeneousHistory G (fun j => T (lab j)) (Fin.init rvl) a ≠ 0 := by
       have h := Quiver.Path.homogeneousHistory_eq_reverseLabels (fun e => T e) G r₀ q dd
-        (a : (d.shiftedLieFiltration ℒ ℳ p).quotient k)
+        (a : (d.shiftedLieFiltrationM ℒ ℳ p).quotient k)
       rw [hT] at h
       rw [h] at hne
       exact hne

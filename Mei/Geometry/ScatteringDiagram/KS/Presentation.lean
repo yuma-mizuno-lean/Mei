@@ -74,14 +74,14 @@ namespace IndexedWallPresentation
 variable {ι : Type*} (D : IndexedWallPresentation s d ℒ ι)
 
 private def presentation (j : ι) : RationalAffinePolyhedron h :=
-  Classical.choose (D.wall j).exists_presentation_map_zero
+  Classical.choose (D.wall j).toTauCeti.exists_rationalAffinePolyhedron_offset_zero
 
 private theorem presentation_carrier (j : ι) : (D.presentation j).carrier = (D.wall j).support :=
-  (Classical.choose_spec (D.wall j).exists_presentation_map_zero).1
+  (Classical.choose_spec (D.wall j).toTauCeti.exists_rationalAffinePolyhedron_offset_zero).1
 
 private theorem presentation_inequality_zero (j : ι) (m) :
     (D.presentation j).inequality m 0 = 0 :=
-  (Classical.choose_spec (D.wall j).exists_presentation_map_zero).2 m
+  (Classical.choose_spec (D.wall j).toTauCeti.exists_rationalAffinePolyhedron_offset_zero).2 m
 
 /-- The conical ambient subdivision cut out by every inequality of fixed linear presentations
 of the active supports at order `k`. It covers the whole KS space. -/
@@ -141,7 +141,7 @@ theorem exists_mem_levelComplex_walls_subset (k : ℕ) (j : D.active k) {x : V}
   have hdim : Module.finrank ℝ (affineSpan ℝ (D.presentation j.val).carrier).direction + 1 =
       Module.finrank ℝ V := by
     rw [D.presentation_carrier]
-    exact (D.wall j).finrank_direction_add_one
+    exact (D.wall j).toTauCeti.finrank_direction_add_one
   have he := FinitePolyhedralComplex.exists_mem_ambientSubdivision_walls_subset
     (fun a : D.active k => D.presentation a.val) j hdim (by rwa [D.presentation_carrier])
   rw [D.presentation_carrier] at he
@@ -178,7 +178,7 @@ private theorem affineSpan_eq_of_subset {k : ℕ} {Q : Set V} (hQ : Q ∈ (D.lev
     (j : ι) (hsub : Q ⊆ (D.wall j).support) :
     affineSpan ℝ Q = affineSpan ℝ (D.wall j).support :=
   (D.levelComplex k).affineSpan_eq_of_subset_of_mem_walls hQ hsub
-    (D.wall j).finrank_direction_add_one
+    (D.wall j).toTauCeti.finrank_direction_add_one
 
 private theorem wallCover (k : ℕ) :
     ∀ (j : D.active k) x, x ∈ (D.wall j).support →
@@ -195,7 +195,7 @@ theorem singularSupport_active_subset (k : ℕ) :
     singularSupport (fun j : D.active k => (D.wall j).support) ⊆
       singularSupport (fun Q : (D.levelComplex k).walls => (Q : Set V)) :=
   TauCeti.singularSupport_subset_of_wall_cover
-    (fun j : D.active k => (D.wall j).isConvexPolyhedron.isClosed) (D.wallCover k)
+    (fun j : D.active k => (D.wall j).rational_support.isConvexPolyhedron.isClosed) (D.wallCover k)
 
 /-- All indexed walls containing a wall of the order-`k` complex lie on one supported ray. -/
 theorem ray_eq_of_subset [Module.Free ℤ N] {k : ℕ} {Q : Set V} (hQ : Q ∈ (D.levelComplex k).walls)
@@ -208,7 +208,8 @@ theorem ray_eq_of_subset [Module.Free ℤ N] {k : ℕ} {Q : Set V} (hQ : Q ∈ (
 def pathPrefunctor (k : ℕ) :
     WallComplement (fun Q : (D.levelComplex k).walls => (Q : Set V)) ⥤q
       WallComplement (fun j : D.active k => (D.wall j).support) :=
-  WallComplement.wallCoverPrefunctor (fun j => (D.wall j).isConvexPolyhedron.isClosed)
+  WallComplement.wallCoverPrefunctor
+    (fun j => (D.wall j).rational_support.isConvexPolyhedron.isClosed)
     (D.wallCover k)
 
 /-- Forgetting the extra cuts preserves each ambient point. -/
@@ -261,7 +262,7 @@ theorem wallIndices_pairwise_commute {k : ℕ} {Q : Set V} (hQ : Q ∈ (D.levelC
         (projection k (D.wall b).label)) := by
   intro a ha b hb _
   have hab := D.ray_eq_of_subset hQ (D.mem_wallIndices.mp ha) (D.mem_wallIndices.mp hb)
-  exact (d.commute_of_mem_completedRaySubgroup ℒ (D.wall a).label_mem
+  exact (d.commute_of_mem_completedRayGroupOver ℒ (D.wall a).label_mem
     (hab ▸ (D.wall b).label_mem)).map (projection k)
 
 /-- At a regular point of the active family, the incident projected labels
@@ -287,7 +288,8 @@ def toKSComplex (k : ℕ) : KSComplex s d ℒ (D.levelComplex k) k where
     SupportedRay.ne_zero_of_mem_rayDegrees (D.wallRay Q).rayDegrees_nonempty.some_mem⟩
   normal_eq_zero Q θ hθ := by
     rw [KSSpace.normal_apply]
-    exact (D.wall _).evaluation_eq_zero_of_mem_rayDegrees (D.wallRay Q).rayDegrees_nonempty.some_mem
+    exact (D.wall _).toTauCeti.evaluation_eq_zero_of_mem_rayDegrees
+      (D.wallRay Q).rayDegrees_nonempty.some_mem
       ((D.exists_subset_support_of_mem_levelComplex_walls Q.property).choose_spec hθ)
   label Q := (D.wallIndices k Q).noncommProd (fun j => projection k (D.wall j).label)
     (D.wallIndices_pairwise_commute Q.property)
@@ -298,10 +300,10 @@ def toKSComplex (k : ℕ) : KSComplex s d ℒ (D.levelComplex k) k where
     have hray : projection k (D.wall j).label ∈
         (TauCeti.rayLieSubalgebra (d.truncatedGrading ℒ k) (D.wall j).ray).bchSubgroupOver := by
       exact (LieSubalgebra.mem_bchSubgroupOver _ _).mpr
-        ((d.mem_completedRaySubgroup ℒ _ _).mp (D.wall j).label_mem k)
+        ((d.mem_completedRayGroupOver ℒ _ _).mp (D.wall j).label_mem k)
     exact LieSubalgebra.bchSubgroup_le_bchSubgroup.mpr
       (s.rayLieSubalgebra_le_orthogonalLieSubalgebra (d.truncatedGrading ℒ k) hn
-        (fun θ hθ => (D.wall j).evaluation_eq_zero_of_mem_rayDegrees hn
+        (fun θ hθ => (D.wall j).toTauCeti.evaluation_eq_zero_of_mem_rayDegrees hn
           (D.mem_wallIndices.mp hj hθ))) hray
 
 /-- Each wall carries the unordered product of the projected labels of the active indexed walls

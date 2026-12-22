@@ -61,7 +61,7 @@ variable {Λ V E κ ι Γ : Type*} {R H M L : Type u}
 local notation "𝒪" => GradedOperators.lieGrading (H := H) ℳ ℒ
 local notation "ev" a => LieModuleHom.toLinearMap (GradedOperators.evalLieModuleHom ℳ ℒ a)
 local notation "hev" a => fun q f hf => GradedOperators.evalLieModuleHom_mem ℳ ℒ a hf
-local notation "F" => d.shiftedFiltration ℳ p
+local notation "F" => d.shiftedFiltrationM ℳ p
 
 variable
   (P : DirectedDiagram (d := positiveDegrees d p) (h.prod h')
@@ -95,7 +95,7 @@ using the ordinary finite BCH action. -/
 theorem operatorExtendedCoefficientField_eq_transport (k : ℕ) (hB : B.LevelConsistent k)
     (x y : WallComplement (fun c : B.active k => (B.wall c).support)) :
     operatorExtendedCoefficientField d ℳ p ℒ W h h' P B k hB y =
-      ((d.shiftedLieFiltration ℒ ℳ p).truncatedBCHAction d ℒ k
+      ((d.shiftedLieFiltrationM ℒ ℳ p).truncatedBCHAction d ℒ k
         (B.levelTransport k hB x y)).toLinearMap.comp
           (operatorExtendedCoefficientField d ℳ p ℒ W h h' P B k hB x) := by
   ext a

@@ -46,8 +46,8 @@ variable {Γ Γ' R M N : Type*} [AddCommGroup Γ] [AddCommGroup Γ']
   (hcoe : ∀ a, (f a : N) = ψ (a : M))
   (hhom : ∀ q a, a ∈ ℳ q → ψ a ∈ 𝓝 (T q))
   (μ : ℕ → ℕ) (hμ : Monotone μ)
-  (hf : ∀ k, (d.shiftedFiltration ℳ p).submodule (μ k + 1) ≤
-    ((e.shiftedFiltration 𝓝 (T p)).submodule (k + 1)).comap f)
+  (hf : ∀ k, (d.shiftedFiltrationM ℳ p).submodule (μ k + 1) ≤
+    ((e.shiftedFiltrationM 𝓝 (T p)).submodule (k + 1)).comap f)
 
 include hcoe hhom in
 open Classical in
@@ -55,14 +55,14 @@ open Classical in
 image contribute to the target shifted component. The sum uses relative degrees
 through `μ k`, including zero and any nonzero degrees killed by a spatial projection. -/
 theorem shiftedHomogeneousComponent_completionMap_eq_sum (j : Γ') (k : ℕ)
-    (hj : e.degree j ≤ k) (x : d.ShiftedCoefficients ℳ p) :
+    (hj : e.degree j ≤ k) (x : d.ShiftedCompletion ℳ p) :
     (e.shiftedHomogeneousComponent 𝓝 (T p) (T p + j)
-      ((d.shiftedFiltration ℳ p).completionMap (e.shiftedFiltration 𝓝 (T p))
+      ((d.shiftedFiltrationM ℳ p).completionMap (e.shiftedFiltrationM 𝓝 (T p))
         f μ hμ hf x) : N) =
       ∑ n ∈ (d.finite_cutoff (μ k)).toFinset with T n = j,
         ψ (d.shiftedHomogeneousComponent ℳ p (p + n) x : M) := by
-  let F := d.shiftedFiltration ℳ p
-  let G := e.shiftedFiltration 𝓝 (T p)
+  let F := d.shiftedFiltrationM ℳ p
+  let G := e.shiftedFiltrationM 𝓝 (T p)
   have hrel (n : Γ) (a : shiftedSubmodule ℳ d.monoid p)
       (ha : a ∈ shiftedGrading ℳ d.monoid p n) :
       f a ∈ shiftedGrading 𝓝 e.monoid (T p) (T n) := by
@@ -71,13 +71,13 @@ theorem shiftedHomogeneousComponent_completionMap_eq_sum (j : Γ') (k : ℕ)
     simpa only [map_add] using hhom (p + n) a ((mem_shiftedGrading ℳ d.monoid p).mp ha)
   have h := d.completionComponent_completionMap_eq_sum e
     (shiftedGrading ℳ d.monoid p) (shiftedGrading 𝓝 e.monoid (T p)) F G
-    (d.shiftedFiltration_succ ℳ p) (e.shiftedFiltration_succ 𝓝 (T p))
+    (d.shiftedFiltrationM_succ ℳ p) (e.shiftedFiltrationM_succ 𝓝 (T p))
     f T hrel μ hμ hf (fun n hn => shiftedGrading_eq_bot ℳ d.monoid p hn) j k hj x
   rw [← e.coe_completionComponent_shiftedGrading 𝓝 (T p)]
   calc
     _ = ∑ n ∈ (d.finite_cutoff (μ k)).toFinset with T n = j,
         (f (d.filtrationCompletionComponent (shiftedGrading ℳ d.monoid p) F
-          (d.shiftedFiltration_succ ℳ p) n x) : N) := by
+          (d.shiftedFiltrationM_succ ℳ p) n x) : N) := by
       simpa only [Submodule.coe_sum] using congrArg (fun a : shiftedSubmodule 𝓝 e.monoid
         (T p) => (a : N)) h
     _ = _ := by

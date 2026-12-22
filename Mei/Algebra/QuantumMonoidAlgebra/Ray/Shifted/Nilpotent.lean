@@ -30,7 +30,7 @@ variable {R Γ : Type*} [CommRing R] [AddCommGroup Γ]
   (q : Rˣ) (β : LinearMap.BilinForm ℤ Γ) (d : PositiveDegrees Γ)
   (n : d.monoid) (hn : 0 < d.degree n) (p : Γ)
 
-local notation "S" => d.shiftedFiltration (grade q β) p
+local notation "S" => d.shiftedFiltrationM (grade q β) p
 
 /-- The difference of the completed shifted ray action and the identity. -/
 abbrev shiftedRayDifference (H : (PowerSeries R)ˣ) : Module.End R (S).completion :=

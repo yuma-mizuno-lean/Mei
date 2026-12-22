@@ -60,7 +60,7 @@ include hequiv
 /-- Coefficient specialization intertwines the signed simultaneous-event
 propagation maps, with no injectivity assumption. -/
 theorem map_wallEventPropagation (k K : ℕ) (hkK : k ≤ K)
-    (e : WallEvent (B.active K)) (x : (d.shiftedFiltration ℳ p).quotient k) :
+    (e : WallEvent (B.active K)) (x : (d.shiftedFiltrationM ℳ p).quotient k) :
     fₖ k (wallEventPropagation d ℳ p ℒ W h B k K hkK e x) =
       wallEventPropagation d 𝓝 p ℒ W h B k K hkK e (fₖ k x) := by
   simp only [wallEventPropagation_apply]

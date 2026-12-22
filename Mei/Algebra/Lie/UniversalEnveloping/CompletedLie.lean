@@ -8,8 +8,8 @@ module
 public import Mei.Algebra.Lie.Graded.Completion
 public import Mei.Algebra.Lie.Filtered.Inner.Map
 public import Mei.Algebra.Lie.UniversalEnveloping.GradedEmbedding
-public import Mei.Algebra.Lie.UniversalEnveloping.Completion
-public import Mei.Algebra.PositiveDegrees.Completion
+public import Mei.Algebra.Lie.UniversalEnveloping.Coproduct
+public import TauCeti.Algebra.Lie.UniversalEnveloping.Completed.Lie
 
 /-!
 # The canonical map into a completed enveloping algebra
@@ -23,12 +23,8 @@ freeness hypothesis. Over a commutative rational algebra, it is injective: the
 Euler derivation supplies an enveloping embedding that reflects the degree tails.
 Its image consists of primitive elements in the first completed filtration ideal.
 A compatible enveloping family lies in this image exactly when all its finite
-projections have Lie representatives. Assemble those representatives degree by
-degree using `TauCeti.PositiveDegrees.filtrationCompletionEquivPi`, without requiring the
-representatives themselves to be compatible.
-
-The finite maps use `LieIdeal.liftQ` and Mathlib's quotient algebra maps. The Lie
-completion retains `Mei.ModuleFiltration.completion` as its underlying module.
+projections have Lie representatives. The quotient-tower comparison transports
+Tau Ceti's construction to the module filtration used by the inner action.
 -/
 
 public section
@@ -66,120 +62,32 @@ theorem degreeSubmodule_le_comap_ι (k : ℕ) :
     (fun n hn => d.eq_bot_of_degree_nonpos ℒ n (le_of_lt hn)) hx
     (by have := n.property; omega)
 
-/-- The canonical Lie map sends the ideal above cutoff `k` into enveloping order `k + 1`. -/
-theorem ι_mem_degreeFiltration_of_mem_degreeIdeal {k : ℕ} {x : L}
-    (hx : x ∈ d.degreeIdeal ℒ k) : ι R x ∈ (F).ideal (k + 1) := by
-  have hx' : x ∈ (d.degreeIdeal ℒ k).toSubmodule := hx
-  rw [d.degreeIdeal_toSubmodule ℒ k] at hx'
-  exact degreeSubmodule_le_comap_ι d ℒ k hx'
+export TauCeti.UniversalEnvelopingAlgebra
+  (ι_mem_degreeFiltration_of_mem_degreeIdeal truncatedLieToU truncatedLieToU_mk
+   truncatedLieToU_pow_eq_zero factor_truncatedLieToU)
 
-/-- The canonical Lie map at a finite degree cutoff. -/
-noncomputable def truncatedLieToU (k : ℕ) :
-    d.truncatedLie ℒ k →ₗ⁅R⁆ U ⧸ (F).ideal (k + 1) :=
-  (d.degreeIdeal ℒ k).liftQ
-    ((Ideal.Quotient.mkₐ R ((F).ideal (k + 1))).toLieHom.comp (ι R)) (by
-      intro x hx
-      rw [LieHom.mem_ker, LieHom.comp_apply, AlgHom.toLieHom_apply,
-        Ideal.Quotient.mkₐ_eq_mk, Ideal.Quotient.eq_zero_iff_mem]
-      exact ι_mem_degreeFiltration_of_mem_degreeIdeal d ℒ hx)
+local notation "E" =>
+  Mei.LieIdeal.completionLieEquivLimit (d.degreeIdeal ℒ) (d.degreeIdeal_antitone ℒ)
 
-/-- The finite map sends the class of a Lie element to the class of its enveloping image. -/
-@[simp]
-theorem truncatedLieToU_mk (k : ℕ) (x : L) :
-    truncatedLieToU d ℒ k (LieSubmodule.Quotient.mk x) =
-      Ideal.Quotient.mk ((F).ideal (k + 1)) (ι R x) := by
-  simp [truncatedLieToU]
-
-/-- Over a commutative rational algebra, the finite canonical Lie map is injective,
-without a freeness hypothesis. The enveloping degree filtration reflects Lie degree. -/
-theorem truncatedLieToU_injective [Algebra ℚ R] (k : ℕ) :
-    Function.Injective (truncatedLieToU d ℒ k) := by
-  apply (injective_iff_map_eq_zero _).mpr
-  intro x hx
-  obtain ⟨a, rfl⟩ := (d.degreeIdeal ℒ k).surjective_mkQ x
-  rw [LieIdeal.mkQ_apply, truncatedLieToU_mk, Ideal.Quotient.eq_zero_iff_mem] at hx
-  apply (d.degreeIdeal ℒ k).mkQ_eq_zero.mpr
-  have he := TauCeti.UniversalEnvelopingAlgebra.comap_degreeFiltration_ι ℒ d.degree
-    (fun n hn => d.eq_bot_of_degree_nonpos ℒ n (le_of_lt hn))
-    (ι_injective_of_nonzero_grading ℒ d.degree
-      (fun n hn => d.eq_bot_of_degree_nonpos ℒ n hn.le)) (k + 1)
-  rw [← d.degreeSubmodule_eq_degreeTail ℒ k] at he
-  rw [← LieSubmodule.mem_toSubmodule, d.degreeIdeal_toSubmodule ℒ k]
-  exact (he ▸ hx : a ∈ d.degreeSubmodule ℒ k)
-
-/-- The finite canonical Lie map takes values in the image of the augmentation ideal. -/
-theorem truncatedLieToU_mem_map_augmentation (k : ℕ) (x : d.truncatedLie ℒ k) :
-    truncatedLieToU d ℒ k x ∈
-      (TauCeti.HopfIdeal.augmentation R U).toIdeal.map
-        (Ideal.Quotient.mk ((F).ideal (k + 1))) := by
-  obtain ⟨x, rfl⟩ := (d.degreeIdeal ℒ k).surjective_mkQ x
-  rw [LieIdeal.mkQ_apply, truncatedLieToU_mk]
-  exact Ideal.mem_map_of_mem _ (TauCeti.UniversalEnvelopingAlgebra.ι_mem_augmentation R L x)
-
-/-- The finite canonical Lie image has nilpotency bound `k + 1` in the enveloping quotient. -/
-theorem truncatedLieToU_pow_eq_zero (k : ℕ) (x : d.truncatedLie ℒ k) :
-    truncatedLieToU d ℒ k x ^ (k + 1) = 0 := by
-  exact Ideal.pow_eq_zero_of_mem
-    (augmentation_map_quotient_pow_eq_bot ℒ d.degree
-      (fun n hn => d.eq_bot_of_degree_nonpos ℒ n hn) k) le_rfl
-    (truncatedLieToU_mem_map_augmentation d ℒ k x)
-
-/-- The finite canonical maps commute with lowering the degree cutoff. -/
-theorem factor_truncatedLieToU {k l : ℕ} (h : k ≤ l) (x : d.truncatedLie ℒ l) :
-    Ideal.Quotient.factor ((F).antitone (Nat.add_le_add_right h 1))
-        (truncatedLieToU d ℒ l x) =
-      truncatedLieToU d ℒ k (d.truncationMap ℒ h x) := by
-  obtain ⟨x, rfl⟩ := (d.degreeIdeal ℒ l).surjective_mkQ x
-  simp only [truncatedLieToU_mk, Ideal.Quotient.factor_mk,
-    LieIdeal.mkQ_apply, PositiveDegrees.truncationMap_mk]
-
-/-- Extend the canonical Lie map to degree completions, computed in each finite quotient. -/
-noncomputable def completedLieToU : d.filtrationCompletedLie ℒ →ₗ⁅R⁆ (F).completion where
-  toFun x := ⟨fun k => truncatedLieToU d ℒ k.unop (π k.unop x),
-    ((F).mem_completion_iff _).mpr (by
-      intro k l h
-      rw [factor_truncatedLieToU d ℒ h]
-      rw [PositiveDegrees.truncationMap_eq_factor, Mei.LieIdeal.factor_completionProjection])⟩
-  map_add' x y := by
-    apply (F).completion_ext
-    intro k
-    simp only [TauCeti.AlgFiltration.projection_apply]
-    exact map_add ((truncatedLieToU d ℒ k).comp (π k)) x y
-  map_smul' r x := by
-    apply (F).completion_ext
-    intro k
-    have hs (z : (F).completion) :
-        (F).projection k (r • z) = r • (F).projection k z := by
-      simpa only [TauCeti.AlgFiltration.projectionₐ_apply] using
-        map_smul ((F).projectionₐ (R := R) k) r z
-    rw [RingHom.id_apply, hs]
-    simp only [TauCeti.AlgFiltration.projection_apply]
-    exact map_smul ((truncatedLieToU d ℒ k).comp (π k)) r x
-  map_lie' := by
-    intro x y
-    apply (F).completion_ext
-    intro k
-    rw [LieRing.of_associative_ring_bracket, map_sub, map_mul, map_mul]
-    simp only [TauCeti.AlgFiltration.projection_apply]
-    exact ((truncatedLieToU d ℒ k).comp (π k)).map_lie x y
+/-- The canonical enveloping map in module filtration coordinates. -/
+noncomputable def completedLieToU : d.filtrationCompletedLie ℒ →ₗ⁅R⁆ (F).completion :=
+  (TauCeti.UniversalEnvelopingAlgebra.completedLieToU d ℒ).comp (E).toLieHom
 
 /-- Projection of the completed Lie map is the canonical map of finite quotients. -/
 @[simp]
 theorem projection_completedLieToU (k : ℕ) (x : d.filtrationCompletedLie ℒ) :
     (F).projection k (completedLieToU d ℒ x) = truncatedLieToU d ℒ k (π k x) := by
-  rw [TauCeti.AlgFiltration.projection_apply, completedLieToU]
-  rfl
+  change (F).projection k (TauCeti.UniversalEnvelopingAlgebra.completedLieToU d ℒ ((E) x)) = _
+  rw [TauCeti.UniversalEnvelopingAlgebra.projection_completedLieToU,
+    Mei.LieIdeal.projection_limit, Mei.LieIdeal.completionProjection_apply]
 
 /-- The completed canonical Lie map is injective over a commutative rational algebra,
 with arbitrary homogeneous modules. -/
 theorem completedLieToU_injective [Algebra ℚ R] :
     Function.Injective (completedLieToU d ℒ) := by
-  intro x y hxy
-  apply ModuleFiltration.completion_ext
-  intro k
-  apply truncatedLieToU_injective d ℒ k
-  simpa only [projection_completedLieToU, Mei.LieIdeal.completionProjection_apply] using
-    congrArg ((F).projection k) hxy
+  exact (TauCeti.UniversalEnvelopingAlgebra.completedLieToU_injective d ℒ
+    (ι_injective_of_nonzero_grading ℒ d.degree
+      (fun n hn => d.eq_bot_of_degree_nonpos ℒ n hn.le))).comp (E).injective
 
 /-- The completed map extends the original canonical enveloping map. -/
 @[simp]
@@ -233,104 +141,16 @@ theorem completedLieToU_mem_completionIdeal_one (x : d.filtrationCompletedLie �
   simpa only [completedInnerMap_eq_completedLieToU, LieHom.coe_toLinearMap] using
     (F).completedInnerMap_mem_one d ℒ (ι R).toLinearMap (degreeSubmodule_le_comap_ι d ℒ) x
 
-/-- The canonical map takes the whole Lie completion into completed primitives. -/
-theorem isCompletedPrimitive_completedLieToU (x : d.filtrationCompletedLie ℒ) :
-    IsCompletedPrimitive ℒ d.degree
-      (fun n hn => d.eq_bot_of_degree_nonpos ℒ n (le_of_lt hn)) (completedLieToU d ℒ x) := by
-  rw [isCompletedPrimitive_iff, TauCeti.AlgFiltration.completedTensor_one_right,
-    TauCeti.AlgFiltration.completedTensor_one_left]
-  apply TauCeti.AlgFiltration.completion_ext
-  intro k
-  obtain ⟨a, ha⟩ := (d.degreeIdeal ℒ k).surjective_mkQ (π k x)
-  have hp : (F).projection k (completedLieToU d ℒ x) =
-      (F).projection k ((F).toCompletion (ι R a)) := by
-    rw [projection_completedLieToU, ← ha, LieIdeal.mkQ_apply, truncatedLieToU_mk,
-      TauCeti.AlgFiltration.projection_toCompletion]
-  have h := (isCompletedPrimitive_iff ℒ d.degree
-    (fun n hn => d.eq_bot_of_degree_nonpos ℒ n (le_of_lt hn)) _).mp
-    (isCompletedPrimitive_toCompletion_ι ℒ d.degree
-      (fun n hn => d.eq_bot_of_degree_nonpos ℒ n (le_of_lt hn)) a)
-  rw [TauCeti.AlgFiltration.completedTensor_one_right,
-    TauCeti.AlgFiltration.completedTensor_one_left] at h
-  have h := congrArg ((TauCeti.AlgFiltration.tensorProduct R (F) (F)).projection k) h
-  simpa only [projection_completedCoproduct, map_add,
-    TauCeti.AlgFiltration.projection_includeLeftCompletion,
-    TauCeti.AlgFiltration.projection_includeRightCompletion, hp] using h
-
-local notation "𝒰" => homogeneousSubmodule ℒ
-local notation "M" => Mei.LieIdeal.completionFiltration (d.degreeIdeal ℒ)
-  (d.degreeIdeal_antitone ℒ)
-local notation "hM" => (fun k => d.degreeIdeal_toSubmodule ℒ k)
-local notation "hℒ" => (fun n hn => IsPositiveGrading.eq_bot (ℒ := ℒ) n (Or.inl hn))
-
-private theorem ι_component_eq_of_representatives (u : (F).completion)
-    (a : ℕ → L)
-    (ha : ∀ k, Ideal.Quotient.mk ((F).ideal (k + 1)) (ι R (a k)) = (F).projection k u)
-    (k l : ℕ) (n : N) (hnk : d.degree n ≤ k) (hnl : d.degree n ≤ l) :
-    ι R (DirectSum.decompose ℒ (a k) n : L) =
-      ι R (DirectSum.decompose ℒ (a l) n : L) := by
-  have hsmall (i j : ℕ) (hij : i ≤ j) (hni : d.degree n ≤ i) :
-      (DirectSum.decompose 𝒰 (ι R (a i)) n : U) =
-        (DirectSum.decompose 𝒰 (ι R (a j)) n : U) := by
-    have he : Ideal.Quotient.mk ((F).ideal (i + 1)) (ι R (a i)) =
-        Ideal.Quotient.mk ((F).ideal (i + 1)) (ι R (a j)) := by
-      rw [ha i, ← Ideal.Quotient.factor_mk ((F).antitone (Nat.add_le_add_right hij 1)),
-        ha j, (F).factor_projection hij]
-    have hm := Ideal.Quotient.eq.mp he
-    rw [degreeFiltration_ideal, TauCeti.GradedAlgebra.mem_degreeIdeal_iff,
-      TauCeti.DirectSum.mem_degreeTail_iff] at hm
-    simpa only [DirectSum.decompose_sub, DirectSum.sub_apply, Submodule.coe_sub,
-      sub_eq_zero] using hm n (by omega)
-  rw [ι_component, ι_component]
-  exact (hsmall k (max k l) (le_max_left _ _) hnk).trans
-    (hsmall l (max k l) (le_max_right _ _) hnl).symm
-
-/-- A completed enveloping element has a completed Lie representative exactly when
-each of its finite projections has a Lie representative. This holds over any
-commutative ring, without injectivity of the canonical Lie map. -/
+/-- Finite Lie representatives characterize the image in either completion model. -/
 theorem mem_range_completedLieToU_iff (u : (F).completion) :
     u ∈ Set.range (completedLieToU d ℒ) ↔
       ∀ k, (F).projection k u ∈ Set.range (truncatedLieToU d ℒ k) := by
-  classical
+  rw [← TauCeti.UniversalEnvelopingAlgebra.mem_range_completedLieToU_iff]
   constructor
-  · rintro ⟨x, rfl⟩ k
-    exact ⟨Mei.LieIdeal.completionProjection _ _ k x, (projection_completedLieToU d ℒ k x).symm⟩
-  · intro hu
-    have hreps (k : ℕ) : ∃ a : L,
-        Ideal.Quotient.mk ((F).ideal (k + 1)) (ι R a) = (F).projection k u := by
-      obtain ⟨x, hx⟩ := hu k
-      obtain ⟨a, rfl⟩ := (d.degreeIdeal ℒ k).surjective_mkQ x
-      exact ⟨a, by simpa only [LieIdeal.mkQ_apply, truncatedLieToU_mk] using hx⟩
-    -- Choose finite representatives, then assemble one coefficient per homogeneous degree.
-    choose a ha using hreps
-    let x : ∀ n, ℒ n := fun n => DirectSum.decompose ℒ (a (d.degree n).toNat) n
-    refine ⟨(d.filtrationCompletionEquivPi ℒ M hM hℒ).symm x, ?_⟩
-    apply (F).completion_ext
-    intro k
-    rw [projection_completedLieToU, Mei.LieIdeal.completionProjection_apply]
-    rw [d.projection_filtrationCompletionEquivPi_symm, truncatedLieToU_mk, ← ha k]
-    apply Ideal.Quotient.eq.mpr
-    rw [degreeFiltration_ideal, TauCeti.GradedAlgebra.mem_degreeIdeal_iff,
-      TauCeti.DirectSum.mem_degreeTail_iff]
-    intro n hn
-    simp only [DirectSum.decompose_sub, DirectSum.sub_apply, Submodule.coe_sub,
-      ← ι_component, DirectSum.decompose_sum, DirectSum.sum_apply, Submodule.coe_sum]
-    have hcoef : ι R (∑ i ∈ (d.finite_cutoff k).toFinset,
-        (DirectSum.decompose ℒ (x i : L) n : L)) =
-          ι R (DirectSum.decompose ℒ (a k) n : L) := by
-      by_cases hP : n ∈ d.monoid
-      · have hnk : n ∈ (d.finite_cutoff k).toFinset := by
-          simp only [Set.Finite.mem_toFinset, PositiveDegrees.mem_cutoff]
-          exact ⟨hP, by omega⟩
-        rw [Finset.sum_eq_single n]
-        · rw [DirectSum.decompose_of_mem_same ℒ (x n).property]
-          exact ι_component_eq_of_representatives d ℒ u a ha _ _ n (Int.self_le_toNat _) (by omega)
-        · intro i hi hin
-          exact DirectSum.decompose_of_mem_ne ℒ (x i).property hin
-        · exact fun h => (h hnk).elim
-      · have hz (y : ℒ n) : (y : L) = 0 := by
-          simpa only [hℒ n hP, Submodule.mem_bot] using y.property
-        simp only [hz, Finset.sum_const_zero, map_zero]
-    exact sub_eq_zero.mpr hcoef
+  · rintro ⟨x, rfl⟩
+    exact ⟨(E) x, rfl⟩
+  · rintro ⟨x, rfl⟩
+    obtain ⟨y, rfl⟩ := (E).surjective x
+    exact ⟨y, rfl⟩
 
 end Mei.UniversalEnvelopingAlgebra

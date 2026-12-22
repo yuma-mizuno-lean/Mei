@@ -43,9 +43,9 @@ cutoff, with the latter one order lower. -/
 theorem mem_degreeIdeal_succ (k : ℕ) (x : ProbeLie d ℳ p ℒ) :
     x ∈ (positiveDegrees d p).degreeIdeal (grading d ℳ p ℒ) (k + 1) ↔
       x.right ∈ d.degreeIdeal ℒ (k + 1) ∧
-      moduleCoefficientsEquiv d ℳ p x.left ∈ (d.shiftedFiltration ℳ p).submodule (k + 1) := by
+      moduleCoefficientsEquiv d ℳ p x.left ∈ (d.shiftedFiltrationM ℳ p).submodule (k + 1) := by
   rw [(positiveDegrees d p).mem_degreeIdeal_iff, d.mem_degreeIdeal_iff,
-    d.shiftedFiltration_succ ℳ p,
+    d.shiftedFiltrationM_succ ℳ p,
     d.mem_degreeSubmodule_iff (shiftedGrading ℳ d.monoid p)]
   constructor
   · intro hx
@@ -75,14 +75,14 @@ order exceeds `k`. -/
 theorem moduleInclusion_mem_degreeIdeal_succ (k : ℕ) (a : shiftedSubmodule ℳ d.monoid p) :
     moduleInclusion d ℳ p ℒ ((moduleCoefficientsEquiv d ℳ p).symm a) ∈
       (positiveDegrees d p).degreeIdeal (grading d ℳ p ℒ) (k + 1) ↔
-      a ∈ (d.shiftedFiltration ℳ p).submodule (k + 1) := by
+      a ∈ (d.shiftedFiltrationM ℳ p).submodule (k + 1) := by
   rw [mem_degreeIdeal_succ]
   simp
 
 /-- Include the order-`k` shifted coefficient quotient in the order-`k + 1` probe. -/
-def moduleQuotientInclusion (k : ℕ) : (d.shiftedFiltration ℳ p).quotient k →ₗ[R]
+def moduleQuotientInclusion (k : ℕ) : (d.shiftedFiltrationM ℳ p).quotient k →ₗ[R]
     (positiveDegrees d p).truncatedLie (grading d ℳ p ℒ) (k + 1) :=
-  ((d.shiftedFiltration ℳ p).submodule (k + 1)).mapQ
+  ((d.shiftedFiltrationM ℳ p).submodule (k + 1)).mapQ
     ((positiveDegrees d p).degreeIdeal (grading d ℳ p ℒ) (k + 1)).toSubmodule
     ((moduleInclusion d ℳ p ℒ).toLinearMap.comp
       (moduleCoefficientsEquiv d ℳ p).symm.toLinearMap)
@@ -99,9 +99,9 @@ theorem moduleQuotientInclusion_mk (k : ℕ) (a : shiftedSubmodule ℳ d.monoid 
 /-- Recover the finite shifted coefficient from an arbitrary truncated probe. -/
 def moduleQuotientProjection (k : ℕ) :
     (positiveDegrees d p).truncatedLie (grading d ℳ p ℒ) (k + 1) →ₗ[R]
-      (d.shiftedFiltration ℳ p).quotient k :=
+      (d.shiftedFiltrationM ℳ p).quotient k :=
   ((positiveDegrees d p).degreeIdeal (grading d ℳ p ℒ) (k + 1)).toSubmodule.mapQ
-    ((d.shiftedFiltration ℳ p).submodule (k + 1))
+    ((d.shiftedFiltrationM ℳ p).submodule (k + 1))
     ((moduleCoefficientsEquiv d ℳ p).toLinearMap.comp
       (LieAlgebra.SemiDirectSum.projl _))
     (fun x hx => ((mem_degreeIdeal_succ d ℳ p ℒ k x).mp hx).2)
@@ -116,9 +116,9 @@ theorem moduleQuotientProjection_mk (k : ℕ) (x : ProbeLie d ℳ p ℒ) :
 /-- Recovering an included coefficient is the identity, including at order zero. -/
 @[simp]
 theorem moduleQuotientProjection_inclusion (k : ℕ)
-    (a : (d.shiftedFiltration ℳ p).quotient k) :
+    (a : (d.shiftedFiltrationM ℳ p).quotient k) :
     moduleQuotientProjection d ℳ p ℒ k (moduleQuotientInclusion d ℳ p ℒ k a) = a := by
-  obtain ⟨a, rfl⟩ := ((d.shiftedFiltration ℳ p).submodule (k + 1)).mkQ_surjective a
+  obtain ⟨a, rfl⟩ := ((d.shiftedFiltrationM ℳ p).submodule (k + 1)).mkQ_surjective a
   simp
 
 /-- No retained coefficient is lost by inclusion into the finite probe. -/
@@ -144,14 +144,14 @@ theorem range_moduleQuotientInclusion (k : ℕ) :
   simp only [PositiveDegrees.truncatedGrading_eq]
 
 /-- Charge one at extended order `k + 1` is the order-`k` shifted coefficient module. -/
-def moduleQuotientEquiv (k : ℕ) : (d.shiftedFiltration ℳ p).quotient k ≃ₗ[R]
+def moduleQuotientEquiv (k : ℕ) : (d.shiftedFiltrationM ℳ p).quotient k ≃ₗ[R]
     ↥(⨆ q, (positiveDegrees d p).truncatedGrading (grading d ℳ p ℒ) (k + 1) (q, 1)) :=
   (LinearEquiv.ofLeftInverse (moduleQuotientProjection_inclusion d ℳ p ℒ k)).trans
     (LinearEquiv.ofEq _ _ (range_moduleQuotientInclusion d ℳ p ℒ k))
 
 /-- The charge-one equivalence has the canonical finite inclusion as its underlying map. -/
 @[simp]
-theorem coe_moduleQuotientEquiv (k : ℕ) (a : (d.shiftedFiltration ℳ p).quotient k) :
+theorem coe_moduleQuotientEquiv (k : ℕ) (a : (d.shiftedFiltrationM ℳ p).quotient k) :
     (moduleQuotientEquiv d ℳ p ℒ k a :
       (positiveDegrees d p).truncatedLie (grading d ℳ p ℒ) (k + 1)) =
         moduleQuotientInclusion d ℳ p ℒ k a := by
@@ -169,18 +169,18 @@ theorem moduleQuotientEquiv_symm_apply (k : ℕ)
 /-- Probe truncation agrees with the original shifted coefficient transition. -/
 @[simp]
 theorem truncationMap_moduleQuotientInclusion {k l : ℕ} (h : k ≤ l)
-    (a : (d.shiftedFiltration ℳ p).quotient l) :
+    (a : (d.shiftedFiltrationM ℳ p).quotient l) :
     (positiveDegrees d p).truncationMap (grading d ℳ p ℒ) (Nat.add_le_add_right h 1)
       (moduleQuotientInclusion d ℳ p ℒ l a) =
-      moduleQuotientInclusion d ℳ p ℒ k ((d.shiftedFiltration ℳ p).transition h a) := by
-  obtain ⟨a, rfl⟩ := ((d.shiftedFiltration ℳ p).submodule (l + 1)).mkQ_surjective a
+      moduleQuotientInclusion d ℳ p ℒ k ((d.shiftedFiltrationM ℳ p).transition h a) := by
+  obtain ⟨a, rfl⟩ := ((d.shiftedFiltrationM ℳ p).submodule (l + 1)).mkQ_surjective a
   simp
 
 /-- Coefficient recovery commutes with transitions on the whole truncated probe. -/
 @[simp]
 theorem transition_moduleQuotientProjection {k l : ℕ} (h : k ≤ l)
     (x : (positiveDegrees d p).truncatedLie (grading d ℳ p ℒ) (l + 1)) :
-    (d.shiftedFiltration ℳ p).transition h (moduleQuotientProjection d ℳ p ℒ l x) =
+    (d.shiftedFiltrationM ℳ p).transition h (moduleQuotientProjection d ℳ p ℒ l x) =
       moduleQuotientProjection d ℳ p ℒ k
         ((positiveDegrees d p).truncationMap (grading d ℳ p ℒ) (Nat.add_le_add_right h 1) x) :=
           by
@@ -190,13 +190,13 @@ theorem transition_moduleQuotientProjection {k l : ℕ} (h : k ≤ l)
 
 /-- The mixed bracket in the finite probe is the existing order-`k` coefficient action. -/
 theorem lie_base_moduleQuotientInclusion (k : ℕ) (x : L)
-    (a : (d.shiftedLieFiltration ℒ ℳ p).quotient k) :
+    (a : (d.shiftedLieFiltrationM ℒ ℳ p).quotient k) :
     ⁅((positiveDegrees d p).degreeIdeal (grading d ℳ p ℒ) (k + 1)).mkQ
         (baseInclusion d ℳ p ℒ x), moduleQuotientInclusion d ℳ p ℒ k a⁆ =
       moduleQuotientInclusion d ℳ p ℒ k
-        (d.quotientLieAction ℒ (d.shiftedLieFiltration ℒ ℳ p).submodule
-          (d.shiftedLieFiltration ℒ ℳ p).antitone k x a) := by
-  obtain ⟨a, rfl⟩ := ((d.shiftedFiltration ℳ p).submodule (k + 1)).mkQ_surjective a
+        (d.quotientLieAction ℒ (d.shiftedLieFiltrationM ℒ ℳ p).submodule
+          (d.shiftedLieFiltrationM ℒ ℳ p).antitone k x a) := by
+  obtain ⟨a, rfl⟩ := ((d.shiftedFiltrationM ℳ p).submodule (k + 1)).mkQ_surjective a
   rw [Submodule.mkQ_apply, moduleQuotientInclusion_mk,
     PositiveDegrees.quotientLieAction_mk, moduleQuotientInclusion_mk,
     LieIdeal.mkQ_apply, ← LieSubmodule.Quotient.mk_bracket,
@@ -208,10 +208,10 @@ theorem lie_base_moduleQuotientInclusion (k : ℕ) (x : L)
 /-- Two included finite coefficients have zero bracket. -/
 @[simp]
 theorem lie_moduleQuotientInclusion (k : ℕ)
-    (a b : (d.shiftedFiltration ℳ p).quotient k) :
+    (a b : (d.shiftedFiltrationM ℳ p).quotient k) :
     ⁅moduleQuotientInclusion d ℳ p ℒ k a, moduleQuotientInclusion d ℳ p ℒ k b⁆ = 0 := by
-  obtain ⟨a, rfl⟩ := ((d.shiftedFiltration ℳ p).submodule (k + 1)).mkQ_surjective a
-  obtain ⟨b, rfl⟩ := ((d.shiftedFiltration ℳ p).submodule (k + 1)).mkQ_surjective b
+  obtain ⟨a, rfl⟩ := ((d.shiftedFiltrationM ℳ p).submodule (k + 1)).mkQ_surjective a
+  obtain ⟨b, rfl⟩ := ((d.shiftedFiltrationM ℳ p).submodule (k + 1)).mkQ_surjective b
   rw [Submodule.mkQ_apply, Submodule.mkQ_apply, moduleQuotientInclusion_mk,
     moduleQuotientInclusion_mk,
     ← LieSubmodule.Quotient.mk_bracket, lie_moduleInclusion]

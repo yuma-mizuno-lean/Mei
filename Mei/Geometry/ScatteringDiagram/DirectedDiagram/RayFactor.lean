@@ -16,7 +16,7 @@ public import Mei.Geometry.ScatteringDiagram.WallSpace.Logarithmic.RayFactor
 Let affine hyperplanes `{μ_j = a_j}` with nonzero integral normals `μ_j` carry completed tropical
 vertex labels `g_j` whose ray factors are wall labels with normal `μ_j`, for instance the
 function-wall labels `exp(log(f_j) ∂_{μ_j})` of tangent polynomials
-(`rayFactor_completedBCHExp_completedTropicalTangentField_mem_wallGroup`). If only finitely
+(`rayFactor_filtrationBCHExp_completedTropicalTangentField_mem_wallGroup`). If only finitely
 many labels have a ray factor surviving each cutoff, the ray factors of `g_j` on the supported
 rays tangent to `μ_j`, placed on the whole hyperplane, form a directed diagram
 (`DirectedDiagram.ofHyperplaneRayFactors`). Its walls are incoming full hyperplanes, and the
@@ -154,7 +154,7 @@ theorem familyLog_ofHyperplaneRayFactors [Module.Free ℤ Γ] (k : ℕ) (j : ι)
     refine (ofHyperplaneRayFactors h μ hμ a g hg hfin).mem_active k _ |>.mp hx ?_
     rw [ofHyperplaneRayFactors_label]
     exact d.projection_eq_one_of_notMem_raysAtOrder _
-      (d.rayFactor_mem_completedRaySubgroup _ _ _) k hwk
+      (d.rayFactor_mem_completedRayGroupOver _ _ _) k hwk
   rw [familyLog_eq_sum _ Sigma.fst k j s hs hact, Finset.sum_map,
     d.log_projection_eq_sum_log_projection_rayFactor _ _ k A (by simp [A])]
   simp only [Function.Embedding.sigmaMk_apply, ofHyperplaneRayFactors_label]

@@ -36,8 +36,8 @@ linear maps into the finite shifted coefficient quotient. -/
 def quotientEquiv (k : ℕ) :
     ModuleFiltration.quotient
       (M := shiftedSubmodule (grading (H := H) ℳ) d.monoid p)
-      (d.shiftedFiltration (grading (H := H) ℳ) p) k ≃ₗ[R]
-      (H →ₗ[R] (d.shiftedFiltration ℳ p).quotient k) :=
+      (d.shiftedFiltrationM (grading (H := H) ℳ) p) k ≃ₗ[R]
+      (H →ₗ[R] (d.shiftedFiltrationM ℳ p).quotient k) :=
   (d.shiftedQuotientEquivDirectSum (grading (H := H) ℳ) p k).trans
     ((DirectSum.congrLinearEquiv (fun n : d.cutoff k => pieceEquiv ℳ (p + n.val))).trans
       (PositiveDegrees.operatorCoefficientsEquiv d ℳ p k))
@@ -53,7 +53,7 @@ theorem quotientEquiv_def (k : ℕ) :
 /-- The inverse comparison reads each homogeneous map pointwise. -/
 @[simp↓ high]
 theorem quotientEquiv_symm_component (k : ℕ)
-    (f : H →ₗ[R] (d.shiftedFiltration ℳ p).quotient k) (a : H) (n : d.cutoff k) :
+    (f : H →ₗ[R] (d.shiftedFiltrationM ℳ p).quotient k) (a : H) (n : d.cutoff k) :
     eval ℳ a (d.shiftedQuotientComponent (grading (H := H) ℳ) p (p + n.val) k
         (d.degree_add_val_sub_self_le p k n)
         ((quotientEquiv (H := H) d ℳ p k).symm f)) =

@@ -24,7 +24,7 @@ completed tangent coefficient `v`, the completed label of the group `j` is `g_j`
 coefficient monoid `Q` contains `±p` for a degree `p` with `μ_j(ρ p) = 1`, the image of `f` in
 the completion of `R[Q]` is the wall function of the group `j`
 (`DirectedDiagram.FunctionWallGrouping.isWallFunction_ofRayFactors`), by the wall-function
-formula `completedBCHAction_completedBCHExp_completedTropicalTangentField_completedLog`.
+formula `completedBCHAction_filtrationBCHExp_completedTropicalTangentField_completedLog`.
 
 The ray presentation of function walls follows Gross–Hacking–Keel–Kontsevich, *Canonical bases
 for cluster algebras*, §1.1 (arXiv:1411.1394v2).
@@ -87,7 +87,7 @@ completed label of the group `j` is `g_j`. -/
 theorem label_ofRayFactors [Module.Free ℤ Γ] (j : ι)
     (v : (TropicalVertexCoefficientAction.filtration (R := R) d
       (tropicalTangentMonoid d ρ ((Int.castAddHom R).comp (μ j)))).completion)
-    (hv : g j = d.completedBCHExp ℒ
+    (hv : g j = d.filtrationBCHExp ℒ
       (completedTropicalTangentField d ρ ((Int.castAddHom R).comp (μ j)) v)) :
     (ofRayFactors hD hμ π u hu).label j = g j := by
   classical
@@ -108,8 +108,8 @@ theorem label_ofRayFactors [Module.Free ℤ Γ] (j : ι)
     refine (D.mem_active k _).mp hx ?_
     rw [hD.label]
     exact d.projection_eq_one_of_notMem_raysAtOrder _
-      (d.rayFactor_mem_completedRaySubgroup _ _ _) k hw
-  rw [hv, projection_completedBCHExp_completedTropicalTangentField_eq_noncommProd_tangentRayFactor
+      (d.rayFactor_mem_completedRayGroupOver _ _ _) k hw
+  rw [hv, projection_filtrationBCHExp_completedTropicalTangentField_eq_noncommProd_tangentRayFactor
     d ρ (μ j) v k T fun w hw hw0 => by simpa [T] using hw]
   refine (Finset.noncommProd_congr rfl (fun w _ => ?_) _).trans
     ((Finset.noncommProd_map T e _ _).symm.trans
@@ -126,7 +126,7 @@ theorem isWallFunction_ofRayFactors [Module.Free ℤ Γ] (Q : AddSubmonoid Γ) [
       (tropicalTangentMonoid d ρ ((Int.castAddHom R).comp (μ j)))).completion}
     (hf : f - 1 ∈ (TropicalVertexCoefficientAction.filtration (R := R) d
       (tropicalTangentMonoid d ρ ((Int.castAddHom R).comp (μ j)))).completionIdeal 1)
-    (hg : g j = d.completedBCHExp ℒ (completedTropicalTangentField d ρ
+    (hg : g j = d.filtrationBCHExp ℒ (completedTropicalTangentField d ρ
       ((Int.castAddHom R).comp (μ j))
       ((TropicalVertexCoefficientAction.filtration (R := R) d
         (tropicalTangentMonoid d ρ ((Int.castAddHom R).comp (μ j)))).completedLog ⟨f, hf⟩)))
@@ -144,7 +144,7 @@ theorem isWallFunction_ofRayFactors [Module.Free ℤ Γ] (Q : AddSubmonoid Γ) [
   refine ⟨⟨⟨p, hpQ⟩, by rw [hD.normal]; exact hp, ?_⟩, fun q r => ?_⟩
   · exact TropicalVertexCoefficientAction.isUnit_toCompletion_single hpQ hnpQ
   · rw [label_ofRayFactors hD hμ π u hu x.1 _ hg, hD.normal, hg, ← hF']
-    exact completedBCHAction_completedBCHExp_completedTropicalTangentField_completedLog d ρ Q
+    exact completedBCHAction_filtrationBCHExp_completedTropicalTangentField_completedLog d ρ Q
       (μ x.1) hf q r
 
 end FunctionWallGrouping

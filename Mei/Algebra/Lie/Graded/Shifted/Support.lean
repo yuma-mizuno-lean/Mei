@@ -62,10 +62,10 @@ variable {Γ R L M : Type*} [AddCommGroup Γ] [CommRing R] [Algebra ℚ R]
 including on arbitrary completed inputs. -/
 theorem shiftedCompletedInclusion_completedBCHAction (r p : Γ)
     (hrp : r - p ∈ d.monoid) (g : d.completedBCHGroup ℒ)
-    (a : d.ShiftedCoefficients ℳ r) :
+    (a : d.ShiftedCompletion ℳ r) :
     d.shiftedCompletedInclusion ℳ r p hrp
-        ((d.shiftedLieFiltration ℒ ℳ r).completedBCHAction d ℒ g a) =
-      (d.shiftedLieFiltration ℒ ℳ p).completedBCHAction d ℒ g
+        ((d.shiftedLieFiltrationM ℒ ℳ r).completedBCHAction d ℒ g a) =
+      (d.shiftedLieFiltrationM ℒ ℳ p).completedBCHAction d ℒ g
         (d.shiftedCompletedInclusion ℳ r p hrp a) := by
   let ψ : d.shiftedLieSubmodule ℒ ℳ r →ₗ[R] d.shiftedLieSubmodule ℒ ℳ p :=
     shiftedSupportInclusion ℳ d.monoid r p hrp
@@ -76,39 +76,39 @@ theorem shiftedCompletedInclusion_completedBCHAction (r p : Γ)
     apply Subtype.ext
     simp only [hψ, LieSubmodule.coe_bracket, GradedLieHom.id_apply]
   simpa only [shiftedCompletedInclusion_def, GradedLieHom.completedMap_id, MonoidHom.id_apply] using
-    (d.shiftedLieFiltration ℒ ℳ r).completionMap_completedBCHAction_of_gradedLieHom
-      (d.shiftedLieFiltration ℒ ℳ p) (GradedLieHom.id (d := d) ℒ)
+    (d.shiftedLieFiltrationM ℒ ℳ r).completionMap_completedBCHAction_of_gradedLieHom
+      (d.shiftedLieFiltrationM ℒ ℳ p) (GradedLieHom.id (d := d) ℒ)
       ψ id monotone_id
-      (fun k => d.shiftedSupportInclusion_filtered ℳ r p hrp (k + 1)) hequiv g a
+      (fun k => d.shiftedFiltration_le_comap_shiftedSupportInclusion ℳ r p hrp (k + 1)) hequiv g a
 
 /-- The action preserves and reflects support in any contained translate.
 This applies to arbitrary completed coefficients, not only homogeneous inputs. -/
 theorem completedBCHAction_mem_range_shiftedCompletedInclusion_iff (r p : Γ)
     (hrp : r - p ∈ d.monoid) (g : d.completedBCHGroup ℒ)
-    (a : d.ShiftedCoefficients ℳ p) :
-    (d.shiftedLieFiltration ℒ ℳ p).completedBCHAction d ℒ g a ∈
+    (a : d.ShiftedCompletion ℳ p) :
+    (d.shiftedLieFiltrationM ℒ ℳ p).completedBCHAction d ℒ g a ∈
         LinearMap.range (d.shiftedCompletedInclusion ℳ r p hrp) ↔
       a ∈ LinearMap.range (d.shiftedCompletedInclusion ℳ r p hrp) := by
   constructor
   · rintro ⟨b, hb⟩
-    refine ⟨(d.shiftedLieFiltration ℒ ℳ r).completedBCHAction d ℒ g⁻¹ b, ?_⟩
+    refine ⟨(d.shiftedLieFiltrationM ℒ ℳ r).completedBCHAction d ℒ g⁻¹ b, ?_⟩
     rw [shiftedCompletedInclusion_completedBCHAction, hb]
     rw [map_inv]
     exact LinearEquiv.symm_apply_apply
-      ((d.shiftedLieFiltration ℒ ℳ p).completedBCHAction d ℒ g) a
+      ((d.shiftedLieFiltrationM ℒ ℳ p).completedBCHAction d ℒ g) a
   · rintro ⟨b, rfl⟩
-    exact ⟨(d.shiftedLieFiltration ℒ ℳ r).completedBCHAction d ℒ g b,
+    exact ⟨(d.shiftedLieFiltrationM ℒ ℳ r).completedBCHAction d ℒ g b,
       d.shiftedCompletedInclusion_completedBCHAction ℒ ℳ r p hrp g b⟩
 
 /-- If a coefficient has support in `r + P`, so does its image under any BCH label.
 The ambient origin `p` may be strictly below `r`. -/
 theorem shiftedHomogeneousComponent_completedBCHAction_eq_zero_of_support
     (r p : Γ) (hrp : r - p ∈ d.monoid) (g : d.completedBCHGroup ℒ)
-    (a : d.ShiftedCoefficients ℳ p)
+    (a : d.ShiftedCompletion ℳ p)
     (ha : ∀ q, q - r ∉ d.monoid → d.shiftedHomogeneousComponent ℳ p q a = 0)
     {q : Γ} (hq : q - r ∉ d.monoid) :
     d.shiftedHomogeneousComponent ℳ p q
-      ((d.shiftedLieFiltration ℒ ℳ p).completedBCHAction d ℒ g a) = 0 := by
+      ((d.shiftedLieFiltrationM ℒ ℳ p).completedBCHAction d ℒ g a) = 0 := by
   apply (d.mem_range_shiftedCompletedInclusion_iff ℳ r p hrp _).mp _ q hq
   exact (d.completedBCHAction_mem_range_shiftedCompletedInclusion_iff ℒ ℳ r p hrp g a).mpr
     ((d.mem_range_shiftedCompletedInclusion_iff ℳ r p hrp a).mpr ha)
@@ -120,10 +120,10 @@ theorem shiftedHomogeneousComponent_completedBCHAction_of_mem_eq_zero
     (g : d.completedBCHGroup ℒ) (a : shiftedSubmodule ℳ d.monoid p)
     (ha : (a : M) ∈ ℳ r) (hq : q - r ∉ d.monoid) :
     d.shiftedHomogeneousComponent ℳ p q
-      ((d.shiftedLieFiltration ℒ ℳ p).completedBCHAction d ℒ g
-        ((d.shiftedFiltration ℳ p).of a)) = 0 := by
+      ((d.shiftedLieFiltrationM ℒ ℳ p).completedBCHAction d ℒ g
+        ((d.shiftedFiltrationM ℳ p).of a)) = 0 := by
   apply d.shiftedHomogeneousComponent_completedBCHAction_eq_zero_of_support ℒ ℳ r p hrp g
-    ((d.shiftedFiltration ℳ p).of a) _ hq
+    ((d.shiftedFiltrationM ℳ p).of a) _ hq
   intro u hu
   rw [shiftedHomogeneousComponent_of]
   apply Subtype.ext
@@ -137,8 +137,8 @@ theorem shiftedHomogeneousComponent_completedBCHAction_of_mem_same
     (g : d.completedBCHGroup ℒ) (a : shiftedSubmodule ℳ d.monoid p)
     (ha : (a : M) ∈ ℳ r) :
     d.shiftedHomogeneousComponent ℳ p r
-      ((d.shiftedLieFiltration ℒ ℳ p).completedBCHAction d ℒ g
-        ((d.shiftedFiltration ℳ p).of a)) = ⟨a, ha⟩ := by
+      ((d.shiftedLieFiltrationM ℒ ℳ p).completedBCHAction d ℒ g
+        ((d.shiftedFiltrationM ℳ p).of a)) = ⟨a, ha⟩ := by
   let b : shiftedSubmodule ℳ d.monoid r := ⟨a, by
     exact le_shiftedSubmodule ℳ d.monoid r d.monoid.zero_mem (by simpa using ha)⟩
   have hb : shiftedSupportInclusion ℳ d.monoid r p hrp b = a := by
@@ -158,8 +158,8 @@ theorem sub_mem_monoid_of_shiftedHomogeneousComponent_completedBCHAction_ne_zero
     (g : d.completedBCHGroup ℒ) (a : shiftedSubmodule ℳ d.monoid p)
     (ha : (a : M) ∈ ℳ r)
     (hq : d.shiftedHomogeneousComponent ℳ p q
-      ((d.shiftedLieFiltration ℒ ℳ p).completedBCHAction d ℒ g
-        ((d.shiftedFiltration ℳ p).of a)) ≠ 0) :
+      ((d.shiftedLieFiltrationM ℒ ℳ p).completedBCHAction d ℒ g
+        ((d.shiftedFiltrationM ℳ p).of a)) ≠ 0) :
     q - r ∈ d.monoid := by
   by_contra h
   exact hq (d.shiftedHomogeneousComponent_completedBCHAction_of_mem_eq_zero ℒ ℳ p hrp g a ha h)
@@ -171,8 +171,8 @@ theorem degree_lt_of_shiftedHomogeneousComponent_completedBCHAction_ne_zero
     (g : d.completedBCHGroup ℒ) (a : shiftedSubmodule ℳ d.monoid p)
     (ha : (a : M) ∈ ℳ r)
     (hq : d.shiftedHomogeneousComponent ℳ p q
-      ((d.shiftedLieFiltration ℒ ℳ p).completedBCHAction d ℒ g
-        ((d.shiftedFiltration ℳ p).of a)) ≠ 0) :
+      ((d.shiftedLieFiltrationM ℒ ℳ p).completedBCHAction d ℒ g
+        ((d.shiftedFiltrationM ℳ p).of a)) ≠ 0) :
     d.degree (r - p) < d.degree (q - p) := by
   have hm := d.sub_mem_monoid_of_shiftedHomogeneousComponent_completedBCHAction_ne_zero
     ℒ ℳ p hrp g a ha hq
@@ -189,7 +189,7 @@ theorem sub_mem_monoid_of_shiftedQuotientComponent_truncatedBCHAction_ne_zero
     (k : ℕ) (g : d.truncatedGroup ℒ k) (a : shiftedSubmodule ℳ d.monoid p)
     (ha : (a : M) ∈ ℳ r) (hk : d.degree (q - p) ≤ k)
     (hq : d.shiftedQuotientComponent ℳ p q k hk
-      ((d.shiftedLieFiltration ℒ ℳ p).truncatedBCHAction d ℒ k
+      ((d.shiftedLieFiltrationM ℒ ℳ p).truncatedBCHAction d ℒ k
         g (Submodule.Quotient.mk a)) ≠ 0) :
     q - r ∈ d.monoid := by
   obtain ⟨g, rfl⟩ := TauCeti.CompletedGroup.projection_surjective (d.bchTower ℒ)
@@ -206,7 +206,7 @@ theorem degree_lt_of_shiftedQuotientComponent_truncatedBCHAction_ne_zero
     (k : ℕ) (g : d.truncatedGroup ℒ k) (a : shiftedSubmodule ℳ d.monoid p)
     (ha : (a : M) ∈ ℳ r) (hk : d.degree (q - p) ≤ k)
     (hq : d.shiftedQuotientComponent ℳ p q k hk
-      ((d.shiftedLieFiltration ℒ ℳ p).truncatedBCHAction d ℒ k
+      ((d.shiftedLieFiltrationM ℒ ℳ p).truncatedBCHAction d ℒ k
         g (Submodule.Quotient.mk a)) ≠ 0) :
     d.degree (r - p) < d.degree (q - p) := by
   obtain ⟨g, rfl⟩ := TauCeti.CompletedGroup.projection_surjective (d.bchTower ℒ)
@@ -223,7 +223,7 @@ theorem shiftedQuotientComponent_truncatedBCHAction_of_mem_same
     (k : ℕ) (g : d.truncatedGroup ℒ k) (a : shiftedSubmodule ℳ d.monoid p)
     (ha : (a : M) ∈ ℳ r) (hk : d.degree (r - p) ≤ k) :
     d.shiftedQuotientComponent ℳ p r k hk
-      ((d.shiftedLieFiltration ℒ ℳ p).truncatedBCHAction d ℒ k
+      ((d.shiftedLieFiltrationM ℒ ℳ p).truncatedBCHAction d ℒ k
         g (Submodule.Quotient.mk a)) = ⟨a, ha⟩ := by
   obtain ⟨g, rfl⟩ := TauCeti.CompletedGroup.projection_surjective (d.bchTower ℒ)
     (fun n => d.bchTower_map_surjective ℒ (CategoryTheory.homOfLE (Nat.le_succ n)).op) k g
@@ -238,7 +238,7 @@ variable {Γ : Type} [AddCommGroup Γ] [DecidableEq Γ]
   [GradedLieAlgebra ℒ] [IsPositiveGrading d ℒ] [DirectSum.Decomposition ℳ]
   [SetLike.GradedBracket ℒ ℳ] (p : Γ)
 
-local notation "F" => d.shiftedLieFiltration ℒ ℳ p
+local notation "F" => d.shiftedLieFiltrationM ℒ ℳ p
 local notation "G(" k ")" => TauCeti.InternalGrading.piece (d.shiftedQuotientGrading ℳ p k)
 
 /-- The unchanged relative-degree component of a finite BCH action fixes every
@@ -371,7 +371,7 @@ variable {Γ : Type} {R L M : Type*} [AddCommGroup Γ] [CommRing R] [Algebra ℚ
   [GradedLieAlgebra ℒ] [IsPositiveGrading d ℒ] [SetLike.GradedBracket ℒ ℳ]
   [LieAlgebra ℚ L] [IsScalarTower ℚ R L] [DirectSum.Decomposition ℳ] (p : Γ)
 
-local notation "F" => d.shiftedLieFiltration ℒ ℳ p
+local notation "F" => d.shiftedLieFiltrationM ℒ ℳ p
 
 /-- A surviving component of the actual finite shifted BCH action has an
 allowed relative degree increment, for any label, including an inverse label. -/

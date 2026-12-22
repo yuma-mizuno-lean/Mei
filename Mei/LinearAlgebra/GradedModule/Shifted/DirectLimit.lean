@@ -79,12 +79,12 @@ theorem coefficientOrigin_sub_mem {s t : Multiset d.monoid} (h : s ≤ t) :
 
 /-- The inclusion maps of the multiset-indexed shifted completion system. -/
 def coefficientInclusion (s t : Multiset d.monoid) (h : s ≤ t) :
-    d.ShiftedCoefficients ℳ (d.coefficientOrigin s) →ₗ[R]
-      d.ShiftedCoefficients ℳ (d.coefficientOrigin t) :=
+    d.ShiftedCompletion ℳ (d.coefficientOrigin s) →ₗ[R]
+      d.ShiftedCompletion ℳ (d.coefficientOrigin t) :=
   d.shiftedCompletedInclusion ℳ _ _ (d.coefficientOrigin_sub_mem h)
 
 instance instDirectedSystemCoefficientInclusion :
-    DirectedSystem (fun s : Multiset d.monoid => d.ShiftedCoefficients ℳ (d.coefficientOrigin s))
+    DirectedSystem (fun s : Multiset d.monoid => d.ShiftedCompletion ℳ (d.coefficientOrigin s))
       (fun s t h => d.coefficientInclusion ℳ s t h) where
   map_self s x := d.shiftedCompletedInclusion_refl ℳ (d.coefficientOrigin s) x
   map_map _ _ _ hst htu x := d.shiftedCompletedInclusion_trans ℳ _ _
@@ -100,28 +100,28 @@ theorem coefficientInclusion_eq (s t : Multiset d.monoid) (h : s ≤ t) :
 /-- Coefficients of the direct limit of completed shifted coefficient modules over translates
 by minus the sum of a finite multiset of positive degrees. -/
 abbrev ShiftedDirectLimit :=
-  Module.DirectLimit (fun s : Multiset d.monoid => d.ShiftedCoefficients ℳ (d.coefficientOrigin s))
+  Module.DirectLimit (fun s : Multiset d.monoid => d.ShiftedCompletion ℳ (d.coefficientOrigin s))
     (fun s t h => d.coefficientInclusion ℳ s t h)
 
 /-- Include one completed coefficient chart in the direct limit. -/
 def toShiftedDirectLimit (s : Multiset d.monoid) :
-    d.ShiftedCoefficients ℳ (d.coefficientOrigin s) →ₗ[R] d.ShiftedDirectLimit ℳ :=
+    d.ShiftedCompletion ℳ (d.coefficientOrigin s) →ₗ[R] d.ShiftedDirectLimit ℳ :=
   Module.DirectLimit.of R (Multiset d.monoid)
-    (fun s => d.ShiftedCoefficients ℳ (d.coefficientOrigin s))
+    (fun s => d.ShiftedCompletion ℳ (d.coefficientOrigin s))
     (fun s t h => d.coefficientInclusion ℳ s t h) s
 
 /-- The chart embedding is Mathlib's canonical direct-limit inclusion. -/
 theorem toShiftedDirectLimit_apply (s : Multiset d.monoid)
-    (x : d.ShiftedCoefficients ℳ (d.coefficientOrigin s)) :
+    (x : d.ShiftedCompletion ℳ (d.coefficientOrigin s)) :
     d.toShiftedDirectLimit ℳ s x =
       Module.DirectLimit.of R (Multiset d.monoid)
-        (fun s => d.ShiftedCoefficients ℳ (d.coefficientOrigin s))
+        (fun s => d.ShiftedCompletion ℳ (d.coefficientOrigin s))
         (fun s t h => d.coefficientInclusion ℳ s t h) s x := (rfl)
 
 /-- Enlarging a chart leaves its direct-limit element unchanged. -/
 @[simp]
 theorem toShiftedDirectLimit_inclusion {s t : Multiset d.monoid} (h : s ≤ t)
-    (x : d.ShiftedCoefficients ℳ (d.coefficientOrigin s)) :
+    (x : d.ShiftedCompletion ℳ (d.coefficientOrigin s)) :
     d.toShiftedDirectLimit ℳ t (d.coefficientInclusion ℳ s t h x) =
       d.toShiftedDirectLimit ℳ s x := by
   simp only [toShiftedDirectLimit]
@@ -156,13 +156,13 @@ theorem exists_coefficientOrigin_of_spanning
 /-- Include an arbitrary origin using a specified containing multiset chart. -/
 def toShiftedDirectLimitOfChart (p : Γ) (s : Multiset d.monoid)
     (hp : p - d.coefficientOrigin s ∈ d.monoid) :
-    d.ShiftedCoefficients ℳ p →ₗ[R] d.ShiftedDirectLimit ℳ :=
+    d.ShiftedCompletion ℳ p →ₗ[R] d.ShiftedDirectLimit ℳ :=
   (d.toShiftedDirectLimit ℳ s).comp
     (d.shiftedCompletedInclusion ℳ p (d.coefficientOrigin s) hp)
 
 /-- An arbitrary-origin embedding first includes its support in the specified chart. -/
 theorem toShiftedDirectLimitOfChart_apply (p : Γ) (s : Multiset d.monoid)
-    (hp : p - d.coefficientOrigin s ∈ d.monoid) (x : d.ShiftedCoefficients ℳ p) :
+    (hp : p - d.coefficientOrigin s ∈ d.monoid) (x : d.ShiftedCompletion ℳ p) :
     d.toShiftedDirectLimitOfChart ℳ p s hp x =
       d.toShiftedDirectLimit ℳ s (d.shiftedCompletedInclusion ℳ p (d.coefficientOrigin s) hp x) :=
   (rfl)
@@ -177,7 +177,7 @@ theorem toShiftedDirectLimitOfChart_injective [DirectSum.Decomposition ℳ]
 
 /-- A canonical chart inclusion is the arbitrary-origin inclusion at its own origin. -/
 theorem toShiftedDirectLimit_eq_ofChart (s : Multiset d.monoid)
-    (x : d.ShiftedCoefficients ℳ (d.coefficientOrigin s)) :
+    (x : d.ShiftedCompletion ℳ (d.coefficientOrigin s)) :
     d.toShiftedDirectLimit ℳ s x =
       d.toShiftedDirectLimitOfChart ℳ (d.coefficientOrigin s) s (by simp) x := by
   rw [toShiftedDirectLimitOfChart_apply, shiftedCompletedInclusion_refl]

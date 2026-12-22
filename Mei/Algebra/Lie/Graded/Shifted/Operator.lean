@@ -43,7 +43,7 @@ variable {L : Type*} [LieRing L] [LieAlgebra R L] [Algebra ℚ R]
   (ℒ : Γ → Submodule R L) [GradedLieAlgebra ℒ] [IsPositiveGrading d ℒ]
   [SetLike.GradedBracket ℒ ℳ]
 
-local notation "F" => d.shiftedLieFiltration ℒ ℳ p
+local notation "F" => d.shiftedLieFiltrationM ℒ ℳ p
 local notation "O(" k ")" => (⨁ n : d.cutoff k, H →ₗ[R] ℳ (p + (n : Γ)))
 
 /-- The truncated BCH action on homogeneous operator coefficients, by postcomposition

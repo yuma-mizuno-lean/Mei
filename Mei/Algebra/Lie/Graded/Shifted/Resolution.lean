@@ -48,7 +48,7 @@ variable {Γ : Type} {R L M : Type*} [AddCommGroup Γ] [CommRing R] [Algebra ℚ
   (ℳ : Γ → Submodule R M) [GradedLieAlgebra ℒ] [IsPositiveGrading d ℒ]
   [DirectSum.Decomposition ℳ] [SetLike.GradedBracket ℒ ℳ] (p : Γ)
 
-local notation "F" => d.shiftedLieFiltration ℒ ℳ p
+local notation "F" => d.shiftedLieFiltrationM ℒ ℳ p
 local notation "G(" k ")" => TauCeti.InternalGrading.piece (d.shiftedQuotientGrading ℳ p k)
 
 /-- The action of a BCH word is the finite sum of its whole-component history

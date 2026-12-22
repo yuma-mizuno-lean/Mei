@@ -52,8 +52,8 @@ variable {R Γ Λ V E ι κ κ' : Type*} {M L : Type u} [CommRing R] [Algebra �
   (D : DirectedDiagram (d := positiveDegrees d p) (h.prod h') (wallSpaces d ℳ p ℒ H) ι)
   (B : DirectedDiagram (d := d) h H κ) (B' : DirectedDiagram (d := d) h H κ')
 
-local notation "F" => d.shiftedFiltration ℳ p
-local notation "A" => d.shiftedLieFiltration ℒ ℳ p
+local notation "F" => d.shiftedFiltrationM ℳ p
+local notation "A" => d.shiftedLieFiltrationM ℒ ℳ p
 
 /-- Equivalent finite probe diagrams have equal extended coefficients at every
 allowed base endpoint. Neither endpoint needs to be generic for a probe

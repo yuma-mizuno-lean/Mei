@@ -88,9 +88,9 @@ variable {R A Γ : Type*} [CommSemiring R] [Semiring A] [Algebra R A]
 @[grind .]
 theorem _root_.TauCeti.PositiveDegrees.shiftedMul_mem_shiftedFiltration {a b : ℕ}
     {x : shiftedSubmodule 𝒜 d.monoid p} {y : shiftedSubmodule 𝒜 d.monoid q}
-    (hx : x ∈ (d.shiftedFiltration 𝒜 p).submodule a)
-    (hy : y ∈ (d.shiftedFiltration 𝒜 q).submodule b) :
-    shiftedMul 𝒜 d.monoid p q x y ∈ (d.shiftedFiltration 𝒜 (p + q)).submodule (a + b) := by
+    (hx : x ∈ (d.shiftedFiltrationM 𝒜 p).submodule a)
+    (hy : y ∈ (d.shiftedFiltrationM 𝒜 q).submodule b) :
+    shiftedMul 𝒜 d.monoid p q x y ∈ (d.shiftedFiltrationM 𝒜 (p + q)).submodule (a + b) := by
   have hmul :
       TauCeti.DirectSum.degreeTail 𝒜 (fun i => d.degree (i - p)) a *
           TauCeti.DirectSum.degreeTail 𝒜 (fun i => d.degree (i - q)) b ≤
@@ -123,11 +123,11 @@ variable {R A Γ : Type*} [CommRing R] [Ring A] [Algebra R A]
 
 /-- Products of shifted coefficients in a fixed finite quotient. -/
 def _root_.TauCeti.PositiveDegrees.shiftedQuotientMul (k : ℕ) :
-    (d.shiftedFiltration 𝒜 p).quotient k →ₗ[R]
-      (d.shiftedFiltration 𝒜 q).quotient k →ₗ[R]
-        (d.shiftedFiltration 𝒜 (p + q)).quotient k :=
+    (d.shiftedFiltrationM 𝒜 p).quotient k →ₗ[R]
+      (d.shiftedFiltrationM 𝒜 q).quotient k →ₗ[R]
+        (d.shiftedFiltrationM 𝒜 (p + q)).quotient k :=
   ModuleFiltration.quotientBilinear
-    (d.shiftedFiltration 𝒜 p) (d.shiftedFiltration 𝒜 q) (d.shiftedFiltration 𝒜 (p + q))
+    (d.shiftedFiltrationM 𝒜 p) (d.shiftedFiltrationM 𝒜 q) (d.shiftedFiltrationM 𝒜 (p + q))
     (shiftedMul 𝒜 d.monoid p q)
     (fun _ _ _ _ => d.shiftedMul_mem_shiftedFiltration 𝒜 p q) k
 
@@ -140,49 +140,49 @@ theorem _root_.TauCeti.PositiveDegrees.shiftedQuotientMul_mk (k : ℕ)
   ModuleFiltration.quotientBilinear_mk _ _ _ _ _ k x y
 
 /-- Products of completed shifted coefficients, with shifts added. -/
-def _root_.TauCeti.PositiveDegrees.shiftedCompletionMul : d.ShiftedCoefficients 𝒜 p →ₗ[R]
-    d.ShiftedCoefficients 𝒜 q →ₗ[R] d.ShiftedCoefficients 𝒜 (p + q) :=
+def _root_.TauCeti.PositiveDegrees.shiftedCompletionMul : d.ShiftedCompletion 𝒜 p →ₗ[R]
+    d.ShiftedCompletion 𝒜 q →ₗ[R] d.ShiftedCompletion 𝒜 (p + q) :=
   ModuleFiltration.completionBilinear
-    (d.shiftedFiltration 𝒜 p) (d.shiftedFiltration 𝒜 q) (d.shiftedFiltration 𝒜 (p + q))
+    (d.shiftedFiltrationM 𝒜 p) (d.shiftedFiltrationM 𝒜 q) (d.shiftedFiltrationM 𝒜 (p + q))
     (shiftedMul 𝒜 d.monoid p q)
     (fun _ _ _ _ => d.shiftedMul_mem_shiftedFiltration 𝒜 p q)
 
 /-- The shifted product is the general completed bilinear pairing for multiplication. -/
 theorem _root_.TauCeti.PositiveDegrees.shiftedCompletionMul_def :
     d.shiftedCompletionMul 𝒜 p q = ModuleFiltration.completionBilinear
-      (d.shiftedFiltration 𝒜 p) (d.shiftedFiltration 𝒜 q) (d.shiftedFiltration 𝒜 (p + q))
+      (d.shiftedFiltrationM 𝒜 p) (d.shiftedFiltrationM 𝒜 q) (d.shiftedFiltrationM 𝒜 (p + q))
       (shiftedMul 𝒜 d.monoid p q)
       (fun _ _ _ _ => d.shiftedMul_mem_shiftedFiltration 𝒜 p q) := (rfl)
 
 /-- Projecting a completed shifted product gives the product of its projections. -/
 theorem _root_.TauCeti.PositiveDegrees.projection_shiftedCompletionMul_eq_quotient (k : ℕ)
-    (x : d.ShiftedCoefficients 𝒜 p) (y : d.ShiftedCoefficients 𝒜 q) :
-    (d.shiftedFiltration 𝒜 (p + q)).projection k (d.shiftedCompletionMul 𝒜 p q x y) =
+    (x : d.ShiftedCompletion 𝒜 p) (y : d.ShiftedCompletion 𝒜 q) :
+    (d.shiftedFiltrationM 𝒜 (p + q)).projection k (d.shiftedCompletionMul 𝒜 p q x y) =
       d.shiftedQuotientMul 𝒜 p q k
-        ((d.shiftedFiltration 𝒜 p).projection k x)
-        ((d.shiftedFiltration 𝒜 q).projection k y) :=
+        ((d.shiftedFiltrationM 𝒜 p).projection k x)
+        ((d.shiftedFiltrationM 𝒜 q).projection k y) :=
   ModuleFiltration.projection_completionBilinear _ _ _ _ _ k x y
 
 /-- Products of representatives compute each projection of a completed product. -/
 theorem _root_.TauCeti.PositiveDegrees.projection_shiftedCompletionMul (k : ℕ)
-    (x : d.ShiftedCoefficients 𝒜 p) (y : d.ShiftedCoefficients 𝒜 q)
+    (x : d.ShiftedCompletion 𝒜 p) (y : d.ShiftedCompletion 𝒜 q)
     (u : shiftedSubmodule 𝒜 d.monoid p) (v : shiftedSubmodule 𝒜 d.monoid q)
-    (hu : Submodule.Quotient.mk u = (d.shiftedFiltration 𝒜 p).projection k x)
-    (hv : Submodule.Quotient.mk v = (d.shiftedFiltration 𝒜 q).projection k y) :
-    (d.shiftedFiltration 𝒜 (p + q)).projection k (d.shiftedCompletionMul 𝒜 p q x y) =
+    (hu : Submodule.Quotient.mk u = (d.shiftedFiltrationM 𝒜 p).projection k x)
+    (hv : Submodule.Quotient.mk v = (d.shiftedFiltrationM 𝒜 q).projection k y) :
+    (d.shiftedFiltrationM 𝒜 (p + q)).projection k (d.shiftedCompletionMul 𝒜 p q x y) =
       Submodule.Quotient.mk (shiftedMul 𝒜 d.monoid p q u v) := by
   rw [projection_shiftedCompletionMul_eq_quotient, ← hu, ← hv, shiftedQuotientMul_mk]
 
 /-- Commuting ambient coefficients give symmetric completed products in a common chart. -/
 theorem _root_.TauCeti.PositiveDegrees.shiftedCompletionMul_comm_same_origin
-    (hcomm : ∀ a b : A, Commute a b) (p : Γ) (x y : d.ShiftedCoefficients 𝒜 p) :
+    (hcomm : ∀ a b : A, Commute a b) (p : Γ) (x y : d.ShiftedCompletion 𝒜 p) :
     d.shiftedCompletionMul 𝒜 p p x y = d.shiftedCompletionMul 𝒜 p p y x := by
-  apply (d.shiftedFiltration 𝒜 (p + p)).completion_ext
+  apply (d.shiftedFiltrationM 𝒜 (p + p)).completion_ext
   intro k
-  obtain ⟨a, ha⟩ := ((d.shiftedFiltration 𝒜 p).submodule (k + 1)).mkQ_surjective
-    ((d.shiftedFiltration 𝒜 p).projection k x)
-  obtain ⟨b, hb⟩ := ((d.shiftedFiltration 𝒜 p).submodule (k + 1)).mkQ_surjective
-    ((d.shiftedFiltration 𝒜 p).projection k y)
+  obtain ⟨a, ha⟩ := ((d.shiftedFiltrationM 𝒜 p).submodule (k + 1)).mkQ_surjective
+    ((d.shiftedFiltrationM 𝒜 p).projection k x)
+  obtain ⟨b, hb⟩ := ((d.shiftedFiltrationM 𝒜 p).submodule (k + 1)).mkQ_surjective
+    ((d.shiftedFiltrationM 𝒜 p).projection k y)
   rw [d.projection_shiftedCompletionMul 𝒜 p p k x y a b ha hb,
     d.projection_shiftedCompletionMul 𝒜 p p k y x b a hb ha]
   apply congrArg Submodule.Quotient.mk
@@ -194,34 +194,34 @@ theorem _root_.TauCeti.PositiveDegrees.shiftedCompletionMul_comm_same_origin
 theorem _root_.TauCeti.PositiveDegrees.shiftedCompletionMul_of
     (x : shiftedSubmodule 𝒜 d.monoid p) (y : shiftedSubmodule 𝒜 d.monoid q) :
     d.shiftedCompletionMul 𝒜 p q
-      ((d.shiftedFiltration 𝒜 p).of x) ((d.shiftedFiltration 𝒜 q).of y) =
-      (d.shiftedFiltration 𝒜 (p + q)).of (shiftedMul 𝒜 d.monoid p q x y) :=
+      ((d.shiftedFiltrationM 𝒜 p).of x) ((d.shiftedFiltrationM 𝒜 q).of y) =
+      (d.shiftedFiltrationM 𝒜 (p + q)).of (shiftedMul 𝒜 d.monoid p q x y) :=
   ModuleFiltration.completionBilinear_of _ _ _ _ _ x y
 
 /-- Completed products add relative orders, including order zero. -/
 @[grind .]
 theorem _root_.TauCeti.PositiveDegrees.shiftedCompletionMul_mem_completedFiltration {a b : ℕ}
-    {x : d.ShiftedCoefficients 𝒜 p} {y : d.ShiftedCoefficients 𝒜 q}
-    (hx : x ∈ (d.shiftedFiltration 𝒜 p).completedFiltration.submodule a)
-    (hy : y ∈ (d.shiftedFiltration 𝒜 q).completedFiltration.submodule b) :
+    {x : d.ShiftedCompletion 𝒜 p} {y : d.ShiftedCompletion 𝒜 q}
+    (hx : x ∈ (d.shiftedFiltrationM 𝒜 p).completedFiltration.submodule a)
+    (hy : y ∈ (d.shiftedFiltrationM 𝒜 q).completedFiltration.submodule b) :
     d.shiftedCompletionMul 𝒜 p q x y ∈
-      (d.shiftedFiltration 𝒜 (p + q)).completedFiltration.submodule (a + b) :=
+      (d.shiftedFiltrationM 𝒜 (p + q)).completedFiltration.submodule (a + b) :=
   ModuleFiltration.completionBilinear_mem_completedFiltration _ _ _ _ _ hx hy
 
 omit [SetLike.GradedMul 𝒜] in
 private theorem projection_cast {s t : Γ} (h : s = t)
-    (x : d.ShiftedCoefficients 𝒜 s) (k : ℕ) :
-    (d.shiftedFiltration 𝒜 t).projection k
-        (cast (congrArg (d.ShiftedCoefficients 𝒜) h) x) =
-      cast (congrArg (fun s => (d.shiftedFiltration 𝒜 s).quotient k) h)
-        ((d.shiftedFiltration 𝒜 s).projection k x) := by
+    (x : d.ShiftedCompletion 𝒜 s) (k : ℕ) :
+    (d.shiftedFiltrationM 𝒜 t).projection k
+        (cast (congrArg (d.ShiftedCompletion 𝒜) h) x) =
+      cast (congrArg (fun s => (d.shiftedFiltrationM 𝒜 s).quotient k) h)
+        ((d.shiftedFiltrationM 𝒜 s).projection k x) := by
   subst t
   rfl
 
 omit [SetLike.GradedMul 𝒜] in
 private theorem quotient_cast_mk {s t : Γ} (h : s = t)
     (x : shiftedSubmodule 𝒜 d.monoid s) (k : ℕ) :
-    cast (congrArg (fun s => (d.shiftedFiltration 𝒜 s).quotient k) h)
+    cast (congrArg (fun s => (d.shiftedFiltrationM 𝒜 s).quotient k) h)
         (Submodule.Quotient.mk x) =
       Submodule.Quotient.mk
         (⟨(x : A), by simpa only [← h] using x.property⟩ : shiftedSubmodule 𝒜 d.monoid t) := by
@@ -230,19 +230,19 @@ private theorem quotient_cast_mk {s t : Γ} (h : s = t)
 
 /-- Completed shifted products are associative after identifying the equal total shifts. -/
 theorem _root_.TauCeti.PositiveDegrees.shiftedCompletionMul_assoc (r : Γ)
-    (x : d.ShiftedCoefficients 𝒜 p) (y : d.ShiftedCoefficients 𝒜 q)
-    (z : d.ShiftedCoefficients 𝒜 r) :
-    cast (congrArg (d.ShiftedCoefficients 𝒜) (add_assoc p q r))
+    (x : d.ShiftedCompletion 𝒜 p) (y : d.ShiftedCompletion 𝒜 q)
+    (z : d.ShiftedCompletion 𝒜 r) :
+    cast (congrArg (d.ShiftedCompletion 𝒜) (add_assoc p q r))
         (d.shiftedCompletionMul 𝒜 (p + q) r (d.shiftedCompletionMul 𝒜 p q x y) z) =
       d.shiftedCompletionMul 𝒜 p (q + r) x (d.shiftedCompletionMul 𝒜 q r y z) := by
-  apply (d.shiftedFiltration 𝒜 (p + (q + r))).completion_ext
+  apply (d.shiftedFiltrationM 𝒜 (p + (q + r))).completion_ext
   intro k
-  obtain ⟨u, hu⟩ := ((d.shiftedFiltration 𝒜 p).submodule (k + 1)).mkQ_surjective
-    ((d.shiftedFiltration 𝒜 p).projection k x)
-  obtain ⟨v, hv⟩ := ((d.shiftedFiltration 𝒜 q).submodule (k + 1)).mkQ_surjective
-    ((d.shiftedFiltration 𝒜 q).projection k y)
-  obtain ⟨w, hw⟩ := ((d.shiftedFiltration 𝒜 r).submodule (k + 1)).mkQ_surjective
-    ((d.shiftedFiltration 𝒜 r).projection k z)
+  obtain ⟨u, hu⟩ := ((d.shiftedFiltrationM 𝒜 p).submodule (k + 1)).mkQ_surjective
+    ((d.shiftedFiltrationM 𝒜 p).projection k x)
+  obtain ⟨v, hv⟩ := ((d.shiftedFiltrationM 𝒜 q).submodule (k + 1)).mkQ_surjective
+    ((d.shiftedFiltrationM 𝒜 q).projection k y)
+  obtain ⟨w, hw⟩ := ((d.shiftedFiltrationM 𝒜 r).submodule (k + 1)).mkQ_surjective
+    ((d.shiftedFiltrationM 𝒜 r).projection k z)
   have huv := d.projection_shiftedCompletionMul 𝒜 p q k x y u v hu hv
   have hvw := d.projection_shiftedCompletionMul 𝒜 q r k y z v w hv hw
   rw [projection_cast d 𝒜 (add_assoc p q r), d.projection_shiftedCompletionMul 𝒜 (p + q) r k _ _
@@ -271,7 +271,7 @@ include hmul in
 shifted products. -/
 @[simp]
 theorem _root_.TauCeti.PositiveDegrees.completionCoefficientMap_mul (p q : Γ)
-    (x : d.ShiftedCoefficients 𝒜 p) (y : d.ShiftedCoefficients 𝒜 q) :
+    (x : d.ShiftedCompletion 𝒜 p) (y : d.ShiftedCompletion 𝒜 q) :
     d.completionCoefficientMap 𝒜 ℬ (p + q) f hf
         (d.shiftedCompletionMul 𝒜 p q x y) =
       d.shiftedCompletionMul ℬ p q

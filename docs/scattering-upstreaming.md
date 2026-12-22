@@ -26,6 +26,43 @@ qualified explicitly.
 | [Tropical pairings](https://github.com/TauCetiProject/TauCeti/pull/63174) | Use `TauCeti.Algebra.Lie.TropicalVertex.Pairing.Basic` for composition and `FiniteIndex` for embeddings. The scalar ring of `t.rationalDualExtendEquiv R ht` is explicit. |
 | [Function walls](https://github.com/TauCetiProject/TauCeti/pull/63152) | Import `FunctionWall.Basic`, `Exp` or `Completion`. The declarations live in `TauCeti.GradedAlgebra`. Use `WallFunctionCompatible` for a tower of weight-zero units and [Mei's map theorem](../Mei/RingTheory/GradedAlgebra/FunctionWall/Map.lean) for a change of filtration with cutoff function `l`. |
 | [Directed completion step](https://github.com/TauCetiProject/TauCeti/pull/64328) and [cylinders](https://github.com/TauCetiProject/TauCeti/pull/64675) | Check the hypotheses of `DirectedDiagram.Correction.Step` at a single successor cutoff. Use `DirectedWall.Cylinder` for the first projection. Iteration, passage to a limit and comparison of diagrams require separate arguments. |
+| [Half-spaces and examples](https://github.com/TauCetiProject/TauCeti/pull/63168) | Use `DirectedWall.HalfSpace` and `DirectedWall.Examples` for the geometry and examples. Use `withLabelOver` in [Mei's directed walls](../Mei/Geometry/ScatteringDiagram/DirectedWall/Basic.lean) to put the original label over `R` on an upstream wall. |
+| [Uniqueness](https://github.com/TauCetiProject/TauCeti/pull/63172) | Use `DirectedDiagram.outgoingCompletion_unique` for transport equivalence. The homogeneous escape lemma is private. For a comparison on arbitrary common paths check the consistency hypotheses before applying transport equivalence. |
+| [Wall-annihilating actions](https://github.com/TauCetiProject/TauCeti/pull/63182) | Import `WallSpace.Action.Basic` for `TauCeti.IsWallAnnihilating` and `WallSpace.Action.TropicalVertex` or `WallSpace.Action.Quantum` for the corresponding actions. |
+| [Shifted gradings](https://github.com/TauCetiProject/TauCeti/pull/63185) | Use `TauCeti.Algebra.PositiveDegrees.Shifted` and `TauCeti.Algebra.Lie.Graded.Shifted.Basic`. The [module filtration](../Mei/LinearAlgebra/GradedModule/Shifted/Basic.lean) bundles the upstream submodules as `shiftedFiltrationM`. Use `ShiftedCompletion` and `shiftedLieFiltrationM` for the corresponding Mei types. |
+| [Completed BCH and enveloping units](https://github.com/TauCetiProject/TauCeti/pull/63150) | Import `TauCeti.Algebra.Lie.UniversalEnveloping.Completed.BCH` and `TauCeti.RingTheory.FilteredAlgebra.Bialgebra`. Use `AlgFiltration.completedExpPrimitiveEquiv` for the exponential and `TauCeti.HopfAlgebra.dynkinOperator` for Dynkin reconstruction. |
+| [Cofinality](https://github.com/TauCetiProject/TauCeti/pull/63352) | Use `TauCeti.Algebra.Lie.UniversalEnveloping.Cofinality` for the degree bound. Check abelianness before using the converse from the abelian case. A bound on generating degrees also applies to nonabelian examples. |
+
+## Retired imports
+
+Use the right column to locate the replacement result. Both columns give
+full module names. The Heisenberg example now states inequivalence of the
+reconstructed diagrams in `TauCeti.not_equivalent_reconstruct_heisenberg`.
+Its proof detects noncommutation at order two. The old standalone theorem
+about a product of exponentials is no longer exported.
+
+| Removed from Mei | Upstream entry point |
+| --- | --- |
+| `Mei.Algebra.Lie.Heisenberg.Completion` | `TauCeti.Geometry.ScatteringDiagram.KS.Reconstruction.Heisenberg` |
+| `Mei.Algebra.Lie.Logarithmic.Pairing.FiniteIndex` | `TauCeti.Algebra.Lie.TropicalVertex.Pairing.FiniteIndex` |
+| `Mei.Algebra.Lie.Skew.Basic` | `TauCeti.Algebra.Lie.SkewForm.Basic` |
+| `Mei.Algebra.Lie.Skew.Radical` | `TauCeti.Algebra.Lie.SkewForm.Radical` |
+| `Mei.Algebra.Lie.UniversalEnveloping.BCH.Basic` | `TauCeti.Algebra.Lie.UniversalEnveloping.Completed.BCH` |
+| `Mei.Algebra.Lie.UniversalEnveloping.BCH.Completion` | `TauCeti.Algebra.Lie.UniversalEnveloping.Completed.BCH` |
+| `Mei.Algebra.Lie.UniversalEnveloping.Dynkin.Basic` | `TauCeti.Algebra.Lie.UniversalEnveloping.Dynkin` |
+| `Mei.Geometry.Convex.Polyhedron.Path.Refinement` | `TauCeti.Geometry.ScatteringDiagram.Path.Crossing.Refinement` |
+| `Mei.Geometry.Convex.Polyhedron.Rational.Cone` | `TauCeti.Analysis.Convex.Polyhedron.Rational.Cone` |
+| `Mei.Geometry.ScatteringDiagram.DirectedWall.Examples` | `TauCeti.Geometry.ScatteringDiagram.DirectedWall.Examples` |
+| `Mei.Geometry.ScatteringDiagram.KS.Completion.Alternating` | `TauCeti.Geometry.ScatteringDiagram.KS.Alternating` |
+| `Mei.Geometry.ScatteringDiagram.KS.Reconstruction.Basic` | `TauCeti.Geometry.ScatteringDiagram.KS.Reconstruction.Basic` |
+| `Mei.Geometry.ScatteringDiagram.KS.Reconstruction.Heisenberg` | `TauCeti.Geometry.ScatteringDiagram.KS.Reconstruction.Heisenberg` |
+| `Mei.RingTheory.Derivation.Exp` | `TauCeti.RingTheory.Derivation.Exp` |
+| `Mei.RingTheory.Derivation.Grading` | `TauCeti.RingTheory.GradedAlgebra.Derivation` |
+| `Mei.RingTheory.FilteredAlgebra.TensorProduct.Exp` | `TauCeti.RingTheory.FilteredAlgebra.Bialgebra` |
+| `Mei.RingTheory.GradedAlgebra.FunctionWall.Basic` | `TauCeti.Geometry.ScatteringDiagram.FunctionWall.Basic` |
+| `Mei.RingTheory.GradedAlgebra.FunctionWall.Completion` | `TauCeti.Geometry.ScatteringDiagram.FunctionWall.Completion` |
+| `Mei.RingTheory.GradedAlgebra.FunctionWall.Exp` | `TauCeti.Geometry.ScatteringDiagram.FunctionWall.Exp` |
+| `Mei.RingTheory.HopfAlgebra.Dynkin` | `TauCeti.Algebra.HopfAlgebra.Dynkin` |
 
 ## Comparing the two interfaces
 
@@ -49,9 +86,20 @@ qualified explicitly.
   [CoordinateChange](../Mei/Geometry/ScatteringDiagram/WallSpace/CoordinateChange.lean)
   restricts the upstream completed equivalence to these subgroups.
 
-  The same distinction applies to indexed walls. Tau Ceti's
-  `completedRaySubgroup` uses rational coefficients. Mei needs labels in
-  the group over `R` before applying a change of scalars.
+  [`completedRayGroupOver`](../Mei/Algebra/Lie/BCH/Ray/Basic.lean) is the
+  inverse image of the rational `completedRaySubgroup` under scalar restriction.
+  Transport support at each cutoff using `truncatedRestrictScalarsEquiv_decompose`.
+  For [indexed walls](../Mei/Geometry/ScatteringDiagram/KS/IndexedWall.lean)
+  use `toTauCeti` for geometry and `toCompletedWallFamily` for products over `R`.
+* **Completion coordinates.** Use `completedBCHExp` on the upstream inverse
+  limit. On the filtration completion use
+  [`filtrationBCHExp`](../Mei/Algebra/Lie/BCH/Coordinates.lean), which first
+  applies `completionLieEquivLimit`. The same comparison gives
+  [`completedLieToU`](../Mei/Algebra/Lie/UniversalEnveloping/CompletedLie.lean).
+  For [actions on completed modules](../Mei/Algebra/Lie/Filtered/Module.lean)
+  also transport the coefficient module by `completionEquivTowerLimit`.
+  Compare the maps by projecting to each quotient. For the degree derivation
+  replace Mei's `gradingDerivation` with `TauCeti.GradedAlgebra.degreeDerivation`.
 * **Lie algebras.** [Skew grading](../Mei/Algebra/Lie/Skew/Grading.lean)
   re-exports the upstream algebra for Mei's factorization results.
   [Logarithmic pairings](../Mei/Algebra/Lie/Logarithmic/Pairing/Basic.lean)
@@ -89,8 +137,11 @@ noncommuting crossings. A proof via chamber transport would require consistency.
 2. Compare the full types, universes, scalar towers, cutoff conventions and
    multiplication order. Search for renamed results and proofs in other
    namespaces. Check that public imports expose the needed computation rules.
-3. Switch callers, remove duplicate proofs and keep only conversions or
+3. For equivalent presentations, construct a comparison once and transport
+   the result through it. Test support, projection and multiplication order.
+   A difference in field names alone does not justify a separate proof.
+4. Switch callers, remove duplicate proofs and keep only conversions or
    stronger statements with a documented use. For a new upstream contribution,
    compile it without importing Mei and preserve attribution.
-4. Run `lake build`, `lake exe module-system` and `lake exe axioms`.
+5. Run `lake build`, `lake exe module-system` and `lake exe axioms`.
    A combined import can reveal declaration collisions hidden by isolated builds.

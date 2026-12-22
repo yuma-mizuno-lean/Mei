@@ -44,16 +44,16 @@ variable {Γ R L M : Type*} [AddCommGroup Γ] [CommRing R] [Algebra ℚ R]
 coefficient, without restricting the other components or the ambient shift. -/
 @[simp]
 theorem shiftedHomogeneousComponent_completedBCHAction (g : d.completedBCHGroup ℒ)
-    (x : d.ShiftedCoefficients ℳ p) :
+    (x : d.ShiftedCompletion ℳ p) :
     d.shiftedHomogeneousComponent ℳ p p
-        ((d.shiftedLieFiltration ℒ ℳ p).completedBCHAction d ℒ g x) =
+        ((d.shiftedLieFiltrationM ℒ ℳ p).completedBCHAction d ℒ g x) =
       d.shiftedHomogeneousComponent ℳ p p x := by
   let g0 : TauCeti.BCHGroup (d.truncatedLie ℒ 0) := TauCeti.CompletedGroup.projection 0 g
-  have ha : (d.shiftedLieFiltration ℒ ℳ p).projection 0
-      ((d.shiftedLieFiltration ℒ ℳ p).completedBCHAction d ℒ g x) =
-      (d.shiftedLieFiltration ℒ ℳ p).projection 0 x :=
-    ((d.shiftedLieFiltration ℒ ℳ p).projection_completedBCHAction d ℒ g x 0).trans
-      ((d.shiftedLieFiltration ℒ ℳ p).truncatedBCHAction_zero d ℒ g0 _)
+  have ha : (d.shiftedLieFiltrationM ℒ ℳ p).projection 0
+      ((d.shiftedLieFiltrationM ℒ ℳ p).completedBCHAction d ℒ g x) =
+      (d.shiftedLieFiltrationM ℒ ℳ p).projection 0 x :=
+    ((d.shiftedLieFiltrationM ℒ ℳ p).projection_completedBCHAction d ℒ g x 0).trans
+      ((d.shiftedLieFiltrationM ℒ ℳ p).truncatedBCHAction_zero d ℒ g0 _)
   exact (d.shiftedHomogeneousComponent_eq ℳ p p 0 (by simp) _).trans
     ((congrArg (d.shiftedQuotientComponent ℳ p p 0 (by simp)) ha).trans
       (d.shiftedHomogeneousComponent_eq ℳ p p 0 (by simp) x).symm)

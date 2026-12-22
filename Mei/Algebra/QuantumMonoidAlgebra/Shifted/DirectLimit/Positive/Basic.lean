@@ -154,13 +154,13 @@ theorem toShiftedDirectLimitOfChart_positiveCompletionShiftEquiv_congr
         (positiveCompletionShiftEquiv q β d r a) := by
   have hc := d.toShiftedDirectLimitOfChart_cast (grade q β)
     p r hpr s s hp hr (positiveCompletionShiftEquiv q β d p a)
-  have he : cast (congrArg (d.ShiftedCoefficients (grade q β)) hpr)
+  have he : cast (congrArg (d.ShiftedCompletion (grade q β)) hpr)
       (positiveCompletionShiftEquiv q β d p a) =
       positiveCompletionShiftEquiv q β d r a := by
     simpa only [cast_eq] using
       Function.cast_apply (A := fun _ : Γ => (F).completion)
         (fun u => (positiveCompletionShiftEquiv q β d u :
-          (F).completion → d.ShiftedCoefficients (grade q β) u)) hpr a
+          (F).completion → d.ShiftedCompletion (grade q β) u)) hpr a
   exact hc.symm.trans
     (congrArg (d.toShiftedDirectLimitOfChart (grade q β) r s hr) he)
 

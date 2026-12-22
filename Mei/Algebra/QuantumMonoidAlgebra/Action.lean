@@ -26,7 +26,7 @@ integration and conjugation reuse `AlgFiltration.completedBCHAction_eq_inner`,
 `AlgFiltration.truncatedExpLieAction_eq_inner`, and `AlgFiltration.completedInnerElement`.
 The finite inclusions follow
 `Mei.UniversalEnvelopingAlgebra.truncatedLieToU`;
-compatibility of logarithms uses `PositiveDegrees.completedBCHExp`.
+compatibility of logarithms uses `PositiveDegrees.filtrationBCHExp`.
 The parallel enveloping construction is `UniversalEnvelopingAlgebra.InnerAction`.
 The quantum inner action follows Mandel, *Scattering diagrams, theta functions,
 and refined tropical curve counts*, Example 2.1(iii), arXiv:1503.06183.
@@ -194,7 +194,7 @@ variable [Algebra ℚ R]
 /-- The coefficient image of a completed label's logarithm. It lies in the first
 completion ideal, so its completed exponential is defined. -/
 def completedCoefficientLog (g : d.completedBCHGroup ℒ) : (𝓕).completionIdeal 1 :=
-  (𝓕).completedInnerElement d ℒ j hj ((d.completedBCHExp ℒ).symm g)
+  (𝓕).completedInnerElement d ℒ j hj ((d.filtrationBCHExp ℒ).symm g)
 
 /-- Every projection reads the coefficient image of the finite logarithm. -/
 @[simp]
@@ -202,10 +202,10 @@ theorem projection_completedCoefficientLog (g : d.completedBCHGroup ℒ) (k : �
     (𝓕).projection k (completedCoefficientLog q β d g) =
       truncatedCoefficientInclusion q β d k (TauCeti.BCHGroup.log (projection k g)) := by
   have hc : (completedCoefficientLog q β d g : (𝓕).completion) =
-      (𝓕).completedInnerMap d ℒ j hj ((d.completedBCHExp ℒ).symm g) := by
+      (𝓕).completedInnerMap d ℒ j hj ((d.filtrationBCHExp ℒ).symm g) := by
     simpa only [completedCoefficientLog] using!
-      (𝓕).coe_completedInnerElement d ℒ j hj ((d.completedBCHExp ℒ).symm g)
-  let z := (d.completedBCHExp ℒ).symm g
+      (𝓕).coe_completedInnerElement d ℒ j hj ((d.filtrationBCHExp ℒ).symm g)
+  let z := (d.filtrationBCHExp ℒ).symm g
   let π := Mei.LieIdeal.completionProjection (d.degreeIdeal ℒ) (d.degreeIdeal_antitone ℒ)
   calc
     _ = (𝓕).projection k ((𝓕).completedInnerMap d ℒ j hj z) :=
@@ -216,7 +216,7 @@ theorem projection_completedCoefficientLog (g : d.completedBCHGroup ℒ) (k : �
       LinearMap.congr_fun (truncatedInnerMap_eq_truncatedCoefficientInclusion q β d hj k)
         (π k z)
     _ = _ := congrArg (truncatedCoefficientInclusion q β d k)
-      (d.completionProjection_completedBCHExp_symm ℒ k g)
+      (d.completionProjection_filtrationBCHExp_symm ℒ k g)
 
 /-- On an original Lie exponential, the coefficient logarithm is the canonical
 completed image of the original quantum coefficient. -/

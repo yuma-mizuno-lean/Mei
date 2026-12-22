@@ -32,25 +32,6 @@ namespace TauCeti
 
 open Mei
 
-variable {Γ Λ Λ' Λ'' R L : Type*} [AddCommMonoid Γ]
-  [AddCommMonoid Λ] [AddCommMonoid Λ'] [AddCommMonoid Λ'']
-  [CommRing R] [LieRing L] [LieAlgebra R L]
-
-namespace DirectedWallSpaces
-
-variable {ρ : Γ →+ Λ} {ℒ : Γ → Submodule R L}
-  (H : DirectedWallSpaces ρ ℒ)
-
-/-- A wall-annihilating action remains so after projection of directions. -/
-instance mapTangent_isWallAnnihilating {M : Type*} [AddCommGroup M] [Module R M]
-    [LieRingModule L M] (𝒜 : Γ → Submodule R M) [IsWallAnnihilating H 𝒜]
-    (π : Λ →+ Λ') : IsWallAnnihilating (H.mapTangent π) 𝒜 where
-  lie_eq_zero hx ha hm := by
-    rw [mapTangent_wall] at hx
-    exact IsWallAnnihilating.lie_eq_zero (H := H) (𝒜 := 𝒜) hx ha hm
-
-end DirectedWallSpaces
-
 namespace DirectedWallSpaces
 
 variable {Γ Λ Λ' R L : Type*} [AddCommGroup Γ]

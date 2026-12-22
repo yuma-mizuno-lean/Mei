@@ -42,7 +42,7 @@ variable {Γ R M H : Type*} [AddCommGroup Γ] [CommRing R]
 into the shifted quotient, without a finite-generation assumption on the input. -/
 def operatorCoefficientsEquiv (k : ℕ) :
     (⨁ n : d.cutoff k, H →ₗ[R] ℳ (p + n.val)) ≃ₗ[R]
-      (H →ₗ[R] (d.shiftedFiltration ℳ p).quotient k) :=
+      (H →ₗ[R] (d.shiftedFiltrationM ℳ p).quotient k) :=
   (DirectSum.linearMapEquivOfFintype (fun n : d.cutoff k => ℳ (p + n.val))).trans
     (LinearEquiv.congrRight (d.shiftedQuotientEquivDirectSum ℳ p k).symm)
 
@@ -58,7 +58,7 @@ theorem operatorCoefficientsEquiv_apply (k : ℕ)
 /-- Decomposing a linear family reads its ambient components pointwise. -/
 @[simp]
 theorem operatorCoefficientsEquiv_symm_apply (k : ℕ)
-    (f : H →ₗ[R] (d.shiftedFiltration ℳ p).quotient k) (n : d.cutoff k) (x : H) :
+    (f : H →ₗ[R] (d.shiftedFiltrationM ℳ p).quotient k) (n : d.cutoff k) (x : H) :
     (operatorCoefficientsEquiv d ℳ p k).symm f n x =
       d.shiftedQuotientComponent ℳ p (p + n.val) k
         (d.degree_add_val_sub_self_le p k n) (f x) := by
@@ -93,7 +93,7 @@ def operatorTransition {k l : ℕ} (hkl : k ≤ l) :
     (⨁ n : d.cutoff l, H →ₗ[R] ℳ (p + n.val)) →ₗ[R]
       (⨁ n : d.cutoff k, H →ₗ[R] ℳ (p + n.val)) :=
   (operatorCoefficientsEquiv d ℳ p k).symm.toLinearMap.comp
-    ((LinearMap.llcomp R H _ _ ((d.shiftedFiltration ℳ p).transition hkl)).comp
+    ((LinearMap.llcomp R H _ _ ((d.shiftedFiltrationM ℳ p).transition hkl)).comp
       (operatorCoefficientsEquiv d ℳ p l).toLinearMap)
 
 /-- Evaluation and quotient transition commute with operator truncation. -/
@@ -101,7 +101,7 @@ def operatorTransition {k l : ℕ} (hkl : k ≤ l) :
 theorem operatorCoefficientsEquiv_operatorTransition {k l : ℕ} (hkl : k ≤ l)
     (f : ⨁ n : d.cutoff l, H →ₗ[R] ℳ (p + n.val)) (x : H) :
     operatorCoefficientsEquiv d ℳ p k (operatorTransition d ℳ p hkl f) x =
-      (d.shiftedFiltration ℳ p).transition hkl (operatorCoefficientsEquiv d ℳ p l f x) := by
+      (d.shiftedFiltrationM ℳ p).transition hkl (operatorCoefficientsEquiv d ℳ p l f x) := by
   simp [operatorTransition]
 
 /-- Operator truncation leaves every retained homogeneous map unchanged. -/

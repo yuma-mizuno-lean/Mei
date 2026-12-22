@@ -29,17 +29,17 @@ variable {Γ R A G : Type*} [AddCommGroup Γ] [CommRing R]
   [Ring A] [Algebra R A] [DecidableEq Γ] [Monoid G]
   (d : PositiveDegrees Γ) (𝒜 : Γ → Submodule R A)
   [SetLike.GradedMul 𝒜]
-  (act : ∀ p, G →* (d.ShiftedCoefficients 𝒜 p ≃ₗ[R] d.ShiftedCoefficients 𝒜 p))
+  (act : ∀ p, G →* (d.ShiftedCompletion 𝒜 p ≃ₗ[R] d.ShiftedCompletion 𝒜 p))
   (hact : ∀ (p q : Γ) (hpq : p - q ∈ d.monoid) (g : G)
-    (x : d.ShiftedCoefficients 𝒜 p),
+    (x : d.ShiftedCompletion 𝒜 p),
     d.shiftedCompletedInclusion 𝒜 p q hpq (act p g x) =
       act q g (d.shiftedCompletedInclusion 𝒜 p q hpq x))
 
 /-- Preservation of chartwise mixed products descends to the global product. -/
 @[simp]
 theorem shiftedDirectLimitAction_map_mul
-    (hmul : ∀ (p q : Γ) (g : G) (x : d.ShiftedCoefficients 𝒜 p)
-      (y : d.ShiftedCoefficients 𝒜 q),
+    (hmul : ∀ (p q : Γ) (g : G) (x : d.ShiftedCompletion 𝒜 p)
+      (y : d.ShiftedCompletion 𝒜 q),
       act (p + q) g (d.shiftedCompletionMul 𝒜 p q x y) =
         d.shiftedCompletionMul 𝒜 p q (act p g x) (act q g y))
     (g : G) (x y : d.ShiftedDirectLimit 𝒜) :

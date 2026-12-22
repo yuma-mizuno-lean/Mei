@@ -47,13 +47,13 @@ local notation "E'" => positiveCompletionShiftEquiv q' β' e (T p)
 
 /-- Transport shifted quantum coefficients along compatible scalar and positive degree maps. -/
 def mapShiftedCompletion :
-    d.ShiftedCoefficients (grade q β) p →ₛₗ[φ]
-      e.ShiftedCoefficients (grade q' β') (T p) :=
+    d.ShiftedCompletion (grade q β) p →ₛₗ[φ]
+      e.ShiftedCompletion (grade q' β') (T p) :=
   LinearEquiv.semilinearTransport (R := R) (S := S) (A := (F).completion) (B := (G).completion)
     φ Ψ (mapPositiveCompletion_algebraMap d e T φ h) E E'
 
 /-- The shifted transport is the existing positive completion map in monomial coordinates. -/
-theorem mapShiftedCompletion_apply (a : d.ShiftedCoefficients (grade q β) p) :
+theorem mapShiftedCompletion_apply (a : d.ShiftedCompletion (grade q β) p) :
     mapShiftedCompletion d e T φ h p a = E' (Ψ ((E).symm a)) := by
   exact LinearEquiv.semilinearTransport_apply (R := R) (S := S)
     (A := (F).completion) (B := (G).completion) φ Ψ
@@ -70,8 +70,8 @@ theorem mapShiftedCompletion_coordinates (a : (F).completion) :
 @[simp]
 theorem mapShiftedCompletion_of_coordinates (a : positiveSubalgebra q β d.monoid) :
     mapShiftedCompletion d e T φ h p
-      ((d.shiftedFiltration (grade q β) p).of (positiveShiftEquiv q β d p a)) =
-    (e.shiftedFiltration (grade q' β') (T p)).of
+      ((d.shiftedFiltrationM (grade q β) p).of (positiveShiftEquiv q β d p a)) =
+    (e.shiftedFiltrationM (grade q' β') (T p)).of
       (positiveShiftEquiv q' β' e (T p)
         (positiveMap φ T.toAddMonoidHom h d.monoid e.monoid (fun _ hn => T.map_mem hn) a)) := by
   have hi := congrArg (mapShiftedCompletion d e T φ h p)
@@ -89,8 +89,8 @@ theorem map_positiveShiftEquiv (a : positiveSubalgebra q β d.monoid) :
           QuantumMonoidAlgebra q' β') := by
   simp only [coe_positiveShiftEquiv, _root_.map_mul, map_monomial, coe_positiveMap]
 
-local notation "S₀" => d.shiftedFiltration (grade q β) p
-local notation "S₁" => e.shiftedFiltration (grade q' β') (T p)
+local notation "S₀" => d.shiftedFiltrationM (grade q β) p
+local notation "S₁" => e.shiftedFiltrationM (grade q' β') (T p)
 
 /-- Shifted transport obeys the degree map's cutoff modulus on relative filtrations. -/
 theorem mapShiftedCompletion_mem_completedFiltration (k : ℕ)
@@ -160,12 +160,12 @@ theorem transition_mapShiftedQuotient {k l : ℕ} (hkl : k ≤ l)
 
 /-- Identity scalar and exponent transport fixes every shifted completed coefficient. -/
 @[simp]
-theorem mapShiftedCompletion_id (x : d.ShiftedCoefficients (grade q β) p) :
-    cast (congrArg (d.ShiftedCoefficients (grade q β)) (PositiveDegreeMap.id_apply (d := d) p))
+theorem mapShiftedCompletion_id (x : d.ShiftedCompletion (grade q β) p) :
+    cast (congrArg (d.ShiftedCompletion (grade q β)) (PositiveDegreeMap.id_apply (d := d) p))
       (mapShiftedCompletion (q' := q) (β' := β) d d (PositiveDegreeMap.id d) (RingHom.id R)
         (fun u v => by simp) p x) = x := by
   obtain ⟨b, rfl⟩ := (positiveCompletionShiftEquiv q β d p).surjective x
-  let C := cast (congrArg (d.ShiftedCoefficients (grade q β))
+  let C := cast (congrArg (d.ShiftedCompletion (grade q β))
     (PositiveDegreeMap.id_apply (d := d) p))
   have hm := mapShiftedCompletion_coordinates (q' := q) (β' := β) d d
     (PositiveDegreeMap.id d) (RingHom.id R) (fun u v => by simp) p b
@@ -182,26 +182,26 @@ theorem mapShiftedCompletion_id (x : d.ShiftedCoefficients (grade q β) p) :
 /-- Identity transport fixes every finite shifted quotient. -/
 @[simp]
 theorem mapShiftedQuotient_id (k : ℕ)
-    (x : (d.shiftedFiltration (grade q β) p).quotient k) :
-    cast (congrArg (fun r => (d.shiftedFiltration (grade q β) r).quotient k)
+    (x : (d.shiftedFiltrationM (grade q β) p).quotient k) :
+    cast (congrArg (fun r => (d.shiftedFiltrationM (grade q β) r).quotient k)
         (PositiveDegreeMap.id_apply (d := d) p))
       (mapShiftedQuotient (q' := q) (β' := β) d d (PositiveDegreeMap.id d) (RingHom.id R)
         (fun u v => by simp) p k
-        (cast (congrArg (fun j => (d.shiftedFiltration (grade q β) p).quotient j)
+        (cast (congrArg (fun j => (d.shiftedFiltrationM (grade q β) p).quotient j)
           (PositiveDegreeMap.id_modulus (d := d) k).symm) x)) = x := by
-  obtain ⟨a, rfl⟩ := (d.shiftedFiltration (grade q β) p).projection_surjective k x
-  have hc : cast (congrArg (fun j => (d.shiftedFiltration (grade q β) p).quotient j)
+  obtain ⟨a, rfl⟩ := (d.shiftedFiltrationM (grade q β) p).projection_surjective k x
+  have hc : cast (congrArg (fun j => (d.shiftedFiltrationM (grade q β) p).quotient j)
       (PositiveDegreeMap.id_modulus (d := d) k).symm)
-      ((d.shiftedFiltration (grade q β) p).projection k a) =
-      (d.shiftedFiltration (grade q β) p).projection ((PositiveDegreeMap.id d).modulus k) a := by
+      ((d.shiftedFiltrationM (grade q β) p).projection k a) =
+      (d.shiftedFiltrationM (grade q β) p).projection ((PositiveDegreeMap.id d).modulus k) a := by
     simpa only [cast_eq] using Function.cast_apply
-      (fun j => ((d.shiftedFiltration (grade q β) p).projection j : (S₀).completion → _))
+      (fun j => ((d.shiftedFiltrationM (grade q β) p).projection j : (S₀).completion → _))
       (PositiveDegreeMap.id_modulus (d := d) k).symm a
   rw [hc, mapShiftedQuotient_projection]
   exact (Function.cast_apply
-    (fun r => ((d.shiftedFiltration (grade q β) r).projection k :
-      d.ShiftedCoefficients (grade q β) r → _)) (PositiveDegreeMap.id_apply (d := d) p) _).trans
-        (congrArg ((d.shiftedFiltration (grade q β) p).projection k)
+    (fun r => ((d.shiftedFiltrationM (grade q β) r).projection k :
+      d.ShiftedCompletion (grade q β) r → _)) (PositiveDegreeMap.id_apply (d := d) p) _).trans
+        (congrArg ((d.shiftedFiltrationM (grade q β) p).projection k)
           (mapShiftedCompletion_id d p a))
 
 variable {U Γ'' : Type*} [CommRing U] [AddCommGroup Γ'']
@@ -210,14 +210,14 @@ variable {U Γ'' : Type*} [CommRing U] [AddCommGroup Γ'']
   (h' : ∀ u v, Units.map ψ.toMonoidHom (q' ^ β' u v) = q'' ^ β'' (T' u) (T' v))
 
 /-- Completed transport composes across coefficient rings and exponent groups. -/
-theorem mapShiftedCompletion_comp (x : d.ShiftedCoefficients (grade q β) p) :
-    cast (congrArg (a.ShiftedCoefficients (grade q'' β''))
+theorem mapShiftedCompletion_comp (x : d.ShiftedCompletion (grade q β) p) :
+    cast (congrArg (a.ShiftedCompletion (grade q'' β''))
         (PositiveDegreeMap.comp_apply T' T p))
       (mapShiftedCompletion (q' := q'') (β' := β'') d a (T'.comp T) (ψ.comp φ)
         (mapPositiveCompletion_comp_compat d e T φ h a T' ψ h') p x) =
       mapShiftedCompletion e a T' ψ h' (T p) (mapShiftedCompletion d e T φ h p x) := by
   obtain ⟨b, rfl⟩ := (positiveCompletionShiftEquiv q β d p).surjective x
-  let C := cast (congrArg (a.ShiftedCoefficients (grade q'' β''))
+  let C := cast (congrArg (a.ShiftedCompletion (grade q'' β''))
     (PositiveDegreeMap.comp_apply T' T p))
   let hc : ∀ u v, Units.map (ψ.comp φ).toMonoidHom (q ^ β u v) =
       q'' ^ β'' ((T'.comp T) u) ((T'.comp T) v) :=
@@ -242,38 +242,38 @@ theorem mapShiftedCompletion_comp (x : d.ShiftedCoefficients (grade q β) p) :
 
 /-- Finite transport composes with source cutoff `T.modulus (T'.modulus k)`. -/
 theorem mapShiftedQuotient_comp (k : ℕ)
-    (x : (d.shiftedFiltration (grade q β) p).quotient (T.modulus (T'.modulus k))) :
-    cast (congrArg (fun r => (a.shiftedFiltration (grade q'' β'') r).quotient k)
+    (x : (d.shiftedFiltrationM (grade q β) p).quotient (T.modulus (T'.modulus k))) :
+    cast (congrArg (fun r => (a.shiftedFiltrationM (grade q'' β'') r).quotient k)
         (PositiveDegreeMap.comp_apply T' T p))
       (mapShiftedQuotient (q' := q'') (β' := β'') d a (T'.comp T) (ψ.comp φ)
         (mapPositiveCompletion_comp_compat d e T φ h a T' ψ h') p k
-        (cast (congrArg (fun j => (d.shiftedFiltration (grade q β) p).quotient j)
+        (cast (congrArg (fun j => (d.shiftedFiltrationM (grade q β) p).quotient j)
           (PositiveDegreeMap.comp_modulus T' T k).symm) x)) =
       mapShiftedQuotient e a T' ψ h' (T p) k
         (mapShiftedQuotient d e T φ h p (T'.modulus k) x) := by
-  obtain ⟨b, rfl⟩ := (d.shiftedFiltration (grade q β) p).projection_surjective
+  obtain ⟨b, rfl⟩ := (d.shiftedFiltrationM (grade q β) p).projection_surjective
     (T.modulus (T'.modulus k)) x
-  let C := cast (congrArg (fun r => (a.shiftedFiltration (grade q'' β'') r).quotient k)
+  let C := cast (congrArg (fun r => (a.shiftedFiltrationM (grade q'' β'') r).quotient k)
     (PositiveDegreeMap.comp_apply T' T p))
   let hc : ∀ u v, Units.map (ψ.comp φ).toMonoidHom (q ^ β u v) =
       q'' ^ β'' ((T'.comp T) u) ((T'.comp T) v) :=
     mapPositiveCompletion_comp_compat d e T φ h a T' ψ h'
   let m := mapShiftedQuotient d a (T'.comp T) (ψ.comp φ) hc p k
-  have hs : cast (congrArg (fun j => (d.shiftedFiltration (grade q β) p).quotient j)
+  have hs : cast (congrArg (fun j => (d.shiftedFiltrationM (grade q β) p).quotient j)
       (PositiveDegreeMap.comp_modulus T' T k).symm)
-      ((d.shiftedFiltration (grade q β) p).projection (T.modulus (T'.modulus k)) b) =
-      (d.shiftedFiltration (grade q β) p).projection ((T'.comp T).modulus k) b := by
+      ((d.shiftedFiltrationM (grade q β) p).projection (T.modulus (T'.modulus k)) b) =
+      (d.shiftedFiltrationM (grade q β) p).projection ((T'.comp T).modulus k) b := by
     simpa only [cast_eq] using Function.cast_apply
-      (fun j => ((d.shiftedFiltration (grade q β) p).projection j : (S₀).completion → _))
+      (fun j => ((d.shiftedFiltrationM (grade q β) p).projection j : (S₀).completion → _))
       (PositiveDegreeMap.comp_modulus T' T k).symm b
   have h₁ := congrArg (fun z => C (m z)) hs
   have h₂ := congrArg C (mapShiftedQuotient_projection d a (T'.comp T) (ψ.comp φ) hc p k b)
   have h₃ := Function.cast_apply
-    (fun r => ((a.shiftedFiltration (grade q'' β'') r).projection k :
-      a.ShiftedCoefficients (grade q'' β'') r → _))
+    (fun r => ((a.shiftedFiltrationM (grade q'' β'') r).projection k :
+      a.ShiftedCompletion (grade q'' β'') r → _))
     (PositiveDegreeMap.comp_apply T' T p)
     (mapShiftedCompletion d a (T'.comp T) (ψ.comp φ) hc p b)
-  have h₄ := congrArg ((a.shiftedFiltration (grade q'' β'') (T' (T p))).projection k)
+  have h₄ := congrArg ((a.shiftedFiltrationM (grade q'' β'') (T' (T p))).projection k)
     (mapShiftedCompletion_comp d e T φ h p a T' ψ h' b)
   have h₅ := mapShiftedQuotient_projection e a T' ψ h' (T p) k
     (mapShiftedCompletion d e T φ h p b)

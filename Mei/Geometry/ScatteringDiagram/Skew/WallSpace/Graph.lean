@@ -145,13 +145,13 @@ theorem map_projectedPrincipalGraphWallGroup (w : SupportedRay d) (m : M° →+ 
 
 /-- At the normalized projected normal of a supported ray, the projected graph wall group is
 the graph image of the whole supported ray group. -/
-theorem map_completedRaySubgroup_eq_projectedPrincipalGraphWallGroup (w : SupportedRay d) :
-    (d.completedRaySubgroup ℒ w).map
+theorem map_completedRayGroupOver_eq_projectedPrincipalGraphWallGroup (w : SupportedRay d) :
+    (d.completedRayGroupOver ℒ w).map
         (d.graphBCHGroupEquiv ℒ D.principalCharacter.toAddMonoidHom).toMonoidHom =
       (D.projectedPrincipalGraphWallSpaces (R := R) d).wallGroupOver
         (w.swappedGraph D.principalCharacter.toAddMonoidHom)
         (D.projectedPrincipalNormal w.generator).toAddMonoidHom := by
   rw [← D.map_projectedPrincipalGraphWallGroup,
-    D.projectedPrincipalWallSpaces_wallGroup_eq_completedRaySubgroup]
+    D.projectedPrincipalWallSpaces_wallGroup_eq_completedRayGroupOver]
 
 end Mei.SkewLatticeDatum

@@ -42,7 +42,7 @@ include hn hvan
 /-- A label on a ray with only one homogeneous piece is the exponential of its
 coefficient in that degree. -/
 theorem expToCompletion_logComponent_eq_of_ray_single
-    {g : d.completedBCHGroup ℒ} (hg : g ∈ d.completedRaySubgroup ℒ w) :
+    {g : d.completedBCHGroup ℒ} (hg : g ∈ d.completedRayGroupOver ℒ w) :
     d.expToCompletion ℒ (d.logComponent ℒ g n) = g := by
   have hz (m : N) (hm : m ≠ n) : d.logComponent ℒ g m = 0 := by
     by_cases hray : m ∈ w.rayDegrees
@@ -71,9 +71,9 @@ theorem expToCompletion_logComponent_eq_of_ray_single
 /-- Exponentiation identifies the additive homogeneous piece with the whole
 completed subgroup of a ray having no other homogeneous pieces. -/
 def completedRaySingleEquiv :
-    Multiplicative (ℒ n) ≃* d.completedRaySubgroup ℒ w where
+    Multiplicative (ℒ n) ≃* d.completedRayGroupOver ℒ w where
   toFun x := ⟨d.expToCompletion ℒ x.toAdd,
-    d.expToCompletion_mem_completedRaySubgroup ℒ
+    d.expToCompletion_mem_completedRayGroupOver ℒ
       (le_rayLieSubalgebra ℒ hn x.toAdd.property)⟩
   invFun g := Multiplicative.ofAdd (d.logComponent ℒ g.val n)
   left_inv x := by
@@ -111,7 +111,7 @@ theorem coe_completedRaySingleEquiv (x : Multiplicative (ℒ n)) :
 
 /-- The inverse equivalence extracts the distinguished coefficient. -/
 @[simp]
-theorem completedRaySingleEquiv_symm_apply (g : d.completedRaySubgroup ℒ w) :
+theorem completedRaySingleEquiv_symm_apply (g : d.completedRayGroupOver ℒ w) :
     (d.completedRaySingleEquiv ℒ w n hn hvan).symm g =
       Multiplicative.ofAdd (d.logComponent ℒ g.val n) := (rfl)
 

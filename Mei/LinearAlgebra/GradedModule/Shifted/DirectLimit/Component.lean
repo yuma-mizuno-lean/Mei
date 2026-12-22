@@ -34,7 +34,7 @@ variable {Γ R M : Type*} [AddCommGroup Γ] [Ring R] [AddCommGroup M] [Module R 
 /-- Read all ambient components of a direct-limit coefficient. -/
 def shiftedDirectLimitComponents : d.ShiftedDirectLimit ℳ →ₗ[R] ∀ u, ℳ u :=
   Module.DirectLimit.lift R (Multiset d.monoid)
-    (fun s => d.ShiftedCoefficients ℳ (d.coefficientOrigin s))
+    (fun s => d.ShiftedCompletion ℳ (d.coefficientOrigin s))
     (fun s t h => d.coefficientInclusion ℳ s t h)
     (fun s => LinearMap.pi (fun u => d.shiftedHomogeneousComponent ℳ (d.coefficientOrigin s) u))
     (by
@@ -46,7 +46,7 @@ def shiftedDirectLimitComponents : d.ShiftedDirectLimit ℳ →ₗ[R] ∀ u, ℳ
 /-- A chart inclusion keeps every ambient homogeneous coefficient. -/
 @[simp]
 theorem shiftedDirectLimitComponents_toShiftedDirectLimit (s : Multiset d.monoid)
-    (x : d.ShiftedCoefficients ℳ (d.coefficientOrigin s)) (u : Γ) :
+    (x : d.ShiftedCompletion ℳ (d.coefficientOrigin s)) (u : Γ) :
     d.shiftedDirectLimitComponents ℳ (d.toShiftedDirectLimit ℳ s x) u =
       d.shiftedHomogeneousComponent ℳ (d.coefficientOrigin s) u x := by
   simp only [shiftedDirectLimitComponents, toShiftedDirectLimit_apply,
@@ -56,7 +56,7 @@ theorem shiftedDirectLimitComponents_toShiftedDirectLimit (s : Multiset d.monoid
 @[simp]
 theorem shiftedDirectLimitComponents_toShiftedDirectLimitOfChart (p : Γ)
     (s : Multiset d.monoid) (hp : p - d.coefficientOrigin s ∈ d.monoid)
-    (x : d.ShiftedCoefficients ℳ p) (u : Γ) :
+    (x : d.ShiftedCompletion ℳ p) (u : Γ) :
     d.shiftedDirectLimitComponents ℳ (d.toShiftedDirectLimitOfChart ℳ p s hp x) u =
       d.shiftedHomogeneousComponent ℳ p u x := by
   rw [toShiftedDirectLimitOfChart_apply, shiftedDirectLimitComponents_toShiftedDirectLimit,

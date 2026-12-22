@@ -63,31 +63,31 @@ variable [Algebra ℚ R]
 
 /-- A completed graded map preserves supported-ray labels with its original
 cutoff modulus. Only actual allowed ray degrees need to map to the target ray. -/
-theorem completedMap_mem_completedRaySubgroup (f : GradedLieHom T ℒ ℳ)
+theorem completedMap_mem_completedRayGroupOver (f : GradedLieHom T ℒ ℳ)
     (hdegree : ∀ n ∈ w.rayDegrees, T n ∈ v.rayDegrees)
-    {g : d.completedBCHGroup ℒ} (hg : g ∈ d.completedRaySubgroup ℒ w) :
-    f.completedMap g ∈ e.completedRaySubgroup ℳ v := by
-  apply (e.mem_completedRaySubgroup ℳ v _).mpr
+    {g : d.completedBCHGroup ℒ} (hg : g ∈ d.completedRayGroupOver ℒ w) :
+    f.completedMap g ∈ e.completedRayGroupOver ℳ v := by
+  apply (e.mem_completedRayGroupOver ℳ v _).mpr
   intro k
   rw [projection_completedMap_bchGroupMap]
   have hlog := (f.truncatedMap k le_rfl).log_bchGroupMap
     (TauCeti.CompletedGroup.projection (T.modulus k) g)
   exact hlog.symm ▸ f.truncatedMap_mem_rayLieSubalgebra hdegree le_rfl
-    ((d.mem_completedRaySubgroup ℒ w g).mp hg (T.modulus k))
+    ((d.mem_completedRayGroupOver ℒ w g).mp hg (T.modulus k))
 
 /-- Restrict a completed graded homomorphism to two supported-ray subgroups. -/
 noncomputable def rayGroupMap (f : GradedLieHom T ℒ ℳ)
     (hdegree : ∀ n ∈ w.rayDegrees, T n ∈ v.rayDegrees) :
-    d.completedRaySubgroup ℒ w →* e.completedRaySubgroup ℳ v :=
-  (f.completedMap.domRestrict (d.completedRaySubgroup ℒ w)).codRestrict
-    (e.completedRaySubgroup ℳ v)
-    (fun g => f.completedMap_mem_completedRaySubgroup hdegree g.property)
+    d.completedRayGroupOver ℒ w →* e.completedRayGroupOver ℳ v :=
+  (f.completedMap.domRestrict (d.completedRayGroupOver ℒ w)).codRestrict
+    (e.completedRayGroupOver ℳ v)
+    (fun g => f.completedMap_mem_completedRayGroupOver hdegree g.property)
 
 /-- The restricted ray homomorphism agrees with the ambient completed map. -/
 @[simp]
 theorem coe_rayGroupMap_apply (f : GradedLieHom T ℒ ℳ)
     (hdegree : ∀ n ∈ w.rayDegrees, T n ∈ v.rayDegrees)
-    (g : d.completedRaySubgroup ℒ w) :
+    (g : d.completedRayGroupOver ℒ w) :
     (f.rayGroupMap hdegree g : e.completedBCHGroup ℳ) = f.completedMap g := (rfl)
 
 /-- The identity graded map restricts to the identity on each completed ray subgroup. -/
@@ -95,7 +95,7 @@ theorem coe_rayGroupMap_apply (f : GradedLieHom T ℒ ℳ)
 theorem rayGroupMap_id :
     (id (d := d) ℒ).rayGroupMap (w := w) (v := w)
       (fun _ hn => by simpa only [PositiveDegreeMap.id_apply] using hn) =
-      MonoidHom.id (d.completedRaySubgroup ℒ w) := by
+      MonoidHom.id (d.completedRayGroupOver ℒ w) := by
   ext g : 1
   apply Subtype.ext
   simp
@@ -115,20 +115,20 @@ theorem rayGroupMap_comp (g : GradedLieHom U ℳ ℋ) (f : GradedLieHom T ℒ �
 
 /-- For a free target degree group, the image label lies on the canonically
 transported primitive ray. The generator may acquire a positive integer multiplier. -/
-theorem completedMap_mem_completedRaySubgroup_map [Module.Free ℤ M]
+theorem completedMap_mem_completedRayGroupOver_map [Module.Free ℤ M]
     (f : GradedLieHom T ℒ ℳ) {g : d.completedBCHGroup ℒ}
-    (hg : g ∈ d.completedRaySubgroup ℒ w) :
-    f.completedMap g ∈ e.completedRaySubgroup ℳ
+    (hg : g ∈ d.completedRayGroupOver ℒ w) :
+    f.completedMap g ∈ e.completedRayGroupOver ℳ
       (w.map T) :=
-  f.completedMap_mem_completedRaySubgroup
+  f.completedMap_mem_completedRayGroupOver
     (fun _ hn => w.map_mem_rayDegrees T hn) hg
 
 /-- A degree-preserving graded endomorphism fixing every homogeneous piece on a ray
 pointwise fixes every completed label of that ray. -/
-theorem completedMap_eq_self_of_mem_completedRaySubgroup
+theorem completedMap_eq_self_of_mem_completedRayGroupOver
     (f : GradedLieHom (PositiveDegreeMap.id d) ℒ ℒ)
     (hf : ∀ n ∈ w.rayDegrees, ∀ x ∈ ℒ n, f x = x)
-    {g : d.completedBCHGroup ℒ} (hg : g ∈ d.completedRaySubgroup ℒ w) :
+    {g : d.completedBCHGroup ℒ} (hg : g ∈ d.completedRayGroupOver ℒ w) :
     f.completedMap g = g := by
   apply TauCeti.CompletedGroup.ext
   intro k
@@ -145,7 +145,7 @@ theorem completedMap_eq_self_of_mem_completedRaySubgroup
     rintro _ ⟨x, hx, rfl⟩
     rw [LinearMap.mem_eqLocus, LieHom.coe_toLinearMap, LinearMap.id_apply,
       Submodule.mkQ_apply, f.truncatedMap_mk, hf n n.property x hx]
-  exact LinearMap.mem_eqLocus.mp (hle ((d.mem_completedRaySubgroup ℒ w g).mp hg k))
+  exact LinearMap.mem_eqLocus.mp (hle ((d.mem_completedRayGroupOver ℒ w g).mp hg k))
 
 variable {𝓝 : N → Submodule R L'} [GradedLieAlgebra 𝓝] [IsPositiveGrading d 𝓝]
 

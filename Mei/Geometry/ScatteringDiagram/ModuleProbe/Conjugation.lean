@@ -42,7 +42,7 @@ variable {R M Γ : Type*} [CommRing R] [AddCommGroup M] [Module R M]
 variable [Algebra ℚ R]
 
 /-- Exponentiation embeds the additive finite coefficient module in the probe group. -/
-def moduleBCHInclusion (k : ℕ) : Multiplicative ((d.shiftedFiltration ℳ p).quotient k) →*
+def moduleBCHInclusion (k : ℕ) : Multiplicative ((d.shiftedFiltrationM ℳ p).quotient k) →*
     TauCeti.BCHGroup ((positiveDegrees d p).truncatedLie (grading d ℳ p ℒ) (k + 1)) where
   toFun a := TauCeti.BCHGroup.exp (moduleQuotientInclusion d ℳ p ℒ k a.toAdd)
   map_one' := by simp
@@ -53,7 +53,7 @@ def moduleBCHInclusion (k : ℕ) : Multiplicative ((d.shiftedFiltration ℳ p).q
 /-- A finite coefficient label is the exponential of its charge-one inclusion. -/
 @[simp]
 theorem moduleBCHInclusion_apply (k : ℕ)
-    (a : Multiplicative ((d.shiftedFiltration ℳ p).quotient k)) :
+    (a : Multiplicative ((d.shiftedFiltrationM ℳ p).quotient k)) :
     moduleBCHInclusion d ℳ p ℒ k a =
       TauCeti.BCHGroup.exp (moduleQuotientInclusion d ℳ p ℒ k a.toAdd) := (rfl)
 
@@ -67,13 +67,13 @@ theorem moduleBCHInclusion_injective (k : ℕ) :
 
 /-- Rational scalars on the finite coefficients are induced from the coefficient ring. -/
 local instance quotientRatModule (k : ℕ) :
-    Module ℚ ((d.shiftedLieFiltration ℒ ℳ p).quotient k) :=
+    Module ℚ ((d.shiftedLieFiltrationM ℒ ℳ p).quotient k) :=
   Module.compHom _ (algebraMap ℚ R)
 
 /-- Charge-zero adjoint exponentials act on charge-one coefficients by the finite
 coefficient exponential, with the one-order shift forced by module charge. -/
 theorem expAd_moduleQuotientInclusion (k : ℕ) (x : d.truncatedLie ℒ (k + 1))
-    (a : (d.shiftedFiltration ℳ p).quotient k)
+    (a : (d.shiftedFiltrationM ℳ p).quotient k)
     (hx : IsNilpotent (LieAlgebra.ad R
       ((positiveDegrees d p).truncatedLie (grading d ℳ p ℒ) (k + 1))
       ((baseGradedLieHom d ℳ p ℒ).truncatedMap (a := k + 1) (k + 1) (by simp) x))) :
@@ -81,14 +81,14 @@ theorem expAd_moduleQuotientInclusion (k : ℕ) (x : d.truncatedLie ℒ (k + 1))
         hx.exists_pow_apply_eq_zero
         (moduleQuotientInclusion d ℳ p ℒ k a) =
       moduleQuotientInclusion d ℳ p ℒ k
-        ((d.shiftedLieFiltration ℒ ℳ p).truncatedExpLieAction d ℒ k
+        ((d.shiftedLieFiltrationM ℒ ℳ p).truncatedExpLieAction d ℒ k
           (d.truncationMap ℒ (Nat.le_succ k) x) a) := by
   have hc : (LieAlgebra.ad R _
       ((baseGradedLieHom d ℳ p ℒ).truncatedMap (a := k + 1) (k + 1) (by simp) x)).comp
       (moduleQuotientInclusion d ℳ p ℒ k) =
       (moduleQuotientInclusion d ℳ p ℒ k).comp
-        (d.truncatedLieAction ℒ (d.shiftedLieFiltration ℒ ℳ p).submodule
-          (d.shiftedLieFiltration ℒ ℳ p).antitone (d.shiftedLieFiltration ℒ ℳ p).zero_eq_top k
+        (d.truncatedLieAction ℒ (d.shiftedLieFiltrationM ℒ ℳ p).submodule
+          (d.shiftedLieFiltrationM ℒ ℳ p).antitone (d.shiftedLieFiltrationM ℒ ℳ p).zero_eq_top k
           (d.truncationMap ℒ (Nat.le_succ k) x)) := by
     obtain ⟨x, rfl⟩ := (d.degreeIdeal ℒ (k + 1)).surjective_mkQ x
     apply LinearMap.ext
@@ -102,8 +102,8 @@ theorem expAd_moduleQuotientInclusion (k : ℕ) (x : d.truncatedLie ℒ (k + 1))
   simpa only [ModuleFiltration.truncatedExpLieAction_apply,
     LinearMap.comp_apply] using LinearMap.congr_fun
       (Module.End.commute_exp_left_of_commute
-        ⟨k + 1, d.truncatedLieAction_pow_eq_zero ℒ (d.shiftedLieFiltration ℒ ℳ p).submodule
-          (d.shiftedLieFiltration ℒ ℳ p).antitone (d.shiftedLieFiltration ℒ ℳ p).zero_eq_top k _⟩
+        ⟨k + 1, d.truncatedLieAction_pow_eq_zero ℒ (d.shiftedLieFiltrationM ℒ ℳ p).submodule
+          (d.shiftedLieFiltrationM ℒ ℳ p).antitone (d.shiftedLieFiltrationM ℒ ℳ p).zero_eq_top k _⟩
         hx hc) a
 
 variable [LieAlgebra ℚ L] [IsScalarTower ℚ R L]
@@ -111,13 +111,13 @@ variable [LieAlgebra ℚ L] [IsScalarTower ℚ R L]
 /-- Conjugating a coefficient label by any finite charge-zero BCH label gives
 the label of its finite BCH coefficient action. -/
 theorem base_conj_moduleBCHInclusion (k : ℕ) (g : TauCeti.BCHGroup (d.truncatedLie ℒ (k + 1)))
-    (a : Multiplicative ((d.shiftedFiltration ℳ p).quotient k)) :
+    (a : Multiplicative ((d.shiftedFiltrationM ℳ p).quotient k)) :
     ((baseGradedLieHom d ℳ p ℒ).truncatedMap (a := k + 1) (k + 1) (by simp)).bchGroupMap g *
         moduleBCHInclusion d ℳ p ℒ k a *
         (((baseGradedLieHom d ℳ p ℒ).truncatedMap (a := k + 1) (k + 1) (by simp)).bchGroupMap
           g)⁻¹ =
       moduleBCHInclusion d ℳ p ℒ k (Multiplicative.ofAdd
-        ((d.shiftedLieFiltration ℒ ℳ p).truncatedBCHAction d ℒ k
+        ((d.shiftedLieFiltrationM ℒ ℳ p).truncatedBCHAction d ℒ k
           ((d.truncationMap ℒ (Nat.le_succ k)).bchGroupMap g) a.toAdd)) := by
   let x := (baseGradedLieHom d ℳ p ℒ).truncatedMap (a := k + 1) (k + 1) (by simp)
     (TauCeti.BCHGroup.log g)

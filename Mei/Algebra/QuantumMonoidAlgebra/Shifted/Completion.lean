@@ -56,14 +56,14 @@ local notation "F" => positiveFiltration q β d.monoid d.degree (fun _ h => d.de
 
 /-- Algebra degree and relative degree at shift zero define the same filtration. -/
 theorem comap_shiftedFiltration_positiveZeroShiftEquiv (k : ℕ) :
-    ((d.shiftedFiltration (grade q β) 0).submodule k).comap
+    ((d.shiftedFiltrationM (grade q β) 0).submodule k).comap
         (positiveZeroShiftEquiv q β d.monoid).toLinearMap =
       ((F).toModuleFiltration R).submodule k := by
   classical
   ext x
   simp only [Submodule.mem_comap, LinearEquiv.coe_toLinearMap, AlgFiltration.toSubmodule_apply,
     Submodule.restrictScalars_mem, mem_positiveFiltration_iff]
-  rw [PositiveDegrees.mem_shiftedFiltration_iff]
+  rw [PositiveDegrees.mem_shiftedFiltrationM_iff]
   simp only [coe_positiveZeroShiftEquiv, sub_zero, ZeroMemClass.coe_eq_zero,
     decompose_eq_zero_iff]
 
@@ -85,7 +85,7 @@ theorem coe_positiveShiftEquiv (p : Γ)
 
 /-- Positive coordinates identify every relative filtration term. -/
 theorem comap_shiftedFiltration_positiveShiftEquiv (p : Γ) (k : ℕ) :
-    ((d.shiftedFiltration (grade q β) p).submodule k).comap
+    ((d.shiftedFiltrationM (grade q β) p).submodule k).comap
         (positiveShiftEquiv q β d p).toLinearMap =
       ((F).toModuleFiltration R).submodule k := by
   classical
@@ -95,16 +95,16 @@ theorem comap_shiftedFiltration_positiveShiftEquiv (p : Γ) (k : ℕ) :
     (fun S => positiveZeroShiftEquiv q β d.monoid x ∈ S) h)
   rw [← comap_shiftedFiltration_positiveZeroShiftEquiv q β d k]
   simp only [Submodule.mem_comap, LinearEquiv.coe_toLinearMap] at hx ⊢
-  simp only [PositiveDegrees.mem_shiftedFiltration_iff,
+  simp only [PositiveDegrees.mem_shiftedFiltrationM_iff,
     coe_shiftedMonomialEquiv, coe_positiveZeroShiftEquiv, add_zero] at hx
-  simpa only [PositiveDegrees.mem_shiftedFiltration_iff,
+  simpa only [PositiveDegrees.mem_shiftedFiltrationM_iff,
     coe_positiveShiftEquiv, coe_positiveZeroShiftEquiv] using hx
 
 /-- The positive algebra completion gives coordinates on every shifted coefficient module. -/
 def positiveCompletionShiftEquiv (p : Γ) :
-    (F).completion ≃ₗ[R] d.ShiftedCoefficients (grade q β) p :=
+    (F).completion ≃ₗ[R] d.ShiftedCompletion (grade q β) p :=
   (F).moduleCompletionEquiv.symm.trans
-    (((F).toModuleFiltration R).completionEquiv (d.shiftedFiltration (grade q β) p)
+    (((F).toModuleFiltration R).completionEquiv (d.shiftedFiltrationM (grade q β) p)
       (positiveShiftEquiv q β d p)
       (comap_shiftedFiltration_positiveShiftEquiv q β d p))
 
@@ -113,7 +113,7 @@ def positiveCompletionShiftEquiv (p : Γ) :
 theorem positiveCompletionShiftEquiv_toCompletion (p : Γ)
     (x : positiveSubalgebra q β d.monoid) :
     positiveCompletionShiftEquiv q β d p ((F).toCompletion x) =
-      (d.shiftedFiltration (grade q β) p).of (positiveShiftEquiv q β d p x) := by
+      (d.shiftedFiltrationM (grade q β) p).of (positiveShiftEquiv q β d p x) := by
   simp only [positiveCompletionShiftEquiv, LinearEquiv.trans_apply,
     AlgFiltration.moduleCompletionEquiv_symm_toCompletion, ModuleFiltration.completionEquiv_of]
 
@@ -121,7 +121,7 @@ theorem positiveCompletionShiftEquiv_toCompletion (p : Γ)
 @[simp]
 theorem positiveCompletionShiftEquiv_one (p : Γ) :
     positiveCompletionShiftEquiv q β d p (1 : (F).completion) =
-      (d.shiftedFiltration (grade q β) p).of
+      (d.shiftedFiltrationM (grade q β) p).of
         (shiftedMonomial q β d.monoid p 0) := by
   have h := positiveCompletionShiftEquiv_toCompletion q β d p
     (1 : positiveSubalgebra q β d.monoid)
@@ -131,14 +131,14 @@ theorem positiveCompletionShiftEquiv_one (p : Γ) :
     apply Subtype.ext
     simp only [coe_positiveShiftEquiv, Subalgebra.coe_one, mul_one,
       coe_shiftedMonomial, ZeroMemClass.coe_zero, add_zero]
-  exact h₁.symm.trans (h.trans (congrArg (d.shiftedFiltration (grade q β) p).of hm))
+  exact h₁.symm.trans (h.trans (congrArg (d.shiftedFiltrationM (grade q β) p).of hm))
 
 /-- Positive coordinates preserve and reflect all completed relative degrees. -/
 @[simp]
 theorem positiveCompletionShiftEquiv_mem_iff (p : Γ) (k : ℕ)
     (x : (F).completion) :
     positiveCompletionShiftEquiv q β d p x ∈
-        (d.shiftedFiltration (grade q β) p).completedFiltration.submodule k ↔
+        (d.shiftedFiltrationM (grade q β) p).completedFiltration.submodule k ↔
       x ∈ (F).completionIdeal k := by
   simp only [positiveCompletionShiftEquiv, LinearEquiv.trans_apply,
     ModuleFiltration.completionEquiv_mem_completedFiltration_iff,
@@ -149,7 +149,7 @@ theorem positiveCompletionShiftEquiv_mem_iff (p : Γ) (k : ℕ)
 theorem projection_positiveCompletionShiftEquiv_of_projection (p : Γ)
     (k : ℕ) (a : (F).completion) (b : positiveSubalgebra q β d.monoid)
     (hb : (F).projection k a = Ideal.Quotient.mk ((F).ideal (k + 1)) b) :
-    (d.shiftedFiltration (grade q β) p).projection k
+    (d.shiftedFiltrationM (grade q β) p).projection k
         (positiveCompletionShiftEquiv q β d p a) =
       Submodule.Quotient.mk (positiveShiftEquiv q β d p b) := by
   simp only [positiveCompletionShiftEquiv, LinearEquiv.trans_apply,

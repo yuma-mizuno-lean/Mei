@@ -6,7 +6,8 @@ Authors: Claude
 module
 
 public import Mei.Analysis.Convex.Intrinsic
-public import Mei.Geometry.Convex.Polyhedron.Rational.Cone
+public import TauCeti.Analysis.Convex.Polyhedron.Rational.Cone
+public import Mei.Geometry.Convex.Polyhedron.Rational
 public import TauCeti.Analysis.Convex.Polyhedron.Rational.Direction
 public import TauCeti.Analysis.Convex.Polyhedron.Rational.LocallyClosed
 public import Mei.Geometry.Convex.Polyhedron.Rational.Map

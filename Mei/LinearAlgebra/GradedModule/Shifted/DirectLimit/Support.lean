@@ -56,10 +56,10 @@ theorem existsUnique_shiftedCoefficients_overlap_of_global_eq (p q r : Γ)
     (hps : p - d.coefficientOrigin s ∈ d.monoid)
     (hqt : q - d.coefficientOrigin t ∈ d.monoid)
     (hinter : ∀ u, u - r ∈ d.monoid ↔ u - p ∈ d.monoid ∧ u - q ∈ d.monoid)
-    (x : d.ShiftedCoefficients ℳ p) (y : d.ShiftedCoefficients ℳ q)
+    (x : d.ShiftedCompletion ℳ p) (y : d.ShiftedCompletion ℳ q)
     (hxy : d.toShiftedDirectLimitOfChart ℳ p s hps x =
       d.toShiftedDirectLimitOfChart ℳ q t hqt y) :
-    ∃! z : d.ShiftedCoefficients ℳ r,
+    ∃! z : d.ShiftedCompletion ℳ r,
       d.shiftedCompletedInclusion ℳ r p hrp z = x ∧
         d.shiftedCompletedInclusion ℳ r q hrq z = y := by
   apply d.existsUnique_shiftedCoefficients_overlap ℳ p q r hrp hrq hinter x y

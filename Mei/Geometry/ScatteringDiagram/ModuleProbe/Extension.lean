@@ -52,8 +52,8 @@ variable {R Γ Λ V E ι κ : Type*} {M L : Type u} [CommRing R] [Algebra ℚ R]
   (D : DirectedDiagram (d := positiveDegrees d p) (h.prod h') (wallSpaces d ℳ p ℒ H) ι)
   (B : DirectedDiagram (d := d) h H κ)
 
-local notation "F" => d.shiftedFiltration ℳ p
-local notation "A" => d.shiftedLieFiltration ℒ ℳ p
+local notation "F" => d.shiftedFiltrationM ℳ p
+local notation "A" => d.shiftedLieFiltrationM ℒ ℳ p
 
 /-- Any finite exceptional arrangement has a generic point allowed by the base
 diagram at the prescribed cutoff. An existing allowed endpoint witnesses that

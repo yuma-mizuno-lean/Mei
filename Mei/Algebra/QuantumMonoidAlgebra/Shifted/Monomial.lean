@@ -42,7 +42,7 @@ variable (d : PositiveDegrees Γ)
 @[simp]
 theorem smul_shiftedMonomial_mem_shiftedFiltration_iff (n : d.monoid) (r : R) (k : ℕ) :
     r • shiftedMonomial q β d.monoid p n ∈
-        (d.shiftedFiltration (grade q β) p).submodule k ↔
+        (d.shiftedFiltrationM (grade q β) p).submodule k ↔
       r = 0 ∨ (k : ℤ) ≤ d.degree n := by
   classical
   let x : grade q β (p + n) :=
@@ -64,11 +64,11 @@ theorem smul_shiftedMonomial_mem_shiftedFiltration_iff (n : d.monoid) (r : R) (k
       shiftedMonomial q β d.monoid p n := by
     apply Subtype.ext
     simp only [coe_shiftedInclusion, hx, coe_shiftedMonomial]
-  simpa only [map_smul, hz, hi] using h
+  simpa only [PositiveDegrees.shiftedFiltrationM, map_smul, hz, hi] using h
 
 /-- Vanishing in a finite relative quotient is detected by the scalar and relative degree. -/
 theorem quotient_smul_shiftedMonomial_eq_zero_iff (n : d.monoid) (r : R) (k : ℕ) :
-    (Submodule.Quotient.mk (p := (d.shiftedFiltration (grade q β) p).submodule (k + 1))
+    (Submodule.Quotient.mk (p := (d.shiftedFiltrationM (grade q β) p).submodule (k + 1))
       (r • shiftedMonomial q β d.monoid p n)) = 0 ↔
       r = 0 ∨ (k : ℤ) < d.degree n := by
   rw [Submodule.Quotient.mk_eq_zero, smul_shiftedMonomial_mem_shiftedFiltration_iff]

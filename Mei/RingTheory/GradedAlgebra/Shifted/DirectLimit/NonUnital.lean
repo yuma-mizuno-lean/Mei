@@ -48,8 +48,8 @@ theorem shiftedDirectLimitMul_eq_mul (x y : d.ShiftedDirectLimit 𝒜) :
 /-- Multiplication of two chart images is the original completed product in the sum chart. -/
 @[simp]
 theorem toShiftedDirectLimit_mul (s t : Multiset d.monoid)
-    (x : d.ShiftedCoefficients 𝒜 (d.coefficientOrigin s))
-    (y : d.ShiftedCoefficients 𝒜 (d.coefficientOrigin t)) :
+    (x : d.ShiftedCompletion 𝒜 (d.coefficientOrigin s))
+    (y : d.ShiftedCompletion 𝒜 (d.coefficientOrigin t)) :
     d.toShiftedDirectLimit 𝒜 s x * d.toShiftedDirectLimit 𝒜 t y =
       d.toShiftedDirectLimitOfChart 𝒜 (d.coefficientOrigin s + d.coefficientOrigin t)
         (s + t) (d.add_sub_coefficientOrigin_mem (by simp) (by simp))
@@ -62,7 +62,7 @@ theorem toShiftedDirectLimit_mul (s t : Multiset d.monoid)
 theorem toShiftedDirectLimitOfChart_mul (p q : Γ) (s t : Multiset d.monoid)
     (hp : p - d.coefficientOrigin s ∈ d.monoid)
     (hq : q - d.coefficientOrigin t ∈ d.monoid)
-    (x : d.ShiftedCoefficients 𝒜 p) (y : d.ShiftedCoefficients 𝒜 q) :
+    (x : d.ShiftedCompletion 𝒜 p) (y : d.ShiftedCompletion 𝒜 q) :
     d.toShiftedDirectLimitOfChart 𝒜 p s hp x * d.toShiftedDirectLimitOfChart 𝒜 q t hq y =
       d.toShiftedDirectLimitOfChart 𝒜 (p + q) (s + t)
         (d.add_sub_coefficientOrigin_mem hp hq) (d.shiftedCompletionMul 𝒜 p q x y) := by

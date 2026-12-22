@@ -31,16 +31,16 @@ variable {Γ R A : Type*} [AddCommGroup Γ] [CommRing R] [Ring A] [Algebra R A]
 
 /-- Multiply two completed charts and include the product in the sum chart. -/
 def shiftedDirectLimitChartMul (s t : Multiset d.monoid) :
-    d.ShiftedCoefficients 𝒜 (d.coefficientOrigin s) →ₗ[R]
-      d.ShiftedCoefficients 𝒜 (d.coefficientOrigin t) →ₗ[R] d.ShiftedDirectLimit 𝒜 :=
+    d.ShiftedCompletion 𝒜 (d.coefficientOrigin s) →ₗ[R]
+      d.ShiftedCompletion 𝒜 (d.coefficientOrigin t) →ₗ[R] d.ShiftedDirectLimit 𝒜 :=
   (d.shiftedCompletionMul 𝒜 (d.coefficientOrigin s) (d.coefficientOrigin t)).compr₂
     (d.toShiftedDirectLimitOfChart 𝒜 (d.coefficientOrigin s + d.coefficientOrigin t)
       (s + t) (d.add_sub_coefficientOrigin_mem (by simp) (by simp)))
 
 /-- The chart product uses the original completed shifted multiplication. -/
 theorem shiftedDirectLimitChartMul_apply (s t : Multiset d.monoid)
-    (x : d.ShiftedCoefficients 𝒜 (d.coefficientOrigin s))
-    (y : d.ShiftedCoefficients 𝒜 (d.coefficientOrigin t)) :
+    (x : d.ShiftedCompletion 𝒜 (d.coefficientOrigin s))
+    (y : d.ShiftedCompletion 𝒜 (d.coefficientOrigin t)) :
     d.shiftedDirectLimitChartMul 𝒜 s t x y =
       d.toShiftedDirectLimitOfChart 𝒜 (d.coefficientOrigin s + d.coefficientOrigin t)
         (s + t) (d.add_sub_coefficientOrigin_mem (by simp) (by simp))
@@ -49,8 +49,8 @@ theorem shiftedDirectLimitChartMul_apply (s t : Multiset d.monoid)
 
 private theorem shiftedDirectLimitChartMul_inclusion (s s' t t' : Multiset d.monoid)
     (hs : s ≤ s') (ht : t ≤ t')
-    (x : d.ShiftedCoefficients 𝒜 (d.coefficientOrigin s))
-    (y : d.ShiftedCoefficients 𝒜 (d.coefficientOrigin t)) :
+    (x : d.ShiftedCompletion 𝒜 (d.coefficientOrigin s))
+    (y : d.ShiftedCompletion 𝒜 (d.coefficientOrigin t)) :
     d.shiftedDirectLimitChartMul 𝒜 s' t'
         (d.coefficientInclusion 𝒜 s s' hs x) (d.coefficientInclusion 𝒜 t t' ht y) =
       d.shiftedDirectLimitChartMul 𝒜 s t x y := by
@@ -65,9 +65,9 @@ private theorem shiftedDirectLimitChartMul_inclusion (s s' t t' : Multiset d.mon
 
 private def shiftedDirectLimitMulRight (s : Multiset d.monoid) :
     d.ShiftedDirectLimit 𝒜 →ₗ[R]
-      d.ShiftedCoefficients 𝒜 (d.coefficientOrigin s) →ₗ[R] d.ShiftedDirectLimit 𝒜 :=
+      d.ShiftedCompletion 𝒜 (d.coefficientOrigin s) →ₗ[R] d.ShiftedDirectLimit 𝒜 :=
   Module.DirectLimit.lift R (Multiset d.monoid)
-    (fun t => d.ShiftedCoefficients 𝒜 (d.coefficientOrigin t))
+    (fun t => d.ShiftedCompletion 𝒜 (d.coefficientOrigin t))
     (fun t t' h => d.coefficientInclusion 𝒜 t t' h)
     (fun t => (d.shiftedDirectLimitChartMul 𝒜 s t).flip)
     (by
@@ -82,7 +82,7 @@ private def shiftedDirectLimitMulRight (s : Multiset d.monoid) :
 def shiftedDirectLimitMul : d.ShiftedDirectLimit 𝒜 →ₗ[R]
     d.ShiftedDirectLimit 𝒜 →ₗ[R] d.ShiftedDirectLimit 𝒜 :=
   Module.DirectLimit.lift R (Multiset d.monoid)
-    (fun s => d.ShiftedCoefficients 𝒜 (d.coefficientOrigin s))
+    (fun s => d.ShiftedCompletion 𝒜 (d.coefficientOrigin s))
     (fun s s' h => d.coefficientInclusion 𝒜 s s' h)
     (fun s => (d.shiftedDirectLimitMulRight 𝒜 s).flip)
     (by
@@ -97,8 +97,8 @@ def shiftedDirectLimitMul : d.ShiftedDirectLimit 𝒜 →ₗ[R]
 
 /-- The descended bilinear map is the completed product on each pair of charts. -/
 theorem shiftedDirectLimitMul_toShiftedDirectLimit (s t : Multiset d.monoid)
-    (x : d.ShiftedCoefficients 𝒜 (d.coefficientOrigin s))
-    (y : d.ShiftedCoefficients 𝒜 (d.coefficientOrigin t)) :
+    (x : d.ShiftedCompletion 𝒜 (d.coefficientOrigin s))
+    (y : d.ShiftedCompletion 𝒜 (d.coefficientOrigin t)) :
     d.shiftedDirectLimitMul 𝒜 (d.toShiftedDirectLimit 𝒜 s x)
         (d.toShiftedDirectLimit 𝒜 t y) = d.shiftedDirectLimitChartMul 𝒜 s t x y := by
   simp only [shiftedDirectLimitMul, shiftedDirectLimitMulRight,
@@ -109,7 +109,7 @@ theorem shiftedDirectLimitMul_toShiftedDirectLimitOfChart (p q : Γ)
     (s t : Multiset d.monoid)
     (hp : p - d.coefficientOrigin s ∈ d.monoid)
     (hq : q - d.coefficientOrigin t ∈ d.monoid)
-    (x : d.ShiftedCoefficients 𝒜 p) (y : d.ShiftedCoefficients 𝒜 q) :
+    (x : d.ShiftedCompletion 𝒜 p) (y : d.ShiftedCompletion 𝒜 q) :
     d.shiftedDirectLimitMul 𝒜 (d.toShiftedDirectLimitOfChart 𝒜 p s hp x)
         (d.toShiftedDirectLimitOfChart 𝒜 q t hq y) =
       d.toShiftedDirectLimitOfChart 𝒜 (p + q) (s + t)

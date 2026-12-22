@@ -194,7 +194,7 @@ private theorem mixed_bracket_mem {n q : Γ} {m : Λ →+ ℤ} {c : ℤ}
   by_cases hm : m (ρ q) = 0
   · have ha : ((moduleCoefficientsEquiv d ℳ p y.left : shiftedSubmodule ℳ d.monoid p) : M)
         ∈ ℳ q := by simpa using (mem_shiftedGrading ℳ d.monoid p).mp hyL
-    have hz := IsWallAnnihilating.lie_eq_zero (H := H) (𝒜 := ℳ) hx ha hm
+    have hz := TauCeti.IsWallAnnihilating.lie_eq_zero (H := H) (𝒜 := ℳ) hx ha hm
     have hd : actionDerivationHom d ℳ p (ℒ := ℒ) x y.left = 0 := by
       apply (moduleCoefficientsEquiv d ℳ p).injective
       rw [moduleCoefficientsEquiv_actionDerivationHom, map_zero]

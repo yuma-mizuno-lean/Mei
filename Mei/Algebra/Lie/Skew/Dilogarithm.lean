@@ -92,16 +92,16 @@ theorem logComponent_dilogElement_eq_zero_of_forall_ne {m : Γ} (hm : ∀ j : �
   logComponent_rayExp_eq_zero_of_forall_ne β hβ hn hn0 _ hm
 
 /-- `Ψ[n]` lies in the completed subgroup of the supported ray through `n`. -/
-theorem dilogElement_mem_completedRaySubgroup {w : SupportedRay d} (hw : n ∈ w.rayDegrees) :
-    dilogElement β hβ hn hn0 ∈ d.completedRaySubgroup ℒ w :=
-  rayExp_mem_completedRaySubgroup β hβ hn hn0 hw _
+theorem dilogElement_mem_completedRayGroupOver {w : SupportedRay d} (hw : n ∈ w.rayDegrees) :
+    dilogElement β hβ hn hn0 ∈ d.completedRayGroupOver ℒ w :=
+  rayExp_mem_completedRayGroupOver β hβ hn hn0 hw _
 
 /-- Dilogarithm elements of degrees on one supported ray commute. -/
 theorem commute_dilogElement {n' : Γ} (hn' : n' ∈ d.monoid) (hn0' : n' ≠ 0)
     {w : SupportedRay d} (hw : n ∈ w.rayDegrees) (hw' : n' ∈ w.rayDegrees) :
     Commute (dilogElement β hβ hn hn0) (dilogElement β hβ hn' hn0') :=
-  d.commute_of_mem_completedRaySubgroup ℒ (dilogElement_mem_completedRaySubgroup β hβ hn hn0 hw)
-    (dilogElement_mem_completedRaySubgroup β hβ hn' hn0' hw')
+  d.commute_of_mem_completedRayGroupOver ℒ (dilogElement_mem_completedRayGroupOver β hβ hn hn0 hw)
+    (dilogElement_mem_completedRayGroupOver β hβ hn' hn0' hw')
 
 /-- Removing from a finite product `C` of dilogarithm powers at distinct degrees the factors
 of degree smaller than that of `mᵢ`, from a label `g` that agrees with `C` at an order at least

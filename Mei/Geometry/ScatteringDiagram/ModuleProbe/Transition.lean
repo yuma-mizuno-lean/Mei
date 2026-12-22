@@ -54,8 +54,8 @@ variable {R Γ Λ V : Type*} {M L : Type u} {κ : Type*}
   (νl : (B.adaptedComplex l).walls → V →ₗ[ℝ] ℝ)
   (hνl : ∀ Q, (νl Q).ker = (affineSpan ℝ (Q : Set V)).direction)
 
-local notation "F" => d.shiftedFiltration ℳ p
-local notation "A" => d.shiftedLieFiltration ℒ ℳ p
+local notation "F" => d.shiftedFiltrationM ℳ p
+local notation "A" => d.shiftedLieFiltrationM ℒ ℳ p
 
 attribute [local instance] coefficientMulAction
 

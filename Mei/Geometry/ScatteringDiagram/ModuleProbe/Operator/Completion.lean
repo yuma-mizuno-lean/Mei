@@ -57,7 +57,7 @@ variable {Λ V E κ ι : Type*} {R Γ H M L : Type u}
 
 local notation "ev" a => LieModuleHom.toLinearMap (GradedOperators.evalLieModuleHom ℳ ℒ a)
 local notation "hev" a => fun q f hf => GradedOperators.evalLieModuleHom_mem ℳ ℒ a hf
-local notation "F" => d.shiftedFiltration ℳ p
+local notation "F" => d.shiftedFiltrationM ℳ p
 
 variable
   (P : DirectedDiagram (d := positiveDegrees d p) (h.prod h')
@@ -104,7 +104,7 @@ theorem projection_completedOperatorExtendedCoefficientField (x : B.Point) (k : 
 postcomposition with the completed BCH action. -/
 theorem completedOperatorExtendedCoefficientField_eq_transport (x y : B.Point) :
     completedOperatorExtendedCoefficientField d ℳ p ℒ W h h' P B hP hB hPB y =
-      ((d.shiftedLieFiltration ℒ ℳ p).completedBCHAction d ℒ (B.transport hB x y)).toLinearMap.comp
+      ((d.shiftedLieFiltrationM ℒ ℳ p).completedBCHAction d ℒ (B.transport hB x y)).toLinearMap.comp
         (completedOperatorExtendedCoefficientField d ℳ p ℒ W h h' P B hP hB hPB x) := by
   apply LinearMap.ext
   intro a

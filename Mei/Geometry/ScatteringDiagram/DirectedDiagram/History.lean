@@ -62,17 +62,17 @@ theorem sum_component_homogeneousHistory_levelPathProduct_eq
     (γ' : (j : Fin m) → AdmissiblePLPath (y j.succ) (y j.castSucc))
     (h₀ : x 0 = y 0) (h₁ : x (Fin.last n) = y (Fin.last m))
     (q : Γ) (hq : d.degree (q - p) ≤ k)
-    (a : E →ₗ[R] (d.shiftedLieFiltration ℒ ℳ p).quotient k) :
+    (a : E →ₗ[R] (d.shiftedLieFiltrationM ℒ ℳ p).quotient k) :
     ∑ r : Fin n → (d.finite_cutoff k).toFinset,
       (d.shiftedQuotientComponent ℳ p q k hq).comp
         ((homogeneousHistory (d.shiftedQuotientGrading ℳ p k).piece
-          (fun j => ((d.shiftedLieFiltration ℒ ℳ p).truncatedBCHAction d ℒ k
+          (fun j => ((d.shiftedLieFiltrationM ℒ ℳ p).truncatedBCHAction d ℒ k
             (D.levelPathProduct k (γ j))).toLinearMap)
           (fun j => (r j).val)).comp a) =
     ∑ r : Fin m → (d.finite_cutoff k).toFinset,
       (d.shiftedQuotientComponent ℳ p q k hq).comp
         ((homogeneousHistory (d.shiftedQuotientGrading ℳ p k).piece
-          (fun j => ((d.shiftedLieFiltration ℒ ℳ p).truncatedBCHAction d ℒ k
+          (fun j => ((d.shiftedLieFiltrationM ℒ ℳ p).truncatedBCHAction d ℒ k
             (D.levelPathProduct k (γ' j))).toLinearMap)
           (fun j => (r j).val)).comp a) := by
   apply d.sum_component_homogeneousHistory_eq_of_prod_eq ℒ ℳ p k _ _ _ q hq a

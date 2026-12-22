@@ -58,7 +58,7 @@ theorem shiftedCompletedInclusion_positiveCompletionShiftEquiv (p s : Γ)
       positiveCompletionShiftEquiv q β d s
         (((((q ^ β s (p - s))⁻¹ : Rˣ) : R)) •
           ((F).toCompletion (positiveMonomial q β d.monoid ⟨p - s, hps⟩) * a)) := by
-  apply (d.shiftedFiltration (grade q β) s).completion_ext
+  apply (d.shiftedFiltrationM (grade q β) s).completion_ext
   intro k
   let b : positiveSubalgebra q β d.monoid := Quotient.out ((F).projection k a)
   have hb : Ideal.Quotient.mk ((F).ideal (k + 1)) b = (F).projection k a :=
@@ -79,19 +79,19 @@ theorem shiftedCompletedInclusion_positiveCompletionShiftEquiv (p s : Γ)
         ((d.shiftedQuotientMap_mk (grade q β) p s hps k
           (positiveShiftEquiv q β d p b)).trans
           ((congrArg (fun z : shiftedSubmodule (grade q β) d.monoid s =>
-            (Submodule.Quotient.mk z : (d.shiftedFiltration (grade q β) s).quotient k))
+            (Submodule.Quotient.mk z : (d.shiftedFiltrationM (grade q β) s).quotient k))
             (shiftedSupportInclusion_positiveShiftEquiv q β d p s hps b)).trans
               (projection_positiveCompletionShiftEquiv_of_projection q β d s k _ _ hb').symm)))
 
 /-- A nonnegative shifted support includes naturally in the completed positive algebra. -/
 def shiftedToPositiveCompletion (p : d.monoid) :
-    d.ShiftedCoefficients (grade q β) p →ₗ[R] (F).completion :=
+    d.ShiftedCompletion (grade q β) p →ₗ[R] (F).completion :=
   (positiveCompletionShiftEquiv q β d 0).symm.toLinearMap.comp
     (d.shiftedCompletedInclusion (grade q β) p 0 (by simpa only [sub_zero] using p.property))
 
 /-- The positive-completion inclusion first includes the support at origin zero. -/
 theorem shiftedToPositiveCompletion_apply (p : d.monoid)
-    (a : d.ShiftedCoefficients (grade q β) p) :
+    (a : d.ShiftedCompletion (grade q β) p) :
     shiftedToPositiveCompletion q β d p a =
       (positiveCompletionShiftEquiv q β d 0).symm
         (d.shiftedCompletedInclusion (grade q β) p 0
@@ -163,7 +163,7 @@ private theorem mapShiftedQuotient_inclusion_mk_coordinates (k : ℕ)
     ((positiveShiftEquiv q β d s).symm b)
   simp only [LinearEquiv.apply_symm_apply] at hm
   have hc := congrArg (fun z : shiftedSubmodule (grade q' β') e.monoid (T s) =>
-    (Submodule.Quotient.mk z : (e.shiftedFiltration (grade q' β') (T s)).quotient k))
+    (Submodule.Quotient.mk z : (e.shiftedFiltrationM (grade q' β') (T s)).quotient k))
     (map_inclusion_coordinates q β d e T φ h p s hps a)
   simp only [PositiveDegrees.shiftedQuotientMap_mk,
     mapShiftedQuotient_mk_coordinates]
@@ -173,13 +173,13 @@ private theorem mapShiftedQuotient_inclusion_mk_coordinates (k : ℕ)
 using the prescribed source cutoff for both origins. -/
 @[simp]
 theorem mapShiftedQuotient_shiftedQuotientMap (k : ℕ)
-    (a : (d.shiftedFiltration (grade q β) p).quotient (T.modulus k)) :
+    (a : (d.shiftedFiltrationM (grade q β) p).quotient (T.modulus k)) :
     mapShiftedQuotient d e T φ h s k
       (d.shiftedQuotientMap (grade q β) p s hps (T.modulus k) a) =
       e.shiftedQuotientMap (grade q' β') (T p) (T s)
         (by simpa only [map_sub] using T.map_mem hps) k
         (mapShiftedQuotient d e T φ h p k a) := by
-  obtain ⟨b, rfl⟩ := ((d.shiftedFiltration (grade q β) p).submodule
+  obtain ⟨b, rfl⟩ := ((d.shiftedFiltrationM (grade q β) p).submodule
     (T.modulus k + 1)).mkQ_surjective a
   obtain ⟨c, rfl⟩ := (positiveShiftEquiv q β d p).surjective b
   exact mapShiftedQuotient_inclusion_mk_coordinates q β d e T φ h p s hps k c
@@ -187,20 +187,20 @@ theorem mapShiftedQuotient_shiftedQuotientMap (k : ℕ)
 /-- Completed coefficient transport commutes with inclusion of translated supports. -/
 @[simp]
 theorem mapShiftedCompletion_shiftedCompletedInclusion
-    (a : d.ShiftedCoefficients (grade q β) p) :
+    (a : d.ShiftedCompletion (grade q β) p) :
     mapShiftedCompletion d e T φ h s
       (d.shiftedCompletedInclusion (grade q β) p s hps a) =
       e.shiftedCompletedInclusion (grade q' β') (T p) (T s)
         (by simpa only [map_sub] using T.map_mem hps)
         (mapShiftedCompletion d e T φ h p a) := by
-  apply (e.shiftedFiltration (grade q' β') (T s)).completion_ext
+  apply (e.shiftedFiltrationM (grade q' β') (T s)).completion_ext
   intro k
   have h₁ := mapShiftedQuotient_projection d e T φ h s k
     (d.shiftedCompletedInclusion (grade q β) p s hps a)
   have h₂ := congrArg (mapShiftedQuotient d e T φ h s k)
     (d.projection_shiftedCompletedInclusion (grade q β) p s hps (T.modulus k) a)
   have h₃ := mapShiftedQuotient_shiftedQuotientMap q β d e T φ h p s hps k
-    ((d.shiftedFiltration (grade q β) p).projection (T.modulus k) a)
+    ((d.shiftedFiltrationM (grade q β) p).projection (T.modulus k) a)
   have h₄ := congrArg (e.shiftedQuotientMap (grade q' β') (T p) (T s)
     (by simpa only [map_sub] using T.map_mem hps) k)
     (mapShiftedQuotient_projection d e T φ h p k a)

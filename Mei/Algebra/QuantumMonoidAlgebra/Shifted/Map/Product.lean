@@ -102,7 +102,7 @@ private theorem mapShiftedSupport_mul (p r : Γ)
 
 private theorem cast_shiftedQuotient_mk {p r : Γ'} (hpr : p = r) (k : ℕ)
     (x : shiftedSubmodule (grade q' β') e.monoid p) :
-    cast (congrArg (fun u => (e.shiftedFiltration (grade q' β') u).quotient k) hpr)
+    cast (congrArg (fun u => (e.shiftedFiltrationM (grade q' β') u).quotient k) hpr)
         (Submodule.Quotient.mk x) =
       Submodule.Quotient.mk
         (cast (congrArg (fun u => ↥(shiftedSubmodule (grade q' β') e.monoid u)) hpr) x) := by
@@ -112,7 +112,7 @@ private theorem cast_shiftedQuotient_mk {p r : Γ'} (hpr : p = r) (k : ℕ)
 private theorem mapShiftedQuotient_mul_mk (p r : Γ) (k : ℕ)
     (a : shiftedSubmodule (grade q β) d.monoid p)
     (b : shiftedSubmodule (grade q β) d.monoid r) :
-    cast (congrArg (fun u => (e.shiftedFiltration (grade q' β') u).quotient k)
+    cast (congrArg (fun u => (e.shiftedFiltrationM (grade q' β') u).quotient k)
         (map_add T.toAddMonoidHom p r))
       (mapShiftedQuotient d e T φ h (p + r) k
         (d.shiftedQuotientMul (grade q β) p r (T.modulus k)
@@ -124,25 +124,25 @@ private theorem mapShiftedQuotient_mul_mk (p r : Γ) (k : ℕ)
   rw [cast_shiftedQuotient_mk e (map_add T.toAddMonoidHom p r) k
     (mapShiftedSupport d e T φ h (p + r) (shiftedMul (grade q β) d.monoid p r a b))]
   exact congrArg (fun z : shiftedSubmodule (grade q' β') e.monoid (T p + T r) =>
-    (Submodule.Quotient.mk z : (e.shiftedFiltration (grade q' β') (T p + T r)).quotient k))
+    (Submodule.Quotient.mk z : (e.shiftedFiltrationM (grade q' β') (T p + T r)).quotient k))
       (mapShiftedSupport_mul d e T φ h p r a b)
 
 /-- Finite product transport needs no alternation hypothesis on either bilinear form. -/
 theorem mapShiftedQuotient_mul (p r : Γ) (k : ℕ)
-    (x : (d.shiftedFiltration (grade q β) p).quotient (T.modulus k))
-    (y : (d.shiftedFiltration (grade q β) r).quotient (T.modulus k)) :
-    cast (congrArg (fun u => (e.shiftedFiltration (grade q' β') u).quotient k)
+    (x : (d.shiftedFiltrationM (grade q β) p).quotient (T.modulus k))
+    (y : (d.shiftedFiltrationM (grade q β) r).quotient (T.modulus k)) :
+    cast (congrArg (fun u => (e.shiftedFiltrationM (grade q' β') u).quotient k)
         (map_add T.toAddMonoidHom p r))
       (mapShiftedQuotient d e T φ h (p + r) k
         (d.shiftedQuotientMul (grade q β) p r (T.modulus k) x y)) =
       e.shiftedQuotientMul (grade q' β') (T p) (T r) k
         (mapShiftedQuotient d e T φ h p k x) (mapShiftedQuotient d e T φ h r k y) := by
   -- Exists.elim retains typed quotient equalities without substituting through the cast tower.
-  refine (((d.shiftedFiltration (grade q β) p).submodule
+  refine (((d.shiftedFiltrationM (grade q β) p).submodule
     (T.modulus k + 1)).mkQ_surjective x).elim fun a ha => ?_
-  refine (((d.shiftedFiltration (grade q β) r).submodule
+  refine (((d.shiftedFiltrationM (grade q β) r).submodule
     (T.modulus k + 1)).mkQ_surjective y).elim fun b hb => ?_
-  let C := cast (congrArg (fun u => (e.shiftedFiltration (grade q' β') u).quotient k)
+  let C := cast (congrArg (fun u => (e.shiftedFiltrationM (grade q' β') u).quotient k)
     (map_add T.toAddMonoidHom p r))
   have hl := congrArg₂ (fun u v => C (mapShiftedQuotient d e T φ h (p + r) k
     (d.shiftedQuotientMul (grade q β) p r (T.modulus k) u v))) ha hb
@@ -153,49 +153,49 @@ theorem mapShiftedQuotient_mul (p r : Γ) (k : ℕ)
     hr
 
 private theorem projection_cast_completed {p r : Γ'} (hpr : p = r) (k : ℕ)
-    (x : e.ShiftedCoefficients (grade q' β') p) :
-    (e.shiftedFiltration (grade q' β') r).projection k
-        (cast (congrArg (e.ShiftedCoefficients (grade q' β')) hpr) x) =
-      cast (congrArg (fun u => (e.shiftedFiltration (grade q' β') u).quotient k) hpr)
-        ((e.shiftedFiltration (grade q' β') p).projection k x) :=
+    (x : e.ShiftedCompletion (grade q' β') p) :
+    (e.shiftedFiltrationM (grade q' β') r).projection k
+        (cast (congrArg (e.ShiftedCompletion (grade q' β')) hpr) x) =
+      cast (congrArg (fun u => (e.shiftedFiltrationM (grade q' β') u).quotient k) hpr)
+        ((e.shiftedFiltrationM (grade q' β') p).projection k x) :=
 by
   -- Projection is indexed by the same degree; equality elimination identifies both carriers.
   subst r
   rfl
 
 private theorem exists_mapShiftedSupport_projection (p : Γ) (k : ℕ)
-    (x : d.ShiftedCoefficients (grade q β) p) :
+    (x : d.ShiftedCompletion (grade q β) p) :
     ∃ a : shiftedSubmodule (grade q β) d.monoid p,
-      (Submodule.Quotient.mk a : (d.shiftedFiltration (grade q β) p).quotient (T.modulus k)) =
-        (d.shiftedFiltration (grade q β) p).projection (T.modulus k) x ∧
+      (Submodule.Quotient.mk a : (d.shiftedFiltrationM (grade q β) p).quotient (T.modulus k)) =
+        (d.shiftedFiltrationM (grade q β) p).projection (T.modulus k) x ∧
       (Submodule.Quotient.mk (mapShiftedSupport d e T φ h p a) :
-          (e.shiftedFiltration (grade q' β') (T p)).quotient k) =
-        (e.shiftedFiltration (grade q' β') (T p)).projection k
+          (e.shiftedFiltrationM (grade q' β') (T p)).quotient k) =
+        (e.shiftedFiltrationM (grade q' β') (T p)).projection k
           (mapShiftedCompletion d e T φ h p x) := by
-  refine (((d.shiftedFiltration (grade q β) p).submodule
+  refine (((d.shiftedFiltrationM (grade q β) p).submodule
     (T.modulus k + 1)).mkQ_surjective
-      ((d.shiftedFiltration (grade q β) p).projection (T.modulus k) x)).elim fun a ha => ?_
+      ((d.shiftedFiltrationM (grade q β) p).projection (T.modulus k) x)).elim fun a ha => ?_
   refine ⟨a, ha, ?_⟩
   calc
     _ = mapShiftedQuotient d e T φ h p k (Submodule.Quotient.mk a) :=
       (mapShiftedQuotient_mk d e T φ h p k a).symm
     _ = mapShiftedQuotient d e T φ h p k
-        ((d.shiftedFiltration (grade q β) p).projection (T.modulus k) x) :=
+        ((d.shiftedFiltrationM (grade q β) p).projection (T.modulus k) x) :=
       congrArg (mapShiftedQuotient d e T φ h p k) ha
     _ = _ := mapShiftedQuotient_projection d e T φ h p k x
 
 /-- Completed product transport holds for arbitrary compatible bilinear forms. -/
 theorem mapShiftedCompletion_mul (p r : Γ)
-    (x : d.ShiftedCoefficients (grade q β) p)
-    (y : d.ShiftedCoefficients (grade q β) r) :
-    cast (congrArg (e.ShiftedCoefficients (grade q' β')) (map_add T.toAddMonoidHom p r))
+    (x : d.ShiftedCompletion (grade q β) p)
+    (y : d.ShiftedCompletion (grade q β) r) :
+    cast (congrArg (e.ShiftedCompletion (grade q' β')) (map_add T.toAddMonoidHom p r))
         (mapShiftedCompletion d e T φ h (p + r)
           (d.shiftedCompletionMul (grade q β) p r x y)) =
       e.shiftedCompletionMul (grade q' β') (T p) (T r)
         (mapShiftedCompletion d e T φ h p x) (mapShiftedCompletion d e T φ h r y) := by
-  apply (e.shiftedFiltration (grade q' β') (T p + T r)).completion_ext
+  apply (e.shiftedFiltrationM (grade q' β') (T p + T r)).completion_ext
   intro k
-  let C := cast (congrArg (fun u => (e.shiftedFiltration (grade q' β') u).quotient k)
+  let C := cast (congrArg (fun u => (e.shiftedFiltrationM (grade q' β') u).quotient k)
     (map_add T.toAddMonoidHom p r))
   have h₀ := projection_cast_completed e (map_add T.toAddMonoidHom p r) k
     (mapShiftedCompletion d e T φ h (p + r) (d.shiftedCompletionMul (grade q β) p r x y))
@@ -211,7 +211,7 @@ theorem mapShiftedCompletion_mul (p r : Γ)
     (mapShiftedSupport d e T φ h (p + r) (shiftedMul (grade q β) d.monoid p r a b))
   have h₅ := congrArg
     (fun z : shiftedSubmodule (grade q' β') e.monoid (T p + T r) =>
-      (Submodule.Quotient.mk z : (e.shiftedFiltration (grade q' β') (T p + T r)).quotient k))
+      (Submodule.Quotient.mk z : (e.shiftedFiltrationM (grade q' β') (T p + T r)).quotient k))
     (mapShiftedSupport_mul d e T φ h p r a b)
   have h₆ := e.projection_shiftedCompletionMul (grade q' β') (T p) (T r) k
     (mapShiftedCompletion d e T φ h p x) (mapShiftedCompletion d e T φ h r y)

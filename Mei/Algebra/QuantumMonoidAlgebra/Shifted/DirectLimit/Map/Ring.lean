@@ -59,7 +59,7 @@ theorem mapShiftedDirectLimit_one :
   have h₁ := congrArg (mapShiftedDirectLimit d e T φ h)
     (d.toShiftedDirectLimitOfChart_of_eq_one (grade q β) 0 0 hzero a ha)
   have h₂ := mapShiftedDirectLimit_toShiftedDirectLimitOfChart d e T φ h 0 0 hzero 0 hzero'
-    ((d.shiftedFiltration (grade q β) 0).of a)
+    ((d.shiftedFiltrationM (grade q β) 0).of a)
   have h₃ := congrArg (e.toShiftedDirectLimitOfChart (grade q' β') (T 0) 0 hzero')
     (mapShiftedCompletion_of_coordinates d e T φ h 0 1)
   have h₄ := e.toShiftedDirectLimitOfChart_of_eq_one (grade q' β') (T 0) 0 hzero' b hb

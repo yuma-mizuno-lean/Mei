@@ -196,11 +196,11 @@ theorem germLabel_eq_of_equivalent (F : CompletedDiagram s d ℒ E)
 
 /-- A nonidentity local completed label lies on a unique supported ray. This
 requires neither abelian ray algebras nor consistency of the diagram. -/
-theorem existsUnique_germLabel_mem_completedRaySubgroup [Module.Free ℤ N]
+theorem existsUnique_germLabel_mem_completedRayGroupOver [Module.Free ℤ N]
     (hg : D.germLabel θ hθ ≠ 1) :
-    ∃! w : SupportedRay d, D.germLabel θ hθ ∈ d.completedRaySubgroup ℒ w := by
+    ∃! w : SupportedRay d, D.germLabel θ hθ ∈ d.completedRayGroupOver ℒ w := by
   classical
-  apply d.existsUnique_mem_completedRaySubgroup ℒ hg
+  apply d.existsUnique_mem_completedRayGroupOver ℒ hg
   intro k hk
   obtain ⟨P, hP⟩ : ∃ P : (C k).walls, θ ∈ (P : Set V) := by
     by_contra! he
@@ -220,24 +220,24 @@ theorem lie_logComponent_germLabel [Module.Free ℤ N] [TauCeti.IsAbelianRays d 
       (d.logComponent ℒ (D.germLabel θ hθ) m : L)⁆ = 0 := by
   by_cases hg : D.germLabel θ hθ = 1
   · simp [hg]
-  · obtain ⟨w, hw, _⟩ := D.existsUnique_germLabel_mem_completedRaySubgroup θ hθ hg
+  · obtain ⟨w, hw, _⟩ := D.existsUnique_germLabel_mem_completedRayGroupOver θ hθ hg
     exact lie_eq_zero_of_mem_rayLieSubalgebra ℒ
       (d.logComponent_mem_rayLieSubalgebra ℒ hw n)
       (d.logComponent_mem_rayLieSubalgebra ℒ hw m)
 
 /-- Any nonidentity finite wall label determines the ray of the entire completed
 germ, regardless of the walls used at other cutoffs. -/
-theorem germLabel_mem_completedRaySubgroup [Module.Free ℤ N]
+theorem germLabel_mem_completedRayGroupOver [Module.Free ℤ N]
     (k : ℕ) (P : (C k).walls) (hP : θ ∈ (P : Set V))
     (hlabel : (D.diagram k).label P ≠ 1) :
-    D.germLabel θ hθ ∈ d.completedRaySubgroup ℒ ((D.diagram k).wallRay P) := by
+    D.germLabel θ hθ ∈ d.completedRayGroupOver ℒ ((D.diagram k).wallRay P) := by
   have hg : D.germLabel θ hθ ≠ 1 := by
     intro he
     apply hlabel
     rw [← D.projection_germLabel_of_mem θ hθ k P hP, he, map_one]
     rfl
-  obtain ⟨w, hw, -⟩ := D.existsUnique_germLabel_mem_completedRaySubgroup θ hθ hg
-  have hwk := (d.mem_completedRaySubgroup ℒ w _).mp hw k
+  obtain ⟨w, hw, -⟩ := D.existsUnique_germLabel_mem_completedRayGroupOver θ hθ hg
+  have hwk := (d.mem_completedRayGroupOver ℒ w _).mp hw k
   rw [D.projection_germLabel_of_mem θ hθ k P hP] at hwk
   have heq : w = (D.diagram k).wallRay P :=
     d.eq_of_mem_bchSubgroup_rayLieSubalgebra (d.truncatedGrading ℒ k) hlabel

@@ -61,8 +61,8 @@ variable {R Λ V E ι κ κ' : Type*} {Γ : Type} {M L : Type u} [CommRing R] [A
 
 
 
-local notation "F" => d.shiftedFiltration ℳ p
-local notation "action" => d.shiftedLieFiltration ℒ ℳ p
+local notation "F" => d.shiftedFiltrationM ℳ p
+local notation "action" => d.shiftedLieFiltrationM ℒ ℳ p
 
 variable (hinitial : ∀ c, D.wall (.inl c) =
   (initialDiagram d ℳ p ℒ H h h' D₀ a).wall c)

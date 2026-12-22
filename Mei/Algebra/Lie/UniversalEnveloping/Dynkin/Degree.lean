@@ -6,7 +6,7 @@ Authors: Codex
 module
 
 public import Mei.Algebra.Lie.UniversalEnveloping.Antipode
-public import Mei.Algebra.Lie.UniversalEnveloping.Dynkin.Basic
+public import TauCeti.Algebra.Lie.UniversalEnveloping.Dynkin
 public import Mei.RingTheory.FilteredAlgebra.TensorProduct.Basic
 
 /-!
@@ -69,10 +69,10 @@ theorem dynkinContraction_mem_degreeFiltration {k : ℕ} {t : U ⊗[R] U} (ht : 
 /-- Approximate primitivity makes the Dynkin and Euler values agree to the same degree order. -/
 theorem dynkinOperator_sub_mem_degreeFiltration {k : ℕ} {a : U}
     (ha : Coalgebra.comul (R := R) a - 1 ⊗ₜ[R] a - a ⊗ₜ[R] 1 ∈ T k) :
-    Mei.HopfAlgebra.dynkinOperator Y a - (Y : Module.End R U) a ∈ (F).ideal k := by
+    TauCeti.HopfAlgebra.dynkinOperator Y a - (Y : Module.End R U) a ∈ (F).ideal k := by
   have h := dynkinContraction_mem_degreeFiltration ℒ d hneg φ ha
   simpa only [map_sub, TensorProduct.map_tmul, LinearMap.mul'_apply,
     _root_.HopfAlgebra.antipode_one, TauCeti.derivationLieAlgebra.apply_one_eq_zero,
-    one_mul, mul_zero, sub_zero, ← Mei.HopfAlgebra.dynkinOperator_apply] using h
+    one_mul, mul_zero, sub_zero, ← TauCeti.HopfAlgebra.dynkinOperator_apply] using h
 
 end Mei.UniversalEnvelopingAlgebra

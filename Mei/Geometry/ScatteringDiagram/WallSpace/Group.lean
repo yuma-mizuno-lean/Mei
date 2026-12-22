@@ -129,10 +129,10 @@ theorem mem_wallGroup (w : SupportedRay d) (m : Λ →+ ℤ) (g : d.completedBCH
     EquivLike.apply_eq_iff_eq]
 
 /-- Wall labels are supported on their underlying ray, independently of the normal. -/
-theorem wallGroup_le_completedRaySubgroup (w : SupportedRay d) (m : Λ →+ ℤ) :
-    H.wallGroupOver w m ≤ d.completedRaySubgroup ℒ w := by
+theorem wallGroup_le_completedRayGroupOver (w : SupportedRay d) (m : Λ →+ ℤ) :
+    H.wallGroupOver w m ≤ d.completedRayGroupOver ℒ w := by
   intro g hg
-  rw [TauCeti.PositiveDegrees.mem_completedRaySubgroup]
+  rw [TauCeti.PositiveDegrees.mem_completedRayGroupOver]
   intro k
   rw [← d.map_mkQ_rayLieSubalgebra ℒ w k]
   obtain ⟨x, hx, he⟩ := (H.mem_truncatedRayLieSubalgebra w m k _).mp
@@ -141,15 +141,15 @@ theorem wallGroup_le_completedRaySubgroup (w : SupportedRay d) (m : Λ →+ ℤ)
 
 /-- If the wall spaces exhaust a ray Lie algebra, their completed wall group is
 the entire completed ray subgroup. -/
-theorem wallGroup_eq_completedRaySubgroup (w : SupportedRay d) (m : Λ →+ ℤ)
+theorem wallGroup_eq_completedRayGroupOver (w : SupportedRay d) (m : Λ →+ ℤ)
     (h : H.raySubmodule w m = (TauCeti.rayLieSubalgebra ℒ w).toSubmodule) :
-    H.wallGroupOver w m = d.completedRaySubgroup ℒ w := by
+    H.wallGroupOver w m = d.completedRayGroupOver ℒ w := by
   have he : H.wallRayLieSubalgebra w m = TauCeti.rayLieSubalgebra ℒ w := by
     ext x
     rw [H.mem_wallRayLieSubalgebra, h]
     exact LieSubalgebra.mem_toSubmodule (TauCeti.rayLieSubalgebra ℒ w)
   ext g
-  simp only [H.mem_wallGroup, TauCeti.PositiveDegrees.mem_completedRaySubgroup,
+  simp only [H.mem_wallGroup, TauCeti.PositiveDegrees.mem_completedRayGroupOver,
     truncatedRayLieSubalgebra, he, d.map_mkQ_rayLieSubalgebra]
 
 /-- Exponentiating an element of a supported-ray wall algebra gives a completed wall label. -/

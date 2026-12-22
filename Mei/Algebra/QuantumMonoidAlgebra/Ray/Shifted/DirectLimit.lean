@@ -45,7 +45,7 @@ theorem directLimitRayAction_eq_shiftedDirectLimitAction :
 /-- The direct-limit action restricts to the original action in every multiset chart. -/
 @[simp]
 theorem directLimitRayAction_toShiftedDirectLimit (H : (PowerSeries R)ˣ)
-    (s : Multiset d.monoid) (x : d.ShiftedCoefficients (grade q β) (d.coefficientOrigin s)) :
+    (s : Multiset d.monoid) (x : d.ShiftedCompletion (grade q β) (d.coefficientOrigin s)) :
     directLimitRayAction q β d n hn H (d.toShiftedDirectLimit (grade q β) s x) =
       d.toShiftedDirectLimit (grade q β) s
         (shiftedRayAction q β d n hn (d.coefficientOrigin s) H x) :=
@@ -54,7 +54,7 @@ theorem directLimitRayAction_toShiftedDirectLimit (H : (PowerSeries R)ˣ)
 /-- Any containing chart gives an equivariant embedding of the arbitrary-origin action. -/
 theorem directLimitRayAction_toShiftedDirectLimitOfChart (H : (PowerSeries R)ˣ)
     (p : Γ) (s : Multiset d.monoid) (hp : p - d.coefficientOrigin s ∈ d.monoid)
-    (x : d.ShiftedCoefficients (grade q β) p) :
+    (x : d.ShiftedCompletion (grade q β) p) :
     directLimitRayAction q β d n hn H (d.toShiftedDirectLimitOfChart (grade q β) p s hp x) =
       d.toShiftedDirectLimitOfChart (grade q β) p s hp
         (shiftedRayAction q β d n hn p H x) :=

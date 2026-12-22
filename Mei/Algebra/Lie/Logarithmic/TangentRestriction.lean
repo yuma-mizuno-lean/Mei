@@ -160,13 +160,13 @@ variable [Algebra ℚ R]
 /-- The completed label formed inside the character restriction maps to the original
 function-wall label. This permits applying pairings whose character domain is `U`. -/
 @[simp]
-theorem completedMap_completedBCHExp_completedTropicalTangentFieldToSubalgebra
+theorem completedMap_filtrationBCHExp_completedTropicalTangentFieldToSubalgebra
     (u : (H).completion) :
     (TropicalPairing.id d ρ U).gradedLieHom.completedMap
-        (d.completedBCHExp ℳ (completedTropicalTangentFieldToSubalgebra d ρ U m u)) =
-      d.completedBCHExp ℒ (completedTropicalTangentField d ρ m.val u) := by
-  apply (d.completedBCHExp ℒ).symm.injective
-  rw [GradedLieHom.completedBCHExp_symm_completedMap, Equiv.symm_apply_apply,
+        (d.filtrationBCHExp ℳ (completedTropicalTangentFieldToSubalgebra d ρ U m u)) =
+      d.filtrationBCHExp ℒ (completedTropicalTangentField d ρ m.val u) := by
+  apply (d.filtrationBCHExp ℒ).symm.injective
+  rw [GradedLieHom.filtrationBCHExp_symm_completedMap, Equiv.symm_apply_apply,
     Equiv.symm_apply_apply]
   have hmod : (PositiveDegreeMap.id d).modulus = id :=
     funext (fun k => PositiveDegreeMap.id_modulus (d := d) k)

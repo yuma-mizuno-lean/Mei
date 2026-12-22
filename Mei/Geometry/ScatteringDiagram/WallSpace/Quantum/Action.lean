@@ -22,7 +22,7 @@ including those whose ambient exponent has negative degree.
 We retain Mathlib's adjoint action and its restriction to Lie subalgebras, rather
 than introduce another coefficient representation. Annihilation uses the existing
 `wallSubmodule` kernel criterion and `lie_monomial`; shifted completions and their
-actions use `PositiveDegrees.shiftedLieFiltration` and
+actions use `PositiveDegrees.shiftedLieFiltrationM` and
 `ModuleFiltration.completedBCHAction`. The quantum and annihilation conventions
 follow Mandel, *Scattering diagrams, theta functions, and refined tropical curve
 counts*, §2.1 and Example 2.1(iii), arXiv:1503.06183.
@@ -61,7 +61,7 @@ instance instIsWallAnnihilatingPositive (d : PositiveDegrees Γ) (hβ : β.IsAlt
     IsWallAnnihilating (wallSpaces q β d hβ) (grade q β) where
   lie_eq_zero hx ha hm := by
     rw [wallSpaces_wall, Submodule.mem_comap] at hx
-    exact IsWallAnnihilating.lie_eq_zero
+    exact TauCeti.IsWallAnnihilating.lie_eq_zero
       (H := ambientWallSpaces q β hβ) (𝒜 := grade q β)
       ((ambientWallSpaces_wall q β hβ _ _).symm ▸ hx) ha hm
 

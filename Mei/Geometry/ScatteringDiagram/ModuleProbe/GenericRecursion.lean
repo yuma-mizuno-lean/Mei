@@ -61,7 +61,7 @@ variable {R Γ Λ V E ι κ : Type*} {M L : Type u} [CommRing R] [Algebra ℚ R]
   (D : DirectedDiagram (d := positiveDegrees d p) (h.prod h') (wallSpaces d ℳ p ℒ H) ι)
   (B : DirectedDiagram (d := d) h H κ)
 
-local notation "A" => d.shiftedLieFiltration ℒ ℳ p
+local notation "A" => d.shiftedLieFiltrationM ℒ ℳ p
 local notation "field" => extendedCoefficientField d ℳ p ℒ H h h' D B
 local notation "labels" k:max e:max => (List.map
   (crossingEventProduct (G := d.truncatedGroup ℒ k)

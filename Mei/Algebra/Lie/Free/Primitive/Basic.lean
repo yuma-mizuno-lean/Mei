@@ -35,7 +35,7 @@ local notation "U" => _root_.UniversalEnvelopingAlgebra R F
 local notation "ℒ" => homogeneousSubmodule R S
 local notation "E" => LieDerivation.ofGrading ℒ (Nat.castAddMonoidHom R)
 local notation "Y" => TauCeti.UniversalEnvelopingAlgebra.envelopingDerivation R F E
-local notation "T" => Mei.HopfAlgebra.dynkinOperator Y
+local notation "T" => TauCeti.HopfAlgebra.dynkinOperator Y
 local notation "J" => TauCeti.HopfIdeal.toIdeal (TauCeti.HopfIdeal.augmentation R U)
 
 variable [Algebra ℚ R]
@@ -70,7 +70,7 @@ theorem isPrimitiveElem_iff_mem_range_ι (a : U) :
       exact (TauCeti.HopfIdeal.mem_augmentation R U).mpr hp.counit_eq_zero
     have hw : (Int.castAddHom R).comp δ = Nat.castAddMonoidHom R :=
       AddMonoidHom.ext (fun n => by simp)
-    have h := Mei.HopfAlgebra.dynkinOperator_of_isPrimitiveElem Y hp
+    have h := TauCeti.HopfAlgebra.dynkinOperator_of_isPrimitiveElem Y hp
     rw [← hw] at h
     exact Mei.UniversalEnvelopingAlgebra.exists_ι_eq_of_dynkin_eq ℒ δ _ ha h
   · rintro ⟨x, rfl⟩

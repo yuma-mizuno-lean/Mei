@@ -31,24 +31,24 @@ variable {Γ R A : Type*} [AddCommGroup Γ] [CommRing R] [Ring A] [Algebra R A]
 theorem shiftedCompletedInclusion_shiftedCompletionMul (p q r s : Γ)
     (hpr : p - r ∈ d.monoid) (hqs : q - s ∈ d.monoid)
     (hpqrs : p + q - (r + s) ∈ d.monoid)
-    (x : d.ShiftedCoefficients 𝒜 p) (y : d.ShiftedCoefficients 𝒜 q) :
+    (x : d.ShiftedCompletion 𝒜 p) (y : d.ShiftedCompletion 𝒜 q) :
     d.shiftedCompletedInclusion 𝒜 (p + q) (r + s) hpqrs
         (d.shiftedCompletionMul 𝒜 p q x y) =
       d.shiftedCompletionMul 𝒜 r s
         (d.shiftedCompletedInclusion 𝒜 p r hpr x)
         (d.shiftedCompletedInclusion 𝒜 q s hqs y) := by
-  apply (d.shiftedFiltration 𝒜 (r + s)).completion_ext
+  apply (d.shiftedFiltrationM 𝒜 (r + s)).completion_ext
   intro k
-  obtain ⟨u, hu⟩ := ((d.shiftedFiltration 𝒜 p).submodule (k + 1)).mkQ_surjective
-    ((d.shiftedFiltration 𝒜 p).projection k x)
-  obtain ⟨v, hv⟩ := ((d.shiftedFiltration 𝒜 q).submodule (k + 1)).mkQ_surjective
-    ((d.shiftedFiltration 𝒜 q).projection k y)
+  obtain ⟨u, hu⟩ := ((d.shiftedFiltrationM 𝒜 p).submodule (k + 1)).mkQ_surjective
+    ((d.shiftedFiltrationM 𝒜 p).projection k x)
+  obtain ⟨v, hv⟩ := ((d.shiftedFiltrationM 𝒜 q).submodule (k + 1)).mkQ_surjective
+    ((d.shiftedFiltrationM 𝒜 q).projection k y)
   have hru : Submodule.Quotient.mk (shiftedSupportInclusion 𝒜 d.monoid p r hpr u) =
-      (d.shiftedFiltration 𝒜 r).projection k (d.shiftedCompletedInclusion 𝒜 p r hpr x) := by
+      (d.shiftedFiltrationM 𝒜 r).projection k (d.shiftedCompletedInclusion 𝒜 p r hpr x) := by
     rw [projection_shiftedCompletedInclusion, ← hu, Submodule.mkQ_apply,
       shiftedQuotientMap_mk]
   have hsv : Submodule.Quotient.mk (shiftedSupportInclusion 𝒜 d.monoid q s hqs v) =
-      (d.shiftedFiltration 𝒜 s).projection k (d.shiftedCompletedInclusion 𝒜 q s hqs y) := by
+      (d.shiftedFiltrationM 𝒜 s).projection k (d.shiftedCompletedInclusion 𝒜 q s hqs y) := by
     rw [projection_shiftedCompletedInclusion, ← hv, Submodule.mkQ_apply,
       shiftedQuotientMap_mk]
   rw [projection_shiftedCompletedInclusion,

@@ -140,7 +140,7 @@ theorem cutoffWallEventEvaluation_eq_truncatedBCHAction_levelPathProduct
     {x y : WallComplement (B.activeSupport K)} (γ : AdmissiblePLPath x y)
     (hx : ∀ t : types, x.val ∉ frontier (domain t))
     (hy : ∀ t : types, y.val ∉ frontier (domain t)) :
-    evaluation y.val = (d.shiftedLieFiltration ℒ ℳ p).truncatedBCHAction d ℒ K
+    evaluation y.val = (d.shiftedLieFiltrationM ℒ ℳ p).truncatedBCHAction d ℒ K
       (B.levelPathProduct K γ) (evaluation x.val) := by
   rw [← extendedCoefficientField_eq_cutoffWallEventEvaluation_of_notMem_frontier
     d ℳ p ℒ H h h' D₀ a D B hinitial K hBc hD hB hout b hb y hy,

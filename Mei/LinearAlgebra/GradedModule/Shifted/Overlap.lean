@@ -35,7 +35,7 @@ variable {Γ R M : Type*} [AddCommGroup Γ] [Ring R] [AddCommGroup M] [Module R 
 /-- A coefficient belongs to a smaller translated support precisely when its other
 ambient components vanish. -/
 theorem mem_range_shiftedCompletedInclusion_iff (r p : Γ) (hrp : r - p ∈ d.monoid)
-    (x : d.ShiftedCoefficients ℳ p) :
+    (x : d.ShiftedCompletion ℳ p) :
     x ∈ LinearMap.range (d.shiftedCompletedInclusion ℳ r p hrp) ↔
       ∀ u, u - r ∉ d.monoid → d.shiftedHomogeneousComponent ℳ p u x = 0 := by
   constructor
@@ -54,10 +54,10 @@ including when the two origins are not comparable. -/
 theorem existsUnique_shiftedCoefficients_overlap (p q r : Γ)
     (hrp : r - p ∈ d.monoid) (hrq : r - q ∈ d.monoid)
     (hinter : ∀ u, u - r ∈ d.monoid ↔ u - p ∈ d.monoid ∧ u - q ∈ d.monoid)
-    (x : d.ShiftedCoefficients ℳ p) (y : d.ShiftedCoefficients ℳ q)
+    (x : d.ShiftedCompletion ℳ p) (y : d.ShiftedCompletion ℳ q)
     (hxy : ∀ u, d.shiftedHomogeneousComponent ℳ p u x =
       d.shiftedHomogeneousComponent ℳ q u y) :
-    ∃! z : d.ShiftedCoefficients ℳ r,
+    ∃! z : d.ShiftedCompletion ℳ r,
       d.shiftedCompletedInclusion ℳ r p hrp z = x ∧
         d.shiftedCompletedInclusion ℳ r q hrq z = y := by
   have hx : ∀ u, u - r ∉ d.monoid → d.shiftedHomogeneousComponent ℳ p u x = 0 := by
@@ -83,10 +83,10 @@ theorem existsUnique_shiftedCoefficients_overlap_of_inclusion_eq (p q r s : Γ)
     (hrp : r - p ∈ d.monoid) (hrq : r - q ∈ d.monoid)
     (hps : p - s ∈ d.monoid) (hqs : q - s ∈ d.monoid)
     (hinter : ∀ u, u - r ∈ d.monoid ↔ u - p ∈ d.monoid ∧ u - q ∈ d.monoid)
-    (x : d.ShiftedCoefficients ℳ p) (y : d.ShiftedCoefficients ℳ q)
+    (x : d.ShiftedCompletion ℳ p) (y : d.ShiftedCompletion ℳ q)
     (hxy : d.shiftedCompletedInclusion ℳ p s hps x =
       d.shiftedCompletedInclusion ℳ q s hqs y) :
-    ∃! z : d.ShiftedCoefficients ℳ r,
+    ∃! z : d.ShiftedCompletion ℳ r,
       d.shiftedCompletedInclusion ℳ r p hrp z = x ∧
         d.shiftedCompletedInclusion ℳ r q hrq z = y := by
   apply d.existsUnique_shiftedCoefficients_overlap ℳ p q r hrp hrq hinter x y

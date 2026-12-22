@@ -157,8 +157,8 @@ private theorem shiftedRayAction_product_coordinates_skew
 /-- Every unit ray series preserves multiplication between arbitrary shifted completions. -/
 theorem shiftedRayAction_shiftedCompletionMul_skew
     (n : d.monoid) (hn : 0 < d.degree n) (p s : Γ) (H : (PowerSeries R)ˣ)
-    (a : d.ShiftedCoefficients (grade q β) p)
-    (b : d.ShiftedCoefficients (grade q β) s) :
+    (a : d.ShiftedCompletion (grade q β) p)
+    (b : d.ShiftedCompletion (grade q β) s) :
     shiftedRayAction q β d n hn (p + s) H
         (d.shiftedCompletionMul (grade q β) p s a b) =
       d.shiftedCompletionMul (grade q β) p s

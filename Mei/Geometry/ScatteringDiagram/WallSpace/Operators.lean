@@ -38,7 +38,7 @@ instance lieGrading_isWallAnnihilating :
     ext a
     simp only [LieSubmodule.coe_bracket, LieHom.lie_apply, trivial_lie_zero,
       map_zero, sub_zero]
-    exact IsWallAnnihilating.lie_eq_zero (H := W) (𝒜 := ℳ) hx
+    exact TauCeti.IsWallAnnihilating.lie_eq_zero (H := W) (𝒜 := ℳ) hx
       ((mem_grading_iff ℳ _ _).mp hf a) hm
 
 end Mei.GradedOperators

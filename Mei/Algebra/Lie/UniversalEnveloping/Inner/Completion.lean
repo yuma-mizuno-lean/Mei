@@ -6,7 +6,7 @@ Authors: Codex
 module
 
 public import Mei.Algebra.Lie.UniversalEnveloping.Inner.Basic
-public import Mei.Algebra.Lie.UniversalEnveloping.BCH.Completion
+public import TauCeti.Algebra.Lie.UniversalEnveloping.Completed.BCH
 public import Mei.Algebra.Lie.Filtered.Inner.Completed
 
 /-!
@@ -40,6 +40,8 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 namespace UniversalEnvelopingAlgebra.InnerAction
 
 open Mei Mei.UniversalEnvelopingAlgebra
+open TauCeti.UniversalEnvelopingAlgebra (truncatedBCHToUnits coe_truncatedBCHToUnits
+  completedBCHToGroupLike projection_completedBCHToGroupLike)
 
 variable {N R L : Type*} [AddCommMonoid N] [CommRing R]
   [LieRing L] [LieAlgebra R L] [DecidableEq N]
@@ -103,7 +105,7 @@ theorem completedBCHAction_apply (g : d.completedBCHGroup ℒ) (a : (F).completi
 /-- In completed Lie coordinates, the inner action is conjugation by the completed
 exponential of the canonical Lie image, with inverse given by its negative. -/
 theorem completedBCHAction_exp_apply (x : d.filtrationCompletedLie ℒ) (a : (F).completion) :
-    (F).completedBCHActionR d ℒ (d.completedBCHExp ℒ x) a =
+    (F).completedBCHActionR d ℒ (d.filtrationBCHExp ℒ x) a =
       (F).completedExp ⟨completedLieToU d ℒ x,
         completedLieToU_mem_completionIdeal_one d ℒ x⟩ * a *
       (F).completedExp (-⟨completedLieToU d ℒ x,

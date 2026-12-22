@@ -5,9 +5,12 @@ Authors: Claude Code
 -/
 module
 
+public import TauCeti.Geometry.ScatteringDiagram.KS.IndexedWall.Basic
 public import Mei.Geometry.ScatteringDiagram.KS.Ray
 public import Mei.Algebra.Lie.BCH.Ray.Basic
-public import Mei.Geometry.Convex.Polyhedron.Rational.Cone
+public import TauCeti.Analysis.Convex.Polyhedron.Rational.Cone
+public import Mei.Geometry.Convex.Polyhedron.Rational
+import all TauCeti.Geometry.ScatteringDiagram.Path.Completed
 import Mei.Geometry.Convex.Polyhedron.Path.Completion
 import Mei.GroupTheory.CompletedGroup.Basic
 
@@ -29,7 +32,7 @@ diagrams, Hall algebras and stability conditions*, §§2–3 (arXiv:1603.00416v4
 
 The path products use `Quiver.Path.wallPathProduct`; ray uniqueness is
 `KSSpace.eq_of_mem_rayDegrees_of_ker_normal_le` and commutation is
-`PositiveDegrees.commute_of_mem_completedRaySubgroup`.
+`PositiveDegrees.commute_of_mem_completedRayGroupOver`.
 -/
 
 public section
@@ -74,66 +77,36 @@ structure IndexedWall where
   /-- The completed wall label. -/
   label : d.completedBCHGroup ℒ
   /-- The label lies in the completed group of the ray. -/
-  label_mem : label ∈ d.completedRaySubgroup ℒ ray
+  label_mem : label ∈ d.completedRayGroupOver ℒ ray
 
 namespace IndexedWall
 
 variable {s d ℒ} (W : IndexedWall s d ℒ)
 
-/-- The apex of the cone lies in the support. -/
+/-- Forget the extra scalars on a label without changing its ray or support. -/
+@[expose]
+def toTauCeti : TauCeti.IndexedWall s d (fun n => (ℒ n).restrictScalars ℚ) where
+  ray := W.ray
+  support := W.support
+  exists_pointedCone_coe_eq := W.isCone
+  rational_support := W.rational_support
+  direction_support := W.direction_support
+  label := (d.completedBCHRestrictScalarsEquiv (R := ℚ) ℒ).symm W.label
+  label_mem := (d.mem_completedRayGroupOver_iff ℒ _ _).mp W.label_mem
+
 @[simp]
-theorem zero_mem_support : (0 : V) ∈ W.support := by
-  obtain ⟨σ, hσ⟩ := W.isCone
-  exact hσ ▸ σ.zero_mem
+theorem zero_mem_support : (0 : V) ∈ W.support := W.toTauCeti.zero_mem_support
 
-/-- The support is a closed convex polyhedron. -/
-theorem isConvexPolyhedron : TauCeti.IsConvexPolyhedron W.support :=
-  W.rational_support.isConvexPolyhedron
-
-/-- The support has a presentation by linear inequalities. -/
-theorem exists_presentation_map_zero :
-    ∃ P : RationalAffinePolyhedron h, P.carrier = W.support ∧ ∀ j, P.inequality j 0 = 0 := by
-  obtain ⟨σ, hσ⟩ := W.isCone
-  have hC : IsRationalNormalPolyhedron h (σ : Set V) := hσ ▸ W.rational_support
-  obtain ⟨P, hP, h0⟩ := hC.exists_presentation_map_zero
-  exact ⟨P, hP.trans hσ, h0⟩
-
-/-- The normal of every degree on the ray cuts out the direction of the support. -/
-theorem ker_normal_of_mem_rayDegrees {n : N} (hn : n ∈ W.ray.rayDegrees) :
-    LinearMap.ker (s.normal n) = (affineSpan ℝ W.support).direction := by
-  obtain ⟨a, ha, he⟩ := s.exists_normal_eq_smul_of_mem_rayDegrees hn
-  rw [he, LinearMap.ker_smul _ _ ha.ne', W.direction_support]
-
-/-- Every degree on the ray vanishes on the support. -/
-theorem evaluation_eq_zero_of_mem_rayDegrees {n : N} (hn : n ∈ W.ray.rayDegrees) {θ : V}
-    (hθ : θ ∈ W.support) : s.evaluation θ n = 0 := by
-  have hmem : θ ∈ LinearMap.ker (s.normal n) := by
-    rw [W.ker_normal_of_mem_rayDegrees hn, direction_affineSpan]
-    simpa using vsub_mem_vectorSpan ℝ hθ W.zero_mem_support
-  simpa using hmem
-
-/-- The support has codimension one. -/
-theorem finrank_direction_add_one :
-    Module.finrank ℝ (affineSpan ℝ W.support).direction + 1 = Module.finrank ℝ V := by
-  let := h.finiteDimensional
-  obtain ⟨n, hn⟩ := W.ray.rayDegrees_nonempty
-  rw [← W.ker_normal_of_mem_rayDegrees hn]
-  exact Module.Dual.finrank_ker_add_one_of_ne_zero
-    (s.normal_ne_zero d (W.ray.rayDegrees_subset hn) (SupportedRay.ne_zero_of_mem_rayDegrees hn))
-
-/-- Indexed walls with the same affine span lie on the same supported ray. -/
+/-- Coincident spans determine the same primitive ray. -/
 theorem ray_eq_of_affineSpan_eq [Module.Free ℤ N] (W W' : IndexedWall s d ℒ)
     (hWW' : affineSpan ℝ W.support = affineSpan ℝ W'.support) : W.ray = W'.ray := by
-  obtain ⟨n, hn⟩ := W.ray.rayDegrees_nonempty
-  obtain ⟨m, hm⟩ := W'.ray.rayDegrees_nonempty
   let : HasUniqueDiv N := Mei.hasUniqueDiv_of_free
-  refine s.eq_of_mem_rayDegrees_of_ker_normal_le hn hm ?_
-  rw [W.ker_normal_of_mem_rayDegrees hn, W'.ker_normal_of_mem_rayDegrees hm, hWW']
+  exact W.toTauCeti.ray_eq_of_affineSpan_eq W'.toTauCeti hWW'
 
 /-- With abelian rays, the labels of indexed walls with the same affine span commute. -/
 theorem commute_label [Module.Free ℤ N] [TauCeti.IsAbelianRays d ℒ] (W W' : IndexedWall s d ℒ)
     (hWW' : affineSpan ℝ W.support = affineSpan ℝ W'.support) : Commute W.label W'.label :=
-  d.commute_of_mem_completedRaySubgroup ℒ W.label_mem
+  d.commute_of_mem_completedRayGroupOver ℒ W.label_mem
     (W.ray_eq_of_affineSpan_eq W' hWW' ▸ W'.label_mem)
 
 end IndexedWall
@@ -151,9 +124,15 @@ namespace IndexedWallPresentation
 
 variable {s d ℒ} {ι : Type*} (D : IndexedWallPresentation s d ℒ ι)
 
+/-- Use the upstream path product with the original coefficient tower. -/
+def toCompletedWallFamily : TauCeti.CompletedWallFamily (d.bchTower ℒ) ι V where
+  support j := (D.wall j).support
+  normal j := s.normal (D.wall j).ray.generator
+  label j := (D.wall j).label
+  finite_active := D.finite_active
+
 /-- The indices whose labels survive the order-`k` projection. -/
-def active (k : ℕ) : Set ι :=
-  Function.mulSupport (fun j => TauCeti.CompletedGroup.projection k (D.wall j).label)
+def active (k : ℕ) : Set ι := D.toCompletedWallFamily.active k
 
 /-- Activity is exactly nontriviality of the projected label. -/
 @[simp]
@@ -162,11 +141,11 @@ theorem mem_active (k : ℕ) (j : ι) :
 
 /-- The active wall index type is finite at every order. -/
 instance finiteActive (k : ℕ) : Finite (D.active k) :=
-  Set.finite_coe_iff.mpr (D.finite_active k)
+  D.toCompletedWallFamily.finiteActive k
 
 /-- A label active at a lower order is also active at every higher order. -/
 theorem active_mono : Monotone D.active :=
-  TauCeti.CompletedGroup.monotone_mulSupport_projection (fun j => (D.wall j).label)
+  D.toCompletedWallFamily.active_mono
 
 variable [Module.Free ℤ N] [TauCeti.IsAbelianRays d ℒ]
 
@@ -182,8 +161,7 @@ wall is cooriented by the normal of the generator of its ray. -/
 def levelPathProduct (k : ℕ)
     {x y : WallComplement (fun j : D.active k => (D.wall j).support)}
     (p : AdmissiblePLPath x y) : d.truncatedGroup ℒ k :=
-  p.wallPathProduct (fun j : D.active k => s.normal (D.wall j).ray.generator)
-    (fun j => TauCeti.CompletedGroup.projection k (D.wall j).label) (D.activeLabels_commute k)
+  D.toCompletedWallFamily.levelPathProduct D.activeLabels_commute k p
 
 /-- The grouped wall-family product characterizes finite-order transport, independently
 of which proof of coplanar commutation is used. -/
@@ -228,12 +206,8 @@ theorem truncation_levelPathProduct {k l : ℕ} (hkl : k ≤ l)
       D.levelPathProduct k
         ((WallComplement.restrictPrefunctor (fun j : D.active l => (D.wall j).support)
           (Set.inclusion (D.active_mono hkl))).mapPath p) := by
-  have he := p.map_wallPathProduct_projection (fun j => (D.wall j).support)
-    (fun j => s.normal (D.wall j).ray.generator) (fun j => (D.wall j).label)
-    (fun a b hab => (D.wall a).commute_label (D.wall b) hab) D.active (fun _ => rfl) hkl
+  have he := D.toCompletedWallFamily.map_levelPathProduct D.activeLabels_commute hkl p
   simp only [PositiveDegrees.groupTower_map_hom] at he
-  rw [D.levelPathProduct_eq_wallPathProduct l p (D.activeLabels_commute l),
-    D.levelPathProduct_eq_wallPathProduct k _ (D.activeLabels_commute k)]
   exact he
 
 end IndexedWallPresentation

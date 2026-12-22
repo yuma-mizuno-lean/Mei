@@ -109,15 +109,15 @@ variable (d : PositiveDegrees Γ)
 
 /-- Arbitrary translation identifies every relative filtration term exactly. -/
 theorem comap_shiftedFiltration_shiftedMonomialEquiv (k : ℕ) :
-    ((d.shiftedFiltration (grade q β) (p + s)).submodule k).comap
+    ((d.shiftedFiltrationM (grade q β) (p + s)).submodule k).comap
         (shiftedMonomialEquiv q β d.monoid p s).toLinearMap =
-      (d.shiftedFiltration (grade q β) s).submodule k := by
+      (d.shiftedFiltrationM (grade q β) s).submodule k := by
   classical
   cases k with
   | zero => simp
   | succ k =>
-    rw [d.shiftedFiltration_succ (grade q β) (p + s) k,
-      d.shiftedFiltration_succ (grade q β) s k,
+    rw [d.shiftedFiltrationM_succ (grade q β) (p + s) k,
+      d.shiftedFiltrationM_succ (grade q β) s k,
       d.degreeSubmodule_eq_degreeTail, d.degreeSubmodule_eq_degreeTail]
     exact (shiftedMonomialEquiv q β d.monoid p s).toLinearMap.comap_degreeTail_eq_of_injective
       (shiftedGrading (grade q β) d.monoid s)
@@ -128,10 +128,10 @@ theorem comap_shiftedFiltration_shiftedMonomialEquiv (k : ℕ) :
 
 /-- Quantum monomial translation extends to all shifted completed coefficients. -/
 def shiftedCompletedMonomialEquiv :
-    d.ShiftedCoefficients (grade q β) s ≃ₗ[R]
-      d.ShiftedCoefficients (grade q β) (p + s) :=
-  (d.shiftedFiltration (grade q β) s).completionEquiv
-    (d.shiftedFiltration (grade q β) (p + s))
+    d.ShiftedCompletion (grade q β) s ≃ₗ[R]
+      d.ShiftedCompletion (grade q β) (p + s) :=
+  (d.shiftedFiltrationM (grade q β) s).completionEquiv
+    (d.shiftedFiltrationM (grade q β) (p + s))
     (shiftedMonomialEquiv q β d.monoid p s)
     (comap_shiftedFiltration_shiftedMonomialEquiv q β p s d)
 
@@ -139,8 +139,8 @@ def shiftedCompletedMonomialEquiv :
 @[simp]
 theorem shiftedCompletedMonomialEquiv_of
     (x : shiftedSubmodule (grade q β) d.monoid s) :
-    shiftedCompletedMonomialEquiv q β p s d ((d.shiftedFiltration (grade q β) s).of x) =
-      (d.shiftedFiltration (grade q β) (p + s)).of
+    shiftedCompletedMonomialEquiv q β p s d ((d.shiftedFiltrationM (grade q β) s).of x) =
+      (d.shiftedFiltrationM (grade q β) (p + s)).of
         (shiftedMonomialEquiv q β d.monoid p s x) := by
   exact ModuleFiltration.completionEquiv_of _ _ _ _ x
 
@@ -149,43 +149,43 @@ theorem shiftedCompletedMonomialEquiv_of
 theorem shiftedCompletedMonomialEquiv_symm_of
     (y : shiftedSubmodule (grade q β) d.monoid (p + s)) :
     (shiftedCompletedMonomialEquiv q β p s d).symm
-        ((d.shiftedFiltration (grade q β) (p + s)).of y) =
-      (d.shiftedFiltration (grade q β) s).of
+        ((d.shiftedFiltrationM (grade q β) (p + s)).of y) =
+      (d.shiftedFiltrationM (grade q β) s).of
         ((shiftedMonomialEquiv q β d.monoid p s).symm y) :=
   ModuleFiltration.completionEquiv_symm_of _ _ _ _ y
 
 /-- Each projection of an arbitrary completed translation is the induced finite map. -/
 @[simp]
 theorem projection_shiftedCompletedMonomialEquiv (k : ℕ)
-    (x : d.ShiftedCoefficients (grade q β) s) :
-    (d.shiftedFiltration (grade q β) (p + s)).projection k
+    (x : d.ShiftedCompletion (grade q β) s) :
+    (d.shiftedFiltrationM (grade q β) (p + s)).projection k
         (shiftedCompletedMonomialEquiv q β p s d x) =
-      ((d.shiftedFiltration (grade q β) s).submodule (k + 1)).mapQ
-        ((d.shiftedFiltration (grade q β) (p + s)).submodule (k + 1))
+      ((d.shiftedFiltrationM (grade q β) s).submodule (k + 1)).mapQ
+        ((d.shiftedFiltrationM (grade q β) (p + s)).submodule (k + 1))
         (shiftedMonomialEquiv q β d.monoid p s).toLinearMap
         (by rw [comap_shiftedFiltration_shiftedMonomialEquiv])
-        ((d.shiftedFiltration (grade q β) s).projection k x) :=
+        ((d.shiftedFiltrationM (grade q β) s).projection k x) :=
   ModuleFiltration.projection_completionEquiv _ _ _ _ k x
 
 /-- Each inverse projection is induced by the scalar-normalized inverse translation. -/
 @[simp]
 theorem projection_shiftedCompletedMonomialEquiv_symm (k : ℕ)
-    (y : d.ShiftedCoefficients (grade q β) (p + s)) :
-    (d.shiftedFiltration (grade q β) s).projection k
+    (y : d.ShiftedCompletion (grade q β) (p + s)) :
+    (d.shiftedFiltrationM (grade q β) s).projection k
         ((shiftedCompletedMonomialEquiv q β p s d).symm y) =
-      ((d.shiftedFiltration (grade q β) (p + s)).submodule (k + 1)).mapQ
-        ((d.shiftedFiltration (grade q β) s).submodule (k + 1))
+      ((d.shiftedFiltrationM (grade q β) (p + s)).submodule (k + 1)).mapQ
+        ((d.shiftedFiltrationM (grade q β) s).submodule (k + 1))
         (shiftedMonomialEquiv q β d.monoid p s).symm.toLinearMap
         (by rw [ModuleFiltration.comap_submodule_equiv_symm _ _ _
           (comap_shiftedFiltration_shiftedMonomialEquiv q β p s d)])
-        ((d.shiftedFiltration (grade q β) (p + s)).projection k y) :=
+        ((d.shiftedFiltrationM (grade q β) (p + s)).projection k y) :=
   ModuleFiltration.projection_completionEquiv_symm _ _ _ _ k y
 
 /-- The completed inverse is obtained by completing the finite inverse translation. -/
 theorem shiftedCompletedMonomialEquiv_symm :
     (shiftedCompletedMonomialEquiv q β p s d).symm =
-      (d.shiftedFiltration (grade q β) (p + s)).completionEquiv
-        (d.shiftedFiltration (grade q β) s)
+      (d.shiftedFiltrationM (grade q β) (p + s)).completionEquiv
+        (d.shiftedFiltrationM (grade q β) s)
         (shiftedMonomialEquiv q β d.monoid p s).symm
         (ModuleFiltration.comap_submodule_equiv_symm _ _ _
           (comap_shiftedFiltration_shiftedMonomialEquiv q β p s d)) :=
@@ -194,10 +194,10 @@ theorem shiftedCompletedMonomialEquiv_symm :
 /-- Monomial translation preserves and reflects every completed relative order. -/
 @[simp]
 theorem shiftedCompletedMonomialEquiv_mem_completedFiltration_iff
-    (k : ℕ) (x : d.ShiftedCoefficients (grade q β) s) :
+    (k : ℕ) (x : d.ShiftedCompletion (grade q β) s) :
     shiftedCompletedMonomialEquiv q β p s d x ∈
-        (d.shiftedFiltration (grade q β) (p + s)).completedFiltration.submodule k ↔
-      x ∈ (d.shiftedFiltration (grade q β) s).completedFiltration.submodule k :=
+        (d.shiftedFiltrationM (grade q β) (p + s)).completedFiltration.submodule k ↔
+      x ∈ (d.shiftedFiltrationM (grade q β) s).completedFiltration.submodule k :=
   ModuleFiltration.completionEquiv_mem_completedFiltration_iff _ _ _ _ k x
 
 end Mei.QuantumMonoidAlgebra

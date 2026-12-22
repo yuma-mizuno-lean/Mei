@@ -87,7 +87,7 @@ theorem eventBlock_apply_of_ne (k K : ℕ) (hkK : k ≤ K) (b : WallEvent (B.act
     eventBlock d ℳ p ℒ H h B k K hkK b n m x =
       d.shiftedQuotientComponent ℳ p (p + n.val) k
         (PositiveDegrees.degree_add_val_sub_self_le d p k n)
-        ((d.shiftedLieFiltration ℒ ℳ p).truncatedBCHAction d ℒ k
+        ((d.shiftedLieFiltrationM ℒ ℳ p).truncatedBCHAction d ℒ k
           ((d.truncationMap ℒ hkK).bchGroupMap (B.wallEventLabel K b))
           (Submodule.Quotient.mk (shiftedInclusion ℳ d.monoid p
             ⟨m.val, (d.mem_cutoff.mp m.property).1⟩ x))) := by
@@ -111,7 +111,7 @@ theorem eventBlock_eq_zero_of_normal_ne (k K : ℕ) (hkK : k ≤ K)
   intro a
   rw [eventBlock_apply_of_ne d ℳ p ℒ H h B k K hkK b n m hmn]
   by_contra hnonzero
-  let F := d.shiftedLieFiltration ℒ ℳ p
+  let F := d.shiftedLieFiltrationM ℒ ℳ p
   let x : F.quotient K := Submodule.Quotient.mk
     (shiftedInclusion ℳ d.monoid p ⟨m.val, (d.mem_cutoff.mp m.property).1⟩ a)
   have hx : x ∈ (d.shiftedQuotientGrading ℳ p K).piece m.val :=

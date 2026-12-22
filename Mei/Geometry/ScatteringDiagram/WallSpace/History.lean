@@ -91,14 +91,14 @@ theorem homogeneousHistory_shiftedBCHAction_normal_eq
     (hg : ∀ j, TauCeti.BCHGroup.log (g j) ∈ H.truncatedRayLieSubalgebra (w j) (m j) k)
     (r : Fin n → Γ) (r₀ : Γ) (a : (d.shiftedQuotientGrading ℳ p k).piece r₀)
     (hne : homogeneousHistory (d.shiftedQuotientGrading ℳ p k).piece
-      (fun j => ((d.shiftedLieFiltration ℒ ℳ p).truncatedBCHAction d ℒ k
+      (fun j => ((d.shiftedLieFiltrationM ℒ ℳ p).truncatedBCHAction d ℒ k
         (g j)).toLinearMap) r a ≠ 0) (j : Fin n) :
     m j (ρ (p + r j)) =
       m j (ρ (p + Fin.snoc (α := fun _ => Γ) r r₀ j.succ)) := by
   have := d.shiftedGrading_gradedBracket ℒ ℳ p
   have he := H.homogeneousHistory_truncatedBCHAction_normal_eq
     (M := d.shiftedLieSubmodule ℒ ℳ p)
-    (shiftedGrading ℳ d.monoid p) (d.shiftedLieFiltration ℒ ℳ p) k
+    (shiftedGrading ℳ d.monoid p) (d.shiftedLieFiltrationM ℒ ℳ p) k
     (d.shiftedQuotientGrading ℳ p k).piece
     (d.shiftedQuotientGrading_piece ℳ p k) g w m hg r r₀ a hne j
   simp only [map_add, he]

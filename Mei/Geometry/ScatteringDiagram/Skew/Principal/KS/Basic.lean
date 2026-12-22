@@ -200,7 +200,7 @@ def projectedWall (W : IndexedWall s d ℒ) :
     W.direction_support W.ray.generator_ne_zero
   label := d.graphBCHGroupEquiv ℒ p₁ W.label
   label_mem := by
-    rw [← D.map_completedRaySubgroup_eq_projectedPrincipalGraphWallGroup d W.ray]
+    rw [← D.map_completedRayGroupOver_eq_projectedPrincipalGraphWallGroup d W.ray]
     exact ⟨W.label, W.label_mem, rfl⟩
 
 variable (W : IndexedWall s d

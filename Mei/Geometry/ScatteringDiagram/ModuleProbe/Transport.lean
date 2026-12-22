@@ -77,7 +77,7 @@ theorem verticalCoefficient_eq_action_iff (k : ℕ) (θ θ' : V × E)
       (h.prod h').realCharacter (D.wall a).normal v ≠ 0)
     (g : TauCeti.BCHGroup ((positiveDegrees d p).truncatedLie (grading d ℳ p ℒ) (k + 1))) :
     verticalCoefficient d ℳ p ℒ H h h' D k θ' hθ' =
-        (d.shiftedLieFiltration ℒ ℳ p).truncatedBCHAction d ℒ k
+        (d.shiftedLieFiltrationM ℒ ℳ p).truncatedBCHAction d ℒ k
           ((d.truncationMap ℒ (Nat.le_succ k)).bchGroupMap ((π (k + 1)).bchGroupMap g))
           (verticalCoefficient d ℳ p ℒ H h h' D k θ hθ) ↔
       D.combinedLabel (k + 1) θ' v hθ' =
@@ -110,7 +110,7 @@ theorem verticalCoefficient_eq_action_of_paths (k : ℕ) (hD : D.LevelConsistent
     (hf : D.levelPathProduct (k + 1) f = D.combinedLabel (k + 1) θ' v hθ')
     (hr : D.levelPathProduct (k + 1) r₁ = D.levelPathProduct (k + 1) r₀) :
     verticalCoefficient d ℳ p ℒ H h h' D k θ' hθ' =
-      (d.shiftedLieFiltration ℒ ℳ p).truncatedBCHAction d ℒ k
+      (d.shiftedLieFiltrationM ℒ ℳ p).truncatedBCHAction d ℒ k
         ((d.truncationMap ℒ (Nat.le_succ k)).bchGroupMap
           ((π (k + 1)).bchGroupMap (D.levelPathProduct (k + 1) r₀)))
         (verticalCoefficient d ℳ p ℒ H h h' D k θ hθ) := by

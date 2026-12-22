@@ -19,13 +19,13 @@ A tangent field `z^p ∂_n` is sent to `(q n)⁻¹ • z^{T p} ∂_{n'}`
 (`Mei.DirectedWall.Pushforward.coe_ofFiniteIndex_lieHom_of_eq_single`), `T` maps the degrees
 tangent to `n` to degrees tangent to `n'` (`Mei.map_tropicalTangentMonoid_intCast_le`), and the
 completed function-wall label `exp(u ∂_n)` is sent to `exp(((q n)⁻¹ • T_* u) ∂_{n'})`
-(`Mei.DirectedWall.Pushforward.ofFiniteIndex_lieHom_completedMap_completedBCHExp`).
+(`Mei.DirectedWall.Pushforward.ofFiniteIndex_lieHom_completedMap_filtrationBCHExp`).
 
 **Ray-power comparison.** If `q n = r` is a natural number and `T_* f₀ = f₁ ^ r`, then
 `exp(log(f₀) ∂_n)` is sent to `exp(log(f₁) ∂_{n'})`
-(`Mei.DirectedWall.Pushforward.ofFiniteIndex_lieHom_completedMap_completedBCHExp_completedLog`).
+(`Mei.DirectedWall.Pushforward.ofFiniteIndex_lieHom_completedMap_filtrationBCHExp_completedLog`).
 For primitive `n` and `n'` these labels have wall functions `f₀` and `f₁`, by
-`Mei.completedBCHAction_completedBCHExp_completedTropicalTangentField_completedLog`. So the
+`Mei.completedBCHAction_filtrationBCHExp_completedTropicalTangentField_completedLog`. So the
 wall function on the side of `Λ` is the `r`-th power of the wall function on the side of `Λ'`.
 Every `f₀` has such an `r`-th root `f₁`
 (`Mei.DirectedWall.Pushforward.exists_pow_eq_and_ofFiniteIndex_lieHom_completedMap_eq`).
@@ -103,28 +103,28 @@ theorem coe_ofFiniteIndex_lieHom_of_eq_single {p : Γ}
 finite-index pushforward sends the completed function-wall label `exp(u ∂_n)` to
 `exp(((q n)⁻¹ • T_* u) ∂_{n'})`: the integral normal `n'` is kept and the denominator goes into
 the coefficient. -/
-theorem ofFiniteIndex_lieHom_completedMap_completedBCHExp (u : (G).completion) :
+theorem ofFiniteIndex_lieHom_completedMap_filtrationBCHExp (u : (G).completion) :
     (ofFiniteIndex (h := h) (h' := h') T t ht hρ ν q hq hν).lieHom.completedMap
-        (d.completedBCHExp ℒ (completedTropicalTangentField d ρ ((Int.castAddHom R).comp n) u)) =
-      e.completedBCHExp ℒ' (completedTropicalTangentField e ρ' ((Int.castAddHom R).comp n')
+        (d.filtrationBCHExp ℒ (completedTropicalTangentField d ρ ((Int.castAddHom R).comp n) u)) =
+      e.filtrationBCHExp ℒ' (completedTropicalTangentField e ρ' ((Int.castAddHom R).comp n')
         (algebraMap ℚ R (q n)⁻¹ • Φ u)) :=
-  GradedLieHom.completedMap_completedBCHExp_completedTropicalTangentField _ _
+  GradedLieHom.completedMap_filtrationBCHExp_completedTropicalTangentField _ _
     (fun _ _ x hx => coe_ofFiniteIndex_lieHom_of_eq_single T t ht hρ ν q hq hν n hn' x hx) u
 
 /-- **Ray-power comparison.** Let `n'` be an integral normal with `n' ∘ t = q n • n`, for
 instance `ν n`. If `q n = r` and the tangent monomial map sends `f₀` to `f₁ ^ r`, the
 finite-index pushforward sends the function-wall label `exp(log(f₀) ∂_n)` to
 `exp(log(f₁) ∂_{n'})`. -/
-theorem ofFiniteIndex_lieHom_completedMap_completedBCHExp_completedLog {r : ℕ} (hr : q n = r)
+theorem ofFiniteIndex_lieHom_completedMap_filtrationBCHExp_completedLog {r : ℕ} (hr : q n = r)
     (f₀ : {u : (G).completion // u - 1 ∈ (G).completionIdeal 1})
     (f₁ : {u : (G').completion // u - 1 ∈ (G').completionIdeal 1})
     (hf : Φ f₀ = (f₁ : (G').completion) ^ r) :
     (ofFiniteIndex (h := h) (h' := h') T t ht hρ ν q hq hν).lieHom.completedMap
-        (d.completedBCHExp ℒ (completedTropicalTangentField d ρ ((Int.castAddHom R).comp n)
+        (d.filtrationBCHExp ℒ (completedTropicalTangentField d ρ ((Int.castAddHom R).comp n)
           ((G).completedLog f₀))) =
-      e.completedBCHExp ℒ' (completedTropicalTangentField e ρ' ((Int.castAddHom R).comp n')
+      e.filtrationBCHExp ℒ' (completedTropicalTangentField e ρ' ((Int.castAddHom R).comp n')
         ((G').completedLog f₁)) := by
-  refine GradedLieHom.completedMap_completedBCHExp_completedTropicalTangentField_completedLog _ _
+  refine GradedLieHom.completedMap_filtrationBCHExp_completedTropicalTangentField_completedLog _ _
     (fun _ _ x hx => coe_ofFiniteIndex_lieHom_of_eq_single T t ht hρ ν q hq hν n hn' x hx) ?_
     f₀ f₁ hf
   rw [← map_natCast (algebraMap ℚ R), ← map_mul, ← hr, mul_inv_cancel₀ (hq n).ne', map_one]
@@ -138,12 +138,12 @@ theorem exists_pow_eq_and_ofFiniteIndex_lieHom_completedMap_eq {r : ℕ} (hr : q
     ∃ f₁ : {u : (G').completion // u - 1 ∈ (G').completionIdeal 1},
       Φ f₀ = (f₁ : (G').completion) ^ r ∧
       (ofFiniteIndex (h := h) (h' := h') T t ht hρ ν q hq hν).lieHom.completedMap
-          (d.completedBCHExp ℒ (completedTropicalTangentField d ρ ((Int.castAddHom R).comp n)
+          (d.filtrationBCHExp ℒ (completedTropicalTangentField d ρ ((Int.castAddHom R).comp n)
             ((G).completedLog f₀))) =
-        e.completedBCHExp ℒ' (completedTropicalTangentField e ρ' ((Int.castAddHom R).comp n')
+        e.filtrationBCHExp ℒ' (completedTropicalTangentField e ρ' ((Int.castAddHom R).comp n')
           ((G').completedLog f₁)) := by
   /- Take `f₁ = exp(r⁻¹ Φ(log f₀))`. Then `f₁ ^ r = exp(Φ(log f₀)) = Φ(f₀)`, and the comparison
-  is `ofFiniteIndex_lieHom_completedMap_completedBCHExp_completedLog`. -/
+  is `ofFiniteIndex_lieHom_completedMap_filtrationBCHExp_completedLog`. -/
   have hr0 : (r : ℚ) ≠ 0 := hr ▸ (hq n).ne'
   have hx : algebraMap ℚ R (r : ℚ)⁻¹ • Φ ((G).completedLog f₀) ∈ (G').completionIdeal 1 := by
     rw [Algebra.smul_def]
@@ -157,7 +157,7 @@ theorem exists_pow_eq_and_ofFiniteIndex_lieHom_completedMap_eq {r : ℕ} (hr : q
     rw [Submodule.coe_smul_of_tower, ← Nat.cast_smul_eq_nsmul R, smul_smul,
       ← map_natCast (algebraMap ℚ R), ← map_mul, mul_inv_cancel₀ hr0, map_one, one_smul]
   exact ⟨⟨_, (G').completedExp_sub_one_mem _⟩, hf,
-    ofFiniteIndex_lieHom_completedMap_completedBCHExp_completedLog T t ht hρ ν q hq hν n hn' hr
+    ofFiniteIndex_lieHom_completedMap_filtrationBCHExp_completedLog T t ht hρ ν q hq hν n hn' hr
       f₀ _ hf⟩
 
 end Pushforward
@@ -198,16 +198,16 @@ then the pushed wall is labelled by the ray factor of `exp(log(f₁) ∂_{n'})` 
 theorem pushforward_ofFiniteIndex_id_label {r : ℕ} (hr : q n = r)
     (f₀ : {u : (G).completion // u - 1 ∈ (G).completionIdeal 1})
     (f₁ : {u : (G').completion // u - 1 ∈ (G').completionIdeal 1})
-    (hW : W.label = d.rayFactor _ (d.completedBCHExp _ (completedTropicalTangentField d ρ
+    (hW : W.label = d.rayFactor _ (d.filtrationBCHExp _ (completedTropicalTangentField d ρ
       ((Int.castAddHom R).comp n) ((G).completedLog f₀))) W.ray)
     (hf : completedTropicalTangentMap (PositiveDegreeMap.id d)
       (map_tropicalTangentMonoid_intCast_le _ hρ hn') f₀ = (f₁ : (G').completion) ^ r) :
-    (W.pushforward P).label = d.rayFactor _ (d.completedBCHExp _
+    (W.pushforward P).label = d.rayFactor _ (d.filtrationBCHExp _
       (completedTropicalTangentField d ρ' ((Int.castAddHom R).comp n')
         ((G').completedLog f₁))) W.ray := by
   rw [pushforward_label, hW, GradedLieHom.completedMap_rayFactor_of_forall_apply_eq _
     (fun _ => by rw [Pushforward.ofFiniteIndex_degreeMap, PositiveDegreeMap.id_apply]),
-    Pushforward.ofFiniteIndex_lieHom_completedMap_completedBCHExp_completedLog _ t ht hρ ν q hq hν
+    Pushforward.ofFiniteIndex_lieHom_completedMap_filtrationBCHExp_completedLog _ t ht hρ ν q hq hν
       _ hn' hr f₀ f₁ hf]
 
 end SameDegrees

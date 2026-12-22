@@ -8,7 +8,8 @@ module
 public import Mei.Algebra.Lie.Filtered.Enveloping
 public import Mei.Algebra.Lie.Filtered.Module
 public import Mei.Algebra.Lie.Filtered.Faithful
-public import Mei.Algebra.Lie.UniversalEnveloping.BCH.Basic
+public import TauCeti.Algebra.Lie.UniversalEnveloping.Completed.BCH
+public import Mei.Algebra.Lie.BCH.Exp
 public import Mei.Algebra.Lie.BCH.Coordinates
 public import Mei.LinearAlgebra.ModuleFiltration.GroupAction
 public import TauCeti.Algebra.Lie.Filtered.BCH
@@ -25,7 +26,7 @@ and coefficient-map laws apply. Filtration detection makes this representation
 faithful, without requiring faithful representations at individual orders.
 
 For a filtered module, the finite representation composes
-`Mei.UniversalEnvelopingAlgebra.truncatedBCHToUnits` with
+`TauCeti.UniversalEnvelopingAlgebra.truncatedBCHToUnits` with
 `Mei.ModuleFiltration.truncatedEnvelopingAction` and Mathlib's general linear group
 comparison. `ModuleFiltration.completedAction` assembles its inverse limit.
 
@@ -43,6 +44,8 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 namespace Mei.ModuleFiltration
 
 open Mei.UniversalEnvelopingAlgebra
+open TauCeti.UniversalEnvelopingAlgebra (truncatedBCHToUnits coe_truncatedBCHToUnits
+  factor_truncatedBCHToUnits log_truncatedBCHToUnits)
 
 variable {N R L M : Type*} [AddCommMonoid N] [CommRing R] [Algebra ℚ R]
   [LieRing L] [LieAlgebra R L] [LieAlgebra ℚ L] [IsScalarTower ℚ R L]
@@ -136,7 +139,7 @@ theorem projection_completedBCHAction (g : d.completedBCHGroup ℒ)
 /-- The integrated action agrees with the existing exponential operator in Lie coordinates. -/
 @[simp]
 theorem completedBCHAction_exp (x : d.filtrationCompletedLie ℒ) :
-    F.completedBCHAction d ℒ (d.completedBCHExp ℒ x) =
+    F.completedBCHAction d ℒ (d.filtrationBCHExp ℒ x) =
       F.completedExpLieAction d ℒ x := by
   apply LinearEquiv.ext
   intro a
@@ -156,8 +159,8 @@ theorem completedBCHAction_unique
 theorem completedBCHAction_injective [IsFiltrationDetected d ℒ F] :
     Function.Injective (F.completedBCHAction d ℒ) := by
   intro g h hgh
-  obtain ⟨x, rfl⟩ := (d.completedBCHExp ℒ).surjective g
-  obtain ⟨y, rfl⟩ := (d.completedBCHExp ℒ).surjective h
+  obtain ⟨x, rfl⟩ := (d.filtrationBCHExp ℒ).surjective g
+  obtain ⟨y, rfl⟩ := (d.filtrationBCHExp ℒ).surjective h
   congr 1
   apply F.eq_of_exp_truncatedLieAction_eq d ℒ x y
   intro k
@@ -165,7 +168,7 @@ theorem completedBCHAction_injective [IsFiltrationDetected d ℒ F] :
   intro a
   obtain ⟨m, rfl⟩ := (F.submodule (k + 1)).mkQ_surjective a
   have he := congrArg (fun e => F.projection k (e (F.of m))) hgh
-  simpa only [projection_completedBCHAction, PositiveDegrees.projection_completedBCHExp,
+  simpa only [projection_completedBCHAction, PositiveDegrees.projection_filtrationBCHExp,
     truncatedBCHAction_apply, TauCeti.BCHGroup.log_exp, truncatedExpLieAction_apply,
     projection_of, Submodule.mkQ_apply] using he
 

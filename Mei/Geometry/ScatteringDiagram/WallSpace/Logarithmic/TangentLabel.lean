@@ -16,18 +16,18 @@ Fix an integral normal `n` and let `T` be the allowed degrees tangent to `n`. A 
 
 A completed tropical vertex label `g` whose logarithmic coefficients lie in the wall spaces of
 their degrees and of `n` is the completed tangent label `exp(u ∂_n)` of such a series `u`
-(`Mei.exists_eq_completedBCHExp_completedTropicalTangentField`); the coefficient of `z^q` in `u`
+(`Mei.exists_eq_filtrationBCHExp_completedTropicalTangentField`); the coefficient of `z^q` in `u`
 is the scalar of the degree-`q` logarithmic coefficient `u_q z^q ∂_n` of `g`. This is the
-converse of `Mei.logComponent_completedBCHExp_completedTropicalTangentField_mem_wall`. Taking
+converse of `Mei.logComponent_filtrationBCHExp_completedTropicalTangentField_mem_wall`. Taking
 `f = exp(u)`, which is congruent to one, `g = exp(log(f) ∂_n)` is the function-wall label of `f`
-(`Mei.exists_eq_completedBCHExp_completedTropicalTangentField_completedLog`).
+(`Mei.exists_eq_filtrationBCHExp_completedTropicalTangentField_completedLog`).
 
 Every element of a tropical vertex wall group `(tropicalVertexWallSpaces d ρ).wallGroupOver w n`
 satisfies the hypothesis
 (`Mei.logComponent_mem_tropicalVertexWallSpaces_wall_of_mem_wallGroup`). So every tropical vertex
 wall label, and every product of wall labels on one supported ray with one normal, is the
 function-wall label of a completed tangent series
-(`Mei.exists_eq_completedBCHExp_completedTropicalTangentField_completedLog_of_mem_wallGroup`).
+(`Mei.exists_eq_filtrationBCHExp_completedTropicalTangentField_completedLog_of_mem_wallGroup`).
 This is the existence of the wall function of a wall or of a ray in
 Gross–Hacking–Keel–Kontsevich, *Canonical bases for cluster algebras*, §1.1 (arXiv:1411.1394v2).
 -/
@@ -161,10 +161,10 @@ variable [DecidableEq Γ] {d ρ n}
 logarithmic coefficients lie in the wall spaces of their degrees and of the normal `n` is the
 completed tangent label `exp(u ∂_n)` of a completed tangent coefficient `u` without constant
 term. -/
-theorem exists_eq_completedBCHExp_completedTropicalTangentField {g : d.completedBCHGroup ℒ}
+theorem exists_eq_filtrationBCHExp_completedTropicalTangentField {g : d.completedBCHGroup ℒ}
     (hg : ∀ q, (d.logComponent ℒ g q : tropicalVertexLieAlgebra d ρ) ∈ (H).wall q n) :
     ∃ u ∈ (G).completionIdeal 1,
-      d.completedBCHExp ℒ (completedTropicalTangentField d ρ χ u) = g := by
+      d.filtrationBCHExp ℒ (completedTropicalTangentField d ρ χ u) = g := by
   /- Read the scalar `c q` of every logarithmic coefficient `c q • z^q ∂_n` and take the
   completed tangent series of `c`. Both labels have the same logarithmic coefficients: in a
   nonzero tangent degree both are `c q • z^q ∂_n`, and in every other degree both lie in a zero
@@ -173,7 +173,7 @@ theorem exists_eq_completedBCHExp_completedTropicalTangentField {g : d.completed
   refine ⟨completedTangentSeries d ρ n (fun t => c t),
     completedTangentSeries_mem_completionIdeal_one d ρ n _,
     d.ext_logComponent ℒ fun q => Subtype.ext ?_⟩
-  rw [logComponent_completedBCHExp_completedTropicalTangentField_eq_decompose d ρ n _
+  rw [logComponent_filtrationBCHExp_completedTropicalTangentField_eq_decompose d ρ n _
     (projection_completedTangentSeries d ρ n _ _) (Int.self_le_toNat (d.degree q))]
   by_cases hqT : q ∈ T
   · by_cases hq0 : q = 0
@@ -199,12 +199,12 @@ theorem exists_eq_completedBCHExp_completedTropicalTangentField {g : d.completed
 /-- **Labels with one normal are function-wall labels.** A completed tropical vertex label whose
 logarithmic coefficients lie in the wall spaces of their degrees and of the normal `n` is the
 function-wall label `exp(log(f) ∂_n)` of a completed tangent series `f` congruent to one. -/
-theorem exists_eq_completedBCHExp_completedTropicalTangentField_completedLog
+theorem exists_eq_filtrationBCHExp_completedTropicalTangentField_completedLog
     {g : d.completedBCHGroup ℒ}
     (hg : ∀ q, (d.logComponent ℒ g q : tropicalVertexLieAlgebra d ρ) ∈ (H).wall q n) :
     ∃ f : {u : (G).completion // u - 1 ∈ (G).completionIdeal 1},
-      d.completedBCHExp ℒ (completedTropicalTangentField d ρ χ ((G).completedLog f)) = g := by
-  obtain ⟨u, hu, rfl⟩ := exists_eq_completedBCHExp_completedTropicalTangentField hg
+      d.filtrationBCHExp ℒ (completedTropicalTangentField d ρ χ ((G).completedLog f)) = g := by
+  obtain ⟨u, hu, rfl⟩ := exists_eq_filtrationBCHExp_completedTropicalTangentField hg
   exact ⟨⟨(G).completedExp ⟨u, hu⟩, (G).completedExp_sub_one_mem _⟩, by
     rw [AlgFiltration.completedLog_completedExp]⟩
 
@@ -239,11 +239,11 @@ variable {n} in
 normal `n`, for instance the label of a tropical vertex wall or a product of labels of walls on
 one supported ray with normal `n`, is the function-wall label `exp(log(f) ∂_n)` of a completed
 tangent series `f` congruent to one. -/
-theorem exists_eq_completedBCHExp_completedTropicalTangentField_completedLog_of_mem_wallGroup
+theorem exists_eq_filtrationBCHExp_completedTropicalTangentField_completedLog_of_mem_wallGroup
     {w : SupportedRay d} {g : d.completedBCHGroup ℒ} (hg : g ∈ (H).wallGroupOver w n) :
     ∃ f : {u : (G).completion // u - 1 ∈ (G).completionIdeal 1},
-      d.completedBCHExp ℒ (completedTropicalTangentField d ρ χ ((G).completedLog f)) = g :=
-  exists_eq_completedBCHExp_completedTropicalTangentField_completedLog
+      d.filtrationBCHExp ℒ (completedTropicalTangentField d ρ χ ((G).completedLog f)) = g :=
+  exists_eq_filtrationBCHExp_completedTropicalTangentField_completedLog
     (logComponent_mem_tropicalVertexWallSpaces_wall_of_mem_wallGroup n hg)
 
 end Group

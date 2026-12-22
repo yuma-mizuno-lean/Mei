@@ -49,7 +49,7 @@ every completed BCH label. -/
 @[simp]
 theorem shiftedDirectLimitComponents_BCHAction_toShiftedDirectLimitOfChart_origin
     (p : Γ) (s : Multiset d.monoid) (hp : p - d.coefficientOrigin s ∈ d.monoid)
-    (g : d.completedBCHGroup ℒ) (x : d.ShiftedCoefficients ℳ p) :
+    (g : d.completedBCHGroup ℒ) (x : d.ShiftedCompletion ℳ p) :
     d.shiftedDirectLimitComponents ℳ
         (d.shiftedDirectLimitBCHAction ℒ ℳ g (d.toShiftedDirectLimitOfChart ℳ p s hp x)) p =
       d.shiftedHomogeneousComponent ℳ p p x := by
@@ -61,7 +61,7 @@ theorem shiftedDirectLimitComponents_BCHAction_toShiftedDirectLimitOfChart_origi
 chart origin `p` may be strictly below `r`. -/
 theorem shiftedDirectLimitComponents_BCHAction_eq_zero_of_support
     (p r : Γ) (s : Multiset d.monoid) (hp : p - d.coefficientOrigin s ∈ d.monoid)
-    (hrp : r - p ∈ d.monoid) (g : d.completedBCHGroup ℒ) (x : d.ShiftedCoefficients ℳ p)
+    (hrp : r - p ∈ d.monoid) (g : d.completedBCHGroup ℒ) (x : d.ShiftedCompletion ℳ p)
     (hx : ∀ q, q - r ∉ d.monoid → d.shiftedHomogeneousComponent ℳ p q x = 0)
     {q : Γ} (hq : q - r ∉ d.monoid) :
     d.shiftedDirectLimitComponents ℳ
@@ -78,7 +78,7 @@ theorem shiftedDirectLimitComponents_BCHAction_of_mem_eq_zero
     (a : shiftedSubmodule ℳ d.monoid p) (ha : (a : M) ∈ ℳ r) (hq : q - r ∉ d.monoid) :
     d.shiftedDirectLimitComponents ℳ
       (d.shiftedDirectLimitBCHAction ℒ ℳ g
-        (d.toShiftedDirectLimitOfChart ℳ p s hp ((d.shiftedFiltration ℳ p).of a))) q = 0 := by
+        (d.toShiftedDirectLimitOfChart ℳ p s hp ((d.shiftedFiltrationM ℳ p).of a))) q = 0 := by
   rw [shiftedDirectLimitBCHAction_toShiftedDirectLimitOfChart,
     shiftedDirectLimitComponents_toShiftedDirectLimitOfChart]
   exact d.shiftedHomogeneousComponent_completedBCHAction_of_mem_eq_zero ℒ ℳ p hrp g a ha hq
@@ -92,7 +92,7 @@ theorem shiftedDirectLimitComponents_BCHAction_of_mem_same
     (a : shiftedSubmodule ℳ d.monoid p) (ha : (a : M) ∈ ℳ r) :
     d.shiftedDirectLimitComponents ℳ
       (d.shiftedDirectLimitBCHAction ℒ ℳ g
-        (d.toShiftedDirectLimitOfChart ℳ p s hp ((d.shiftedFiltration ℳ p).of a))) r =
+        (d.toShiftedDirectLimitOfChart ℳ p s hp ((d.shiftedFiltrationM ℳ p).of a))) r =
       ⟨a, ha⟩ := by
   rw [shiftedDirectLimitBCHAction_toShiftedDirectLimitOfChart,
     shiftedDirectLimitComponents_toShiftedDirectLimitOfChart]
@@ -106,7 +106,7 @@ theorem sub_mem_monoid_of_shiftedDirectLimitComponents_BCHAction_ne_zero
     (a : shiftedSubmodule ℳ d.monoid p) (ha : (a : M) ∈ ℳ r)
     (hq : d.shiftedDirectLimitComponents ℳ
       (d.shiftedDirectLimitBCHAction ℒ ℳ g
-        (d.toShiftedDirectLimitOfChart ℳ p s hp ((d.shiftedFiltration ℳ p).of a))) q ≠ 0) :
+        (d.toShiftedDirectLimitOfChart ℳ p s hp ((d.shiftedFiltrationM ℳ p).of a))) q ≠ 0) :
     q - r ∈ d.monoid := by
   by_contra h
   exact hq (d.shiftedDirectLimitComponents_BCHAction_of_mem_eq_zero ℒ ℳ p s hp hrp g a ha h)
@@ -119,7 +119,7 @@ theorem degree_lt_of_shiftedDirectLimitComponents_BCHAction_ne_zero
     (a : shiftedSubmodule ℳ d.monoid p) (ha : (a : M) ∈ ℳ r)
     (hq : d.shiftedDirectLimitComponents ℳ
       (d.shiftedDirectLimitBCHAction ℒ ℳ g
-        (d.toShiftedDirectLimitOfChart ℳ p s hp ((d.shiftedFiltration ℳ p).of a))) q ≠ 0) :
+        (d.toShiftedDirectLimitOfChart ℳ p s hp ((d.shiftedFiltrationM ℳ p).of a))) q ≠ 0) :
     d.degree (r - p) < d.degree (q - p) := by
   rw [shiftedDirectLimitBCHAction_toShiftedDirectLimitOfChart,
     shiftedDirectLimitComponents_toShiftedDirectLimitOfChart] at hq
@@ -133,7 +133,7 @@ component, so the formula reads in the global coefficient module and holds in ev
 containing the input. -/
 theorem shiftedDirectLimitComponents_BCHAction_eq_add_sum
     (p : Γ) (s : Multiset d.monoid) (hp : p - d.coefficientOrigin s ∈ d.monoid)
-    (g : d.completedBCHGroup ℒ) (x : d.ShiftedCoefficients ℳ p) (q : Γ) (k : ℕ)
+    (g : d.completedBCHGroup ℒ) (x : d.ShiftedCompletion ℳ p) (q : Γ) (k : ℕ)
     (hq : d.degree (q - p) = k + 1) :
     d.shiftedDirectLimitComponents ℳ
         (d.shiftedDirectLimitBCHAction ℒ ℳ g (d.toShiftedDirectLimitOfChart ℳ p s hp x)) q =
@@ -141,7 +141,7 @@ theorem shiftedDirectLimitComponents_BCHAction_eq_add_sum
         ∑ n ∈ (d.finite_cutoff k).toFinset.attach,
           d.shiftedDirectLimitComponents ℳ
             (d.shiftedDirectLimitBCHAction ℒ ℳ g
-              (d.toShiftedDirectLimitOfChart ℳ p s hp ((d.shiftedFiltration ℳ p).of
+              (d.toShiftedDirectLimitOfChart ℳ p s hp ((d.shiftedFiltrationM ℳ p).of
                 (shiftedInclusion ℳ d.monoid p
                   ⟨n.val, (d.mem_cutoff.mp ((d.finite_cutoff k).mem_toFinset.mp n.property)).1⟩
                   (d.shiftedHomogeneousComponent ℳ p (p + n.val) x))))) q := by
@@ -153,7 +153,7 @@ theorem shiftedDirectLimitComponents_BCHAction_eq_add_sum
   rw [shiftedDirectLimitBCHAction_toShiftedDirectLimitOfChart,
     shiftedDirectLimitComponents_toShiftedDirectLimitOfChart,
     d.shiftedHomogeneousComponent_eq ℳ p q (k + 1) (by omega),
-    (d.shiftedLieFiltration ℒ ℳ p).projection_completedBCHAction d ℒ g,
+    (d.shiftedLieFiltrationM ℒ ℳ p).projection_completedBCHAction d ℒ g,
     ModuleFiltration.projection_of]
 
 end TauCeti.PositiveDegrees

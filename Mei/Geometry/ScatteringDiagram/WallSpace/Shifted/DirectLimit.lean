@@ -67,13 +67,13 @@ theorem shiftedDirectLimitBCHAction_of_eq_self_of_normal_eq_zero
     (hg : g ∈ H.wallGroupOver w m) {r : Γ}
     (a : shiftedSubmodule ℳ d.monoid p) (ha : (a : M) ∈ ℳ r) (hr : m (ρ r) = 0) :
     d.shiftedDirectLimitBCHAction ℒ ℳ g
-      (d.toShiftedDirectLimitOfChart ℳ p s hp ((d.shiftedFiltration ℳ p).of a)) =
-        d.toShiftedDirectLimitOfChart ℳ p s hp ((d.shiftedFiltration ℳ p).of a) := by
+      (d.toShiftedDirectLimitOfChart ℳ p s hp ((d.shiftedFiltrationM ℳ p).of a)) =
+        d.toShiftedDirectLimitOfChart ℳ p s hp ((d.shiftedFiltrationM ℳ p).of a) := by
   rw [TauCeti.PositiveDegrees.shiftedDirectLimitBCHAction_toShiftedDirectLimitOfChart]
   exact congrArg (d.toShiftedDirectLimitOfChart ℳ p s hp)
     (H.completedBCHAction_of_eq_self_of_normal_eq_zero
       (fun q => (ℳ q).comap (d.shiftedLieSubmodule ℒ ℳ p).incl.toLinearMap)
-      (d.shiftedLieFiltration ℒ ℳ p) hg ha hr)
+      (d.shiftedLieFiltrationM ℒ ℳ p) hg ha hr)
 
 /-- Ordinary wall labels fix homogeneous zero-direction coefficients in every global chart. -/
 theorem shiftedDirectLimitBCHAction_of_eq_self_of_direction_eq_zero
@@ -82,8 +82,8 @@ theorem shiftedDirectLimitBCHAction_of_eq_self_of_direction_eq_zero
     (hg : g ∈ H.wallGroupOver w m) {r : Γ}
     (a : shiftedSubmodule ℳ d.monoid p) (ha : (a : M) ∈ ℳ r) (hr : ρ r = 0) :
     d.shiftedDirectLimitBCHAction ℒ ℳ g
-      (d.toShiftedDirectLimitOfChart ℳ p s hp ((d.shiftedFiltration ℳ p).of a)) =
-        d.toShiftedDirectLimitOfChart ℳ p s hp ((d.shiftedFiltration ℳ p).of a) :=
+      (d.toShiftedDirectLimitOfChart ℳ p s hp ((d.shiftedFiltrationM ℳ p).of a)) =
+        d.toShiftedDirectLimitOfChart ℳ p s hp ((d.shiftedFiltrationM ℳ p).of a) :=
   H.shiftedDirectLimitBCHAction_of_eq_self_of_normal_eq_zero ℳ p s hp hg a ha (by simp [hr])
 
 /-- Ordinary wall labels fix every zero-direction coefficient. -/
@@ -109,7 +109,7 @@ theorem shiftedDirectLimitComponents_BCHAction_eq_zero_of_direction_eq_zero
     (a : shiftedSubmodule ℳ d.monoid p) (ha : (a : M) ∈ ℳ r) :
     d.shiftedDirectLimitComponents ℳ
       (d.shiftedDirectLimitBCHAction ℒ ℳ g
-        (d.toShiftedDirectLimitOfChart ℳ p s hp ((d.shiftedFiltration ℳ p).of a))) q = 0 := by
+        (d.toShiftedDirectLimitOfChart ℳ p s hp ((d.shiftedFiltrationM ℳ p).of a))) q = 0 := by
   rw [TauCeti.PositiveDegrees.shiftedDirectLimitBCHAction_toShiftedDirectLimitOfChart,
     TauCeti.PositiveDegrees.shiftedDirectLimitComponents_toShiftedDirectLimitOfChart]
   exact H.shiftedHomogeneousComponent_completedBCHAction_eq_zero_of_direction_eq_zero

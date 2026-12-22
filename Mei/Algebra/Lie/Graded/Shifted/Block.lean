@@ -42,7 +42,7 @@ variable {Γ : Type} {R : Type*} {M L : Type u} [CommRing R] [Algebra ℚ R]
   (ℒ : Γ → Submodule R L) [GradedLieAlgebra ℒ] [IsPositiveGrading d ℒ]
   [DirectSum.Decomposition ℳ] [SetLike.GradedBracket ℒ ℳ]
 
-local notation "A" => d.shiftedLieFiltration ℒ ℳ p
+local notation "A" => d.shiftedLieFiltrationM ℒ ℳ p
 
 /-- The difference between a truncated BCH action and the identity annihilates
 an included homogeneous coefficient when its relative degree does not strictly

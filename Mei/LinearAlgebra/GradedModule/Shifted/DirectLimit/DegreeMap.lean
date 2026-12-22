@@ -49,7 +49,7 @@ def shiftedDirectLimitMap : d.ShiftedDirectLimit ℳ →ₗ[R] e.ShiftedDirectLi
 /-- A global degree map is computed in any target chart containing the mapped origin. -/
 theorem shiftedDirectLimitMap_toShiftedDirectLimit (s : Multiset d.monoid)
     (t : Multiset e.monoid) (ht : T (d.coefficientOrigin s) - e.coefficientOrigin t ∈ e.monoid)
-    (x : d.ShiftedCoefficients ℳ (d.coefficientOrigin s)) :
+    (x : d.ShiftedCompletion ℳ (d.coefficientOrigin s)) :
     T.shiftedDirectLimitMap ℳ 𝓝 f hf (d.toShiftedDirectLimit ℳ s x) =
       e.toShiftedDirectLimitOfChart 𝓝 (T (d.coefficientOrigin s)) t ht
         (T.shiftedCompletionMap ℳ 𝓝 (d.coefficientOrigin s) f hf x) :=
@@ -61,7 +61,7 @@ theorem shiftedDirectLimitMap_toShiftedDirectLimit (s : Multiset d.monoid)
 theorem shiftedDirectLimitMap_toShiftedDirectLimitOfChart (p : Γ)
     (s : Multiset d.monoid) (hs : p - d.coefficientOrigin s ∈ d.monoid)
     (t : Multiset e.monoid) (ht : T p - e.coefficientOrigin t ∈ e.monoid)
-    (x : d.ShiftedCoefficients ℳ p) :
+    (x : d.ShiftedCompletion ℳ p) :
     T.shiftedDirectLimitMap ℳ 𝓝 f hf (d.toShiftedDirectLimitOfChart ℳ p s hs x) =
       e.toShiftedDirectLimitOfChart 𝓝 (T p) t ht (T.shiftedCompletionMap ℳ 𝓝 p f hf x) :=
   d.shiftedDirectLimitLift_toShiftedDirectLimitOfChart e T.toAddMonoidHom T.map_mem ℳ 𝓝
@@ -71,7 +71,7 @@ theorem shiftedDirectLimitMap_toShiftedDirectLimitOfChart (p : Γ)
 /-- The canonical image chart computes global transport without a chart choice. -/
 @[simp]
 theorem shiftedDirectLimitMap_toShiftedDirectLimit_imageChart (s : Multiset d.monoid)
-    (x : d.ShiftedCoefficients ℳ (d.coefficientOrigin s)) :
+    (x : d.ShiftedCompletion ℳ (d.coefficientOrigin s)) :
     T.shiftedDirectLimitMap ℳ 𝓝 f hf (d.toShiftedDirectLimit ℳ s x) =
       e.toShiftedDirectLimitOfChart 𝓝 (T (d.coefficientOrigin s))
         (d.coefficientImageChart e T.toAddMonoidHom T.map_mem s)
@@ -96,7 +96,7 @@ theorem shiftedDirectLimitMap_id (x : d.ShiftedDirectLimit ℳ) :
   have hc := d.toShiftedDirectLimitOfChart_cast ℳ _ _
     (id_apply (d.coefficientOrigin s)) s s (by simp) (by simp)
     ((PositiveDegreeMap.id d).shiftedCompletionMap ℳ ℳ (d.coefficientOrigin s) LinearMap.id h a)
-  have he : cast (congrArg (d.ShiftedCoefficients ℳ) (id_apply (d.coefficientOrigin s)))
+  have he : cast (congrArg (d.ShiftedCompletion ℳ) (id_apply (d.coefficientOrigin s)))
       ((PositiveDegreeMap.id d).shiftedCompletionMap ℳ ℳ (d.coefficientOrigin s)
         LinearMap.id h a) = a := eq_of_heq ((cast_heq _ _).trans hy)
   rw [← hc, he, PositiveDegrees.toShiftedDirectLimitOfChart_apply,
@@ -125,7 +125,7 @@ theorem shiftedDirectLimitMap_comp {Γ'' P : Type*} [AddCommGroup Γ'']
       (T (d.coefficientOrigin s)) t ht u hu',
     (U.comp T).shiftedDirectLimitMap_toShiftedDirectLimit ℳ 𝓟 (g.comp f) hc s u hu]
   have hm := T.shiftedCompletionMap_comp ℳ 𝓝 (d.coefficientOrigin s) f hf U 𝓟 g hg hc z
-  have he : cast (congrArg (a.ShiftedCoefficients 𝓟) (comp_apply U T (d.coefficientOrigin s)))
+  have he : cast (congrArg (a.ShiftedCompletion 𝓟) (comp_apply U T (d.coefficientOrigin s)))
       ((U.comp T).shiftedCompletionMap ℳ 𝓟 (d.coefficientOrigin s) (g.comp f) hc z) =
       U.shiftedCompletionMap 𝓝 𝓟 (T (d.coefficientOrigin s)) g hg
         (T.shiftedCompletionMap ℳ 𝓝 (d.coefficientOrigin s) f hf z) :=
@@ -143,7 +143,7 @@ open Classical in
 The cutoff bounds relative degrees, so this formula includes negative chart origins. -/
 theorem coe_shiftedDirectLimitComponents_map_eq_sum (p : Γ)
     (s : Multiset d.monoid) (hs : p - d.coefficientOrigin s ∈ d.monoid)
-    (j : Γ') (k : ℕ) (hj : e.degree j ≤ k) (x : d.ShiftedCoefficients ℳ p) :
+    (j : Γ') (k : ℕ) (hj : e.degree j ≤ k) (x : d.ShiftedCompletion ℳ p) :
     (e.shiftedDirectLimitComponents 𝓝
       (T.shiftedDirectLimitMap ℳ 𝓝 f hf (d.toShiftedDirectLimitOfChart ℳ p s hs x))
       (T p + j) : N) =

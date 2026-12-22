@@ -92,29 +92,24 @@ theorem completionLieEquivLimit_toLinearEquiv :
     (completionLieEquivLimit I hI).toLinearEquiv =
       (completionFiltration I hI).completionEquivTowerLimit := (rfl)
 
+/-- The comparison of completions preserves each quotient coordinate. -/
+theorem projection_limit (k : ℕ) (x : completion I hI) :
+    _root_.LieIdeal.completionProjection I hI k (completionLieEquivLimit I hI x) =
+      (completionFiltration I hI).projection k x := by
+  let F := completionFiltration I hI
+  obtain ⟨a, ha⟩ := (I k).surjective_mkQ (F.projection k x)
+  refine Eq.trans ?_ ha
+  apply _root_.LieIdeal.completionProjection_eq_mk_of_limπ_eq
+  exact (F.limπ_completionEquivTowerLimit k x).trans
+    ((congrArg (F.quotientEquivTower k) ha.symm).trans (F.quotientEquivTower_mk k a))
+
 /-- Projection of the completed bracket is the bracket of the projections. -/
 @[simp]
 theorem projection_bracket (k : ℕ) (x y : completion I hI) :
     (completionFiltration I hI).projection k ⁅x, y⁆ =
       ⁅((completionFiltration I hI).projection k x : L ⧸ I k),
         ((completionFiltration I hI).projection k y : L ⧸ I k)⁆ := by
-  let F := completionFiltration I hI
-  let e := completionEquivLimit I hI
-  obtain ⟨a, ha⟩ := (I k).surjective_mkQ (F.projection k x)
-  obtain ⟨b, hb⟩ := (I k).surjective_mkQ (F.projection k y)
-  apply (F.quotientEquivTower k).injective
-  have hproj (z : completion I hI) := F.limπ_completionEquivTowerLimit k z
-  have ha' : ModuleTower.quotientsπ _ F.quotientAntitone k a = _ :=
-    (F.quotientEquivTower_mk k a).symm.trans ((congrArg _ ha).trans (hproj x).symm)
-  have hb' : ModuleTower.quotientsπ _ F.quotientAntitone k b = _ :=
-    (F.quotientEquivTower_mk k b).symm.trans ((congrArg _ hb).trans (hproj y).symm)
-  rw [← hproj, ← ha, ← hb, ← LieHom.map_lie]
-  -- The tower projection in `hproj` is evaluated on the linear comparison `e`.
-  change (ModuleTower.quotients _ F.quotientAntitone).limπ k (e ⁅x, y⁆) = _
-  -- The Lie comparison has the same underlying linear map, so it preserves this bracket.
-  rw [show e ⁅x, y⁆ = ⁅e x, e y⁆ from (completionLieEquivLimit I hI).map_lie x y]
-  rw [_root_.LieIdeal.limπ_bracket_of_representatives I hI k (e x) (e y) a b ha' hb']
-  exact (F.quotientEquivTower_mk k ⁅a, b⁆).symm
+  rw [← projection_limit, LieEquiv.map_lie, LieHom.map_lie, projection_limit, projection_limit]
 
 /-- The projection to a finite Lie quotient. -/
 def completionProjection (k : ℕ) : completion I hI →ₗ⁅R⁆ L ⧸ I k where
@@ -145,26 +140,18 @@ variable {M : Type*} [LieRing M] [LieAlgebra R M]
 /-- Lift a compatible family of Lie homomorphisms to the Lie completion. -/
 def completionLift (f : ∀ k, M →ₗ⁅R⁆ L ⧸ I k)
     (hf : ∀ k l (h : k ≤ l), (_root_.LieIdeal.factor (hI h)).comp (f l) = f k) :
-    M →ₗ⁅R⁆ completion I hI where
-  __ := (completionFiltration I hI).lift (fun k => (f k).toLinearMap) (by
-    intro k l h
-    rw [completionFiltration_transition]
-    exact congrArg LieHom.toLinearMap (hf k l h))
-  map_lie' := by
-    intro x y
-    apply Mei.ModuleFiltration.completion_ext
-    intro k
-    simpa only [projection_bracket,
-      Mei.ModuleFiltration.projection_lift, LinearMap.coe_mk, LinearMap.toFun_eq_coe,
-      LieHom.coe_toLinearMap] using (f k).map_lie x y
+    M →ₗ⁅R⁆ completion I hI :=
+  (completionLieEquivLimit I hI).symm.toLieHom.comp
+    (_root_.LieIdeal.completionLift I hI f (fun k => hf k _ (Nat.le_succ k)))
 
 /-- The lift has the prescribed finite-order components. -/
 @[simp]
 theorem completionProjection_lift (f : ∀ k, M →ₗ⁅R⁆ L ⧸ I k) (hf)
     (k : ℕ) (x : M) :
     completionProjection I hI k (completionLift I hI f hf x) = f k x := by
-  rw [completionProjection_apply, completionLift]
-  exact Mei.ModuleFiltration.projection_lift _ _ _ k x
+  rw [completionProjection_apply, ← projection_limit, completionLift, LieHom.comp_apply]
+  simp only [LieEquiv.coe_toLieHom, LieEquiv.apply_symm_apply,
+    _root_.LieIdeal.completionProjection_lift]
 
 /-- The compatible lift is uniquely determined by its projections. -/
 theorem completionLift_unique (f : ∀ k, M →ₗ⁅R⁆ L ⧸ I k) (hf)

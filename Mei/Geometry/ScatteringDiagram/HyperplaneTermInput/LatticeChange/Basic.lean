@@ -447,14 +447,14 @@ theorem pushforward_lieHom_completedMap_label (hνm : ν (normal m) = normal (p,
     (f₀ : {u : (F₀).completion // u - 1 ∈ (F₀).completionIdeal 1})
     (f₁ : {u : (F₁).completion // u - 1 ∈ (F₁).completionIdeal 1})
     (hf : Φ f₀ = (f₁ : (F₁).completion) ^ r) :
-    (P).lieHom.completedMap (ℕ².completedBCHExp _ (completedTropicalTangentField ℕ² (coord m₁ m₂)
+    (P).lieHom.completedMap (ℕ².filtrationBCHExp _ (completedTropicalTangentField ℕ² (coord m₁ m₂)
         ((Int.castAddHom R).comp (normal m)) ((F₀).completedLog f₀))) =
-      ℕ².completedBCHExp _ (completedTropicalTangentField ℕ² (sublatticeCoord m₁ m₂)
+      ℕ².filtrationBCHExp _ (completedTropicalTangentField ℕ² (sublatticeCoord m₁ m₂)
         ((Int.castAddHom R).comp (normal (p, q))) ((F₁).completedLog f₁)) := by
   have := finiteIndex_range_change hD
   have hr := scalar_normal_eq hν hm hνm hm0
   rw [pushforward_eq_ofFiniteIndex]
-  exact Pushforward.ofFiniteIndex_lieHom_completedMap_completedBCHExp_completedLog _ _ _ _ ν σ hσ
+  exact Pushforward.ofFiniteIndex_lieHom_completedMap_filtrationBCHExp_completedLog _ _ _ _ ν σ hσ
     hν (normal m) (fun x => by rw [hr]; exact intCast_normal_apply_change hm x) hr f₀ f₁ hf
 
 include hm in
@@ -465,9 +465,9 @@ theorem exists_pow_eq_and_pushforward_lieHom_completedMap_eq (hνm : ν (normal 
     (hm0 : m ≠ 0) (f₀ : {u : (F₀).completion // u - 1 ∈ (F₀).completionIdeal 1}) :
     ∃ f₁ : {u : (F₁).completion // u - 1 ∈ (F₁).completionIdeal 1},
       Φ f₀ = (f₁ : (F₁).completion) ^ r ∧
-      (P).lieHom.completedMap (ℕ².completedBCHExp _ (completedTropicalTangentField ℕ²
+      (P).lieHom.completedMap (ℕ².filtrationBCHExp _ (completedTropicalTangentField ℕ²
           (coord m₁ m₂) ((Int.castAddHom R).comp (normal m)) ((F₀).completedLog f₀))) =
-        ℕ².completedBCHExp _ (completedTropicalTangentField ℕ² (sublatticeCoord m₁ m₂)
+        ℕ².filtrationBCHExp _ (completedTropicalTangentField ℕ² (sublatticeCoord m₁ m₂)
           ((Int.castAddHom R).comp (normal (p, q))) ((F₁).completedLog f₁)) := by
   have := finiteIndex_range_change hD
   have hr := scalar_normal_eq hν hm hνm hm0
@@ -535,9 +535,9 @@ theorem germLabel_eq_iff_of_toClass_eq (hm0 : m ≠ 0) {κ ι : Type}
     (f₁ : {u : (F₁).completion // u - 1 ∈ (F₁).completionIdeal 1})
     (hf : Φ f₀ = (f₁ : (F₁).completion) ^ r) :
     E.germLabel ((P).spatialMap θ) ((P).spatialMap.toAffineEquiv.linear v) hθ'.isRegular =
-        ℕ².completedBCHExp _ (completedTropicalTangentField ℕ² (sublatticeCoord m₁ m₂)
+        ℕ².filtrationBCHExp _ (completedTropicalTangentField ℕ² (sublatticeCoord m₁ m₂)
           ((Int.castAddHom R).comp (normal (p, q))) ((F₁).completedLog f₁)) ↔
-      D.germLabel θ v hθ.isRegular = ℕ².completedBCHExp _ (completedTropicalTangentField ℕ²
+      D.germLabel θ v hθ.isRegular = ℕ².filtrationBCHExp _ (completedTropicalTangentField ℕ²
         (coord m₁ m₂) ((Int.castAddHom R).comp (normal m)) ((F₀).completedLog f₀)) := by
   have hDE := (toClass_eq_iff _ _).mp
     ((toClass_pushforward R h hD hσ hν hline c hDc).trans hEc.symm)
@@ -576,7 +576,7 @@ theorem exists_germLabel_smul_eq_of_toClass_eq (hpq : IsCoprime p q) (hp : 0 ≤
         D.toClass =
           ((latticeLineInput hD K).diagram h c).Scat (fun _ => ofHyperplaneRayFactors_full ..) →
         ∀ {t : ℝ} (_ : 0 < t) (htθ : D.IsGenericPoint (line h m) (t • θ)),
-          D.germLabel (t • θ) v htθ.isRegular = ℕ².completedBCHExp _
+          D.germLabel (t • θ) v htθ.isRegular = ℕ².filtrationBCHExp _
             (completedTropicalTangentField ℕ² (coord m₁ m₂) ((Int.castAddHom R).comp (normal m))
               ((F₀).completedLog f₀))) ∧
       (∀ {ι : Type} {E : DirectedDiagram (d := ℕ²) h (tropicalVertexWallSpaces (R := R) ℕ²
@@ -588,7 +588,7 @@ theorem exists_germLabel_smul_eq_of_toClass_eq (hpq : IsCoprime p q) (hp : 0 ≤
           ((line h m).map (P).spatialMap.toAffineEquiv.toAffineMap) (t • (P).spatialMap θ)),
           E.germLabel (t • (P).spatialMap θ) ((P).spatialMap.toAffineEquiv.linear v)
               htθ.isRegular =
-            ℕ².completedBCHExp _ (completedTropicalTangentField ℕ² (sublatticeCoord m₁ m₂)
+            ℕ².filtrationBCHExp _ (completedTropicalTangentField ℕ² (sublatticeCoord m₁ m₂)
               ((Int.castAddHom R).comp (normal (p, q))) ((F₁).completedLog f₁))) := by
   /- The germ label of `D₀` at `θ` lies in the wall group of the ray `(p, q)`, hence is the
   function-wall label of some `f₀`, and its pushforward is that of an `r`-th root `f₁`. Over `M`,
@@ -596,7 +596,7 @@ theorem exists_germLabel_smul_eq_of_toClass_eq (hpq : IsCoprime p q) (hp : 0 ≤
   of `D₀` represents the class and has the germ label of `f₁` at `S θ`, and the germ label of the
   class is constant along the open ray of `S θ`. -/
   obtain ⟨f₀, hf₀⟩ :=
-    exists_eq_completedBCHExp_completedTropicalTangentField_completedLog_of_mem_wallGroup
+    exists_eq_filtrationBCHExp_completedTropicalTangentField_completedLog_of_mem_wallGroup
       (D₀.germLabel_mem_wallGroup θ v hθ.isRegular fun _ j hj =>
         label_mem_wallGroup_of_isGenericPoint hD.ne' hpq hp hq hm hmp hθ j hj)
   obtain ⟨f₁, hf, hP⟩ :=
@@ -638,10 +638,10 @@ theorem exists_germLabel_eq_of_toClass_eq (hpq : IsCoprime p q) (hp : 0 ≤ p) (
     ∃ (f₀ : {u : (F₀).completion // u - 1 ∈ (F₀).completionIdeal 1})
       (f₁ : {u : (F₁).completion // u - 1 ∈ (F₁).completionIdeal 1}),
       Φ f₀ = (f₁ : (F₁).completion) ^ r ∧
-      D.germLabel θ v hθ.isRegular = ℕ².completedBCHExp _ (completedTropicalTangentField ℕ²
+      D.germLabel θ v hθ.isRegular = ℕ².filtrationBCHExp _ (completedTropicalTangentField ℕ²
         (coord m₁ m₂) ((Int.castAddHom R).comp (normal m)) ((F₀).completedLog f₀)) ∧
       E.germLabel ((P).spatialMap θ) ((P).spatialMap.toAffineEquiv.linear v) hθ'.isRegular =
-        ℕ².completedBCHExp _ (completedTropicalTangentField ℕ² (sublatticeCoord m₁ m₂)
+        ℕ².filtrationBCHExp _ (completedTropicalTangentField ℕ² (sublatticeCoord m₁ m₂)
           ((Int.castAddHom R).comp (normal (p, q))) ((F₁).completedLog f₁)) := by
   obtain ⟨f₀, f₁, hf, hD', hE'⟩ :=
     exists_germLabel_smul_eq_of_toClass_eq hD hσ hν hm c hline hνm hpq hp hq hmp hDc hθ hv

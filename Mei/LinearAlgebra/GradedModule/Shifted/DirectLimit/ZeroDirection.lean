@@ -35,7 +35,7 @@ def zeroDirectionCoefficients : Submodule R (d.ShiftedDirectLimit ℳ) :=
   Submodule.span R {x | ∃ (p : Γ) (s : Multiset d.monoid)
     (hp : p - d.coefficientOrigin s ∈ d.monoid) (r : Γ) (a : shiftedSubmodule ℳ d.monoid p),
       (a : M) ∈ ℳ r ∧ ρ r = 0 ∧
-        x = d.toShiftedDirectLimitOfChart ℳ p s hp ((d.shiftedFiltration ℳ p).of a)}
+        x = d.toShiftedDirectLimitOfChart ℳ p s hp ((d.shiftedFiltrationM ℳ p).of a)}
 
 /-- The zero-direction coefficients are spanned by zero-direction homogeneous chart elements. -/
 theorem zeroDirectionCoefficients_def :
@@ -43,14 +43,14 @@ theorem zeroDirectionCoefficients_def :
       Submodule.span R {x | ∃ (p : Γ) (s : Multiset d.monoid)
         (hp : p - d.coefficientOrigin s ∈ d.monoid) (r : Γ)
         (a : shiftedSubmodule ℳ d.monoid p), (a : M) ∈ ℳ r ∧ ρ r = 0 ∧
-          x = d.toShiftedDirectLimitOfChart ℳ p s hp ((d.shiftedFiltration ℳ p).of a)} := (rfl)
+          x = d.toShiftedDirectLimitOfChart ℳ p s hp ((d.shiftedFiltrationM ℳ p).of a)} := (rfl)
 
 /-- A finite homogeneous coefficient of zero spatial direction, in any containing chart, is a
 zero-direction coefficient. -/
 theorem toShiftedDirectLimitOfChart_mem_zeroDirectionCoefficients (p : Γ)
     (s : Multiset d.monoid) (hp : p - d.coefficientOrigin s ∈ d.monoid) {r : Γ}
     (hr : ρ r = 0) (a : shiftedSubmodule ℳ d.monoid p) (ha : (a : M) ∈ ℳ r) :
-    d.toShiftedDirectLimitOfChart ℳ p s hp ((d.shiftedFiltration ℳ p).of a) ∈
+    d.toShiftedDirectLimitOfChart ℳ p s hp ((d.shiftedFiltrationM ℳ p).of a) ∈
       d.zeroDirectionCoefficients ρ ℳ :=
   Submodule.subset_span ⟨p, s, hp, r, a, ha, hr, rfl⟩
 

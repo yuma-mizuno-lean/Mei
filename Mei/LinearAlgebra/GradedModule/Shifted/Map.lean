@@ -94,13 +94,13 @@ include hf
 /-- The degree map's modulus bounds the source filtration needed at each target order. -/
 theorem shiftedMap_mem_shiftedFiltration (k : ℕ)
     {x : shiftedSubmodule ℳ d.monoid p}
-    (hx : x ∈ (d.shiftedFiltration ℳ p).submodule (T.modulus k + 1)) :
-    T.shiftedMap ℳ 𝓝 p f hf x ∈ (e.shiftedFiltration 𝓝 (T p)).submodule (k + 1) := by
-  rw [d.shiftedFiltration_succ ℳ p] at hx
+    (hx : x ∈ (d.shiftedFiltrationM ℳ p).submodule (T.modulus k + 1)) :
+    T.shiftedMap ℳ 𝓝 p f hf x ∈ (e.shiftedFiltrationM 𝓝 (T p)).submodule (k + 1) := by
+  rw [d.shiftedFiltrationM_succ ℳ p] at hx
   rw [d.degreeSubmodule_def] at hx
   refine Submodule.iSup_induction _
     (motive := fun x => T.shiftedMap ℳ 𝓝 p f hf x ∈
-      (e.shiftedFiltration 𝓝 (T p)).submodule (k + 1)) hx ?_ ?_ ?_
+      (e.shiftedFiltrationM 𝓝 (T p)).submodule (k + 1)) hx ?_ ?_ ?_
   · intro n x hx
     by_cases hn : n.val ∈ d.monoid
     · rw [e.shiftedFiltration_submodule 𝓝 (T p), Submodule.mem_comap,
@@ -132,17 +132,17 @@ include hf
 
 /-- The finite quotient map at the source cutoff specified by the degree modulus. -/
 def shiftedQuotientMap (k : ℕ) :
-    (d.shiftedFiltration ℳ p).quotient (T.modulus k) →ₗ[R]
-      (e.shiftedFiltration 𝓝 (T p)).quotient k :=
-  ((d.shiftedFiltration ℳ p).submodule (T.modulus k + 1)).mapQ
-    ((e.shiftedFiltration 𝓝 (T p)).submodule (k + 1))
+    (d.shiftedFiltrationM ℳ p).quotient (T.modulus k) →ₗ[R]
+      (e.shiftedFiltrationM 𝓝 (T p)).quotient k :=
+  ((d.shiftedFiltrationM ℳ p).submodule (T.modulus k + 1)).mapQ
+    ((e.shiftedFiltrationM 𝓝 (T p)).submodule (k + 1))
     (T.shiftedMap ℳ 𝓝 p f hf) (fun _ hx => T.shiftedMap_mem_shiftedFiltration ℳ 𝓝 p f hf k hx)
 
 /-- The finite shifted map is the induced map between the selected filtration quotients. -/
 theorem shiftedQuotientMap_def (k : ℕ) :
     T.shiftedQuotientMap ℳ 𝓝 p f hf k =
-      ((d.shiftedFiltration ℳ p).submodule (T.modulus k + 1)).mapQ
-        ((e.shiftedFiltration 𝓝 (T p)).submodule (k + 1))
+      ((d.shiftedFiltrationM ℳ p).submodule (T.modulus k + 1)).mapQ
+        ((e.shiftedFiltrationM 𝓝 (T p)).submodule (k + 1))
         (T.shiftedMap ℳ 𝓝 p f hf)
         (fun _ hx => T.shiftedMap_mem_shiftedFiltration ℳ 𝓝 p f hf k hx) := (rfl)
 
@@ -153,37 +153,37 @@ theorem shiftedQuotientMap_mk (k : ℕ) (x : shiftedSubmodule ℳ d.monoid p) :
       Submodule.Quotient.mk (T.shiftedMap ℳ 𝓝 p f hf x) := (rfl)
 
 /-- The induced map on the existing shifted coefficient completions. -/
-def shiftedCompletionMap : d.ShiftedCoefficients ℳ p →ₗ[R] e.ShiftedCoefficients 𝓝 (T p) :=
-  (d.shiftedFiltration ℳ p).completionMap (e.shiftedFiltration 𝓝 (T p))
+def shiftedCompletionMap : d.ShiftedCompletion ℳ p →ₗ[R] e.ShiftedCompletion 𝓝 (T p) :=
+  (d.shiftedFiltrationM ℳ p).completionMap (e.shiftedFiltrationM 𝓝 (T p))
     (T.shiftedMap ℳ 𝓝 p f hf) T.modulus T.monotone_modulus
     (fun k _ hx => T.shiftedMap_mem_shiftedFiltration ℳ 𝓝 p f hf k hx)
 
 /-- The shifted extension is the existing completion map for the restricted coefficient map. -/
 theorem shiftedCompletionMap_def :
     T.shiftedCompletionMap ℳ 𝓝 p f hf =
-      (d.shiftedFiltration ℳ p).completionMap (e.shiftedFiltration 𝓝 (T p))
+      (d.shiftedFiltrationM ℳ p).completionMap (e.shiftedFiltrationM 𝓝 (T p))
         (T.shiftedMap ℳ 𝓝 p f hf) T.modulus T.monotone_modulus
         (fun k _ hx => T.shiftedMap_mem_shiftedFiltration ℳ 𝓝 p f hf k hx) := (rfl)
 
 /-- A target finite projection is computed at the source cutoff given by the modulus. -/
 @[simp]
-theorem projection_shiftedCompletionMap (k : ℕ) (x : d.ShiftedCoefficients ℳ p) :
-    (e.shiftedFiltration 𝓝 (T p)).projection k (T.shiftedCompletionMap ℳ 𝓝 p f hf x) =
-      T.shiftedQuotientMap ℳ 𝓝 p f hf k ((d.shiftedFiltration ℳ p).projection (T.modulus k) x) :=
-  (d.shiftedFiltration ℳ p).projection_completionMap (e.shiftedFiltration 𝓝 (T p))
+theorem projection_shiftedCompletionMap (k : ℕ) (x : d.ShiftedCompletion ℳ p) :
+    (e.shiftedFiltrationM 𝓝 (T p)).projection k (T.shiftedCompletionMap ℳ 𝓝 p f hf x) =
+      T.shiftedQuotientMap ℳ 𝓝 p f hf k ((d.shiftedFiltrationM ℳ p).projection (T.modulus k) x) :=
+  (d.shiftedFiltrationM ℳ p).projection_completionMap (e.shiftedFiltrationM 𝓝 (T p))
     (T.shiftedMap ℳ 𝓝 p f hf) T.modulus T.monotone_modulus _ k x
 
 /-- The completed shifted map extends the original homogeneous coefficient map. -/
 @[simp]
 theorem shiftedCompletionMap_of (x : shiftedSubmodule ℳ d.monoid p) :
-    T.shiftedCompletionMap ℳ 𝓝 p f hf ((d.shiftedFiltration ℳ p).of x) =
-      (e.shiftedFiltration 𝓝 (T p)).of (T.shiftedMap ℳ 𝓝 p f hf x) :=
-  (d.shiftedFiltration ℳ p).completionMap_of (e.shiftedFiltration 𝓝 (T p))
+    T.shiftedCompletionMap ℳ 𝓝 p f hf ((d.shiftedFiltrationM ℳ p).of x) =
+      (e.shiftedFiltrationM 𝓝 (T p)).of (T.shiftedMap ℳ 𝓝 p f hf x) :=
+  (d.shiftedFiltrationM ℳ p).completionMap_of (e.shiftedFiltrationM 𝓝 (T p))
     (T.shiftedMap ℳ 𝓝 p f hf) T.modulus T.monotone_modulus _ x
 
 /-- A degree-changing completed map commutes with enlargement of translated support. -/
 theorem shiftedCompletionMap_inclusion (q : Γ) (hpq : p - q ∈ d.monoid)
-    (x : d.ShiftedCoefficients ℳ p) :
+    (x : d.ShiftedCompletion ℳ p) :
     T.shiftedCompletionMap ℳ 𝓝 q f hf (d.shiftedCompletedInclusion ℳ p q hpq x) =
       e.shiftedCompletedInclusion 𝓝 (T p) (T q)
         (by simpa only [map_sub] using T.map_mem hpq)
@@ -196,19 +196,19 @@ theorem shiftedCompletionMap_inclusion (q : Γ) (hpq : p - q ∈ d.monoid)
     ext a
     simp only [LinearMap.comp_apply, coe_shiftedMap, coe_shiftedSupportInclusion]
   have h₁ := ModuleFiltration.completionMap_comp
-    (d.shiftedFiltration ℳ p) (d.shiftedFiltration ℳ q)
+    (d.shiftedFiltrationM ℳ p) (d.shiftedFiltrationM ℳ q)
     (shiftedSupportInclusion ℳ d.monoid p q hpq) _root_.id monotone_id
-    (fun k => d.shiftedSupportInclusion_filtered ℳ p q hpq (k + 1))
-    (e.shiftedFiltration 𝓝 (T q)) (T.shiftedMap ℳ 𝓝 q f hf)
+    (fun k => d.shiftedFiltration_le_comap_shiftedSupportInclusion ℳ p q hpq (k + 1))
+    (e.shiftedFiltrationM 𝓝 (T q)) (T.shiftedMap ℳ 𝓝 q f hf)
     T.modulus T.monotone_modulus
     (fun k _ ha => T.shiftedMap_mem_shiftedFiltration ℳ 𝓝 q f hf k ha)
   have h₂ := ModuleFiltration.completionMap_comp
-    (d.shiftedFiltration ℳ p) (e.shiftedFiltration 𝓝 (T p))
+    (d.shiftedFiltrationM ℳ p) (e.shiftedFiltrationM 𝓝 (T p))
     (T.shiftedMap ℳ 𝓝 p f hf) T.modulus T.monotone_modulus
     (fun k _ ha => T.shiftedMap_mem_shiftedFiltration ℳ 𝓝 p f hf k ha)
-    (e.shiftedFiltration 𝓝 (T q))
+    (e.shiftedFiltrationM 𝓝 (T q))
     (shiftedSupportInclusion 𝓝 e.monoid (T p) (T q) hTpq) _root_.id monotone_id
-    (fun k => e.shiftedSupportInclusion_filtered 𝓝 (T p) (T q) hTpq (k + 1))
+    (fun k => e.shiftedFiltration_le_comap_shiftedSupportInclusion 𝓝 (T p) (T q) hTpq (k + 1))
   simp only [hi, Function.id_comp, Function.comp_id] at h₁ h₂
   simpa only [shiftedCompletionMap_def, PositiveDegrees.shiftedCompletedInclusion_def,
     LinearMap.comp_apply] using congrArg (fun F => F x) (h₁.symm.trans h₂)
@@ -221,7 +221,7 @@ theorem shiftedCompletionMap_comp {Γ'' P : Type*} [AddCommGroup Γ'']
     (𝓟 : Γ'' → Submodule R P) [DirectSum.Decomposition 𝓝]
     (g : M' →ₗ[R] P) (hg : ∀ q, 𝓝 q ≤ (𝓟 (U q)).comap g)
     (hc : ∀ q, ℳ q ≤ (𝓟 ((U.comp T) q)).comap (g.comp f))
-    (x : d.ShiftedCoefficients ℳ p) :
+    (x : d.ShiftedCompletion ℳ p) :
     HEq ((U.comp T).shiftedCompletionMap ℳ 𝓟 p (g.comp f) hc x)
       (U.shiftedCompletionMap 𝓝 𝓟 (T p) g hg (T.shiftedCompletionMap ℳ 𝓝 p f hf x)) := by
   revert hc
@@ -244,10 +244,10 @@ theorem shiftedCompletionMap_comp {Γ'' P : Type*} [AddCommGroup Γ'']
     simp only [coe_shiftedMap, LinearMap.comp_apply]
   simp only [heq_iff_eq, shiftedCompletionMap_def, hi]
   exact congrArg (fun F => F x) (ModuleFiltration.completionMap_comp
-    (d.shiftedFiltration ℳ p) (e.shiftedFiltration 𝓝 (T p))
+    (d.shiftedFiltrationM ℳ p) (e.shiftedFiltrationM 𝓝 (T p))
     (T.shiftedMap ℳ 𝓝 p f hf) T.modulus T.monotone_modulus
     (fun k _ hx => T.shiftedMap_mem_shiftedFiltration ℳ 𝓝 p f hf k hx)
-    (a.shiftedFiltration 𝓟 (U (T p))) (U.shiftedMap 𝓝 𝓟 (T p) g hg)
+    (a.shiftedFiltrationM 𝓟 (U (T p))) (U.shiftedMap 𝓝 𝓟 (T p) g hg)
     U.modulus U.monotone_modulus
     (fun k _ hx => U.shiftedMap_mem_shiftedFiltration 𝓝 𝓟 (T p) g hg k hx))
 
@@ -267,7 +267,7 @@ variable {Γ Γ' : Type} {R M M' : Type*} [AddCommGroup Γ] [AddCommGroup Γ']
 along the degree map, at the source order specified by its cutoff modulus. -/
 theorem shiftedQuotientMap_mem_shiftedQuotientGrading
     (k : ℕ) {n : Γ}
-    {x : (d.shiftedFiltration ℳ p).quotient (T.modulus k)}
+    {x : (d.shiftedFiltrationM ℳ p).quotient (T.modulus k)}
     (hx : x ∈ (d.shiftedQuotientGrading ℳ p (T.modulus k)).piece n) :
     T.shiftedQuotientMap ℳ 𝓝 p f hf k x ∈
       (e.shiftedQuotientGrading 𝓝 (T p) k).piece (T n) := by
@@ -354,8 +354,8 @@ variable {Γ R M N : Type*} [AddCommGroup Γ] [Ring R]
 relative filtration, without a decomposition of either family. -/
 theorem shiftedCoefficientMap_mem_filtration (k : ℕ)
     {a : shiftedSubmodule ℳ d.monoid p}
-    (ha : a ∈ (d.shiftedFiltration ℳ p).submodule (k + 1)) :
-    d.shiftedCoefficientMap ℳ 𝓝 p f hf₀ a ∈ (d.shiftedFiltration 𝓝 p).submodule (k + 1) := by
+    (ha : a ∈ (d.shiftedFiltrationM ℳ p).submodule (k + 1)) :
+    d.shiftedCoefficientMap ℳ 𝓝 p f hf₀ a ∈ (d.shiftedFiltrationM 𝓝 p).submodule (k + 1) := by
   have htail : TauCeti.DirectSum.degreeTail ℳ (fun u => d.degree (u - p)) (k + 1) ≤
       (TauCeti.DirectSum.degreeTail 𝓝 (fun u => d.degree (u - p)) (k + 1)).comap f := by
     rw [TauCeti.DirectSum.degreeTail_def]
@@ -366,18 +366,18 @@ theorem shiftedCoefficientMap_mem_filtration (k : ℕ)
     coe_shiftedCoefficientMap] using htail ha
 
 /-- The finite coefficient map induced between equal-order relative quotients. -/
-def quotientCoefficientMap (k : ℕ) : (d.shiftedFiltration ℳ p).quotient k →ₗ[R]
-    (d.shiftedFiltration 𝓝 p).quotient k :=
-  ((d.shiftedFiltration ℳ p).submodule (k + 1)).mapQ
-    ((d.shiftedFiltration 𝓝 p).submodule (k + 1))
+def quotientCoefficientMap (k : ℕ) : (d.shiftedFiltrationM ℳ p).quotient k →ₗ[R]
+    (d.shiftedFiltrationM 𝓝 p).quotient k :=
+  ((d.shiftedFiltrationM ℳ p).submodule (k + 1)).mapQ
+    ((d.shiftedFiltrationM 𝓝 p).submodule (k + 1))
     (d.shiftedCoefficientMap ℳ 𝓝 p f hf₀)
     (fun _ ha => d.shiftedCoefficientMap_mem_filtration ℳ 𝓝 p f hf₀ k ha)
 
 /-- The fixed-degree finite map is induced on the relative filtration quotients. -/
 theorem quotientCoefficientMap_def (k : ℕ) :
     d.quotientCoefficientMap ℳ 𝓝 p f hf₀ k =
-      ((d.shiftedFiltration ℳ p).submodule (k + 1)).mapQ
-        ((d.shiftedFiltration 𝓝 p).submodule (k + 1))
+      ((d.shiftedFiltrationM ℳ p).submodule (k + 1)).mapQ
+        ((d.shiftedFiltrationM 𝓝 p).submodule (k + 1))
         (d.shiftedCoefficientMap ℳ 𝓝 p f hf₀)
         (fun _ ha => d.shiftedCoefficientMap_mem_filtration ℳ 𝓝 p f hf₀ k ha) := (rfl)
 
@@ -388,17 +388,17 @@ theorem quotientCoefficientMap_mk (k : ℕ) (a : shiftedSubmodule ℳ d.monoid p
       Submodule.Quotient.mk (d.shiftedCoefficientMap ℳ 𝓝 p f hf₀ a) := (rfl)
 
 /-- Complete a degree-preserving coefficient map using the identity cutoff modulus. -/
-def completionCoefficientMap : d.ShiftedCoefficients ℳ p →ₗ[R] d.ShiftedCoefficients 𝓝 p :=
-  (d.shiftedFiltration ℳ p).completionMap (d.shiftedFiltration 𝓝 p)
+def completionCoefficientMap : d.ShiftedCompletion ℳ p →ₗ[R] d.ShiftedCompletion 𝓝 p :=
+  (d.shiftedFiltrationM ℳ p).completionMap (d.shiftedFiltrationM 𝓝 p)
     (d.shiftedCoefficientMap ℳ 𝓝 p f hf₀) id monotone_id
     (fun k _ ha => d.shiftedCoefficientMap_mem_filtration ℳ 𝓝 p f hf₀ k ha)
 
 /-- Degree-preserving completion maps project to the finite maps at the same cutoff. -/
 @[simp]
-theorem projection_completionCoefficientMap (k : ℕ) (a : d.ShiftedCoefficients ℳ p) :
-    (d.shiftedFiltration 𝓝 p).projection k (d.completionCoefficientMap ℳ 𝓝 p f hf₀ a) =
-      d.quotientCoefficientMap ℳ 𝓝 p f hf₀ k ((d.shiftedFiltration ℳ p).projection k a) :=
-  (d.shiftedFiltration ℳ p).projection_completionMap (d.shiftedFiltration 𝓝 p)
+theorem projection_completionCoefficientMap (k : ℕ) (a : d.ShiftedCompletion ℳ p) :
+    (d.shiftedFiltrationM 𝓝 p).projection k (d.completionCoefficientMap ℳ 𝓝 p f hf₀ a) =
+      d.quotientCoefficientMap ℳ 𝓝 p f hf₀ k ((d.shiftedFiltrationM ℳ p).projection k a) :=
+  (d.shiftedFiltrationM ℳ p).projection_completionMap (d.shiftedFiltrationM 𝓝 p)
     (d.shiftedCoefficientMap ℳ 𝓝 p f hf₀) id monotone_id _ k a
 
 end FixedGroup
@@ -414,7 +414,7 @@ variable {Γ : Type} {R M N : Type*} [AddCommGroup Γ] [DecidableEq Γ] [Ring R]
 /-- Fixed-degree coefficient maps preserve the relative homogeneous pieces of
 the finite quotient, including pieces killed by the map. -/
 theorem quotientCoefficientMap_mem_shiftedQuotientGrading
-    {k : ℕ} {n : Γ} {x : (d.shiftedFiltration ℳ p).quotient k}
+    {k : ℕ} {n : Γ} {x : (d.shiftedFiltrationM ℳ p).quotient k}
     (hx : x ∈ (d.shiftedQuotientGrading ℳ p k).piece n) :
     d.quotientCoefficientMap ℳ 𝓝 p f hf k x ∈
       (d.shiftedQuotientGrading 𝓝 p k).piece n := by
@@ -437,7 +437,7 @@ omit [DecidableEq Γ] [DirectSum.Decomposition ℳ] [DirectSum.Decomposition �
 /-- The fixed-degree coefficient map is the canonical filtered map with identity cutoff. -/
 theorem completionCoefficientMap_eq_completionMap (p : Γ) :
     d.completionCoefficientMap ℳ 𝓝 p f hf =
-      (d.shiftedFiltration ℳ p).completionMap (d.shiftedFiltration 𝓝 p)
+      (d.shiftedFiltrationM ℳ p).completionMap (d.shiftedFiltrationM 𝓝 p)
         (d.shiftedCoefficientMap ℳ 𝓝 p f hf) id monotone_id
         (fun k _ ha => d.shiftedCoefficientMap_mem_filtration ℳ 𝓝 p f hf k ha) := (rfl)
 
@@ -446,7 +446,7 @@ omit [DirectSum.Decomposition 𝓝] in
 Heterogeneous equality accounts for the target origin `PositiveDegreeMap.id d p`. -/
 theorem completionCoefficientMap_heq_shiftedCompletionMap_id (p : Γ)
     (hf' : ∀ q, ℳ q ≤ (𝓝 (PositiveDegreeMap.id d q)).comap f)
-    (a : d.ShiftedCoefficients ℳ p) :
+    (a : d.ShiftedCompletion ℳ p) :
     HEq (d.completionCoefficientMap ℳ 𝓝 p f hf a)
       ((PositiveDegreeMap.id d).shiftedCompletionMap ℳ 𝓝 p f hf' a) := by
   revert hf'
@@ -473,13 +473,13 @@ theorem completionCoefficientMap_heq_shiftedCompletionMap_id (p : Γ)
 /-- A fixed-degree completed map applies the original linear map to each ambient component. -/
 @[simp]
 theorem coe_shiftedHomogeneousComponent_completionCoefficientMap (p u : Γ)
-    (x : d.ShiftedCoefficients ℳ p) :
+    (x : d.ShiftedCompletion ℳ p) :
     (d.shiftedHomogeneousComponent 𝓝 p u (d.completionCoefficientMap ℳ 𝓝 p f hf x) : N) =
       f (d.shiftedHomogeneousComponent ℳ p u x) := by
   have h := d.completionComponent_completionMap_of_injective d
     (shiftedGrading ℳ d.monoid p) (shiftedGrading 𝓝 d.monoid p)
-    (d.shiftedFiltration ℳ p) (d.shiftedFiltration 𝓝 p)
-    (d.shiftedFiltration_succ ℳ p) (d.shiftedFiltration_succ 𝓝 p)
+    (d.shiftedFiltrationM ℳ p) (d.shiftedFiltrationM 𝓝 p)
+    (d.shiftedFiltrationM_succ ℳ p) (d.shiftedFiltrationM_succ 𝓝 p)
     (d.shiftedCoefficientMap ℳ 𝓝 p f hf) id
     (fun _ _ ha => d.shiftedCoefficientMap_mem_shiftedGrading ℳ 𝓝 p f hf ha)
     id monotone_id (fun k _ ha => d.shiftedCoefficientMap_mem_filtration ℳ 𝓝 p f hf k ha)
@@ -495,17 +495,17 @@ omit [DecidableEq Γ] [DirectSum.Decomposition ℳ] [DirectSum.Decomposition �
 /-- Completing a degree-preserving map agrees with its map on ordinary shifted coefficients. -/
 @[simp]
 theorem completionCoefficientMap_of (p : Γ) (a : shiftedSubmodule ℳ d.monoid p) :
-    d.completionCoefficientMap ℳ 𝓝 p f hf ((d.shiftedFiltration ℳ p).of a) =
-      (d.shiftedFiltration 𝓝 p).of (d.shiftedCoefficientMap ℳ 𝓝 p f hf a) := by
+    d.completionCoefficientMap ℳ 𝓝 p f hf ((d.shiftedFiltrationM ℳ p).of a) =
+      (d.shiftedFiltrationM 𝓝 p).of (d.shiftedCoefficientMap ℳ 𝓝 p f hf a) := by
   rw [completionCoefficientMap_eq_completionMap]
-  exact (d.shiftedFiltration ℳ p).completionMap_of (d.shiftedFiltration 𝓝 p)
+  exact (d.shiftedFiltrationM ℳ p).completionMap_of (d.shiftedFiltrationM 𝓝 p)
     (d.shiftedCoefficientMap ℳ 𝓝 p f hf) id monotone_id
     (fun k _ ha => d.shiftedCoefficientMap_mem_filtration ℳ 𝓝 p f hf k ha) a
 
 omit [DecidableEq Γ] [DirectSum.Decomposition ℳ] [DirectSum.Decomposition 𝓝] in
 /-- Degree-preserving completed maps commute with enlarging a support translate. -/
 theorem completionCoefficientMap_inclusion (p q : Γ) (hpq : p - q ∈ d.monoid)
-    (x : d.ShiftedCoefficients ℳ p) :
+    (x : d.ShiftedCompletion ℳ p) :
     d.completionCoefficientMap ℳ 𝓝 q f hf (d.shiftedCompletedInclusion ℳ p q hpq x) =
       d.shiftedCompletedInclusion 𝓝 p q hpq (d.completionCoefficientMap ℳ 𝓝 p f hf x) := by
   have hi : (d.shiftedCoefficientMap ℳ 𝓝 q f hf).comp
@@ -515,17 +515,17 @@ theorem completionCoefficientMap_inclusion (p q : Γ) (hpq : p - q ∈ d.monoid)
     ext a
     simp only [LinearMap.comp_apply, coe_shiftedCoefficientMap, coe_shiftedSupportInclusion]
   have h₁ := ModuleFiltration.completionMap_comp
-    (d.shiftedFiltration ℳ p) (d.shiftedFiltration ℳ q)
+    (d.shiftedFiltrationM ℳ p) (d.shiftedFiltrationM ℳ q)
     (shiftedSupportInclusion ℳ d.monoid p q hpq) id monotone_id
-    (fun k => d.shiftedSupportInclusion_filtered ℳ p q hpq (k + 1))
-    (d.shiftedFiltration 𝓝 q) (d.shiftedCoefficientMap ℳ 𝓝 q f hf) id monotone_id
+    (fun k => d.shiftedFiltration_le_comap_shiftedSupportInclusion ℳ p q hpq (k + 1))
+    (d.shiftedFiltrationM 𝓝 q) (d.shiftedCoefficientMap ℳ 𝓝 q f hf) id monotone_id
     (fun k _ ha => d.shiftedCoefficientMap_mem_filtration ℳ 𝓝 q f hf k ha)
   have h₂ := ModuleFiltration.completionMap_comp
-    (d.shiftedFiltration ℳ p) (d.shiftedFiltration 𝓝 p)
+    (d.shiftedFiltrationM ℳ p) (d.shiftedFiltrationM 𝓝 p)
     (d.shiftedCoefficientMap ℳ 𝓝 p f hf) id monotone_id
     (fun k _ ha => d.shiftedCoefficientMap_mem_filtration ℳ 𝓝 p f hf k ha)
-    (d.shiftedFiltration 𝓝 q) (shiftedSupportInclusion 𝓝 d.monoid p q hpq) id monotone_id
-    (fun k => d.shiftedSupportInclusion_filtered 𝓝 p q hpq (k + 1))
+    (d.shiftedFiltrationM 𝓝 q) (shiftedSupportInclusion 𝓝 d.monoid p q hpq) id monotone_id
+    (fun k => d.shiftedFiltration_le_comap_shiftedSupportInclusion 𝓝 p q hpq (k + 1))
   simp only [hi] at h₁
   simpa only [completionCoefficientMap_eq_completionMap, shiftedCompletedInclusion_def,
     LinearMap.comp_apply] using congrArg (fun F => F x) (h₁.symm.trans h₂)
@@ -534,7 +534,7 @@ omit [DecidableEq Γ] [DirectSum.Decomposition ℳ] [DirectSum.Decomposition �
 /-- Degree-preserving completion maps compose without decomposition assumptions. -/
 theorem completionCoefficientMap_comp {P : Type*} [AddCommGroup P] [Module R P]
     (ℒ : Γ → Submodule R P) (g : N →ₗ[R] P) (hg : ∀ u, 𝓝 u ≤ (ℒ u).comap g)
-    (p : Γ) (x : d.ShiftedCoefficients ℳ p) :
+    (p : Γ) (x : d.ShiftedCompletion ℳ p) :
     d.completionCoefficientMap 𝓝 ℒ p g hg (d.completionCoefficientMap ℳ 𝓝 p f hf x) =
       d.completionCoefficientMap ℳ ℒ p (g.comp f) (fun u _ ha => hg u (hf u ha)) x := by
   have hi : (d.shiftedCoefficientMap 𝓝 ℒ p g hg).comp
@@ -543,10 +543,10 @@ theorem completionCoefficientMap_comp {P : Type*} [AddCommGroup P] [Module R P]
     ext a
     simp only [LinearMap.comp_apply, coe_shiftedCoefficientMap]
   have h := ModuleFiltration.completionMap_comp
-    (d.shiftedFiltration ℳ p) (d.shiftedFiltration 𝓝 p)
+    (d.shiftedFiltrationM ℳ p) (d.shiftedFiltrationM 𝓝 p)
     (d.shiftedCoefficientMap ℳ 𝓝 p f hf) id monotone_id
     (fun k _ ha => d.shiftedCoefficientMap_mem_filtration ℳ 𝓝 p f hf k ha)
-    (d.shiftedFiltration ℒ p) (d.shiftedCoefficientMap 𝓝 ℒ p g hg) id monotone_id
+    (d.shiftedFiltrationM ℒ p) (d.shiftedCoefficientMap 𝓝 ℒ p g hg) id monotone_id
     (fun k _ ha => d.shiftedCoefficientMap_mem_filtration 𝓝 ℒ p g hg k ha)
   simpa only [hi, Function.id_comp, completionCoefficientMap_eq_completionMap,
     LinearMap.comp_apply] using (congrArg (fun F => F x) h).symm
@@ -565,10 +565,10 @@ theorem cast_completionMap (F : ModuleFiltration R M) (s t : Γ) (h : s = t)
     (g : M →ₗ[R] shiftedSubmodule 𝓝 e.monoid s)
     (ρ : ℕ → ℕ) (hρ : Monotone ρ)
     (hg : ∀ k, F.submodule (ρ k + 1) ≤
-      ((e.shiftedFiltration 𝓝 s).submodule (k + 1)).comap g) (x : F.completion) :
-    cast (congrArg (e.ShiftedCoefficients 𝓝) h)
-      (F.completionMap (e.shiftedFiltration 𝓝 s) g ρ hρ hg x) =
-    F.completionMap (e.shiftedFiltration 𝓝 t)
+      ((e.shiftedFiltrationM 𝓝 s).submodule (k + 1)).comap g) (x : F.completion) :
+    cast (congrArg (e.ShiftedCompletion 𝓝) h)
+      (F.completionMap (e.shiftedFiltrationM 𝓝 s) g ρ hρ hg x) =
+    F.completionMap (e.shiftedFiltrationM 𝓝 t)
       (h ▸ g) ρ hρ (by subst t; exact hg) x := by
   subst t
   rfl
@@ -589,7 +589,7 @@ variable {Γ R M : Type*} [AddCommGroup Γ] [Ring R] [AddCommGroup M] [Module R 
 for the canonically equal target origin. -/
 theorem shiftedCompletionMap_id (p : Γ)
     (hf : ∀ q, ℳ q ≤ (ℳ (PositiveDegreeMap.id d q)).comap (LinearMap.id : M →ₗ[R] M))
-    (x : d.ShiftedCoefficients ℳ p) :
+    (x : d.ShiftedCompletion ℳ p) :
     HEq ((PositiveDegreeMap.id d).shiftedCompletionMap ℳ ℳ p LinearMap.id hf x) x := by
   have hi : d.shiftedCoefficientMap ℳ ℳ p LinearMap.id (fun _ => le_rfl) = LinearMap.id := by
     ext b

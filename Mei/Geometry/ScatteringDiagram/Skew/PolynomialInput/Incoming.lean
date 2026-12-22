@@ -141,14 +141,14 @@ variable [DecidableEq (Module.Dual ℤ N)] [Algebra ℚ R]
 /-- The unsplit function-wall label `exp(log(fᵢ) ∂_(eᵢ))` in the completed
 tropical vertex group of the finite alphabet. -/
 def initialLabel (i : B.unfrozenIndex) : (𝒅).completedBCHGroup ℒ :=
-  (𝒅).completedBCHExp ℒ (completedTropicalTangentField 𝒅 ρ (χ i)
+  (𝒅).filtrationBCHExp ℒ (completedTropicalTangentField 𝒅 ρ (χ i)
     ((F i).completedLog ⟨(F i).toCompletion (I.tangentInitialFunction i),
       I.toCompletion_tangentInitialFunction_sub_one_mem i⟩))
 
 /-- The defining logarithmic tangent field of the combined initial label. -/
 theorem initialLabel_def (i : B.unfrozenIndex) :
     I.initialLabel (R := R) i =
-      (𝒅).completedBCHExp ℒ (completedTropicalTangentField 𝒅 ρ (χ i)
+      (𝒅).filtrationBCHExp ℒ (completedTropicalTangentField 𝒅 ρ (χ i)
         ((F i).completedLog ⟨(F i).toCompletion (I.tangentInitialFunction i),
           I.toCompletion_tangentInitialFunction_sub_one_mem i⟩)) := (rfl)
 
@@ -288,7 +288,7 @@ theorem logComponent_initialLabel_letter_add_letter {s t : Fin (I.multiplicity i
       rw [I.degree_tangentLetter_add i s t, map_zero] at this
       omega
   rw [initialLabel_def,
-    logComponent_completedBCHExp_completedTropicalTangentField_eq_decompose 𝒅 ρ
+    logComponent_filtrationBCHExp_completedTropicalTangentField_eq_decompose 𝒅 ρ
       (I.alphabetNormal i) _ (I.projection_two_completedLog i) hdeg,
     decompose_tropicalTangentField_apply 𝒅 ρ (I.alphabetNormal i),
     I.coeff_logTwo_letter_add_letter i hst, coe_tropicalTangentField_single _ _ _ hne]
@@ -379,7 +379,7 @@ theorem completedBCHAction_initialLabel (i : B.unfrozenIndex)
     (G).completedBCHActionR 𝒅 ℒ (I.initialLabel i) ((G).toCompletion (single p c)) =
       (f ^ I.alphabetNormal i p.val : (G).completionˣ) *
         (G).toCompletion (single p c) := by
-  have he := completedBCHAction_completedBCHExp_completedTropicalTangentField_completedLog
+  have he := completedBCHAction_filtrationBCHExp_completedTropicalTangentField_completedLog
     𝒅 ρ Q (I.alphabetNormal i) (I.toCompletion_tangentInitialFunction_sub_one_mem i) p c
   rw [← initialLabel] at he
   have hf' : (isUnit_completedTropicalTangentInclusion 𝒅 ρ (χ i) Q
@@ -396,14 +396,14 @@ does not belong to the positive monoid. -/
 @[simp high]
 theorem rayFactor_initialLabel_mem_wallGroup (i : B.unfrozenIndex) (w : SupportedRay 𝒅) :
     (𝒅).rayFactor ℒ (I.initialLabel (R := R) i) w ∈ (H).wallGroupOver w (I.alphabetNormal i) :=
-  rayFactor_completedBCHExp_completedTropicalTangentField_mem_wallGroup _ _ _ _ _
+  rayFactor_filtrationBCHExp_completedTropicalTangentField_mem_wallGroup _ _ _ _ _
 
 /-- Nontangent rays have identity labels and can be omitted from the diagram. -/
 @[simp]
 theorem rayFactor_initialLabel_eq_one (i : B.unfrozenIndex) {w : SupportedRay 𝒅}
     (hw : w.generator.1 (B.basis i) ≠ 0) :
     (𝒅).rayFactor ℒ (I.initialLabel (R := R) i) w = 1 :=
-  rayFactor_completedBCHExp_completedTropicalTangentField_eq_one _ _ _ _ hw
+  rayFactor_filtrationBCHExp_completedTropicalTangentField_eq_one _ _ _ _ hw
 
 /-- A nontrivial incoming ray label projects to the positive ray of the initial exponent.
 Identity labels on the other tangent rays carry no monomial direction constraint. -/
@@ -509,7 +509,7 @@ theorem projection_initialLabel_eq_noncommProd_incomingDiagram
           exact (I.commute_rayFactor_initialLabel i v.val w.val).map _) := by
   let := Module.Free.of_basis B.basis
   rw [initialLabel_def,
-    projection_completedBCHExp_completedTropicalTangentField_eq_noncommProd_tangentRayFactor 𝒅 ρ
+    projection_filtrationBCHExp_completedTropicalTangentField_eq_noncommProd_tangentRayFactor 𝒅 ρ
       (I.alphabetNormal i) _ k s hs]
   exact Finset.noncommProd_congr rfl (fun w _ => by
     simp only [incomingDiagram_label, initialLabel_def]) _

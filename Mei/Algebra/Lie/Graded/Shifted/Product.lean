@@ -60,16 +60,16 @@ private theorem lie_shiftedLieMul (z : L) (x : d.shiftedLieSubmodule ℒ 𝒜 p)
 /-- The completed BCH action is compatible with products between arbitrary shifted modules. -/
 @[simp]
 theorem completedBCHAction_shiftedCompletionMul (g : d.completedBCHGroup ℒ)
-    (x : d.ShiftedCoefficients 𝒜 p) (y : d.ShiftedCoefficients 𝒜 q) :
-    (d.shiftedLieFiltration ℒ 𝒜 (p + q)).completedBCHAction d ℒ g
+    (x : d.ShiftedCompletion 𝒜 p) (y : d.ShiftedCompletion 𝒜 q) :
+    (d.shiftedLieFiltrationM ℒ 𝒜 (p + q)).completedBCHAction d ℒ g
         (d.shiftedCompletionMul 𝒜 p q x y) =
       d.shiftedCompletionMul 𝒜 p q
-        ((d.shiftedLieFiltration ℒ 𝒜 p).completedBCHAction d ℒ g x)
-        ((d.shiftedLieFiltration ℒ 𝒜 q).completedBCHAction d ℒ g y) := by
+        ((d.shiftedLieFiltrationM ℒ 𝒜 p).completedBCHAction d ℒ g x)
+        ((d.shiftedLieFiltrationM ℒ 𝒜 q).completedBCHAction d ℒ g y) := by
   simp only [shiftedCompletionMul_def]
   exact ModuleFiltration.completedBCHAction_completionBilinear
-    (d.shiftedLieFiltration ℒ 𝒜 p) (d.shiftedLieFiltration ℒ 𝒜 q)
-    (d.shiftedLieFiltration ℒ 𝒜 (p + q)) d ℒ
+    (d.shiftedLieFiltrationM ℒ 𝒜 p) (d.shiftedLieFiltrationM ℒ 𝒜 q)
+    (d.shiftedLieFiltrationM ℒ 𝒜 (p + q)) d ℒ
     (shiftedMul 𝒜 d.monoid p q)
     (fun _ _ _ _ => d.shiftedMul_mem_shiftedFiltration 𝒜 p q)
     (d.lie_shiftedLieMul ℒ 𝒜 p q) g x y

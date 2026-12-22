@@ -34,8 +34,8 @@ variable {Γ R M : Type*} [AddCommGroup Γ] [Ring R] [AddCommGroup M] [Module R 
 
 /-- Include a retained ambient homogeneous coefficient in the finite shifted quotient. -/
 def shiftedQuotientInclusion (k : ℕ) (n : d.cutoff k) :
-    ℳ (p + n.val) →ₗ[R] (d.shiftedFiltration ℳ p).quotient k :=
-  ((d.shiftedFiltration ℳ p).submodule (k + 1)).mkQ.comp
+    ℳ (p + n.val) →ₗ[R] (d.shiftedFiltrationM ℳ p).quotient k :=
+  ((d.shiftedFiltrationM ℳ p).submodule (k + 1)).mkQ.comp
     (shiftedInclusion ℳ d.monoid p ⟨n.val, (d.mem_cutoff.mp n.property).1⟩)
 
 omit [DecidableEq Γ] [DirectSum.Decomposition ℳ] in
@@ -65,12 +65,12 @@ theorem shiftedQuotientComponent_shiftedQuotientInclusion_of_ne (k : ℕ) (n m :
     ⟨n.val, (d.mem_cutoff.mp n.property).1⟩ (fun he => hnm (Subtype.ext (add_left_cancel he))) x
 
 private def finiteShiftedComponents (k : ℕ) :
-    (d.shiftedFiltration ℳ p).quotient k →ₗ[R] (n : d.cutoff k) → ℳ (p + n.val) :=
+    (d.shiftedFiltrationM ℳ p).quotient k →ₗ[R] (n : d.cutoff k) → ℳ (p + n.val) :=
   LinearMap.pi fun n => d.shiftedQuotientComponent ℳ p (p + n.val) k
     (d.degree_add_val_sub_self_le p k n)
 
 private def finiteShiftedEquivPi (k : ℕ) :
-    (d.shiftedFiltration ℳ p).quotient k ≃ₗ[R] (n : d.cutoff k) → ℳ (p + n.val) :=
+    (d.shiftedFiltrationM ℳ p).quotient k ≃ₗ[R] (n : d.cutoff k) → ℳ (p + n.val) :=
   LinearEquiv.ofLinearMap (finiteShiftedComponents d ℳ p k)
     (∑ n : d.cutoff k, (d.shiftedQuotientInclusion ℳ p k n).comp (LinearMap.proj n))
     (by
@@ -101,23 +101,23 @@ private def finiteShiftedEquivPi (k : ℕ) :
         exact Fintype.sum_equiv
           (Equiv.subtypeEquivRight fun n => (d.finite_cutoff k).mem_toFinset.symm)
           _ _ (fun _ => rfl)
-      · exact map_sum (((d.shiftedFiltration ℳ p).submodule (k + 1)).mkQ) _ _)
+      · exact map_sum (((d.shiftedFiltrationM ℳ p).submodule (k + 1)).mkQ) _ _)
 
 /-- The finite shifted quotient is exactly the direct sum of its retained ambient pieces. -/
 def shiftedQuotientEquivDirectSum (k : ℕ) :
-    (d.shiftedFiltration ℳ p).quotient k ≃ₗ[R] ⨁ n : d.cutoff k, ℳ (p + n.val) :=
+    (d.shiftedFiltrationM ℳ p).quotient k ≃ₗ[R] ⨁ n : d.cutoff k, ℳ (p + n.val) :=
   (finiteShiftedEquivPi d ℳ p k).trans (DirectSum.linearEquivFunOnFintype R (d.cutoff k) _).symm
 
 /-- The direct-sum comparison reads the existing ambient quotient components. -/
 @[simp]
 theorem shiftedQuotientEquivDirectSum_apply (k : ℕ)
-    (x : (d.shiftedFiltration ℳ p).quotient k) (n : d.cutoff k) :
+    (x : (d.shiftedFiltrationM ℳ p).quotient k) (n : d.cutoff k) :
     d.shiftedQuotientEquivDirectSum ℳ p k x n =
       d.shiftedQuotientComponent ℳ p (p + n.val) k
         (d.degree_add_val_sub_self_le p k n) x := (rfl)
 
 /-- Two finite shifted quotient elements agree if all retained components agree. -/
-theorem shiftedQuotient_ext {k : ℕ} {x y : (d.shiftedFiltration ℳ p).quotient k}
+theorem shiftedQuotient_ext {k : ℕ} {x y : (d.shiftedFiltrationM ℳ p).quotient k}
     (h : ∀ n : d.cutoff k,
       d.shiftedQuotientComponent ℳ p (p + n.val) k (d.degree_add_val_sub_self_le p k n) x =
         d.shiftedQuotientComponent ℳ p (p + n.val) k

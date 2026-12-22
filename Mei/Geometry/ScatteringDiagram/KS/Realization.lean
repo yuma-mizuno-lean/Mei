@@ -25,7 +25,7 @@ presentations in Gross–Hacking–Keel–Kontsevich, *Canonical bases for clust
 (arXiv:1411.1394v2), and Bridgeland, *Scattering diagrams, Hall algebras and stability
 conditions*, §§2–3 (arXiv:1603.00416v4). The central formal inputs are
 `TauCeti.KSComplex.label_mem_bchSubgroup_rayLieSubalgebra`,
-`PositiveDegrees.exists_completedRaySubgroup_projection_eq`,
+`PositiveDegrees.exists_completedRayGroupOver_projection_eq`,
 `FiniteWallDiagram.pathProduct_rescale` and `Quiver.Path.wallPathProduct_restrict`.
 -/
 
@@ -63,14 +63,14 @@ variable {N V R L : Type*} [AddCommGroup N]
   {C : FinitePolyhedralComplex h} {k : ℕ} (D : KSComplex s d ℒ C k)
 
 private theorem exists_label_lift (P : C.walls) :
-    ∃ G ∈ d.completedRaySubgroup ℒ (D.wallRay P),
+    ∃ G ∈ d.completedRayGroupOver ℒ (D.wallRay P),
       projection k G = D.label P :=
-  d.exists_completedRaySubgroup_projection_eq ℒ _ k
+  d.exists_completedRayGroupOver_projection_eq ℒ _ k
     (D.label_mem_bchSubgroup_rayLieSubalgebra P (D.degree_mem_wallRay P))
 
 /-- Lift one KS wall to an indexed wall on its supported primitive ray. The completed
 label is a choice of lift of the finite label, with the identity lifted to the identity. -/
-def indexedWall (P : C.walls) : IndexedWall s d ℒ := by
+def indexedWall (P : C.walls) : Mei.IndexedWall s d ℒ := by
   classical
   exact {
     ray := D.wallRay P
@@ -120,7 +120,7 @@ theorem indexedWall_label_eq_one_iff (P : C.walls) :
 
 /-- An indexed presentation representing the KS complex at its specified finite cutoff.
 It retains one index for each original wall, including identity-labelled walls. -/
-def indexedPresentation : IndexedWallPresentation s d ℒ C.walls where
+def indexedPresentation : Mei.IndexedWallPresentation s d ℒ C.walls where
   wall := D.indexedWall
   finite_active _ := Set.toFinite _
 
@@ -132,7 +132,7 @@ theorem indexedPresentation_wall (P : C.walls) :
 @[simp↓]
 theorem mem_indexedPresentation_active (P : C.walls) :
     P ∈ D.indexedPresentation.active k ↔ D.label P ≠ 1 := by
-  simp only [IndexedWallPresentation.mem_active, indexedPresentation_wall,
+  simp only [Mei.IndexedWallPresentation.mem_active, indexedPresentation_wall,
     projection_indexedWall_label]
   rfl
 
@@ -238,6 +238,6 @@ theorem toKSComplex_indexedPresentation_equivalent [TauCeti.IsAbelianRays d ℒ]
   symm
   apply D.pathProduct_indexedPresentation q _
   simpa only [Prefunctor.vertices_mapPath, List.map_map, Function.comp_def,
-    IndexedWallPresentation.pathPrefunctor_obj_val] using hpq.symm
+    Mei.IndexedWallPresentation.pathPrefunctor_obj_val] using hpq.symm
 
 end TauCeti.KSComplex

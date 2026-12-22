@@ -30,7 +30,7 @@ variable {Γ R M : Type*} [AddCommGroup Γ] [Ring R] [AddCommGroup M] [Module R 
 theorem toShiftedDirectLimitOfChart_inclusion (p q : Γ)
     (hpq : p - q ∈ d.monoid) (s t : Multiset d.monoid)
     (hps : p - d.coefficientOrigin s ∈ d.monoid)
-    (hqt : q - d.coefficientOrigin t ∈ d.monoid) (x : d.ShiftedCoefficients ℳ p) :
+    (hqt : q - d.coefficientOrigin t ∈ d.monoid) (x : d.ShiftedCompletion ℳ p) :
     d.toShiftedDirectLimitOfChart ℳ q t hqt (d.shiftedCompletedInclusion ℳ p q hpq x) =
       d.toShiftedDirectLimitOfChart ℳ p s hps x := by
   have hs : s ≤ s + t := Multiset.le_add_right s t
@@ -51,9 +51,9 @@ theorem toShiftedDirectLimitOfChart_inclusion (p q : Γ)
 theorem toShiftedDirectLimitOfChart_cast (p q : Γ) (hpq : p = q)
     (s t : Multiset d.monoid)
     (hp : p - d.coefficientOrigin s ∈ d.monoid)
-    (hq : q - d.coefficientOrigin t ∈ d.monoid) (x : d.ShiftedCoefficients ℳ p) :
+    (hq : q - d.coefficientOrigin t ∈ d.monoid) (x : d.ShiftedCompletion ℳ p) :
     d.toShiftedDirectLimitOfChart ℳ q t hq
-        (cast (congrArg (d.ShiftedCoefficients ℳ) hpq) x) =
+        (cast (congrArg (d.ShiftedCompletion ℳ) hpq) x) =
       d.toShiftedDirectLimitOfChart ℳ p s hp x := by
   cases hpq
   simpa only [cast_eq, shiftedCompletedInclusion_refl] using

@@ -30,8 +30,8 @@ algebras*, §1.1 (arXiv:1411.1394v2), and Bridgeland, *Scattering diagrams, Hall
 stability conditions*, §§2–3 (arXiv:1603.00416v4). This file does not formalize walls or the
 merging of labels on coincident supports; it concerns only completed labels.
 
-Membership in the ray group uses `TauCeti.PositiveDegrees.mem_completedRaySubgroup_iff_logComponent`
-and commutation is `TauCeti.PositiveDegrees.commute_of_mem_completedRaySubgroup`.
+Membership uses `TauCeti.PositiveDegrees.mem_completedRayGroupOver_iff_logComponent`
+and commutation is `TauCeti.PositiveDegrees.commute_of_mem_completedRayGroupOver`.
 -/
 
 public section
@@ -50,11 +50,11 @@ variable {N R L : Type*} [AddCommGroup N] [CommRing R]
 
 /-- A completed label whose logarithmic coefficients vanish off the positive multiples of an
 actual degree `n` of a supported ray lies in the completed subgroup of that ray. -/
-theorem mem_completedRaySubgroup_of_logComponent_eq_zero {w : SupportedRay d} {n : N}
+theorem mem_completedRayGroupOver_of_logComponent_eq_zero {w : SupportedRay d} {n : N}
     (hn : n ∈ w.rayDegrees) {g : d.completedBCHGroup ℒ}
     (hg : ∀ m, (∀ j : ℕ, (j + 1) • n ≠ m) → d.logComponent ℒ g m = 0) :
-    g ∈ d.completedRaySubgroup ℒ w :=
-  (d.mem_completedRaySubgroup_iff_logComponent ℒ w g).mpr fun m hm =>
+    g ∈ d.completedRayGroupOver ℒ w :=
+  (d.mem_completedRayGroupOver_iff_logComponent ℒ w g).mpr fun m hm =>
     hg m fun j hj => hm (hj ▸ SupportedRay.succ_nsmul_mem_rayDegrees hn j)
 
 /-- With abelian rays over a free degree lattice, let `n` be a nonzero allowed degree and `n'` an
@@ -68,9 +68,9 @@ theorem commute_of_logComponent_eq_zero_of_nsmul_eq_nsmul [Module.Free ℤ N]
     (hg' : ∀ m, (∀ j : ℕ, (j + 1) • n' ≠ m) → d.logComponent ℒ g' m = 0) :
     Commute g g' := by
   obtain ⟨w, hw⟩ := d.exists_supportedRay hn hn0
-  exact d.commute_of_mem_completedRaySubgroup ℒ
-    (d.mem_completedRaySubgroup_of_logComponent_eq_zero ℒ hw hg)
-    (d.mem_completedRaySubgroup_of_logComponent_eq_zero ℒ
+  exact d.commute_of_mem_completedRayGroupOver ℒ
+    (d.mem_completedRayGroupOver_of_logComponent_eq_zero ℒ hw hg)
+    (d.mem_completedRayGroupOver_of_logComponent_eq_zero ℒ
       (by
         let : HasUniqueDiv N := .of_isTorsionFree ℤ N
         exact SupportedRay.mem_rayDegrees_of_nsmul_eq_nsmul hw hn' (Nat.pos_of_ne_zero hq) h) hg')

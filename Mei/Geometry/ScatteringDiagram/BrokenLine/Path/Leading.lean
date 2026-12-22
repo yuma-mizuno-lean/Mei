@@ -514,22 +514,22 @@ theorem exists_pathDecoratedEvaluation_leadingArrangement_shiftedBCHAction
       (a : (d.shiftedQuotientGrading ℳ p k).piece 0)
       (s : Finset (Path (SingleObj.star (WallEvent ι)) (SingleObj.star (WallEvent ι)))),
       (∀ q, PathDecoratedRay (Q := SingleObj (WallEvent ι))
-        (M := fun _ => (d.shiftedLieFiltration ℒ ℳ p).quotient k) (ι := fun _ => Γ)
-        (fun e => ((d.shiftedLieFiltration ℒ ℳ p).truncatedBCHAction d ℒ k (g e)).toLinearMap)
+        (M := fun _ => (d.shiftedLieFiltrationM ℒ ℳ p).quotient k) (ι := fun _ => Γ)
+        (fun e => ((d.shiftedLieFiltrationM ℒ ℳ p).truncatedBCHAction d ℒ k (g e)).toLinearMap)
         (fun _ => (d.shiftedQuotientGrading ℳ p k).piece) 0 a (fun _ => v)
         (fun e => WallEvent.normal e f) (fun e => Prod.snd e) (fun e => WallEvent.offset e c)
         (fun e => WallEvent.support e W) W (fun _ : Unit => singularSupport W) univ q Q →
           q ∈ s) →
       (DirectSum.decompose (d.shiftedQuotientGrading ℳ p k).piece
         (pathDecoratedEvaluation (Q := SingleObj (WallEvent ι))
-          (M := fun _ => (d.shiftedLieFiltration ℒ ℳ p).quotient k) (ι := fun _ => Γ)
-          (fun e => ((d.shiftedLieFiltration ℒ ℳ p).truncatedBCHAction d ℒ k
+          (M := fun _ => (d.shiftedLieFiltrationM ℒ ℳ p).quotient k) (ι := fun _ => Γ)
+          (fun e => ((d.shiftedLieFiltrationM ℒ ℳ p).truncatedBCHAction d ℒ k
             (g e)).toLinearMap)
           (fun _ => (d.shiftedQuotientGrading ℳ p k).piece) 0 a s (fun _ => v)
           (fun e => WallEvent.normal e f) (fun e => Prod.snd e)
           (fun e => WallEvent.offset e c) (fun e => WallEvent.support e W) W
           (fun _ : Unit => singularSupport W) univ Q) 0 :
-        (d.shiftedLieFiltration ℒ ℳ p).quotient k) = a := by
+        (d.shiftedLieFiltrationM ℒ ℳ p).quotient k) = a := by
   -- Choose geometry before the cutoff: coefficient quotients vary with k,
   -- whereas the complete incoming straight realization does not.
   obtain ⟨A, hA⟩ := exists_straightRayRealizationArrangement f c hpoly hdim hker hc {v 0}

@@ -5,6 +5,7 @@ Authors: Claude
 -/
 module
 
+import all TauCeti.Geometry.ScatteringDiagram.KS.IndexedWall.Hyperplane
 public import TauCeti.Geometry.ScatteringDiagram.KS.Basic
 public import Mei.Geometry.ScatteringDiagram.KS.IndexedWall
 
@@ -47,19 +48,13 @@ variable {R L : Type*} [CommRing R] [Algebra ℚ R] [LieRing L] [LieAlgebra R L]
 /-- The full hyperplane `w⊥` of a supported ray `w`, labelled by an element of the completed
 group of `w`. -/
 def hyperplane (w : SupportedRay d) (g : d.completedBCHGroup ℒ)
-    (hg : g ∈ d.completedRaySubgroup ℒ w) : IndexedWall s d ℒ where
-  ray := w
-  support := LinearMap.ker (s.normal w.generator)
-  isCone := ⟨PointedCone.ofSubmodule (LinearMap.ker (s.normal w.generator)),
-    PointedCone.coe_ofSubmodule _⟩
-  rational_support := s.isRationalNormalPolyhedron_ker_normal w.generator
-  direction_support := by
-    rw [← Submodule.coe_toAffineSubspace, AffineSubspace.affineSpan_coe,
-      Submodule.toAffineSubspace_direction]
-  label := g
-  label_mem := hg
+    (hg : g ∈ d.completedRayGroupOver ℒ w) : IndexedWall s d ℒ :=
+  let W := TauCeti.IndexedWall.hyperplane s w
+    ((d.completedBCHRestrictScalarsEquiv (R := ℚ) ℒ).symm g)
+    ((d.mem_completedRayGroupOver_iff ℒ w g).mp hg)
+  ⟨W.ray, W.support, W.exists_pointedCone_coe_eq, W.rational_support, W.direction_support, g, hg⟩
 
-variable (w : SupportedRay d) (g : d.completedBCHGroup ℒ) (hg : g ∈ d.completedRaySubgroup ℒ w)
+variable (w : SupportedRay d) (g : d.completedBCHGroup ℒ) (hg : g ∈ d.completedRayGroupOver ℒ w)
 
 /-- The full hyperplane wall lies on the given supported ray. -/
 @[simp]

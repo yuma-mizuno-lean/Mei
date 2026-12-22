@@ -66,19 +66,19 @@ variable {R Λ V E ι κ κ' : Type*} {Γ : Type} {M L : Type u} [CommRing R] [A
   {j : ℤ →+ E} (h' : TauCeti.Toric.IsIntegralLattice j)
   (B : DirectedDiagram (d := d) h H ι)
 
-local notation "A" => d.shiftedLieFiltration ℒ ℳ p
+local notation "A" => d.shiftedLieFiltrationM ℒ ℳ p
 
 /-- The truncated BCH action of a signed simultaneous event of a directed diagram.
 The geometric inventory and the coefficient quotient may use different cutoffs. -/
 def wallEventPropagation (k K : ℕ) (hkK : k ≤ K) (b : WallEvent (B.active K)) :
-    Module.End R ((d.shiftedLieFiltration ℒ ℳ p).quotient k) :=
+    Module.End R ((d.shiftedLieFiltrationM ℒ ℳ p).quotient k) :=
   ((A).truncatedBCHAction d ℒ k
     ((d.truncationMap ℒ hkK).bchGroupMap (B.wallEventLabel K b))).toLinearMap
 
 omit [IsWallAnnihilating H ℳ] in
 @[simp]
 theorem wallEventPropagation_apply (k K : ℕ) (hkK : k ≤ K) (b : WallEvent (B.active K))
-    (z : (d.shiftedLieFiltration ℒ ℳ p).quotient k) :
+    (z : (d.shiftedLieFiltrationM ℒ ℳ p).quotient k) :
     wallEventPropagation d ℳ p ℒ H h B k K hkK b z =
       (A).truncatedBCHAction d ℒ k
         ((d.truncationMap ℒ hkK).bchGroupMap (B.wallEventLabel K b)) z := (rfl)
@@ -94,7 +94,7 @@ omit [IsWallAnnihilating H ℳ] in
 /-- With matching geometric and coefficient cutoffs, event propagation is simply the
 fixed event's truncated BCH action. -/
 theorem wallEventPropagation_self (k : ℕ) (b : WallEvent (B.active k))
-    (z : (d.shiftedLieFiltration ℒ ℳ p).quotient k) :
+    (z : (d.shiftedLieFiltrationM ℒ ℳ p).quotient k) :
     wallEventPropagation d ℳ p ℒ H h B k k (Nat.le_refl k) b z =
       (A).truncatedBCHAction d ℒ k (B.wallEventLabel k b) z := by
   rw [wallEventPropagation_apply, d.truncationMap_refl, LieHom.bchGroupMap_id,
@@ -126,9 +126,9 @@ shifted finite quotient as the probe field, while avoidance and the event alphab
 the possibly larger geometric cutoff. -/
 def cutoffWallEventEvaluation (k K : ℕ) (hkK : k ≤ K)
     (a : (d.shiftedQuotientGrading ℳ p k).piece 0) (C : Set V) (Q : V) :
-    (d.shiftedLieFiltration ℒ ℳ p).quotient k :=
+    (d.shiftedLieFiltrationM ℒ ℳ p).quotient k :=
   pathDecoratedEvaluation (Q := SingleObj (WallEvent (B.active K)))
-    (M := fun _ => (d.shiftedLieFiltration ℒ ℳ p).quotient k) (ι := fun _ => Γ)
+    (M := fun _ => (d.shiftedLieFiltrationM ℒ ℳ p).quotient k) (ι := fun _ => Γ)
     (fun e => wallEventPropagation d ℳ p ℒ H h B k K hkK e)
     (fun _ => (d.shiftedQuotientGrading ℳ p k).piece) 0 a (wallEventPaths d ℒ H h B k K)
     (fun _ n => i (ρ (p + n)))
@@ -142,7 +142,7 @@ theorem cutoffWallEventEvaluation_def (k K : ℕ) (hkK : k ≤ K)
     (a : (d.shiftedQuotientGrading ℳ p k).piece 0) (C : Set V) (Q : V) :
     cutoffWallEventEvaluation d ℳ p ℒ H h B k K hkK a C Q =
       pathDecoratedEvaluation (Q := SingleObj (WallEvent (B.active K)))
-        (M := fun _ => (d.shiftedLieFiltration ℒ ℳ p).quotient k) (ι := fun _ => Γ)
+        (M := fun _ => (d.shiftedLieFiltrationM ℒ ℳ p).quotient k) (ι := fun _ => Γ)
         (fun e => wallEventPropagation d ℳ p ℒ H h B k K hkK e)
         (fun _ => (d.shiftedQuotientGrading ℳ p k).piece) 0 a (wallEventPaths d ℒ H h B k K)
         (fun _ n => i (ρ (p + n)))
@@ -158,7 +158,7 @@ theorem cutoffWallEventEvaluation_eq_pathDecoratedEvaluation (k K : ℕ) (hkK : 
     (s : Finset (Path (SingleObj.star (WallEvent (B.active K)))
       (SingleObj.star (WallEvent (B.active K)))))
     (hs : ∀ q, PathDecoratedRay (Q := SingleObj (WallEvent (B.active K)))
-      (M := fun _ => (d.shiftedLieFiltration ℒ ℳ p).quotient k) (ι := fun _ => Γ)
+      (M := fun _ => (d.shiftedLieFiltrationM ℒ ℳ p).quotient k) (ι := fun _ => Γ)
       (fun e => wallEventPropagation d ℳ p ℒ H h B k K hkK e)
       (fun _ => (d.shiftedQuotientGrading ℳ p k).piece) 0 a (fun _ n => i (ρ (p + n)))
       (fun e => e.normal (B.activeNormal K)) (fun e => e.2)
@@ -167,7 +167,7 @@ theorem cutoffWallEventEvaluation_eq_pathDecoratedEvaluation (k K : ℕ) (hkK : 
         q ∈ s) :
     cutoffWallEventEvaluation d ℳ p ℒ H h B k K hkK a C Q =
       pathDecoratedEvaluation (Q := SingleObj (WallEvent (B.active K)))
-        (M := fun _ => (d.shiftedLieFiltration ℒ ℳ p).quotient k) (ι := fun _ => Γ)
+        (M := fun _ => (d.shiftedLieFiltrationM ℒ ℳ p).quotient k) (ι := fun _ => Γ)
         (fun e => wallEventPropagation d ℳ p ℒ H h B k K hkK e)
         (fun _ => (d.shiftedQuotientGrading ℳ p k).piece) 0 a s (fun _ n => i (ρ (p + n)))
         (fun e => e.normal (B.activeNormal K)) (fun e => e.2)
@@ -187,11 +187,11 @@ omit [IsWallAnnihilating H ℳ] in
 /-- A fixed event preserves a homogeneous component of the current coefficient
 quotient when geometric and coefficient cutoffs agree. -/
 theorem decompose_wallEventPropagation_self (k : ℕ) (b : WallEvent (B.active k))
-    {n : Γ} (z : (d.shiftedLieFiltration ℒ ℳ p).quotient k)
+    {n : Γ} (z : (d.shiftedLieFiltrationM ℒ ℳ p).quotient k)
     (hz : z ∈ (d.shiftedQuotientGrading ℳ p k).piece n) :
     (DirectSum.decompose (d.shiftedQuotientGrading ℳ p k).piece
       (wallEventPropagation d ℳ p ℒ H h B k k (Nat.le_refl k) b z) n :
-        (d.shiftedLieFiltration ℒ ℳ p).quotient k) = z := by
+        (d.shiftedLieFiltrationM ℒ ℳ p).quotient k) = z := by
   rw [wallEventPropagation_self]
   exact d.decompose_truncatedBCHAction_same ℒ ℳ p k (B.wallEventLabel k b) hz
 
@@ -329,7 +329,7 @@ theorem exists_decompose_cutoffWallEventEvaluation_eq_sum_lastChange (k : ℕ)
       (DirectSum.decompose (d.shiftedQuotientGrading ℳ p (k + 1)).piece
         (cutoffWallEventEvaluation d ℳ p ℒ H h B (k + 1) (k + 1)
           (Nat.le_refl (k + 1)) a C y.val) n :
-          (d.shiftedLieFiltration ℒ ℳ p).quotient (k + 1)) =
+          (d.shiftedLieFiltrationM ℒ ℳ p).quotient (k + 1)) =
       ∑ b ∈ segmentWallEvents ((B.activeNormal (k + 1))) e,
         ∑ m ∈ (d.finite_cutoff (k + 1)).toFinset with
           m ≠ n ∧ n - m ∈ d.monoid ∧
@@ -343,7 +343,7 @@ theorem exists_decompose_cutoffWallEventEvaluation_eq_sum_lastChange (k : ℕ)
           (Nat.le_refl (k + 1)) a C
                 (y.val + segmentEventParameter ((B.activeNormal (k + 1))) e T b • i (ρ (p + n)) +
                   η b • i (ρ (p + m)))) m)) n :
-          (d.shiftedLieFiltration ℒ ℳ p).quotient (k + 1)) := by
+          (d.shiftedLieFiltrationM ℒ ℳ p).quotient (k + 1)) := by
   classical
   let := h.finiteDimensional
   let E := segmentWallEvents ((B.activeNormal (k + 1))) e
@@ -370,7 +370,7 @@ theorem exists_decompose_cutoffWallEventEvaluation_eq_sum_lastChange (k : ℕ)
   have hσ : ∀ (X : V) (q : Path (Quiver.SingleObj.star (WallEvent (B.active (k + 1))))
       (Quiver.SingleObj.star (WallEvent (B.active (k + 1))))),
       PathDecoratedRay (Q := Quiver.SingleObj (WallEvent (B.active (k + 1))))
-        (M := fun _ => (d.shiftedLieFiltration ℒ ℳ p).quotient (k + 1)) (ι := fun _ => Γ)
+        (M := fun _ => (d.shiftedLieFiltrationM ℒ ℳ p).quotient (k + 1)) (ι := fun _ => Γ)
         (fun e => wallEventPropagation d ℳ p ℒ H h B (k + 1) (k + 1) (Nat.le_refl (k + 1)) e)
         (fun _ => (d.shiftedQuotientGrading ℳ p (k + 1)).piece) 0 a (fun _ => vel)
         (fun e => f e) (fun e => e.2) (fun e => e.offset (B.activeOffset (k + 1)))
@@ -384,11 +384,11 @@ theorem exists_decompose_cutoffWallEventEvaluation_eq_sum_lastChange (k : ℕ)
         (fun e => e.offset (B.activeOffset (k + 1))) (fun e => e.2)
         (fun e => e.support walls) walls (fun _ : Unit => singularSupport walls) C r)
   have hshift : ∀ (e : WallEvent (B.active (k + 1))) (n m : Γ)
-      (y : (d.shiftedLieFiltration ℒ ℳ p).quotient (k + 1)),
+      (y : (d.shiftedLieFiltrationM ℒ ℳ p).quotient (k + 1)),
       y ∈ (d.shiftedQuotientGrading ℳ p (k + 1)).piece n →
       (DirectSum.decompose (d.shiftedQuotientGrading ℳ p (k + 1)).piece
         (wallEventPropagation d ℳ p ℒ H h B (k + 1) (k + 1) (Nat.le_refl (k + 1)) e y) m :
-          (d.shiftedLieFiltration ℒ ℳ p).quotient (k + 1)) ≠ 0 → m - n ∈ d.monoid := by
+          (d.shiftedLieFiltrationM ℒ ℳ p).quotient (k + 1)) ≠ 0 → m - n ∈ d.monoid := by
     intro e n m y hy hne
     rw [wallEventPropagation_apply] at hne
     exact d.sub_mem_monoid_of_decompose_shiftedBCHAction_ne_zero ℒ ℳ p (k + 1) _ hy
@@ -448,22 +448,22 @@ omit [IsWallAnnihilating H ℳ] in
 weighted evaluation, without changing the geometric event inventory. -/
 theorem transition_cutoffWallEventEvaluation {k K : ℕ} (hk : k ≤ K)
     (a : (d.shiftedQuotientGrading ℳ p K).piece 0) (C : Set V) (Q : V) :
-    (d.shiftedLieFiltration ℒ ℳ p).transition hk
+    (d.shiftedLieFiltrationM ℒ ℳ p).transition hk
         (cutoffWallEventEvaluation d ℳ p ℒ H h B K K (Nat.le_refl K) a C Q) =
       cutoffWallEventEvaluation d ℳ p ℒ H h B k K hk
-        ⟨(d.shiftedLieFiltration ℒ ℳ p).transition hk a,
+        ⟨(d.shiftedLieFiltrationM ℒ ℳ p).transition hk a,
           d.transition_mem_shiftedQuotientGrading ℳ p hk a.property⟩ C Q := by
   rw [cutoffWallEventEvaluation_def, cutoffWallEventEvaluation_def,
     map_pathDecoratedEvaluation (Q := SingleObj (WallEvent (B.active K))) (V := V)
       (T := fun e => wallEventPropagation d ℳ p ℒ H h B K K (Nat.le_refl K) e)
       (U := fun e => wallEventPropagation d ℳ p ℒ H h B k K hk e)
       (ℳ := fun _ => (d.shiftedQuotientGrading ℳ p K).piece)
-      (r := fun _ => (d.shiftedLieFiltration ℒ ℳ p).transition hk) (σ := fun _ => id)
+      (r := fun _ => (d.shiftedLieFiltrationM ℒ ℳ p).transition hk) (σ := fun _ => id)
       (hr := fun _ _ _ hx => d.transition_mem_shiftedQuotientGrading ℳ p hk hx)
       (hT := fun e => LinearMap.ext fun x => by
         rw [LinearMap.comp_apply, LinearMap.comp_apply, wallEventPropagation_self,
           wallEventPropagation_apply]
-        exact (d.shiftedLieFiltration ℒ ℳ p).transition_truncatedBCHAction d ℒ hk _ x)
+        exact (d.shiftedLieFiltrationM ℒ ℳ p).transition_truncatedBCHAction d ℒ hk _ x)
       (v := fun _ n => i (ρ (p + n))) (w := fun _ n => i (ρ (p + n))) (hv := fun _ _ => rfl)]
   -- The coarser inventory still exhausts the rays of the smaller coefficient cutoff.
   apply pathDecoratedEvaluation_eq_of_exhaustive

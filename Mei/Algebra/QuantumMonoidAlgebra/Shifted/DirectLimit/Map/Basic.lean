@@ -50,7 +50,7 @@ def mapShiftedDirectLimit :
 /-- Transport in a chart can use any target chart containing the mapped origin. -/
 theorem mapShiftedDirectLimit_toShiftedDirectLimit (s : Multiset d.monoid)
     (t : Multiset e.monoid) (ht : T (d.coefficientOrigin s) - e.coefficientOrigin t ∈ e.monoid)
-    (x : d.ShiftedCoefficients (grade q β) (d.coefficientOrigin s)) :
+    (x : d.ShiftedCompletion (grade q β) (d.coefficientOrigin s)) :
     mapShiftedDirectLimit d e T φ h (d.toShiftedDirectLimit (grade q β) s x) =
       e.toShiftedDirectLimitOfChart (grade q' β') (T (d.coefficientOrigin s)) t ht
         (mapShiftedCompletion d e T φ h (d.coefficientOrigin s) x) :=
@@ -63,7 +63,7 @@ theorem mapShiftedDirectLimit_toShiftedDirectLimit (s : Multiset d.monoid)
 theorem mapShiftedDirectLimit_toShiftedDirectLimitOfChart (p : Γ)
     (s : Multiset d.monoid) (hs : p - d.coefficientOrigin s ∈ d.monoid)
     (t : Multiset e.monoid) (ht : T p - e.coefficientOrigin t ∈ e.monoid)
-    (x : d.ShiftedCoefficients (grade q β) p) :
+    (x : d.ShiftedCompletion (grade q β) p) :
     mapShiftedDirectLimit d e T φ h (d.toShiftedDirectLimitOfChart (grade q β) p s hs x) =
       e.toShiftedDirectLimitOfChart (grade q' β') (T p) t ht
         (mapShiftedCompletion d e T φ h p x) :=
@@ -74,19 +74,19 @@ theorem mapShiftedDirectLimit_toShiftedDirectLimitOfChart (p : Γ)
 
 private theorem toShiftedDirectLimitOfChart_cast {p r : Γ} (hpr : p = r)
     (s : Multiset d.monoid) (hr : r - d.coefficientOrigin s ∈ d.monoid)
-    (x : d.ShiftedCoefficients (grade q β) p) :
+    (x : d.ShiftedCompletion (grade q β) p) :
     d.toShiftedDirectLimitOfChart (grade q β) r s hr
-        (cast (congrArg (d.ShiftedCoefficients (grade q β)) hpr) x) =
+        (cast (congrArg (d.ShiftedCompletion (grade q β)) hpr) x) =
       d.toShiftedDirectLimitOfChart (grade q β) p s (by rwa [hpr]) x := by
   have hij : (⟨p, by rwa [hpr]⟩ : {u : Γ // u - d.coefficientOrigin s ∈ d.monoid}) =
       ⟨r, hr⟩ := Subtype.ext hpr
   simpa only [cast_eq] using
     (Function.cast_apply
       (A := fun u : {u : Γ // u - d.coefficientOrigin s ∈ d.monoid} =>
-        d.ShiftedCoefficients (grade q β) u.val)
+        d.ShiftedCompletion (grade q β) u.val)
       (B := fun _ => d.ShiftedDirectLimit (grade q β))
       (fun u => (d.toShiftedDirectLimitOfChart (grade q β) u.val s u.property :
-        d.ShiftedCoefficients (grade q β) u.val → d.ShiftedDirectLimit (grade q β))) hij x).symm
+        d.ShiftedCompletion (grade q β) u.val → d.ShiftedDirectLimit (grade q β))) hij x).symm
 
 /-- Identity scalar and degree transport fixes every global coefficient. -/
 @[simp]
@@ -144,7 +144,7 @@ theorem mapShiftedDirectLimit_comp (x : d.ShiftedDirectLimit (grade q β)) :
     _ = _ := (congrArg (mapShiftedDirectLimit d a (T'.comp T) (ψ.comp φ) hc) hz).symm
     _ = _ := h₁
     _ = a.toShiftedDirectLimitOfChart (grade q'' β'') (T' (T (d.coefficientOrigin s))) r hr
-        (cast (congrArg (a.ShiftedCoefficients (grade q'' β''))
+        (cast (congrArg (a.ShiftedCompletion (grade q'' β''))
           (PositiveDegreeMap.comp_apply T' T (d.coefficientOrigin s)))
           (mapShiftedCompletion d a (T'.comp T) (ψ.comp φ) hc (d.coefficientOrigin s) z)) :=
       hcast.symm

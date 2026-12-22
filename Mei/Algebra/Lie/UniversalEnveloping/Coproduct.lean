@@ -5,6 +5,7 @@ Authors: Codex
 -/
 module
 
+public import TauCeti.Algebra.Lie.UniversalEnveloping.GradedComul
 public import Mei.Algebra.Lie.UniversalEnveloping.DegreeFiltration
 public import Mei.RingTheory.FilteredAlgebra.TensorProduct.Basic
 
@@ -47,45 +48,13 @@ local notation "T" => Ideal.tensorFiltration R
   (TauCeti.AlgFiltration.ideal (degreeFiltration ℒ d hneg))
 local notation "Δ" => Bialgebra.comulAlgHom R U
 
-private theorem comul_generator_mem_tensorFiltration {n : Γ} (x : ℒ n) :
-    Δ (ι R (x : L)) ∈ T (d n).toNat := by
-  by_cases hn : d n < 0
-  · have hx : (x : L) = 0 := by
-      simpa only [hneg n hn, Submodule.mem_bot] using x.property
-    simp only [hx, map_zero, Ideal.zero_mem]
-  · have hnd : (((d n).toNat : ℕ) : ℤ) ≤ d n := by omega
-    have hx := ι_mem_degreeFiltration ℒ d hneg x.property hnd
-    have h1 : (1 : U) ∈ (F).ideal 0 := by rw [(F).ideal_zero]; trivial
-    rw [Bialgebra.comulAlgHom_apply, TauCeti.UniversalEnvelopingAlgebra.comul_ι]
-    apply Ideal.add_mem
-    · exact Ideal.tmul_mem_tensorFiltration R (by omega) hx h1
-    · exact Ideal.tmul_mem_tensorFiltration R (by omega) h1 hx
-
-private theorem comul_word_mem_tensorFiltration (l : List (Σ i, ℒ i)) :
-    Δ (l.map (fun x => ι R (x.2 : L))).prod ∈ T (d (l.map Sigma.fst).sum).toNat := by
-  induction l with
-  | nil =>
-    simp only [List.map_nil, List.prod_nil, List.sum_nil, map_zero, Int.toNat_zero, map_one]
-    rw [Ideal.tensorFiltration_zero R (F).ideal (F).ideal (F).ideal_zero (F).ideal_zero]
-    trivial
-  | cons a l ih =>
-    simp only [List.map_cons, List.prod_cons, List.sum_cons, map_mul, map_add]
-    have hgen := comul_generator_mem_tensorFiltration ℒ d hneg a.2
-    rw [← TauCeti.AlgFiltration.tensorProduct_ideal R (F) (F)] at hgen ih ⊢
-    exact ((F).tensorProduct R (F)).antitone (by omega)
-      (((F).tensorProduct R (F)).mul_mem hgen ih)
-
-/-- The enveloping coproduct sends each degree ideal into the corresponding
-total-degree tensor ideal. -/
+/-- Express filteredness of comultiplication using the tensor ideal family. -/
 theorem degreeFiltration_le_comap_comul (k : ℕ) :
     (F).ideal k ≤ (T k).comap (Δ).toRingHom := by
-  rw [TauCeti.UniversalEnvelopingAlgebra.degreeFiltration_ideal,
-    TauCeti.GradedAlgebra.degreeIdeal_le_iff]
-  intro n hn
-  apply (homogeneousSubmodule_le_iff ℒ n (((T k).comap (Δ).toRingHom).restrictScalars R)).mpr
-  intro l hl
-  have hw := comul_word_mem_tensorFiltration ℒ d hneg l
-  exact Ideal.tensorFiltration_antitone R (F).ideal (F).ideal (by rw [hl]; omega) hw
+  have h := TauCeti.UniversalEnvelopingAlgebra.degreeFiltration_ideal_le_comap_comul_of_nonneg
+    ℒ d hneg k
+  rw [TauCeti.AlgFiltration.tensorProduct_ideal] at h
+  exact h
 
 /-- The coproduct induced on a finite degree quotient, with its tensor target
 quotiented by total degree. -/

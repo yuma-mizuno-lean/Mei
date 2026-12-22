@@ -70,9 +70,9 @@ variable [AddCommGroup Γ] {ℳ : Γ → Submodule R M} (P : MonomialPresentatio
 /-- A relative filtration term discards exactly the shifted coordinates below its order. -/
 theorem mem_shiftedFiltration_iff (d : PositiveDegrees Γ) (p : Γ) (k : ℕ)
     (x : shiftedSubmodule ℳ d.monoid p) :
-    x ∈ (d.shiftedFiltration ℳ p).submodule k ↔
+    x ∈ (d.shiftedFiltrationM ℳ p).submodule k ↔
       ∀ n : d.monoid, d.degree n < k → (P.shifted d.monoid p).basis.repr x n = 0 := by
-  rw [d.mem_shiftedFiltration_iff ℳ p]
+  rw [d.mem_shiftedFiltrationM_iff ℳ p]
   constructor
   · intro hx n hn
     have h := hx (p + n) (by simpa using hn)
@@ -97,7 +97,7 @@ variable {R M : Type*} {Γ : Type} [Ring R] [AddCommGroup M] [Module R M]
 
 private theorem shiftedQuotient_coordinate_condition (k : ℕ)
     (x : shiftedSubmodule ℳ d.monoid p) :
-    x ∈ (d.shiftedFiltration ℳ p).submodule (k + 1) ↔
+    x ∈ (d.shiftedFiltrationM ℳ p).submodule (k + 1) ↔
       ∀ n ∈ {n : d.monoid | d.degree n ≤ k},
         (P.shifted d.monoid p).basis.repr x n = 0 := by
   rw [P.mem_shiftedFiltration_iff d p]
@@ -108,12 +108,12 @@ def shiftedQuotient (k : ℕ) :
     MonomialPresentation (fun n : {n : d.monoid // d.degree n ≤ k} =>
       (d.shiftedQuotientGrading ℳ p k).piece n) where
   basis := ((P.shifted d.monoid p).quotient
-    ((d.shiftedFiltration ℳ p).submodule (k + 1))
+    ((d.shiftedFiltrationM ℳ p).submodule (k + 1))
     {n | d.degree n ≤ k} (P.shiftedQuotient_coordinate_condition d p k)).basis
   grade_eq_span n := by
     rw [d.shiftedQuotientGrading_piece]
     exact ((P.shifted d.monoid p).quotient
-      ((d.shiftedFiltration ℳ p).submodule (k + 1))
+      ((d.shiftedFiltrationM ℳ p).submodule (k + 1))
       {n | d.degree n ≤ k} (P.shiftedQuotient_coordinate_condition d p k)).grade_eq_span n
 
 /-- A retained quotient monomial is the class of its shifted monomial. -/
@@ -122,7 +122,7 @@ theorem shiftedQuotient_basis (k : ℕ) (n : {n : d.monoid // d.degree n ≤ k})
     (P.shiftedQuotient d p k).basis n =
       Submodule.Quotient.mk ((P.shifted d.monoid p).basis n.val) :=
   (P.shifted d.monoid p).quotient_basis
-    ((d.shiftedFiltration ℳ p).submodule (k + 1)) {n | d.degree n ≤ k}
+    ((d.shiftedFiltrationM ℳ p).submodule (k + 1)) {n | d.degree n ≤ k}
     (P.shiftedQuotient_coordinate_condition d p k) n
 
 /-- The finite scalar coordinate of a representative is its ambient monomial coordinate. -/
@@ -132,13 +132,13 @@ theorem shiftedQuotient_repr_mk (k : ℕ) (x : shiftedSubmodule ℳ d.monoid p)
     (P.shiftedQuotient d p k).basis.repr (Submodule.Quotient.mk x) n =
       P.basis.repr (x : M) (p + n.val) := by
   exact ((P.shifted d.monoid p).quotient_repr_mk
-    ((d.shiftedFiltration ℳ p).submodule (k + 1)) {n | d.degree n ≤ k}
+    ((d.shiftedFiltrationM ℳ p).submodule (k + 1)) {n | d.degree n ≤ k}
     (P.shiftedQuotient_coordinate_condition d p k) x n).trans (P.shifted_repr _ _ x _)
 
 /-- Each finite homogeneous component is its entire scalar coordinate times the
 ambient monomial. This applies in particular to outputs of finite shifted actions. -/
 theorem coe_shiftedQuotientComponent (k : ℕ)
-    (x : (d.shiftedFiltration ℳ p).quotient k)
+    (x : (d.shiftedFiltrationM ℳ p).quotient k)
     (n : {n : d.monoid // d.degree n ≤ k}) :
     (d.shiftedQuotientComponent ℳ p (p + n.val) k (by simpa using n.property) x : M) =
       (P.shiftedQuotient d p k).basis.repr x n • P.basis (p + n.val) := by
@@ -148,10 +148,10 @@ theorem coe_shiftedQuotientComponent (k : ℕ)
 
 /-- Reading a retained coordinate at any cutoff recovers the corresponding whole
 homogeneous decoration of a completed shifted coefficient. -/
-theorem coe_shiftedHomogeneousComponent (k : ℕ) (x : d.ShiftedCoefficients ℳ p)
+theorem coe_shiftedHomogeneousComponent (k : ℕ) (x : d.ShiftedCompletion ℳ p)
     (n : {n : d.monoid // d.degree n ≤ k}) :
     (d.shiftedHomogeneousComponent ℳ p (p + n.val) x : M) =
-      (P.shiftedQuotient d p k).basis.repr ((d.shiftedFiltration ℳ p).projection k x) n •
+      (P.shiftedQuotient d p k).basis.repr ((d.shiftedFiltrationM ℳ p).projection k x) n •
         P.basis (p + n.val) := by
   rw [d.shiftedHomogeneousComponent_eq ℳ p (p + n.val) k (by simpa using n.property)]
   exact P.coe_shiftedQuotientComponent d p k _ n
@@ -161,7 +161,7 @@ with the basis-class rule, this computes every discarded cutoff transition. -/
 @[simp]
 theorem mk_shifted_basis_eq_zero (k : ℕ) (n : d.monoid) (hn : (k : ℤ) < d.degree n) :
     (Submodule.Quotient.mk ((P.shifted d.monoid p).basis n) :
-      (d.shiftedFiltration ℳ p).quotient k) = 0 := by
+      (d.shiftedFiltrationM ℳ p).quotient k) = 0 := by
   rw [Submodule.Quotient.mk_eq_zero, P.mem_shiftedFiltration_iff d p]
   intro m hm
   have hne : n ≠ m := by
@@ -173,9 +173,9 @@ theorem mk_shifted_basis_eq_zero (k : ℕ) (n : d.monoid) (hn : (k : ℤ) < d.de
 /-- Cutoff transitions leave all surviving scalar coordinates unchanged. -/
 @[simp]
 theorem shiftedQuotient_repr_transition {k l : ℕ} (h : k ≤ l)
-    (x : (d.shiftedFiltration ℳ p).quotient l)
+    (x : (d.shiftedFiltrationM ℳ p).quotient l)
     (n : {n : d.monoid // d.degree n ≤ k}) :
-    (P.shiftedQuotient d p k).basis.repr ((d.shiftedFiltration ℳ p).transition h x) n =
+    (P.shiftedQuotient d p k).basis.repr ((d.shiftedFiltrationM ℳ p).transition h x) n =
       (P.shiftedQuotient d p l).basis.repr x ⟨n.val, n.property.trans (by exact_mod_cast h)⟩ := by
   obtain ⟨y, rfl⟩ := Submodule.mkQ_surjective _ x
   simp

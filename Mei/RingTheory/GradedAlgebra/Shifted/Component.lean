@@ -67,7 +67,7 @@ private theorem decompose_mul_cutoff (x : ∀ n, 𝒜 (p + n)) (y : ∀ n, 𝒜 
 the actual allowed relative degrees. This includes degrees outside the positive
 monoid, where the sum is empty. The order of the factors is retained. -/
 theorem shiftedHomogeneousComponent_shiftedCompletionMul
-    (x : d.ShiftedCoefficients 𝒜 p) (y : d.ShiftedCoefficients 𝒜 q) (n : Γ) :
+    (x : d.ShiftedCompletion 𝒜 p) (y : d.ShiftedCompletion 𝒜 q) (n : Γ) :
     (d.shiftedHomogeneousComponent 𝒜 (p + q) (p + q + n)
         (d.shiftedCompletionMul 𝒜 p q x y) : A) =
       ∑ ab ∈ (d.finite_decompositions n).toFinset,
@@ -102,7 +102,7 @@ theorem shiftedHomogeneousComponent_shiftedCompletionMul
 product of the leading components, even when the ambient shifts are negative. -/
 @[simp]
 theorem shiftedHomogeneousComponent_shiftedCompletionMul_zero
-    (x : d.ShiftedCoefficients 𝒜 p) (y : d.ShiftedCoefficients 𝒜 q) :
+    (x : d.ShiftedCompletion 𝒜 p) (y : d.ShiftedCompletion 𝒜 q) :
     (d.shiftedHomogeneousComponent 𝒜 (p + q) (p + q)
         (d.shiftedCompletionMul 𝒜 p q x y) : A) =
       (d.shiftedHomogeneousComponent 𝒜 p p x : A) *

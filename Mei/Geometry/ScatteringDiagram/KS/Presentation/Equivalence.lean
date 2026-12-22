@@ -91,11 +91,11 @@ theorem exists_common_toKSComplex_pathProduct_eq (k : ℕ)
   let C : Bool → FinitePolyhedralComplex h :=
     fun b => if b then E.levelComplex k else D.levelComplex k
   obtain ⟨a, b, r, hP, hQ⟩ := p.exists_common_wallPathProduct_eq
-    (fun j : D.active k => (D.wall j).isConvexPolyhedron.isClosed)
+    (fun j : D.active k => (D.wall j).rational_support.isConvexPolyhedron.isClosed)
     (fun j => s.normal (D.wall j).ray.generator)
     (fun j => (D.wall j).direction_support.symm)
     (fun j => TauCeti.CompletedGroup.projection k (D.wall j).label) (D.activeLabels_commute k)
-    (fun j : E.active k => (E.wall j).isConvexPolyhedron.isClosed)
+    (fun j : E.active k => (E.wall j).rational_support.isConvexPolyhedron.isClosed)
     (fun j => s.normal (E.wall j).ray.generator)
     (fun j => (E.wall j).direction_support.symm)
     (fun j => TauCeti.CompletedGroup.projection k (E.wall j).label) (E.activeLabels_commute k)

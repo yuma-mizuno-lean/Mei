@@ -51,7 +51,7 @@ def shiftedDirectLimitMap : d.ShiftedDirectLimit ℳ →ₗ[R] d.ShiftedDirectLi
 /-- The global map restricts to the original completion map in every canonical chart. -/
 @[simp]
 theorem shiftedDirectLimitMap_toShiftedDirectLimit (s : Multiset d.monoid)
-    (x : d.ShiftedCoefficients ℳ (d.coefficientOrigin s)) :
+    (x : d.ShiftedCompletion ℳ (d.coefficientOrigin s)) :
     d.shiftedDirectLimitMap ℳ 𝓝 f hf (d.toShiftedDirectLimit ℳ s x) =
       d.toShiftedDirectLimit 𝓝 s
         (d.completionCoefficientMap ℳ 𝓝 (d.coefficientOrigin s) f hf x) := by
@@ -74,7 +74,7 @@ theorem coe_shiftedDirectLimitComponents_map [DirectSum.Decomposition ℳ]
 @[simp]
 theorem shiftedDirectLimitMap_toShiftedDirectLimitOfChart (p : Γ)
     (s : Multiset d.monoid) (hp : p - d.coefficientOrigin s ∈ d.monoid)
-    (x : d.ShiftedCoefficients ℳ p) :
+    (x : d.ShiftedCompletion ℳ p) :
     d.shiftedDirectLimitMap ℳ 𝓝 f hf (d.toShiftedDirectLimitOfChart ℳ p s hp x) =
       d.toShiftedDirectLimitOfChart 𝓝 p s hp (d.completionCoefficientMap ℳ 𝓝 p f hf x) := by
   rw [toShiftedDirectLimitOfChart_apply, shiftedDirectLimitMap_toShiftedDirectLimit,

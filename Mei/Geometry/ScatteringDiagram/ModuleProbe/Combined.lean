@@ -49,7 +49,7 @@ variable {R Γ Λ : Type*} {M L : Type u} [CommRing R] [AddCommGroup M] [Module 
 local notation "G" => PositiveDegrees.completedBCHGroup (positiveDegrees d p) (grading d ℳ p ℒ)
 local notation "π" => completedBaseProjection d ℳ p ℒ
 local notation "ι" => completedModuleBCHInclusion d ℳ p ℒ
-local notation "F" => d.shiftedFiltration ℳ p
+local notation "F" => d.shiftedFiltrationM ℳ p
 
 section Kernel
 

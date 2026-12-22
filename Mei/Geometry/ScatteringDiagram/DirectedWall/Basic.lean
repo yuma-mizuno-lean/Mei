@@ -112,6 +112,22 @@ def toTauCeti : TauCeti.DirectedWall (d := d) h H where
   label := (d.completedBCHRestrictScalarsEquiv (R := ℚ) ℒ).symm W.label
   label_mem := (H.mem_wallGroupOver_iff _ _ _).mp W.label_mem
 
+/-- Retain the geometry of an upstream wall and specify the label over the original ring. -/
+@[expose]
+def withLabelOver (U : TauCeti.DirectedWall (d := d) h H)
+    (g : d.completedBCHGroup ℒ) (hg : g ∈ H.wallGroupOver U.ray U.normal) :
+    DirectedWall (d := d) h H where
+  normal := U.normal
+  normal_ne_zero := U.normal_ne_zero
+  ray := U.ray
+  normal_direction := U.normal_direction
+  support := U.support
+  support_nonempty := U.support_nonempty
+  rational_support := U.rational_support
+  direction_support := U.direction_support
+  label := g
+  label_mem := hg
+
 /-- The support is a closed convex polyhedron on the existing polyhedral carrier. -/
 theorem isConvexPolyhedron : TauCeti.IsConvexPolyhedron W.support :=
   W.rational_support.isConvexPolyhedron

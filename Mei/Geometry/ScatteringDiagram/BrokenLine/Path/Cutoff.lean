@@ -121,7 +121,7 @@ variable {Γ : Type} {R L M V J K I : Type*}
   [SetLike.GradedBracket ℒ ℳ] (p : Γ) (k : ℕ)
   [NormedAddCommGroup V] [NormedSpace ℝ V]
 
-local notation "F" => d.shiftedLieFiltration ℒ ℳ p
+local notation "F" => d.shiftedLieFiltrationM ℒ ℳ p
 
 variable (g : J → d.truncatedGroup ℒ k) (a : (d.shiftedQuotientGrading ℳ p k).piece 0)
   (v : Γ → V) (f : J → V →L[ℝ] ℝ) (c : J → ℝ) (ε : J → SignType)
